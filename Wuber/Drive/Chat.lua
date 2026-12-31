@@ -3,7 +3,7 @@
 -- API: W.Drive, DR.TEXT_MAX, DR.ADVERT_MAX, DR.MACRO_MAX, DR.TEMPLATES, DR.PAYTO_TEMPLATES, DR.FREE_TEMPLATES,
 --   DR.TEMPLATE_ORDER, DR.PLACEHOLDERS, DR.RAID_TEMPLATES, DR.chat, DR.attempts, DR.Keyword,
 --   DR.ServiceName, DR.Guild, DR.Template, DR.PayeeKey, DR.GreetAgain, DR.KeyHasApp, DR.IsPlainSummoner,
---   DR.PayeeBlind, DR.PayeeHasApp, DR.ShortOf, DR.PlacesText, DR.Text, DR.TemplateSpam, DR.SetTemplate,
+--   DR.PayeeBlind, DR.PayeeHasApp, DR.ShortOf, DR.PlacesText, DR.Text, DR.TemplateSpam, DR.SpamWhy, DR.SetTemplate,
 --   DR.ChatMode, DR.Speaks, DR.RunnerWindow, DR.ModeNow, DR.WhisperChoice, DR.WhisperAllowed, DR.Pending, DR.MarkSent, DR.PriceAsked,
 --   DR.PumpChat, DR.WatchEcho, DR.ResetChat, DR.ChatBox, DR.OpenBox, DR.WritesEnglish, DR.SaidLf
 --   (localisation: the language other players are written to, and a sentence in it)
@@ -571,14 +571,14 @@ end
 
 -- Why a message text is refused, or nil: the anti-spam filter on the words the driver wrote
 -- (placeholders left out). Short words like "a" and "I" are fine in a sentence (only
--- W.SpamReason's "letters" rule, made for service names, is not applied).
+-- W.SpamReason's "letters" rule, made for service names, is not applied). For "word" also the refused word.
 function DR.TemplateSpam(text)
 	text = str(text)
-	if not text then return nil end
+	if not text or not W.SentenceSpam then return nil end
 	local words = text:gsub("{%a+}", " ")
-	local why = W.SentenceSpam and W.SentenceSpam(words, true) -- (no "letters" rule; a place nickname like Org passes)
-	if why == "letters" then why = nil end
-	return why
+	local why, word = W.SentenceSpam(words, true) -- (no "letters" rule; a place nickname like Org passes)
+	if why == "letters" then return nil end
+	return why, word
 end
 
 local SPAM_WHY = W.LWords(function() return {
@@ -586,6 +586,11 @@ local SPAM_WHY = W.LWords(function() return {
 	digits = W.L["it has a long number in it"],
 	link = W.L["it has a web address in it"],
 } end)
+-- DR.TemplateSpam's answer (or W.AdvertOwnText's) as a driver reads it; the refused word by name when it is known
+function DR.SpamWhy(why, word)
+	if why == "word" and word then return W.Lf("\"%s\" is a word Wuber's spam check blocks", word) end
+	return SPAM_WHY[why] or W.L["the spam filter refused it"]
+end
 
 -- (3.0.0) Whose words a message holds. templateAt[kind]: when this player last wrote it in this window (server seconds; also when they
 -- went back to Wuber's words). templateHeard[kind]: the words came from a crew window. TakeTemplate (a crew window's TPL): the
@@ -647,11 +652,11 @@ function DR.SetTemplate(kind, text)
 			return false, W.Lf("it is %s letters long: whispers are %s at most", n, DR.TEXT_MAX)
 		end
 	end
-	local why = DR.TemplateSpam(clean)
-	if why then return false, SPAM_WHY[why] or W.L["the spam filter refused it"] end
+	local why, word = DR.TemplateSpam(clean)
+	if why then return false, DR.SpamWhy(why, word) end
 	if kind == "advert" and W.AdvertOwnText then
-		local line, bad = W.AdvertOwnText(clean)
-		if not line then return false, bad == "spam" and W.L["the spam filter refused it"] or W.L["it is empty"] end
+		local line, bad, reason, refused = W.AdvertOwnText(clean)
+		if not line then return false, bad == "spam" and DR.SpamWhy(reason, refused) or W.L["it is empty"] end
 	end
 	-- (3045 answer 4) the editor opens with Wuber's own advert line (place and fare filled in): saving it
 	-- unchanged keeps the default, so the place and fare still follow the driver

@@ -96,12 +96,6 @@ for _, kind in ipairs(EASY) do isEasy[kind] = true end
 local GLYPH = { greet = "summon", price = "question", offer = "chat", next = "clock", pay = "coin", thanks = "heart", tip = "gift",
 	short = "coin", busy = "ride", refuse = "lock", oops = "note", advert = "speaker", where = "search", getapp = "phone_glyph",
 	callsum = "bell", raidsum = "summon", raidclick = "click" }
--- DR.TemplateSpam's answers as a driver reads them (the engine's own words for a refused Save)
-local SPAM = W.LWords(function() return {
-	word = W.L["it has a word Wuber doesn't allow (gold selling, links)"],
-	digits = W.L["it has a long number in it"],
-	link = W.L["it has a web address in it"],
-} end)
 local BYTES = 255 -- the most of a message that is saved (DR.SetTemplate); of the advert line DR.ADVERT_MAX
 local MOST = 100 -- blocked players drawn at once
 
@@ -141,8 +135,8 @@ end
 local function sentWords(kind, c, words)
 	return words == DR.TEMPLATES[kind] and DR.OwnTemplate(kind, c) or words
 end
--- The advert Simple starts from. Wuber's own line has words that no driver may save ("Selling", DR.TemplateSpam), so one changed letter
--- of it would be refused: it is the same line without them, and the place and the fare in it follow the driver.
+-- The advert Simple starts from: Wuber's own line in a shorter form, without any sentence that DR.TemplateSpam would refuse once a letter
+-- of it is changed. The place and the fare in it follow the driver.
 local function advertStart()
 	local price = DR.EffectivePrice()
 	local head, line = W.ADVERT_TAG .. " Selling summons, " .. W.Money(price), S(W.AdvertText("", price)) or ""
@@ -206,20 +200,19 @@ function Mod.Preview(kind, text)
 	return line, #line
 end
 
--- Wuber's own words, not touched: they stay Wuber's (the place or the fare in its advert may have changed since the box was filled), and
--- they may say "Selling", which the spam check takes from nobody else.
+-- Wuber's own words, not touched: they stay Wuber's (the place or the fare in its advert may have changed since the box was filled).
 local function untouched(page, text)
 	return text == wuberWords(page.kind) or text == page.was and not ownWords(page.kind)
 end
 
 -- why these words can't be saved, or nil
 local function refusal(kind, text)
-	local why = DR.TemplateSpam(text)
+	local why, word = DR.TemplateSpam(text)
 	if not why and kind == "advert" then
-		local line, bad, reason = W.AdvertOwnText(DR.Text(kind, nil, W.Clean(text, DR.ADVERT_MAX)))
-		if not line and bad == "spam" then why = reason or "word" end
+		local line, bad, reason, refused = W.AdvertOwnText(DR.Text(kind, nil, W.Clean(text, DR.ADVERT_MAX)))
+		if not line and bad == "spam" then why, word = reason or "word", refused end
 	end
-	return why and W.Lf("The spam check would refuse this (%s). Change the words.", SPAM[why] or W.L["the spam filter refused it"]) or nil
+	return why and W.Lf("The spam check would refuse this (%s). Change the words.", DR.SpamWhy(why, word)) or nil
 end
 
 -- the names in braces a driver can put in, and what each becomes

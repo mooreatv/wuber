@@ -83,3 +83,38 @@ test("p242 I: a gold or link advert is still refused", function()
 	ok(not l2, "address advert")
 	ok(DR and DR.TemplateSpam("buy gold www.x.com") ~= nil, "template")
 end)
+
+test("p242 I: a driver may change a word of Wuber's own advert, which says Selling and sells", function()
+	local w = T.newWorld()
+	local W = T.driver(w, T.ANITA, {}).W
+	T.settle(w)
+	local DR = W.Drive
+	local line = DR.DefaultAdvertLine()
+	ok(line:find("Selling", 1, true) and line:find("sells", 1, true), "control: " .. line)
+	eq(DR.SetTemplate("advert", line), true, "untouched")
+	eq(DR.db.templates.advert, nil, "still Wuber's line")
+	for _, own in ipairs({ line .. " Fast!", (line:gsub(" Wuber", "")), "Selling summons, 50s. Fast and friendly" }) do
+		eq(DR.SetTemplate("advert", own), true, own)
+		eq(DR.db.templates.advert, own)
+	end
+	eq(W.DriverList.CleanNote("Selling summons all day"), "Selling summons all day", "the note")
+	-- a service name and a line that is not the driver's own refuse it as before
+	eq(W.SpamReason("Selling Summons"), "word") eq(W.SentenceSpam("selling summons"), "word")
+	T.clean(w)
+end)
+
+test("p242 I: the refusal names the word", function()
+	local w = T.newWorld()
+	local W = T.driver(w, T.ANITA, {}).W
+	T.settle(w)
+	local DR = W.Drive
+	for text, word in pairs({ ["Wuber summons, cheap"] = "cheap", ["Selling Gold and summons"] = "gold", ["g o l d and summons"] = "gold" }) do
+		local why, found = DR.TemplateSpam(text)
+		eq(why, "word", text) eq(found, word, text)
+		local saved, said = DR.SetTemplate("advert", text)
+		eq(saved, false) eq(said, "\"" .. word .. "\" is a word Wuber's spam check blocks")
+	end
+	local _, why, word = W.DriverList.CleanNote("cheap rides")
+	eq(why, "word") eq(word, "cheap", "the note")
+	T.clean(w)
+end)
