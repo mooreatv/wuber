@@ -106,24 +106,21 @@ test("v3 world: a flight master under a pin leaves the mouse to the pin, and get
 	done(s)
 end)
 
-test("v3 world: pins that leave take their price and their crown with them", function()
+test("v3 world: pins that leave take their price with them", function()
 	local s = open(nil, function(x)
-		x.W.IsCreator = function(key) return key == "mia runner" end
 		driver(x, "Bob Stone", "Ratchet")
 		driver(x, "Mia Runner", "Gadgetzan")
 	end)
-	local crown = pinOf(s, "mia runner").crown
-	ok(crown and crown:IsShown(), "control: the crown")
+	ok(pinOf(s, "mia runner").tag:IsShown(), "control: the price")
 	for k in pairs(s.W.drivers) do s.W.drivers[k] = nil end
 	s.Mod.Refresh()
 	for _, p in ipairs(s.wm.pins) do
 		ok(not p:IsShown(), "no pin")
-		for _, k in ipairs({ "tag", "crown", "vigCrown" }) do ok(not (p[k] and p[k]:IsShown()), "no " .. k) end
+		ok(not (p.tag and p.tag:IsShown()), "no price")
 	end
 	driver(s, "Mia Runner", "Gadgetzan")
 	s.Mod.Refresh()
-	local p = pinOf(s, "mia runner")
-	ok(p.crown and p.crown:IsShown(), "and back again, crown and all")
+	ok(pinOf(s, "mia runner").tag:IsShown(), "and back again, price and all")
 	done(s)
 end)
 
@@ -335,14 +332,12 @@ test("v3 world: your own pin covers no wish's number, wherever you drive to", fu
 	done(s)
 end)
 
-test("v3 world: a price has air round it, stands level with its pin's head, and no tag lies on a crown", function()
+test("v3 world: a price has air round it, stands level with its pin's head, and no two tags touch", function()
 	local s = open(nil, function(x)
-		x.W.IsCreator = function(key) return key == "nia walker" end
-		x.W.IsVig = function(key) return key == "cal cole" end
 		x.beacon = { dest = "Tarren Mill", price = 10000 }
 		for i, at in ipairs({ "Orgrimmar", "Ratchet", "Everlook", "Undercity", "Gadgetzan", "Splintertree Post", "Kargath", "Booty Bay" }) do driver(x, NAMES[i], at, "open", 10000 + 1250 * i) end
 	end)
-	local wm, WM, crowns, prices = s.wm, s.Mod.WM, 0, 0
+	local wm, prices = s.wm, 0
 	for _, to in ipairs({ "Tarren Mill", "Gadgetzan", "Ratchet", "Undercity", "Booty Bay" }) do
 		s.Mod.Show("world", { route = { from = "Orgrimmar", to = to }, focus = to })
 		s.w:advance(1)
@@ -368,14 +363,9 @@ test("v3 world: a price has air round it, stands level with its pin's head, and 
 				local b, k = tags[j], 2.5
 				ok(apart({ a[2][1] - k, a[2][2] - k, a[2][3] + k, a[2][4] + k }, b[2]), to .. ": " .. a[1] .. " touches " .. b[1])
 			end
-			for i2 = 1, wm.pinCount do
-				local p = wm.pins[i2]
-				local c = p.crown and p.crown:IsShown() and p.crown or p.vigCrown and p.vigCrown:IsShown() and p.vigCrown
-				if c then crowns = crowns + 1 ok(apart(a[2], rect(c)), to .. ": " .. a[1] .. " lies on the crown of " .. p.key) end
-			end
 		end
 	end
-	ok(crowns > 0 and prices > 5, "control: crowns " .. crowns .. ", prices " .. prices)
+	ok(prices > 5, "control: prices " .. prices)
 	eq(wm.boxes[0].label:GetJustifyH(), "RIGHT", "the right name ends at the card's margin") eq(wm.boxes[1].label:GetJustifyH(), "LEFT")
 	done(s)
 end)

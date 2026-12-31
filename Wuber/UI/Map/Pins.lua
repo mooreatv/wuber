@@ -1,10 +1,10 @@
 -- Module: UI.Map.Pins
 -- Purpose: A driver's pin on the world map: what it shows (Mod.Data, Mod.Tip), what a click does (Mod.Acts), its drawing (a small portal
---   that turns, a rim in the colour of its state and a sign for busy and paused, a ring with a light running round it, crown, medal, badge,
+--   that turns, a rim in the colour of its state and a sign for busy and paused, a ring with a light running round it, medal, badge,
 --   heart), and the small price tag the flight map uses too. Both maps' clicks go by what the player has read (Says, Under, Press).
 -- API: (none)
 -- Internals: Acts, CanvasMetrics, Data, Draw, Forget, Laid, MouseOn, NewPin, PORTAL_TURN, Paint, Place, PlaceAll, Press, PriceTag, Reach, Ring,
---   Says, SetLevels, StopCreator, StopPulse, Tip, Tooltip, Under, Whose
+--   Says, SetLevels, StopPulse, Tip, Tooltip, Under, Whose
 -- Uses: UI.Map.Base
 -- Later: (none)
 -- Events: listens Listen SETTINGS, On PLAYER_REGEN_DISABLED, On PLAYER_REGEN_ENABLED; fires (none)
@@ -18,7 +18,6 @@ local _, W = ...
 local Mod = W.Module("UI.Map.Pins", { "UI.Map.Base" })
 local BaseMod = W.Mod("UI.Map.Base")
 local BadgeInfo = BaseMod.BadgeInfo
-local CREATOR_SCALE = BaseMod.CREATOR_SCALE
 local Canvas = BaseMod.Canvas
 local Driver = BaseMod.Driver
 local ClickOver = BaseMod.ClickOver
@@ -30,7 +29,6 @@ local OnMap = BaseMod.OnMap
 local PIN = BaseMod.PIN
 local Pic = BaseMod.Pic
 local ScaleTo = BaseMod.ScaleTo
-local Seed = BaseMod.Seed
 local Text = BaseMod.Text
 local call = BaseMod.call
 local plainIcon = BaseMod.plainIcon
@@ -67,7 +65,7 @@ local function PlaceTag(pin)
 end
 
 -- how large a pin is drawn, without the mouse on it: 1 is PIN wide. fit: MapFit's
-local function Drawn(pin, fit) return fit * (pin.chosen and CHOSEN_SCALE or 1) * (pin.creator and CREATOR_SCALE or 1) end
+local function Drawn(pin, fit) return fit * (pin.chosen and CHOSEN_SCALE or 1) end
 -- size and place one pin: the size that suits the map (fit, wide: MapFit's), the same at every zoom (1 / canvas scale), centred on its spot
 local function Place(pin, child, w, h, s, fit, wide)
 	if not fit then fit, wide = MapFit() end
@@ -128,9 +126,9 @@ local function ServiceOf(d, name) return W.ShowService(Text(d.service, name), Te
 local function Again() W.Map.Refresh() end
 
 -- [data]
--- What a pin shows, as plain data: Mod.Data({ d =, chosen =, glow =, creator = }, out) -> out (the same table again at the next
+-- What a pin shows, as plain data: Mod.Data({ d =, chosen =, glow = }, out) -> out (the same table again at the next
 -- redraw, so a redraw of 40 pins makes no new ones). d: the driver as the engine knows them.
---   id, state ("open", "busy", "paused"), chosen, creator, vig, top (their rank is the highest), rank (or nil), rung
+--   id, state ("open", "busy", "paused"), chosen, top (their rank is the highest), rank (or nil), rung
 --   quiet    a very low price: a plain pin, nothing about it is lit (the true price still stands in its words)
 --   lit      open and not quiet: the ring round it is lit; ring: that ring in gold
 --   strength of the glow behind it (0: none); pulse: the soft ring that runs outwards
@@ -151,16 +149,15 @@ local function Data(a, out)
 	local rank = W.Num(d.rank)
 	rank = rank and rank >= 1 and math.floor(rank) or nil
 	local rung = rank and type(W.RankOf) == "function" and W.RankOf(rank) or nil
-	out.id, out.state, out.chosen, out.creator = d.key, state, a.chosen == true, a.creator == true
+	out.id, out.state, out.chosen = d.key, state, a.chosen == true
 	out.rank, out.rung = rank, rung
 	out.top = rung ~= nil and rung >= (W.TOP_RANK_RUNG or 9)
-	out.vig = not out.creator and type(W.VigGold) == "function" and W.VigGold(d.key) == true
-	out.quiet = not out.creator and not out.chosen and Quiet(d)
+	out.quiet = not out.chosen and Quiet(d)
 	out.lit = state == "open" and not out.quiet
 	out.ring = rank ~= nil and rank >= TOP_RANK
 	local glow = W.Num(a.glow) or 0
 	out.strength = glow > 0 and out.lit and math.min(1, 0.12 + 0.88 * glow) or 0
-	out.pulse = state == "open" and (out.creator or out.chosen)
+	out.pulse = state == "open" and out.chosen
 	out.badge, out.fav = d.badge, IsFav(d.key) and true or false
 	out.fare, out.place = W.Num(d.price) or 0, d.dest
 	out.price = out.chosen and W.Money(out.fare) or false
@@ -485,7 +482,7 @@ end
 -- The pin
 ---------------------------------------------------------------------------
 
-local LEVEL = { ring = 1, pulse = 1, body = 2, portal = 3, deco = 3, heart = 4, sign = 4, sparkle = 5, tag = 6 } -- over the pin's own (the glow: 0)
+local LEVEL = { ring = 1, pulse = 1, body = 2, portal = 3, deco = 3, heart = 4, sign = 4, tag = 6 } -- over the pin's own (the glow: 0)
 local function Raise(pin, f, by)
 	if f and pin.level and not plainIcon[f] and f.SetFrameLevel then pcall(f.SetFrameLevel, f, pin.level + by) end
 end
@@ -496,8 +493,7 @@ local function SetLevels(pin, level)
 	Raise(pin, pin.aura, 0)
 	Raise(pin, pin.auraRing.frame, LEVEL.ring)
 	for name, by in pairs(LEVEL) do Raise(pin, pin[name], by) end
-	for _, f in ipairs(pin.glints) do Raise(pin, f, LEVEL.sparkle) end
-	for _, list in ipairs({ pin.crowns or {}, pin.topMedals or {}, pin.badges, pin.signs or {} }) do
+	for _, list in ipairs({ pin.topMedals or {}, pin.badges, pin.signs or {} }) do
 		for _, f in pairs(list) do Raise(pin, f, LEVEL.heart) end
 	end
 end
@@ -516,39 +512,15 @@ local function StopPulse(pin)
 	pin.pulseAnim:Stop()
 	pin.pulse:Hide()
 end
--- the creator's glow breathes, and two glints come and go
-local function SetAlive(pin, on)
-	if (pin.alive or false) == on then return end
-	pin.alive = on
-	pin.sparkle:SetShown(on)
-	for _, g in ipairs(pin.glints) do
-		if on then g.anim:Play() else g.anim:Stop() end
-	end
-	if on then pin.breathe:Play() else pin.breathe:Stop() end
-end
--- What moves on a pin by itself, now: nothing with effects off, with Reduce motion or in a fight (the glow and the gold ring stay, still).
+-- What moves on a pin by itself, now: nothing with effects off, with Reduce motion or in a fight (the glow stays, still).
 -- Asked at every Draw, and again when one of the three changes.
 local made = setmetatable({}, { __mode = "k" }) -- every pin
 local function Motion(pin)
 	local v = pin.data
 	local may = v ~= nil and T.MayMove() ~= "off"
 	if may and v.pulse then StartPulse(pin) else StopPulse(pin) end
-	SetAlive(pin, may and v.creator)
 end
 
-local function Fades(frame, loop, ...) -- alpha steps, one after another: { from, to, seconds, smooth }
-	local ag = frame:CreateAnimationGroup()
-	if loop then ag:SetLooping("REPEAT") end
-	for i, step in ipairs({ ... }) do
-		local a = ag:CreateAnimation("Alpha")
-		a:SetFromAlpha(step[1])
-		a:SetToAlpha(step[2])
-		a:SetDuration(step[3])
-		if step[4] then a:SetSmoothing(step[4]) end
-		a:SetOrder(i)
-	end
-	return ag
-end
 local function Layer(pin) -- a frame of the pin's own size, in its middle
 	local f = NewFrame("Frame", pin)
 	f:SetSize(PIN, PIN)
@@ -607,17 +579,16 @@ local function NewPin(parent)
 	pin:RegisterForClicks("LeftButtonUp")
 	pin:SetScript("OnHide", function(self) W.Safe("map pin", self.auraRing.Hide, self.auraRing) end)
 
-	-- behind it: the glow, stronger for cheaper open drivers; the creator's breathes
+	-- behind it: the glow, stronger for cheaper open drivers
 	pin.aura = Layer(pin)
 	pin.auraGlow = Pic(pin.aura, "glow", "glow", PIN * 3.4, "BACKGROUND", 0)
-	pin.breathe = Fades(pin.aura, true, { 0.6, 1, 1.1, "IN_OUT" }, { 1, 0.6, 1.1, "IN_OUT" })
 	pin.aura:Hide()
 
 	-- the ring with the light, while the driver is open
 	pin.auraRing = NewRing(pin, PIN)
 	pin.auraRing:Hide()
 
-	-- the soft ring that runs outwards (the creator, and the driver of your ride)
+	-- the soft ring that runs outwards (the driver of your ride)
 	pin.pulse = Layer(pin)
 	pin.pulseRing = Pic(pin.pulse, "wave", "ring", PIN, "ARTWORK", 0)
 	local ag = pin.pulse:CreateAnimationGroup()
@@ -654,10 +625,8 @@ local function NewPin(parent)
 		pin.glyph:SetPoint("CENTER", body, "CENTER", 0, 0)
 	end
 
-	-- on it: the creator's gold ring and two glints, the favourite's heart
+	-- on it: the favourite's heart
 	pin.deco = Layer(pin)
-	pin.goldRing = Pic(pin.deco, "wave", "ring", PIN + 6, "ARTWORK", 0)
-	pin.goldRing:Hide()
 	local heart = NewFrame("Frame", pin.deco)
 	heart:SetSize(12, 12)
 	heart:SetPoint("CENTER", body, "TOPLEFT", 2, -2)
@@ -666,17 +635,6 @@ local function NewPin(parent)
 	heart:Hide()
 	pin.heart, pin.deco.heart = heart, heart
 	pin.badges = {} -- badge id -> its frame (W.FX.Badge) or plain icon
-	pin.sparkle, pin.glints = Layer(pin), {}
-	for i, at in ipairs({ { 0.62, 0.55 }, { -0.6, -0.42 } }) do
-		local g = NewFrame("Frame", pin.sparkle)
-		g:SetSize(16, 16)
-		g:SetPoint("CENTER", pin.sparkle, "CENTER", at[1] * PIN, at[2] * PIN)
-		Pic(g, "spark", "glow", 16, "OVERLAY", 0):SetVertexColor(1, 0.95, 0.78, 1)
-		g:SetAlpha(0) -- (dark until its turn)
-		g.anim = Fades(g, true, { 0, 0, i == 1 and 0.3 or 1.4 }, { 0, 1, 0.35 }, { 1, 0, 0.55 }, { 0, 0, i == 1 and 1.4 or 0.3 })
-		pin.glints[i] = g
-	end
-	pin.sparkle:Hide()
 
 	pin:SetScript("OnEnter", function(self)
 		W.Safe("map pin", function()
@@ -708,51 +666,7 @@ local function NewPin(parent)
 	return pin
 end
 
-local function Plain(pin, file, size)
-	local t = T.Icon(pin.deco, file, size, "white", "OVERLAY")
-	plainIcon[t] = true
-	return t
-end
-
--- the spinning crown over the creator's or VIG's pin (W.FX.Crown, else a plain gold star)
-local function ShowCrown(pin, v, look)
-	local who = v.id
-	-- (2.8.2) the same driver's crown is already up and in place (HideCrown clears pin.crown): no seed, no key, no table lookup
-	if pin.crown and pin.crownWho == who and pin.crownLook == look then return end
-	local seed = Seed(who)
-	local ckey = look or ""
-	pin.crowns = pin.crowns or {}
-	local c = pin.crowns[ckey]
-	if not c then
-		if type(FX.Crown) == "function" then
-			local ok, f = pcall(FX.Crown, pin.deco, 22, seed, look)
-			if ok and type(f) == "table" then c = f end
-		end
-		if not c then c = Plain(pin, "star", 14) Tint(c, "gold") end
-		Raise(pin, c, LEVEL.heart)
-		pin.crowns[ckey] = c
-	elseif type(c.SetSeed) == "function" then
-		pcall(c.SetSeed, c, seed)
-	end
-	pin.crownWho, pin.crownLook = who, look
-	if pin.crown == c then return end -- already up, in place (HideCrown clears pin.crown)
-	for k, other in pairs(pin.crowns) do
-		if other ~= c then pcall(other.Hide, other) end
-	end
-	pcall(c.ClearAllPoints, c)
-	pcall(c.SetPoint, c, "BOTTOM", pin.body, "TOP", 0, -4)
-	pcall(c.Show, c)
-	pin.crown = c
-end
-
-local function HideCrown(pin)
-	if pin.crowns then
-		for _, c in pairs(pin.crowns) do pcall(c.Hide, c) end
-	end
-	pin.crown = nil
-end
-
--- (2.9.2) top-rank driver's title medal above their map pin (never replacing Founder or VIG crowns)
+-- (2.9.2) top-rank driver's title medal above their map pin
 local function ShowTopMedal(pin, id)
 	if not id then
 		if pin.topMedals then
@@ -784,10 +698,10 @@ local function ShowTopMedal(pin, id)
 end
 
 -- the driver's badge at the pin's lower right (W.FX.Badge, else W.BADGES' plain icon)
-local function ShowBadge(pin, v, gold)
+local function ShowBadge(pin, v)
 	local info = BadgeInfo(v.badge)
 	local want = info and info.id
-	local bkey = want and (want .. (gold and "_gold" or "")) or nil
+	local bkey = want
 	if pin.badgeUp == bkey then return end -- the same badge, already up and in place (or none, none up)
 	pin.badgeUp = bkey
 	for id, b in pairs(pin.badges) do
@@ -797,7 +711,7 @@ local function ShowBadge(pin, v, gold)
 	local b = pin.badges[bkey]
 	if not b then
 		if type(FX.Badge) == "function" then
-			local ok, f = pcall(FX.Badge, pin.deco, want, 14, gold)
+			local ok, f = pcall(FX.Badge, pin.deco, want, 14)
 			if ok and type(f) == "table" then b = f end
 		end
 		if not b then
@@ -814,19 +728,6 @@ local function ShowBadge(pin, v, gold)
 	pcall(b.ClearAllPoints, b)
 	pcall(b.SetPoint, b, "CENTER", pin.body, "BOTTOMRIGHT", -2, 3)
 	pcall(b.Show, b)
-end
-
-local function StartCreator(pin)
-	if pin.creatorOn then return end
-	pin.creatorOn = true
-	pin.goldRing:Show()
-end
-local function StopCreator(pin)
-	if not pin.creatorOn then return end
-	pin.creatorOn = false
-	pin.goldRing:Hide()
-	SetAlive(pin, false)
-	HideCrown(pin)
 end
 
 -- The sign on the disc: what the rim's colour alone would say. Busy: a clock. Paused: two bars. A very cheap driver has none, and no ring.
@@ -866,13 +767,13 @@ local STATE = {
 -- Draw(pin, v): the pin as its data says (Mod.Data). What is as it was is not told to the game again.
 local function Draw(pin, v)
 	pin.data = v
-	pin.chosen, pin.creator, pin.rank = v.chosen, v.creator, v.rank
+	pin.chosen, pin.rank = v.chosen, v.rank
 	Says(pin, v.id, v.fare, v.place)
 	pin.face = v.chosen
-	pin.want = PIN + (v.lit and RING_ROOM or (v.chosen or v.creator) and 10 or 0)
+	pin.want = PIN + (v.lit and RING_ROOM or v.chosen and 10 or 0)
 	Room(pin)
 	local look = v.state == "open" and v.quiet and "quiet" or v.state
-	local gold = v.state ~= "paused" and (v.creator or v.vig or v.top)
+	local gold = v.state ~= "paused" and v.top
 	local rim = gold and look .. "gold" or look
 	if pin.rimSet ~= rim then
 		pin.rimSet = rim
@@ -881,40 +782,26 @@ local function Draw(pin, v)
 		pin.body:SetAlpha(S.alpha)
 		if pin.portal then pin.portal:Set({ open = S.open, dim = S.dim, colour = gold and "founder" }) end
 		if pin.glyph then pin.glyph:SetAlpha(look == "open" and 1 or 0.7) end
-		Tint(pin.goldRing, "gold", 0.9)
 		Tint(pin.pulseRing, gold and "gold" or "accent")
 		Tint(pin.halo, gold and "gold" or "accent")
 	end
 	ShowSign(pin, STATE[look].sign)
 	pin.auraRing:SetTone((v.ring or gold) and "gold" or "open")
 	if v.lit then pin.auraRing:Start() else pin.auraRing:Hide() end
-	if not v.creator then StopCreator(pin) end
 	local glow = v.strength > 0 and v.strength or false
 	local hue = glow and (gold and "gold" or "accent")
 	if pin.glowSet ~= glow or pin.glowHue ~= hue then
 		pin.glowSet, pin.glowHue = glow, hue
 		if glow then
-			if pin.alive then pin.breathe:Stop() end -- (the game takes no new strength while the glow breathes)
 			Tint(pin.auraGlow, hue, glow)
-			if pin.alive then pin.breathe:Play() end
 			pin.aura:Show()
 		else
 			pin.aura:Hide()
 		end
 	end
-	if v.creator then
-		StartCreator(pin)
-		ShowCrown(pin, v)
-		ShowTopMedal(pin, nil)
-	elseif v.vig then
-		ShowCrown(pin, v, "gold")
-		ShowTopMedal(pin, nil)
-	else
-		HideCrown(pin)
-		ShowTopMedal(pin, v.top and type(FX.TitleForRung) == "function" and FX.TitleForRung(v.rung, false) or nil)
-	end
+	ShowTopMedal(pin, v.top and type(FX.TitleForRung) == "function" and FX.TitleForRung(v.rung) or nil)
 	Motion(pin)
-	ShowBadge(pin, v, v.vig)
+	ShowBadge(pin, v)
 	if pin.heartSet ~= v.fav then
 		pin.heartSet = v.fav
 		pin.heart:SetShown(v.fav)
@@ -940,10 +827,10 @@ local function Draw(pin, v)
 end
 -- [end]
 
--- Paint(pin, d, chosen, glow, creator): one pin by itself, from the driver as the engine knows them
+-- Paint(pin, d, chosen, glow): one pin by itself, from the driver as the engine knows them
 local arg = {}
-local function Paint(pin, d, chosen, glow, creator)
-	arg.d, arg.chosen, arg.glow, arg.creator = d, chosen, glow, creator
+local function Paint(pin, d, chosen, glow)
+	arg.d, arg.chosen, arg.glow = d, chosen, glow
 	pin.own = Data(arg, pin.own)
 	Draw(pin, pin.own)
 end
@@ -978,7 +865,6 @@ Mod.Reach = Reach
 Mod.Ring = NewRing
 Mod.Says = Says
 Mod.SetLevels = SetLevels
-Mod.StopCreator = StopCreator
 Mod.StopPulse = StopPulse
 Mod.Tip = Tip
 Mod.Tooltip = Tooltip -- the pin's card, filled (again): placing the pin is Place's

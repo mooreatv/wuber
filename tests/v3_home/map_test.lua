@@ -110,7 +110,7 @@ test("v3 home map: no map, or art the game cannot give, shows the hero picture a
 	T.clean(w)
 end)
 
-test("v3 home map: driver pins: only drivers on this map with a place, at most 24, sized by Founder, pooled and hidden again", function()
+test("v3 home map: driver pins: only drivers on this map with a place, at most 24, all of one size, pooled and hidden again", function()
 	local w, r, W, HM, m = setup()
 	local mapID = r.env.C_Map.GetBestMapForUnit("player")
 	local list = {
@@ -118,16 +118,13 @@ test("v3 home map: driver pins: only drivers on this map with a place, at most 2
 		drv(r.env, "Bea", mapID, 0.6, 0.5, { state = "busy" }),
 		drv(r.env, "Cal", mapID + 1, 0.5, 0.5), -- another map
 		drv(r.env, "Dan", mapID, nil, nil), -- no place
-		drv(r.env, "Eve", mapID, 0.5, 0.6, { creator = true }),
+		drv(r.env, "Eve", mapID, 0.5, 0.6),
 	}
 	HM.updateMap(m, list)
 	eq(#m.pins, 3, "three drivers are on this map with a place")
 	eq(m.pins[1].key, "ana", "first") eq(m.pins[2].key, "bea", "second") eq(m.pins[3].key, "eve", "third")
 	for i = 1, 3 do ok(m.pins[i]:IsShown(), "pin " .. i .. " shown") end
-	eq(m.pins[1]:GetWidth(), 22, "a driver's pin")
-	eq(m.pins[3]:GetWidth(), 30, "a Founder's pin is bigger")
-	ok(m.pins[3].crown and m.pins[3].crown:IsShown(), "and wears a crown")
-	ok(not m.pins[1].crown, "no crown on a plain driver")
+	for i = 1, 3 do eq(m.pins[i]:GetWidth(), 22, "a driver's pin") end
 	ok(m.pins[1].pulse.running, "an open driver's pin pulses")
 	ok(not m.pins[2].pulse.running, "a busy driver's pin does not")
 	-- the click books that driver

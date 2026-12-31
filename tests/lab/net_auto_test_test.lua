@@ -117,7 +117,7 @@ test("lab auto test: one press on each account runs every check to PASS", functi
 	ok(noSeed, "the no-names rider case ran")
 	io.write(("no-names rider: %s %s\n"):format(noSeed.result, noSeed.detail))
 	eq(noSeed.result, "PASS", "no-names rider: " .. noSeed.detail)
-	ok(#b.env.Wuber.SeedList() > 0 and #b.env.Wuber.SEED_FOUNDERS > 0, "the built-in names are back")
+	ok(#b.env.Wuber.SeedList() > 0, "the built-in names are back")
 	local fails, passes = {}, 0
 	for _, s in ipairs({ sa, sb }) do
 		for _, c in ipairs(s.checks) do

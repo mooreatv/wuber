@@ -53,9 +53,9 @@ end
 local function epoch() return num(call(time)) or 0 end
 
 -- (job 2858) The tour's own driver is never the player's character: every name the demo shows for "you" and for the
--- founder row is made up, so no shot needs blurring. Demo only, never saved.
+-- first row is made up, so no shot needs blurring. Demo only, never saved.
 local DEMO_ME = "Mia Runner"
-local DEMO_FOUNDER, DEMO_FOUNDER_KEY = "Nia Quill", "nia quill"
+local DEMO_DRIVER, DEMO_DRIVER_KEY = "Nia Quill", "nia quill"
 
 -- (finding 2) Wuber's own words for the staged screens: the same keys Wuber's Drive/Plan.lua reads, through the
 -- addon's W.L / W.Lf / W.Plural / W.Money, so a German client shows German (the tour judges it). Without W.Lf, W.L or
@@ -380,7 +380,7 @@ end
 local function demoDrivers()
 	local t0 = now()
 	return {
-		[DEMO_FOUNDER_KEY] = { name = DEMO_FOUNDER, key = DEMO_FOUNDER_KEY, dest = "Undercity", price = 5000, state = "open", team = 3,
+		[DEMO_DRIVER_KEY] = { name = DEMO_DRIVER, key = DEMO_DRIVER_KEY, dest = "Undercity", price = 5000, state = "open", team = 3,
 			service = "Nia's Portals", heard = t0, ver = "2.3.0", badge = "skull" },
 		["mia runner"] = { name = "Mia Runner", key = "mia runner", dest = "Undercity", price = 5000, state = "open", team = 3,
 			service = "Mia's Rides", heard = t0, ver = "2.3.0", badge = "bolt" },
@@ -460,8 +460,6 @@ local function homeBase(W, drivers, mine)
 	stub(W, "tradeOpen", false)
 	stub(W, "SummonerMapOK", function() return true end)
 	stub(W, "AlreadyAt", function() return nil end) -- (wherever the tester stands, the demo rider is elsewhere)
-	stub(W, "IsCreator", function(k) return k == DEMO_FOUNDER_KEY end)
-	stub(W, "FounderSummon", function() return false end)
 	stub(W, "InGroup", function() return false end)
 	bounty(W, mine, DEMAND)
 	if fn(W.UI, "SetSearch") then W.UI.SetSearch(mine and mine.place or "") end
@@ -971,7 +969,7 @@ end
 -- others nearest first; those without a spot go. -> drivers, Mia's spot
 local function mapDrivers(spots)
 	local ds = demoDrivers()
-	local order = { DEMO_FOUNDER_KEY, "bob stone", "ivy moss" }
+	local order = { DEMO_DRIVER_KEY, "bob stone", "ivy moss" }
 	table.insert(order, math.min(#spots, 4), "mia runner")
 	for i, key in ipairs(order) do
 		local d, s = ds[key], spots[i]
@@ -1286,12 +1284,12 @@ L.PHOTO_SCREENS = {
 		homeBase(W, demoDrivers())
 		return rider(W, "home")
 	end },
-	-- (job 2858) the launch film's and the Short's "drivers online" screen: one founder row and the usual driver
-	{ id = "drivers_online_real", side = "rider", unfold = true, video = true, title = "Rider home: drivers online, a founder row and your usual",
+	-- (job 2858) the launch film's and the Short's "drivers online" screen: the made-up drivers and the usual one
+	{ id = "drivers_online_real", side = "rider", unfold = true, video = true, title = "Rider home: drivers online and your usual",
 		run = function(W)
 			local ds = demoDrivers()
 			ds["bob stone"], ds["ivy moss"] = nil, nil
-			ds[DEMO_FOUNDER_KEY].team = 1
+			ds[DEMO_DRIVER_KEY].team = 1
 			homeBase(W, ds)
 			return rider(W, "home")
 		end },
@@ -1330,13 +1328,6 @@ L.PHOTO_SCREENS = {
 	{ id = "portal", side = "rider", title = "Driver found: the portal is up (violet)", run = function(W)
 		foundBase(W)
 		demoRide(W, "portal", { summonUp = true, acceptedAt = now() - 30 })
-		return rider(W, "found")
-	end },
-	{ id = "portal_founder", side = "rider", title = "A ride from Nia, the founder: the gold portal", run = function(W)
-		foundBase(W)
-		stub(W, "FounderSummon", function() return true end)
-		demoRide(W, "portal", { summonUp = true, acceptedAt = now() - 30, driver = DEMO_FOUNDER, driverKey = DEMO_FOUNDER_KEY,
-			payee = DEMO_FOUNDER, payto = "Nia", service = "Nia's Portals" })
 		return rider(W, "found")
 	end },
 	{ id = "tracker", side = "rider", title = "The live portal tracker: one of two clickers tapped", run = function(W)

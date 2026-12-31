@@ -5,9 +5,9 @@ local T = ...
 local test, eq, ok, S = T.test, T.eq, T.ok, T.S
 local TESTCHAR, BOB, CAL, ANITA = T.TESTCHAR, T.BOB, T.CAL, T.ANITA
 
--- riders: Bob, Wuber (me) and Anita (a founder); drivers: Cal
+-- riders: Bob and Wuber (me); drivers: Cal
 local function fake()
-	return { riders = { ["EU-PvE"] = { BOB, TESTCHAR, ANITA } }, drivers = { ["EU-PvE"] = { CAL } } }
+	return { riders = { ["EU-PvE"] = { BOB, TESTCHAR } }, drivers = { ["EU-PvE"] = { CAL } } }
 end
 
 local function count(c, otype)
@@ -81,7 +81,7 @@ test("fx.emblem: with the shipped (empty) lists nothing is made, nothing is flag
 	T.clean(w)
 end)
 
-test("fx.emblem: a listed rider and driver get one on their plate (different colours); the founder keeps the crown; others nothing", function()
+test("fx.emblem: a listed rider and driver get one on their plate (different colours); others nothing", function()
 	local w, r, restore = world()
 	local W = r.W
 	showAll(r, w)
@@ -101,7 +101,7 @@ test("fx.emblem: a listed rider and driver get one on their plate (different col
 	eq(Th.PIONEER.rider.colour, "glow", "riders: the bright violet token")
 	eq(Th.PIONEER.driver.colour, "teal", "Pioneer Drivers: the teal token")
 	ok(rb[1] ~= cb[1], "rider and driver colours differ")
-	eq(emblemOn(r, ANITA), nil, "a founder on the list: no emblem (the crown wins)")
+	eq(emblemOn(r, ANITA), nil, "Anita, not listed: nothing")
 	eq(emblemOn(r, "Dee Nobody"), nil, "not listed: nothing")
 	eq(W.Emblem.Count(), 2, "two emblems")
 	eq(count(r, "PlayerModel"), 0, "no model frames: the orb is Wuber's own sprite")
@@ -264,10 +264,7 @@ test("fx.emblem: the preview shows it over my own head and my target's plate, se
 	r.player.target = w:player(ANITA)
 	w:advance(2.5)
 	eq(emblemOn(r, BOB), nil, "it moves with the target")
-	local a = emblemOn(r, ANITA)
-	ok(a, "even over a founder (only on my screen)")
-	local _, _, _, _, y = a:GetPoint(1)
-	ok(y >= 50, "above the founder's crown: " .. tostring(y))
+	ok(emblemOn(r, ANITA), "over her (only on my screen)")
 	r.player.target = w:player(BOB)
 	w:advance(2.5)
 	W.SlashCommand("emblem preview driver")

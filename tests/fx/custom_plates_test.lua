@@ -1,5 +1,5 @@
 -- 2.9.5: Plater and Threat Plates draw their own nameplates, with buff rows over the bar: everything Wuber puts over a head
--- (crown, badge, emblem, shades, GLOW UP stars, Christmas hat) sits clear above them, in the same order as before, and on
+-- (badge, emblem, shades, GLOW UP stars, Christmas hat) sits clear above them, in the same order as before, and on
 -- the game's own plate nothing moves. The marks read are Plater's plate.unitFrame.PlaterOnScreen and Threat Plates'
 -- plate.TPFrame.Active; a forbidden plate is never looked at.
 local T = ...
@@ -22,14 +22,14 @@ local function shadesOn(c, name)
 	for _, f in ipairs(c:onPlate(name)) do if f.art and f.sparkle then return f end end
 end
 
--- me, and Bob with the crown on his plate; mark(plate) runs on the plate before the event reaches Wuber
+-- me, and Bob, a driver with a badge on his plate; mark(plate) runs on the plate before the event reaches Wuber
 local function world(mark)
 	local w = T.newWorld()
 	local c = T.driver(w, TESTCHAR, { dest = "Undercity", price = 5000 })
 	w:addBot(BOB, { spot = "Orgrimmar" })
 	T.settle(w)
 	local key = c.W.Key(BOB)
-	c.W.IsCreator = function(k) return k == key end
+	c.W.drivers[key] = { key = key, name = BOB, addr = BOB, badge = "bolt", state = "open", dest = "Undercity", price = 5000, heard = c.env.GetTime() }
 	c:showPlate(BOB, { force = true })
 	local plate = c.env.C_NamePlate.GetNamePlateForUnit("nameplate1")
 	if mark then
@@ -56,12 +56,12 @@ test("custom plates: the game's own plate, or one either addon leaves to the gam
 	for i, m in ipairs(marks) do
 		local w, c, plate = world(m or nil)
 		w:advance(3)
-		eq(lift(markOn(c, BOB), plate), 2, "case " .. i .. ": the crown where it always was")
+		eq(lift(markOn(c, BOB), plate), 2, "case " .. i .. ": the badge where it always was")
 		done(w)
 	end
 end)
 
-test("custom plates: Plater's and Threat Plates' plates: the crown sits above the buff rows at once", function()
+test("custom plates: Plater's and Threat Plates' plates: the badge sits above the buff rows at once", function()
 	for name, m in pairs({
 		Plater = function(p) p.unitFrame = { PlaterOnScreen = true } end,
 		ThreatPlates = function(p) p.TPFrame = { Active = true } end,
@@ -84,13 +84,13 @@ test("custom plates: marked after Wuber heard of the plate: moved on the next fr
 	done(w)
 end)
 
-test("custom plates: shades and emblem keep their order over the crown", function()
+test("custom plates: shades and emblem keep their order over the badge", function()
 	local w, c, plate, key = world(function(p) p.unitFrame = { PlaterOnScreen = true } end)
 	local W, P = c.W, c.W.Plates
 	W.BallerMark(BOB, "2")
 	P.BallerSweep()
 	eq(lift(shadesOn(c, BOB), plate), P.StackBottom(key, "shades") + LIFT, "the shades go up by the same")
-	ok(lift(shadesOn(c, BOB), plate) >= lift(markOn(c, BOB), plate) + 46, "above the crown's top")
+	ok(lift(shadesOn(c, BOB), plate) >= P.MarkTop(key) + LIFT, "above the badge's top")
 	c.env.UnitIsUnit = (function(was) return function(a, b) if a == "nameplate1" and b == "target" then return true end return was(a, b) end end)(c.env.UnitIsUnit)
 	W.Emblem.Preview(true)
 	W.Emblem.Sweep()
@@ -160,7 +160,7 @@ test("custom plates: a crowd of late-marked plates costs no whole sweep each: th
 	plate.TPFrame.Active = true
 	w:advance(0.1)
 	eq(n, 0, "20 plates: not one sweep over all 40")
-	eq(lift(markOn(c, BOB), plate), 2 + LIFT, "and the crown is right already")
+	eq(lift(markOn(c, BOB), plate), 2 + LIFT, "and the badge is right already")
 	w:advance(2)
 	ok(n >= 4, "the 2 s sweep runs as ever")
 	done(w)

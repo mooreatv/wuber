@@ -1,8 +1,8 @@
 -- Final home: tests/ui/map/pins_test.lua; add it to the per-module list in tests/run.lua.
--- Pins: the contract (Mod.* names); CanvasMetrics (size, scale, bad canvas -> nil); Place (1 / canvas scale, chosen 1.25, hover 1.15, creator 1.3, offsets); SetLevels (stack order).
--- Pins: Paint for open / busy / paused (aura ring, pulse), chosen (halo, price tag), creator (gold ring, sparkle, crown, and Stop on repaint), rank 1000 gold boundary.
+-- Pins: the contract (Mod.* names); CanvasMetrics (size, scale, bad canvas -> nil); Place (1 / canvas scale, chosen 1.25, hover 1.15, offsets); SetLevels (stack order).
+-- Pins: Paint for open / busy / paused (aura ring, pulse), chosen (halo, price tag), rank 1000 gold boundary.
 -- Pins: Aura ring (size fallback, Start / Stop / host hide, gold); a real pin of an online driver: hover scale, tooltip lines, favourite heart, click opens Confirm, paused pin does nothing.
--- Why it matters to a player: the pins are how a rider sees which drivers are open, cheap, favourite or the founder, and clicking one is how they request a ride.
+-- Why it matters to a player: the pins are how a rider sees which drivers are open, cheap or favourite, and clicking one is how they request a ride.
 -- If this broke they would see wrong sizes at other zoom levels, a paused driver that looks bookable, missing price tags, or clicks that do nothing (or open the wrong driver).
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
@@ -64,7 +64,6 @@ test("ui.map.pins: contract (registered, deps, header, public names)", function(
 		["Mod.Paint"] = "function",
 		["Mod.Place"] = "function",
 		["Mod.SetLevels"] = "function",
-		["Mod.StopCreator"] = "function",
 		["Mod.StopPulse"] = "function",
 		["Mod.Tooltip"] = "function",
 	})
@@ -95,7 +94,7 @@ test("ui.map.pins: CanvasMetrics gives width, height and scale; a canvas with no
 end)
 
 -- guard: coverage, fable-2411 draft adopted in r52
-test("ui.map.pins: Place keeps a pin the same size on screen at any zoom, and grows chosen, hovered and founder pins", function()
+test("ui.map.pins: Place keeps a pin the same size on screen at any zoom, and grows chosen and hovered pins", function()
 	local w, r, W, Mod, parent = standalone()
 	local pin = Mod.NewPin(parent)
 	pin.nx, pin.ny = 0.5, 0.25
@@ -113,9 +112,6 @@ test("ui.map.pins: Place keeps a pin the same size on screen at any zoom, and gr
 	pin.hover = true
 	Mod.Place(pin, parent, 1000, 600, 2)
 	near(pin:GetScale(), 0.5 * 1.25 * 1.15, "chosen and hovered: x 1.15 more")
-	pin.creator = true
-	Mod.Place(pin, parent, 1000, 600, 2)
-	near(pin:GetScale(), 0.5 * 1.25 * 1.15 * W.Mod("UI.Map.Base").CREATOR_SCALE, "founder: x CREATOR_SCALE more")
 	T.clean(w)
 end)
 
@@ -132,7 +128,6 @@ test("ui.map.pins: SetLevels stacks a pin's parts in order (aura under body unde
 	eq(pin.body:GetFrameLevel(), 102, "body")
 	eq(pin.deco:GetFrameLevel(), 103, "decorations")
 	eq(pin.heart:GetFrameLevel(), 104, "heart")
-	eq(pin.glints[1]:GetFrameLevel(), 105, "glints")
 	eq(pin.tag:GetFrameLevel(), 106, "price tag on top")
 	Mod.SetLevels(pin, 300)
 	eq(pin.tag:GetFrameLevel(), 306, "restacked at another level")
@@ -173,25 +168,12 @@ test("ui.map.pins: Paint shows an open driver's ring, not a busy or paused one's
 end)
 
 -- guard: coverage, fable-2411 draft adopted in r52
-test("ui.map.pins: Paint gives the founder a gold ring, sparkle and crown, and takes them away again; Stop on a fresh pin is harmless", function()
+test("ui.map.pins: Stop on a fresh pin is harmless", function()
 	local w, r, W, Mod, parent = standalone()
 	local pin = Mod.NewPin(parent)
 	pin.key, pin.nx, pin.ny = "zed", 0.5, 0.5
 	Mod.StopPulse(pin)
-	Mod.StopCreator(pin)
-	ok(not pin.pulsing and not pin.creatorOn, "nothing to stop on a fresh pin")
-	Mod.Paint(pin, entry(), false, 1, true)
-	eq(pin.creator, true, "marked as the founder")
-	ok(pin.creatorOn, "founder effects on")
-	ok(pin.goldRing:IsShown(), "gold ring")
-	ok(pin.sparkle:IsShown(), "sparkle")
-	ok(pin.crown ~= nil, "a crown (the FX crown, else a plain star)") -- ShowCrown
-	ok(pin.pulsing, "an open founder pulses without being chosen") -- Paint: creator or chosen
-	Mod.Paint(pin, entry(), false, 0, false)
-	ok(not pin.creatorOn, "founder effects off")
-	ok(not pin.goldRing:IsShown() and not pin.sparkle:IsShown(), "ring and sparkle gone")
-	eq(pin.crown, nil, "crown gone")
-	ok(not pin.pulsing, "pulse gone")
+	ok(not pin.pulsing, "nothing to stop on a fresh pin")
 	T.clean(w)
 end)
 

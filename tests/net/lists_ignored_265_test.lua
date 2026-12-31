@@ -79,7 +79,7 @@ test("lists 2.6.5: a known driver named in a whispered list as seen 4 min ago is
 	T.clean(w)
 end)
 
-test("lists 2.6.5: the same for a founder on the founders' ruleset (the steps' driver)", function()
+test("lists 2.6.5: the same for a starter name (the steps' driver)", function()
 	local w, _, r, key, name = scene(true)
 	local mark = #w.addonLog
 	w:inject(PEER, "K~1~" .. name .. ":4~Bungus Enjoyer:671", "WHISPER", r)

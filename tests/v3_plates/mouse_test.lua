@@ -1,4 +1,4 @@
--- tests/v3_plates/mouse_test.lua: nothing Wuber draws over heads takes the mouse. The crown over your own head hangs in the middle of
+-- tests/v3_plates/mouse_test.lua: nothing Wuber draws over heads takes the mouse. What hangs over your own head is in the middle of
 -- the game world, right where a player points and clicks: hover, both buttons and the wheel reach what lies under it.
 -- (The fake game does not turn the mouse on when a frame gets an OnEnter, as the real one very likely does: so no such script at all.)
 local T = ...
@@ -16,14 +16,14 @@ local function takers(frame, out)
 	return out
 end
 
-test("over heads: with the pointer on your own crown, what is under it gets the hover, both buttons and the wheel", function()
+test("over heads: with the pointer on your own shades, what is under them gets the hover, both buttons and the wheel", function()
 	local w = T.newWorld()
 	local c = T.rider(w, "Anita Lift", { spot = "Orgrimmar" })
 	T.settle(w)
-	c.W.Plates.EnsureSelf()
+	c.W.BallerMark(c.W.myKey, "2")
 	w:advance(1)
-	local crown = c.W.Plates.SelfCrown()
-	ok(crown and crown:IsVisible(), "control: the crown is over your head")
+	local crown = c.W.Plates.BallerSelf()
+	ok(crown and crown:IsVisible(), "control: the shades are over your head")
 	eq(table.concat(takers(crown), ", "), "", "it takes nothing")
 	eq(crown.wuberTip, nil, "and has no tooltip")
 	-- something of the game's under it
@@ -44,9 +44,9 @@ test("over heads: with the pointer on your own crown, what is under it gets the 
 	c:clickOn(crown, "RightButton")
 	c:wheelOn(crown, 1)
 	eq(table.concat(heard, ", "), "hover, LeftButton, RightButton, wheel 1", "all of it went through")
-	-- the control: a crown that takes the mouse is in the way
+	-- the control: shades that take the mouse are in the way
 	crown:EnableMouse(true)
-	ok(c:topAt(crown) ~= under, "control: with the mouse on, the crown would have it")
+	ok(c:topAt(crown) ~= under, "control: with the mouse on, they would have it")
 	T.clean(w)
 end)
 

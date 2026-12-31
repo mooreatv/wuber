@@ -441,18 +441,17 @@ test("v3 maps mouse: the open card of a pin takes a new theme's colours at once"
 	T.clean(w)
 end)
 
-test("v3 maps mouse: the creator's glow and the soft ring stand still with effects off, with Reduce motion and in a fight", function()
+test("v3 maps mouse: a top rank's soft ring stands still with effects off, with Reduce motion and in a fight", function()
 	local w, r = world()
-	r.W.IsCreator = function(k) return k == "bob stone" end
-	driver(r, "bob stone")
+	driver(r, "bob stone", { rank = 60000, price = 10000 })
 	open(w, r)
+	r.W.Map.ShowDriver("bob stone") -- (the ring runs round the pin that was asked for)
+	w:advance(0.5)
 	local pin = pinOf(r, "bob stone")
 	local function moves(want, when)
 		w:advance(0.3)
-		eq(pin.breathe:IsPlaying() and true or false, want, "the glow breathes " .. when)
-		for i, g in ipairs(pin.glints) do eq(g.anim:IsPlaying() and H.visible(g) or false, want, "glint " .. i .. " " .. when) end
 		eq(pin.pulseAnim:IsPlaying() and H.visible(pin.pulse) or false, want, "the soft ring runs " .. when)
-		ok(H.visible(pin.goldRing) and H.visible(pin.auraGlow) and pin.crown, "gold ring, glow and crown are there " .. when)
+		ok(H.visible(pin.auraGlow), "the glow is there " .. when)
 	end
 	local function set(key, value) r.W.db[key] = value r.W.Fire("SETTINGS", key) end
 	moves(true, "at first")
@@ -489,10 +488,9 @@ test("v3 maps mouse: open, busy, paused and very cheap are told apart without co
 end)
 
 test("v3 maps mouse: the way of a ride ends clear of the ring round the driver's pin", function()
-	for _, creator in ipairs({ false, true }) do
+	for _, rank in ipairs({ 0, 60000 }) do
 		local w, r = world()
-		if creator then r.W.IsCreator = function(k) return k == "bob stone" end end
-		driver(r, "bob stone", { x = 0.62, y = 0.38 })
+		driver(r, "bob stone", { x = 0.62, y = 0.38, rank = rank })
 		r.W.MyPosition = function() return BARRENS, 0.36, 0.60 end
 		r.W.ride = { id = "m1", driver = "Bob", driverKey = "bob stone", dest = "Ratchet", price = 5000, state = "accepted", at = r.env.GetTime() }
 		open(w, r)

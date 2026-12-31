@@ -28,7 +28,7 @@ end)
 
 test("rode with them: tooltip line wording for 0, 1 and 3 rides, and never for a heard seller", function()
 	local w, r, W, P = world()
-	local bob, anita = W.Key(T.BOB), W.Key(T.ANITA)
+	local bob = W.Key(T.BOB)
 
 	-- Heard seller (not in W.drivers), even with past rides: no tooltip line
 	W.heard = W.heard or {}
@@ -51,11 +51,6 @@ test("rode with them: tooltip line wording for 0, 1 and 3 rides, and never for a
 	W.db.totals.drivers[bob] = { name = T.BOB, n = 3 }
 	text = P.TooltipLine(bob)
 	ok(text and text:find("\nYou rode with them 3 times", 1, true), "3 rides: 'You rode with them 3 times', got: " .. tostring(text))
-
-	-- Founder returns early without the rode-with-them line
-	W.db.totals.drivers[anita] = { name = T.ANITA, n = 4 }
-	text = P.TooltipLine(anita)
-	ok(text and not text:find("You rode with them", 1, true), "founder: no rode-with-them line")
 
 	T.clean(w)
 end)

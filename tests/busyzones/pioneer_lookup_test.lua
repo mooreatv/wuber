@@ -51,9 +51,7 @@ test("pioneer lookup: 100 drivers on one ruleset, 20 miss lookups under 1 ms; sa
 	eq(W.IsPioneer(TESTCHAR, "driver"), true, "IsPioneer own character on no-ruleset realm")
 	eq(W.IsPioneer("Driver050", "driver"), false, "IsPioneer other on no-ruleset realm")
 
-	-- Founders remain separate
 	r.realm = T.H.FOUNDER_REALM
-	ok(W.IsFounder(T.ANITA), "founder check separate")
 
 	-- Edge branches: nil/non-string/unknown kind, in-place list swap, and nil W.PIONEERS
 	eq(W.PioneerKind(nil), nil, "nil name")

@@ -129,14 +129,10 @@ test("told row 300: it moves nobody up: the order is the same with a remembered 
 	eq(first, "plain driver", "and their own word stands first")
 end)
 
-test("told row 300: no VIG mark comes from what was kept, and a title that is now another driver's name is not shown", function()
+test("told row 300: a title that is now another driver's name is not shown", function()
 	local w, r = world()
-	local vig = r.W.IsVig
-	r.W.IsVig = function(key) return key == r.W.Key(WHO) end
-	say(w, r, WHO, { [6] = "Real Name", [25] = "1", [34] = "1" })
-	r.W.IsVig = vig
+	say(w, r, WHO, { [6] = "Real Name" })
 	pass(r, WHO)
-	ok(not view(r, WHO).vig, "the proof does not hold now")
 	eq(view(r, WHO).service, "Real Name")
 	say(w, r, "Real Name")
 	ok(view(r, WHO).service ~= "Real Name", view(r, WHO).service)

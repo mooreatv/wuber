@@ -2,9 +2,9 @@
 -- Purpose: World-map constants, colours that read on the map, guarded helpers, OpenMap and Blizzard map positions, the driver
 --   list for pins.
 -- API: W.Map, M.focus
--- Internals: BadgeInfo, Beside, BlizzardPos, CHOSEN_LEVEL, CREATOR_LEVEL, CREATOR_SCALE, Canvas, Chosen, ClickOver, DOT, Driver,
+-- Internals: BadgeInfo, Beside, BlizzardPos, CHOSEN_LEVEL, Canvas, Chosen, ClickOver, DOT, Driver,
 --   Drivers, FLOW, GAP, GLIDE_ZOOM, IsFav, LEVEL_ABOVE, MAX_DOTS, MEDIA, MapFit, MapShown, MapXY, NewFrame, OM, OMHas, OnMap,
---   OpenMapPos, PIN, Pic, PinsOn, PriceRanks, Prominence, ROUTE, STATE_LEVEL, ScaleTo, Seed, ShownMapID, Stand, Stitched, TICK, Text,
+--   OpenMapPos, PIN, Pic, PinsOn, PriceRanks, Prominence, ROUTE, STATE_LEVEL, ScaleTo, ShownMapID, Stand, Stitched, TICK, Text,
 --   World, WorldUV, XY, call, pins, plainIcon
 -- Uses: (none: Core via W)
 -- Later: (none)
@@ -16,7 +16,7 @@
 -- Wuber: drivers on the world map, both on Blizzard's map and on OpenMap's stitched map.
 -- (3.0.0) Each driver is a small portal in a dark disc, turning, in the theme's colour: wide open while they are open, half shut while
 -- busy, shut while paused. Round an open one runs a light; the cheaper, the stronger its glow (W.Prominence). A very low price is a plain
--- pin. The creator's pin is bigger, crowned and gold. Badges, favourite hearts; hidden drivers are not drawn. Hover: who, where to,
+-- pin. Badges, favourite hearts; hidden drivers are not drawn. Hover: who, where to,
 -- how much. Click: the Wuber window opens on Confirm for that driver; nothing else is closed. While a ride is under way
 -- (requesting..portal) a dotted line flows from the rider to the destination.
 --
@@ -62,7 +62,6 @@ local DOT = 6            -- route dot size on screen (pixels)
 local GAP = 16           -- route dot spacing on screen (pixels), more when the line is long
 local MAX_DOTS = 40      -- route dots per line, at most
 local FLOW = 0.7         -- seconds for the dots to flow one gap
-local CREATOR_SCALE = 1.3
 
 -- (3.0.0) What lies on the game's map lies on a picture nobody can choose, light in one place and dark in the next. So a pin, a ring and
 -- the route have a dark line of their own round them, and their colour is the theme's hue at its brightest: OnMap("accent") -> r, g, b.
@@ -87,9 +86,9 @@ local function Pic(frame, new, old, size, layer, sub)
 	return t
 end
 
--- open drivers draw above busy ones, busy above paused, the creator above them, the chosen on top
+-- open drivers draw above busy ones, busy above paused, the chosen on top
 local STATE_LEVEL = { open = 12, busy = 6, paused = 0 } -- each pin uses six levels
-local CREATOR_LEVEL, CHOSEN_LEVEL = 18, 24
+local CHOSEN_LEVEL = 24
 
 local pins = {}          -- the pool: every pin frame ever made, reused for ever
 local plainIcon = setmetatable({}, { __mode = "k" }) -- textures standing in for FX frames
@@ -406,17 +405,6 @@ local function Beside(n)
 	return r * math.cos(a), r * math.sin(a)
 end
 
-local function IsCreator(d)
-	if type(W.IsCreator) ~= "function" then return false end
-	local ok, yes = pcall(W.IsCreator, d.key or d.name)
-	if ok and yes == true then return true end
-	if d.name and d.name ~= d.key then
-		ok, yes = pcall(W.IsCreator, d.name)
-		return ok and yes == true
-	end
-	return false
-end
-
 local function IsFav(key)
 	if key == nil then return false end
 	if type(W.IsFav) == "function" then
@@ -444,28 +432,18 @@ local function PriceRanks(list)
 	return rank, #prices
 end
 
--- glow 0..1 and whether this is the creator: W.Prominence (Net), else the same rule here:
--- the cheaper the open driver, the stronger (others at most 0.7), the creator always 1.0
+-- glow 0..1: W.Prominence (Net), else the same rule here:
+-- the cheaper the open driver, the stronger (at most 0.7)
 local function Prominence(d, rank, n)
 	if type(W.Prominence) == "function" then
-		local ok, glow, creator = pcall(W.Prominence, d)
+		local ok, glow = pcall(W.Prominence, d)
 		glow = ok and W.Num(glow)
-		if glow then return math.max(0, math.min(1, glow)), creator == true end
+		if glow then return math.max(0, math.min(1, glow)) end
 	end
-	local creator = IsCreator(d)
-	if creator then return d.state == "open" and 1 or 0.5, true end
-	if d.state ~= "open" then return 0, false end
+	if d.state ~= "open" then return 0 end
 	local r = rank[W.Num(d.price) or -1]
-	if not r or n <= 1 then return 0.7, false end
-	return 0.15 + 0.55 * (1 - (r - 1) / (n - 1)), false
-end
-
--- a small number from a name, so three crowns don't spin in step
-local function Seed(text)
-	text = tostring(text or "")
-	local h = 0
-	for i = 1, #text do h = (h * 31 + text:byte(i)) % 9973 end
-	return h
+	if not r or n <= 1 then return 0.7 end
+	return 0.15 + 0.55 * (1 - (r - 1) / (n - 1))
 end
 
 -- a badge id -> { id, name, tex } from W.BADGES (a list or a map; unknown ids: nil)
@@ -561,8 +539,6 @@ Mod.BadgeInfo = BadgeInfo
 Mod.BlizzardPos = BlizzardPos
 Mod.Beside = Beside
 Mod.CHOSEN_LEVEL = CHOSEN_LEVEL
-Mod.CREATOR_LEVEL = CREATOR_LEVEL
-Mod.CREATOR_SCALE = CREATOR_SCALE
 Mod.Canvas = Canvas
 Mod.Chosen = Chosen
 Mod.Crowd = Crowd
@@ -594,7 +570,6 @@ Mod.Prominence = Prominence
 Mod.ROUTE = ROUTE
 Mod.STATE_LEVEL = STATE_LEVEL
 Mod.ScaleTo = ScaleTo
-Mod.Seed = Seed
 Mod.ShownMapID = ShownMapID
 Mod.Stand = Stand
 Mod.Stitched = Stitched

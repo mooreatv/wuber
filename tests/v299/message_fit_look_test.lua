@@ -9,7 +9,7 @@
 -- need them say SKIP.
 local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
-local V = dofile(T.dir .. "/lib/vig.lua")
+local V = dofile(T.dir .. "/lib/heard.lua")
 local Swarm = dofile(T.dir .. "/lib/swarm.lua")(H)
 local release = dofile(T.dir .. "/lib/release_dir.lua")(T)
 local SPOT, ANA, BOB, RIDER = "Ratchet", "Ana Smith", "Bob Stone", "Gold Rider"
@@ -19,7 +19,7 @@ local PRICE = 17000 -- (3.0.0: from 1g on. A lower one is a very low fare, and a
 -- (field 27 needs the real channels: the test with every release at once has them)
 local RELEASES = { { "2.6.4", 25 }, { "2.6.5", 26 }, { "2.7.0", 26 }, { "2.7.1", 26 }, { "2.7.2", 29 }, { "2.7.3", 29 }, { "2.7.4", 29 },
 	{ "2.7.5", 29 }, { "2.7.6", 29 }, { "2.8.0", 29 }, { "2.8.1", 29 }, { "2.8.2", 31 }, { "2.9.0", 32 }, { "2.9.1", 33 }, { "2.9.2", 33 },
-	{ "2.9.3", 33 }, { "2.9.4", 33 }, { "2.9.5", 33 }, { "2.9.6", 34 }, { "2.9.7", 34 }, { "2.9.8", 34 }, { "now", 34 } }
+	{ "2.9.3", 33 }, { "2.9.4", 33 }, { "2.9.5", 33 }, { "2.9.6", 34 }, { "2.9.7", 34 }, { "2.9.8", 34 }, { "now", 33 } }
 
 local dirs = {}
 local function dirOf(ver)
@@ -53,9 +53,7 @@ local function onServer(c)
 	return c
 end
 local function rider(w, name, o)
-	local r = onServer(T.rider(w, name or RIDER, o))
-	V.use(r.W)
-	return r
+	return onServer(T.rider(w, name or RIDER, o))
 end
 local function known(dir) -- (tests/lib/swarm.lua knowFolders: a folder the fake game does not know is slow)
 	if dir and not H.ADDONS["Wuber (" .. dir .. ")"] then H.ADDONS["Wuber (" .. dir .. ")"] = dir end
@@ -88,20 +86,13 @@ local function full(state)
 	e.state = state
 	return e
 end
--- everything this release can put into a beacon: also the note, the realm type and the VIG mark as that release has it
+-- everything this release can put into a beacon: also the note, the realm type and the mark that release has
 local function dressFull(c)
 	local W = c.W
 	dress(c, FULL)
 	W.Char().driverNote = "Quick and friendly"
 	if W.SetRuleset then W.SetRuleset("EU-PvE") end
-	if W.VigProof then
-		V.use(W)
-		W.db.vigProofs = { [W.myKey] = "1.x" }
-		W.VigProof() -- (after a reload the client has looked at its saved proof with the key it ships with: that answer goes)
-		V.give(W)
-	else
-		W.db.vig, W.db.vigSeen = true, true
-	end
+	V.oldMark(W)
 end
 local function beacons(w, name) return w:messages("D", name) end
 -- the last field with something in it, and the version named, of a beacon as it left
@@ -224,7 +215,7 @@ test("299 fit look: every release at once at one place, " .. (walk and "with the
 			end)
 			own.SetRuleset("EU-PvE")
 			own.Char().driverNote = "Hello there"
-			if not own.VigProof then own.db.vig, own.db.vigSeen = true, true end
+			V.oldMark(own)
 			all[#all + 1] = { c = c, name = name, ver = rel[1] }
 		end
 	end
@@ -312,10 +303,18 @@ end
 -- 3. The certain case, from a real client
 ---------------------------------------------------------------------------
 
--- a client of this version, with a proof, that names an older version
+-- a client that fills field 34 (d.later; 2.9.6 to 4.2.0 did) and names a version from before it
 local function misfit(w, name, says)
 	local d = driver(w, name, "now")
 	dressFull(d)
+	d.later = true
+	local encode = d.W.Encode
+	d.W.Encode = function(kind, ...)
+		if kind ~= "D" or not d.later then return encode(kind, ...) end
+		local f = { ... }
+		f[34] = "1"
+		return encode(kind, unpack(f, 1, 34))
+	end
 	d.real = d.W.VERSION
 	d.W.VERSION = says or "2.9.5"
 	return d
@@ -362,10 +361,10 @@ test("299 fit look: it ends as well when the later field goes, or when they step
 	r.W.UI.Show("home")
 	untilBeacons(w, ANA, 4)
 	gone(r, ANA, "setup")
-	V.take(d.W)
+	d.later = false
 	untilBeacons(w, ANA, 1)
 	listed(r, ANA, "field 34 is gone")
-	V.give(d.W)
+	d.later = true
 	untilBeacons(w, ANA, 4)
 	gone(r, ANA, "and back")
 	if select(2, dirOf("2.9.5")) then
@@ -519,11 +518,11 @@ end)
 test("299 fit look: a rider whose game has not loaded the file of the rule: every driver is listed", function()
 	local w = world(23)
 	local r = Swarm.addClient(w, RIDER, { light = true, rewrite = function(addon, file, body)
-		if addon == "Wuber" and file:gsub("/", "\\"):find("Net\\Vig.lua", 1, true) then return "" end
+		if addon == "Wuber" and file:gsub("/", "\\"):find("Net\\Fit.lua", 1, true) then return "" end
 		return body
 	end })
 	T.settle(w)
-	eq(r.W.VigHides, nil, "setup: the file is not there")
+	eq(r.W.MisfitHides, nil, "setup: the file is not there")
 	w.errors = {}
 	for _ = 1, 4 do say(w, r, ANA, ODD) end
 	ok(has(r.W.DriversSorted(), r.W.Key(ANA)), "listed")
@@ -652,7 +651,6 @@ test("299 fit look: a whole ride goes the same with beacons that fit and with od
 		local w = world(32)
 		local r = rider(w)
 		local d = T.driver(w, ANA, { netOnly = true })
-		V.use(d.W)
 		T.settle(w)
 		T.goOnline(d, { price = PRICE })
 		untilBeacons(w, ANA, 2)
@@ -691,7 +689,6 @@ test("299 fit look: after the rider's /reload a driver who fits is listed", func
 	untilBeacons(w, ANA, 3)
 	for _ = 1, 3 do
 		r = w:reload(r)
-		V.use(r.W)
 		w:advance(10)
 		r.W.UI.Show("home")
 		untilBeacons(w, ANA, 2)
@@ -710,7 +707,6 @@ test("299 fit look: left out, then the rider reloads while the driver updates: l
 	untilBeacons(w, ANA, 4)
 	gone(r, ANA, "setup")
 	r = w:reload(r)
-	V.use(r.W)
 	d.W.VERSION = d.real
 	w:advance(10)
 	r.W.UI.Show("home")

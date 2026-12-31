@@ -13,33 +13,22 @@ for name in ([==[
 2.8.1 ride home: Sort and Open now are off by default; W.db.listButtons brings them back
 2.8.1 ride home: the narrow list has the whole page, and the first two driver rows show in full
 2.8.1 ride home: what an older version saved about its map changes nothing, narrow or wide
-296 busy world: three real marks and three false ones cost no more than their limits, and no rider waits (world 1)
 296 count: one heard over the community's channel, which crosses worlds, is neither judged nor saved nor shown
-296 mark: a claimer dropped from the full table while their proof waits stops nobody else's check
-296 mark: a proof lights only the row of its own name; an odd name has no gold from another and is never left out
-296 mark: a second sender under a proven name changes nothing: the gold, the row and its price stay the first one's
-296 mark: a second sender's wrong proofs: nobody under that name is left out, and the right proof still counts
-296 mark: a sender the game spells with a hyphen for the space is the same sender
-296 mark: a sender who takes another world for theirs is not left out: their stamp says so
-296 mark: two senders who show the same proof are both heard: neither keeps the other off the list
-296 mark: while my world is not known there is no gold and nobody is left out; the proofs heard then count once it is
 296 odd name: drivers named so in a passed-on list stay in the list, a game that bounces them
 296 odd name: drivers named so in a passed-on list stay in the list, a game that forgives them
-296 one message: a false mark with a count that leaps: listed without the gold, with the believed count
-296 one message: a real mark with a count that leaps: the gold and the first place stay, only the count waits
-296 one message: an older driver's count is judged, the mark gives no gold, and the driver is listed
+296 one message: a mark with a count that leaps: listed, with the believed count, the same with the mark and without
+296 one message: an older driver's count is judged, and the driver is listed
 296 settled: at version 3's fares, a very low one among them: the lowered price waits its ten minutes too
 2961 new rider: among many open drivers she still answers only in her turn
 2961 new rider: one other driver who opens right after the question does not silence her
 2961 server type: with a driver listed the guess is enough and nobody is asked
 297 places: City of Dalaran: a 2.9.9 rider with a 2.9.6 driver, the whole ride
 297 places: Ragefire Chasm: a 2.9.9 rider with a 2.9.6 driver, the whole ride
-298 close fares: a WUBER HOUR driver goes first and never sets the fare for the others, nor does a VIG under the lowest fare, who is last
+298 close fares: a WUBER HOUR driver goes first and never sets the fare for the others, nor does one under the lowest fare, who is last
 298 close fares: a price lowered for a moment brings nobody in and pushes nobody out
 298 close fares: only open drivers heard first-hand: a cheap one named by others does not set the fare
 298 close fares: the edge to the copper: 1 gold above the cheapest's step, and never more than half as much again
 298 server type: three players who say another type put the pick in doubt: kept, saved, told to nobody, leaves nobody out
-298 vig first: WUBER HOUR: the hour's drivers come first, a VIG goes by the price
 299 fit guard: a D that is no driver for me at all says nothing about the driver of that name here
 299 fit guard: a D that is no driver for me at all says nothing about the driver of that name here (names no version)
 299 fit guard: a D whose texts were all cut to nothing
@@ -108,7 +97,6 @@ attack rings-tile: a driver is open in one place: the driver told of at an empty
 b4 probe: home_search -> Undercity <Button> @ListBar.lua
 b5 proof hover: both hover checks pass in the fake game, send nothing, and restore state
 bounce source: a driver whose whisper bounced, or who closed, is in no K of this client
-bounce source: a founder's client stops passing on a driver who closed or whose whisper bounced, until she is heard again
 breakit Core.Places: a driver standing exactly at a town's edge is still shown at that town
 breakit Core.Places: a rider sees the zone name a driver beaconed, not Unknown
 breakit Core.Places: a rider's card names the map a driver beaconed as its destination
@@ -185,7 +173,7 @@ fair order: a late answer is slow, not silent
 fair order: a ride they invite for clears it
 fair order: at most three more are asked
 fair order: at one price nothing a driver says of themselves decides, only the rider's own steady number
-fair order: known only from others' tables stays last, before the VIG rule and before who let us down in the lists
+fair order: known only from others' tables stays last, before who let us down in the lists
 fair order: one refusal lasts until they say open again a minute later; the second time it is 15 minutes
 fair order: the rider's own trouble is nobody's fault
 fair order: the row's title is never the name of another driver on the list
@@ -210,7 +198,7 @@ flight places old peer: a 2.6.4 rider filtering Ashenvale gets the list of a 2.7
 flight places old peer: the same when her ring has narrowed to the new town
 fr m1 HUNT-127: the Skip the bird card is in a strata above the window, so a click in the window cannot cover it
 fx.hearthstone_tip: adds driver line on cooldown, once per build, skips non-hearth/ready/no-driver
-fx.nameplates: the tooltip line - founder, driver with price and destination, Pioneer, nothing
+fx.nameplates: the tooltip line - driver with price and destination, Pioneer, nothing
 gaps 300: a 2.6.4 driver whose own row came is not asked again after 30 seconds
 gaps 300: a 2.6.4 driver whose own row was lost is asked again by herself 30 seconds on
 gemini 10a: a cold rider with nobody to ask when her window opens asks the first 2.6.5 driver who answers her for the table at once, not 45 s later
@@ -294,18 +282,6 @@ lists 300: a driver two tables name stays shown when a third calls them closed, 
 lists 300: a driver whose own word named another type or faction stays out until a word of theirs names mine
 lists 300: heard before the driver, that player keeps the driver off the list no longer than the driver's own next word
 macro injection: a hostile dest never reaches a macro
-marks asks: six questions at most to a driver whose proof never comes, three to one who never answers
-marks kept: a driver known from a table only, whose proof is saved, is asked in the same turn as without it; gold only on their own word, and at once then
-marks kept: a driver whose proof is saved waits like the others when the opening's questions have used up the minute
-marks kept: a saved text that fails means nothing: no gold, nobody left out, and the driver is asked as if nothing were saved
-marks kept: after a login the gold is back within ten seconds of their claim, and nobody is asked
-marks kept: after a reload the gold is back within ten seconds of their claim, and nobody is asked
-marks kept: the saved text is never believed: another sender, no claim, another world, a revoked number
-marks kept: there is no room of its own for drivers whose proof is saved, however many are saved
-marks kept: while the window is open a favourite is asked before their channel row lapses, and stays listed by their own answer; one with the mark lapses like the others
-marks reach: a driver with a mark is asked for a table as often as the same driver without one
-marks reach: after an update from 2.9.5 with /reload alone, without Net/Vig.lua, the opening, the names of a table and the next turns are asked as ever
-marks releases: riders of 2.9.18 and 2.9.6 beside a new driver, a new rider beside a driver of 2.9.18: gold both ways
 minimap drawing: what it shows comes from its data half
 minimap hover: 0, 1, 3 open drivers, usual first, watched place, and while riding
 minimap hover: count badge for usual or watched open drivers, hidden at 0 and while driving, dot unchanged
@@ -383,7 +359,6 @@ own word 296 state: a driver a table says otherwise of is asked at once, at most
 own word 296 state: a table never makes her busy, dearer or cheaper, and old news frees nobody
 own word 296 state: she answers that she is busy: busy it is, and no table opens her again for 150 s
 own word 296 state: tables that say otherwise change nothing; each driver is asked herself and told rows keep their turns
-own word 296 summoner: a founder or a VIG is named by themselves alone
 own word 296 summoner: only a text that W.SaidName takes for a name is shown
 p242 F AU24-25 guard: a place search still hides drivers to other places
 p242 F AU24-25: a typed driver name that starts a place name lists that driver and the place's drivers
@@ -487,7 +462,7 @@ reorder: an I that overtook the one before it waits for it: read by code, in ord
 reorder: an older M row that arrives after a newer one of the same driver does not win
 reorder: an older Z row that arrives after a newer one of the same driver does not win
 reorder: an unnumbered D is not taken as older than a numbered X: read as it arrives, short or long
-rest 2.6.5 T1: once she lists a driver, a round asks at most 2 starter names, the founders among them
+rest 2.6.5 T1: once she lists a driver, a round asks at most 2 starter names
 rest 2.6.5 T2: the cold round's starter names not sent yet when a driver answers stay unasked
 riders looking (12 Dec places): BusyZones + Bounty merged busiest first, deduplicated per rider, open driver's place left out, and N more at 5 in the hover
 rings 2.6.5 ring64: a home who hid three open drivers at her own place that the second holds first-hand is still marked
@@ -706,7 +681,7 @@ v24 words: Skip the bird card shows two short lines, Book pill, and old sentence
 v24 words: Skip the bird card writes a 75 s summon wait as Summon about 1 min.
 v292 pi FlightPins windowRects skips ui.phone when ui.win is nil
 v292 pi FlightPins windowRects skips ui.top when ui.phone is nil
-v292 top ranks: rider row and Confirm card gold boundary (4999 white/muted vs 5000/99999 gold) and founder precedence
+v292 top ranks: rider row and Confirm card gold boundary (4999 white/muted vs 5000/99999 gold), the same for every name
 v3 bird: Book and the card itself open that driver's page, say so first, and ask nobody
 v3 bird: a card that can't be built says why once; the look a second later adds no error of its own
 v3 bird: a flight map that goes without a word takes the card along, and it never jumps first, also when Wuber opens or turns a page then
@@ -716,9 +691,8 @@ v3 bird: who and where on one line while it fits; else a line each, without the 
 v3 bird: with Wuber's window open the card is clear of it and of the flight map, also in the gap between the two
 v3 done data: a very low fare is offered as the next one only when there is no other
 v3 drivers click: the same for the heart, for the right button's menu and for a place chip
-v3 drivers data: a VIG in the list goes by the rules for everybody: who is open, who was heard first-hand, who did not let this player down, the price
+v3 drivers data: the list goes by one set of rules for everybody: who is open, who was heard first-hand, who did not let this player down, the price
 v3 drivers data: the list: best first, Open now hides who cannot take a rider, a search keeps who matches
-v3 drivers kept: the mouse on the founder's sign says what it is, and a click there is the row's
 v3 drivers rows: a very cheap driver is last of those as ready as they are, and lower, readable, and opens like any other
 v3 engine: UI.RiderPlaces, a tile's place is a table: the told driver is asked the old way and an error says why
 v3 engine: UI.RiderPlaces, a tile's place is empty: the told driver is asked the old way and an error says why
@@ -731,7 +705,7 @@ v3 engine: UI.RiderPlaces, its tiles are only names: the told driver is asked th
 v3 engine: UI.RiderPlaces, its tiles call the place something else: the told driver is asked the old way and an error says why
 v3 engine: UI.RiderPlaces, the picked place is a table: the told driver is asked the old way and an error says why
 v3 engine: UI.RiderPlaces, there is no such call: the told driver is asked the old way and an error says why
-v3 engine: W.DriversSorted has the order it had, with VIG drivers and without, and never asks who is one
+v3 engine: W.DriversSorted goes by WUBER HOUR, the fare and the rider's own number alone
 v3 engine: a place group of the screens' own rows (UI.Drivers) names the driver a booking asks first
 v3 engine: a told driver is left alone when every tile has a driver and somebody is open
 v3 engine: an empty list of tiles is an answer like any other: only the count of open drivers decides, and nothing is reported
@@ -754,7 +728,7 @@ v3 maps mouse: in a stack of drivers with random changes a click opens what the 
 v3 maps mouse: no place card over the pin under the mouse, and it is back beside it
 v3 maps mouse: open, busy, paused and very cheap are told apart without colour
 v3 maps mouse: the card of a flight price names the driver and the price a click opens
-v3 maps mouse: the creator's glow and the soft ring stand still with effects off, with Reduce motion and in a fight
+v3 maps mouse: a top rank's soft ring stands still with effects off, with Reduce motion and in a fight
 v3 maps mouse: the flight map gives the prices new places only when something changed
 v3 maps mouse: the open card of a pin takes a new theme's colours at once
 v3 maps tip: a font that comes a moment late still widens the card
@@ -773,7 +747,6 @@ v3.world data: a pin for every place that has a driver, and at most 40 coins
 v3.world data: a pin keeps its table by place when others come and go
 v3.world data: a very low fare neither speaks for its place nor gets a price tag; its true price stays in the tooltip
 v3.world data: busy
-v3.world data: creator
 v3.world data: drivers at an unknown place share a pin by how near they stand, and a walk never changes its id
 v3.world data: focus_searched
 v3.world data: in German every word is German
@@ -785,7 +758,6 @@ v3.world data: queue
 v3.world data: queue_unknown
 v3.world data: shared_place
 v3.world data: unlisted_place
-v3.world data: vig
 v300 g2 glow: a rise that a fight cut off is finished after it
 v300 g2 glow: the stars over a driver move again after a fight (10)
 v300 g2 glow: the stars over a driver move again after a fight (6)
@@ -795,33 +767,8 @@ v300 ring: a 'closed' older than a driver's own word costs neither that driver n
 v300 ring: a driver whom a table calls closed keeps their place while the question still waits to leave, and has time to answer after that
 v300 ring: a table says how long ago a driver closed
 v300 ring: whoever was proven wrong about others closes, hides and doubts nobody
-vig false: list, map, suggestions, favourites, places, adverts and the big button's booking offer them as before
-vig false: somebody else's proof is worth nothing to who sends it, whatever name the message holds
-vig honest: a name that can be read in more than one way: never left out, and gold only from the proof of its own key
-vig honest: a proof cut short, garbled or in a newer format says nothing against its sender
-vig honest: a table or a K from a third person neither gives nor takes a mark
-vig honest: an older Wuber's mark or one of an unknown version: no gold, by its price, never asked, never left out
-vig honest: somebody of the same name in another world, over the community channel, is not held against ours
-vig only a look: a question for a proof goes behind the others, vouches for nobody, and its answer makes no newer row
-vig only a look: a question to a told driver goes ahead of one to a proven driver of another day as of any other
-vig only a look: a whispered offer after a newer question of mine to everybody is an answer to that one, and lists the driver
-vig only a look: among the drivers to be checked a proven mark goes with the others, only a favourite goes first
-vig only a look: an answer to a question for a proof lists nobody whose row has gone, an answer to any other question does
-vig only a look: four checks that wait in the outbox hold back a driver whose proof is saved too
-vig only a look: nobody is asked for a proof while a check of theirs is still to go or to settle
-vig only a look: of two told drivers the favourite is asked first, also when the other one's proof is saved
-vig only a look: the same scene with marks and saved proofs and without gives the same questions in the same order, and the same lists
-vig proof: a driver's proof reaches a rider, who then shows the gold and lists them by the price; every message is under 250 bytes
-vig proof: a moment in which my world is not known forgets nothing; another world does, also after such a moment
-vig releases: a new VIG driver with an old rider, an old VIG driver with a new rider: each lists and books the other
-vig seen: a driver I asked for the proof is not one met on another channel name; one who whispers unasked still is
-vig seen: a question that goes anyway asks for the proof as well and says the same otherwise; never twice at once, never of others
-vig seen: also when the questions of the minute are used up, and then a few at most
-vig seen: nobody is asked for a proof during a ride of mine, nor with the window closed
-vig seen: questions for proofs take no room of the others: the minute's list is untouched, and places in the outbox stay free
-vig_first: a claim without a proof is listed by its price, not first
 weak guess 296: a wrong pick put right: every driver is heard again at once, and what was saved counts
-weak guess 296: the answer counts at once: VIG gold, the channel's memory, the Helper's list, the drivers listed
+weak guess 296: the answer counts at once: the channel's memory, the Helper's list, the drivers listed
 weak guess 296: two wrong picks put right: every driver is heard again at once, and what was saved counts
 weak guess 296: with only the Helper's one list to go by the question is asked, also with drivers listed
 where to drive now: a driver heard open or busy there, or going open myself, takes it away

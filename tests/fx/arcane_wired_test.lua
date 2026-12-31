@@ -26,7 +26,7 @@ local BOOKS = {
 	soulshard = { "soulshard", 0, 32, 16 },
 	title_learner = { "title_emblems", 0, 10, 12 }, title_cabbie = { "title_emblems", 10, 10, 12 },
 	title_black_cab = { "title_emblems", 20, 10, 12 }, title_chauffeur = { "title_emblems", 30, 10, 12 },
-	title_knowledge = { "title_emblems", 40, 10, 12 }, title_founder = { "title_emblems", 50, 10, 12 },
+	title_knowledge = { "title_emblems", 40, 10, 12 },
 }
 
 local function tgaSize(path)
@@ -63,10 +63,9 @@ test("fx.arcane wired: every picked sheet is registered with its generator's gri
 			ok(d.first + d.count <= s.cols * rows, name .. "'s frames are inside the sheet")
 		end
 	end
-	eq(#FX.TITLE_IDS, 17, "seventeen title emblems (16 driver rungs + founder)")
+	eq(#FX.TITLE_IDS, 16, "sixteen title emblems, one a driver rung")
 	eq(FX.TitleForRung(1), "learner") eq(FX.TitleForRung(5), "knowledge")
 	eq(FX.TitleForRung(6), "night_shift") eq(FX.TitleForRung(9), "rift_captain") eq(FX.TitleForRung(16), "owns_fleet")
-	eq(FX.TitleForRung(3, true), "founder") eq(FX.TitleForRung(16, true), "founder")
 	ok(FX.Has("dimensional_rift"), "the rift plays as an effect")
 	T.clean(w)
 end)
@@ -88,7 +87,7 @@ test("fx.arcane wired: every new effect stands still with effects off or Reduce 
 		FX.Refresh()
 		eq(FX.Mode(), "off", how .. ": FX.Mode reads off")
 		local made = makeAll(FX, parent)
-		eq(#made, 13, how .. ": 13 books made (the tether and the constellation ring left in 2.6.0)")
+		eq(#made, 12, how .. ": 12 books made (the tether and the constellation ring left in 2.6.0)")
 		w:advance(1)
 		eq(FX.Stats().live, 0, how .. ": no flipbook moves")
 		for _, b in ipairs(made) do

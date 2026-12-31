@@ -1,5 +1,5 @@
 -- Round 8 (Wuber 2.3.0), agent C (rider): the folded rider UI of every new feature, on the
--- Net/Drive stubs (W.Bounty, W.Passphrase, W.FounderSummon replaced per test).
+-- Net/Drive stubs (W.Bounty, W.Passphrase replaced per test).
 -- Test names start "r8 c:". Loaded by run.lua with the module tests' helpers.
 --   Two clients (SPEC7 8.2, "r8 c e2e:"): the PvP warning on Confirm from a real beacon, the
 --     passphrase on Found matching the driver's, the live tracker from real G messages, a bounty served -> the toast.
@@ -136,7 +136,7 @@ test("r8 c: confirm - PvP card per level; dial + PvP fit 544", function()
 	clean(w)
 end)
 
-test("r8 c: found - the passphrase (2.3.0 drivers only), the gold ring for a genuine founder, the PvP line", function()
+test("r8 c: found - the passphrase (2.3.0 drivers only), the violet ring, the PvP line", function()
 	local w, r = riderWorld()
 	withRide(w, r, "ingroup")
 	r.W.Passphrase = function(id, key) return "Violet Otter" end
@@ -157,9 +157,8 @@ test("r8 c: found - the passphrase (2.3.0 drivers only), the gold ring for a gen
 	r.W.UI.Refresh(true)
 	w:advance(1)
 	ok(not H.visible(s.pass), "hidden without the driver's flag")
-	-- founder: the ring turns gold (W.FounderSummon decides; any doubt is violet)
+	-- the summon is up: the ring is violet, for every driver
 	r.W.ride.state, r.W.ride.summonUp = "summoning", true
-	r.W.FounderSummon = function() return true end
 	r.W.UI.Refresh(true)
 	w:advance(1)
 	forgiveArt(w)
@@ -169,12 +168,7 @@ test("r8 c: found - the passphrase (2.3.0 drivers only), the gold ring for a gen
 		local x, y, z = r.W.Theme.RGB(name)
 		return math.abs(a - x) + math.abs(b - y) + math.abs(c - z)
 	end
-	eq(s.data.portal.colour, "founder", "gold ring")
-	ok(near("founder") < near("accent"), "and it is drawn in gold")
-	r.W.FounderSummon = function() return false end
-	r.W.UI.Refresh(true)
-	w:advance(1)
-	ok(s.data.portal.colour == false and near("accent") < near("founder"), "violet otherwise")
+	ok(not s.data.portal.colour and near("accent") < near("founder"), "violet")
 	-- PvP before accepting (no map warning)
 	r.W.ride.state, r.W.ride.summonUp = "ingroup", nil
 	r.W.ride.ritual = { phase = "c", danger = 2, need = 2 }

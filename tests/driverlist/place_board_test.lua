@@ -205,28 +205,6 @@ test("place board: excludes Mage/Eats beacons completely and memoizes with 0 idl
 	T.clean(w)
 end)
 
-test("place board: VIG drivers tie-break internally on equal-pressure places with zero public VIG exposure", function()
-	local w, d, W = driverWorld()
-	local DL = W.DriverList
-	beacon(w, "Norm Lock", { dest = "Ratchet", price = 20000, queue = 1 })
-	beacon(w, "Vig Lock", { dest = "Everlook", price = 20000, queue = 1 })
-	local origVig = W.IsVig
-	W.IsVig = function(k) return k == "vig lock" end
-	W.Fire("DRIVERS")
-	local list = DL.PlaceSummary()
-	eq(list[1].place, "Everlook", "VIG-hosted equal-pressure place tie-breaks first internally")
-	for _, row in ipairs(list) do
-		for k, v in pairs(row) do
-			ok(not tostring(k):lower():find("vig", 1, true), "zero VIG key exposed: " .. tostring(k))
-			if type(v) == "string" then
-				ok(not v:lower():find("vig", 1, true), "zero VIG value exposed: " .. v)
-			end
-		end
-	end
-	W.IsVig = origVig
-	T.clean(w)
-end)
-
 -- (2.9.5) The driver's own beacon: "Blackrock Mountain, 0 drivers, Serve it" while serving it
 test("place board 2.9.5: my own beacon counts as one driver at my place, never as a price, a new row or a crowd", function()
 	local w, d, W = driverWorld()

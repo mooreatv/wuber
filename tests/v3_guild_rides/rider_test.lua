@@ -479,10 +479,9 @@ test("v3 guild rides: the next driver switched it off as they were asked: their 
 	T.clean(s.w)
 end)
 
--- Bea, of no guild, with a proven mark and a low fare: first of all who charge
+-- Bea, of no guild, with a low fare: first of all who charge
 local function marked(s)
 	local b = bea(s, 12000)
-	s.r.W.IsVig = function(k) return k == G.key(G.BEA) end -- stub: a proven mark
 	s.r.W.Fire("DRIVERS")
 	return b
 end

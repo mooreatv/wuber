@@ -18,7 +18,7 @@ Net/BusyZones.lua	1	read it before 3.0
 Net/Call.lua	3	a driver works out their turn among the drivers of a place and passes a call on to three of them (3.0.0): a told row counts for nothing in either; the caller of a test build counts no told row as an offer
 Net/ChannelSlots.lua	2	read it before 3.0 (and what the releases since 2.9.6 added: tests/net/rings_rider_test.lua says it, line by line)
 Net/Clickers.lua	1	tells whether a driver who asks for clickers is open already, and leaves them off that list then: a told row counts for nothing, the driver stays on it
-Net/Discovery.lua	19	read it before 3.0; the map look asks only whether an open driver is listed, told ones too, and how lately heard
+Net/Discovery.lua	18	read it before 3.0; the map look asks only whether an open driver is listed, told ones too, and how lately heard
 Net/DriverList.lua	12	read it before 3.0; the quiet flag: a told row counts for nobody's flag, it can be quiet itself
 Net/Explore.lua	3	read it before 3.0; the same list with the quiet ones last
 Net/Favourites.lua	7	read it before 3.0; the order of a toast's names is Net/Beacons.lua's W.PickBefore; a driver shown again goes the one way onto the list too (2.9.15), one line less

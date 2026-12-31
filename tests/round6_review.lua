@@ -478,26 +478,6 @@ test("r6 review #11: an Alliance alt's learned flight cost is never shown to a H
 end)
 
 ---------------------------------------------------------------------------
--- #12: the founder crown is not copyable on other rulesets
----------------------------------------------------------------------------
-
-test("r6 review #12: 'Anita Lift' on a US realm gets no crown or top glow from others; the founders' own window keeps it", function()
-	for _, case in ipairs({ { realm = "CAMWOW US2 Realm 1 PvE", want = false }, { realm = "CAMWOW EU5 Realm 5 PvE", want = true } }) do
-		local w = H.NewWorld({})
-		local r = w:addClient(TESTCHAR, { spot = "Ratchet", class = "MAGE", realm = case.realm })
-		local a = w:addClient(ANITA, { spot = "Ratchet", class = "WARLOCK", realm = case.realm })
-		settle(w)
-		eq(r.W.IsFounder(ANITA), case.want, case.realm .. ": another player named Anita Lift")
-		eq(r.W.IsFounder("anita lift"), case.want, case.realm .. ": by key")
-		eq(a.W.IsFounder(ANITA), true, case.realm .. ": my own character")
-		eq(a.W.AmFounder(), true)
-		local glow, crowned = r.W.Prominence({ key = "anita lift", name = ANITA, state = "busy" })
-		eq(crowned == true, case.want, case.realm .. ": top placement")
-		clean(w)
-	end
-end)
-
----------------------------------------------------------------------------
 -- #13: install.ps1 prints no path that names the old addon's folder
 ---------------------------------------------------------------------------
 

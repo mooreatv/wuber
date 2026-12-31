@@ -37,7 +37,6 @@ local function plain(W)
 		if stand(a) ~= stand(b) then return stand(a) < stand(b) end
 		if W.OrderPrice(a) ~= W.OrderPrice(b) then return W.OrderPrice(a) < W.OrderPrice(b) end
 		if (a.wuberHour == true) ~= (b.wuberHour == true) then return a.wuberHour == true end
-		if (a.creator == true) ~= (b.creator == true) then return a.creator == true end
 		if W.TieRank(a.key) ~= W.TieRank(b.key) then return W.TieRank(a.key) < W.TieRank(b.key) end
 		return a.key < b.key
 	end)
@@ -56,14 +55,13 @@ test("driver order: the same order as the plain rule through 400 changes of a cr
 	for n = 1, 400 do
 		for _ = 1, (n % 50 == 0) and 30 or rnd(3) do
 			local key, fresh = driverRow(w, rnd(60))
-			local d, what = W.drivers[key], rnd(7)
+			local d, what = W.drivers[key], rnd(6)
 			if not d then W.drivers[key] = fresh
 			elseif what == 1 then W.drivers[key] = nil
 			elseif what == 2 then d.price = 10000 + rnd(8) * 2500
 			elseif what == 3 then d.state = d.state == "open" and "busy" or "open"
 			elseif what == 4 then d.told = not d.told or nil
-			elseif what == 5 then d.creator = not d.creator or nil
-			elseif what == 6 then d.wuberHour = not d.wuberHour or nil
+			elseif what == 5 then d.wuberHour = not d.wuberHour or nil
 			else W.drivers[key] = fresh end -- (a new table for the same driver)
 		end
 		local got, want = text(W.DriversSorted()), text(plain(W))

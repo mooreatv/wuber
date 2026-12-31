@@ -1,6 +1,6 @@
 -- (2.6.0 look) The title medal on Ride driver cards: a driver with a verified rank shows their title medal (the 2.6.0
--- title art, FX.TitleEmblem; the rung's id from FX.TitleForRung, the founder's crest for a founder) right after the name
--- and before the Founder word. A driver with no rank shows no medal, and a click
+-- title art, FX.TitleEmblem; the rung's id from FX.TitleForRung) right after the name.
+-- A driver with no rank shows no medal, and a click
 -- at the card's centre (the topmost frame there, as the mouse would hit) still opens the booking.
 -- Before this change the cards had no medal (tests 1 and 2 failed); test 3 guards the click.
 -- Loaded by tests/run.lua with its helper table T (tests/look260/ is found by the folder sweep).
@@ -14,7 +14,7 @@ local function drv(env, name, dest, price, extra)
 	return d
 end
 
--- a rider with Home open: Mia has 12 verified summons, Zed none, Anita is a founder with 40, Kim (a short name: room
+-- a rider with Home open: Mia has 12 verified summons, Zed none, Anita 40, Kim (a short name: room
 -- for the rank chip on the name's line) 5
 local function world()
 	local w = T.newWorld()
@@ -25,7 +25,7 @@ local function world()
 	local list = {
 		drv(env, "Mia", "Thunder Bluff", 12000, { rank = 12 }),
 		drv(env, "Zed", "Undercity", 7500),
-		drv(env, "Anita", "Gadgetzan", 9000, { rank = 40, creator = true }),
+		drv(env, "Anita", "Gadgetzan", 9000, { rank = 40 }),
 		drv(env, "Kim", "Ratchet", 500, { rank = 5, service = "Kim" }),
 	}
 	UI.Drivers = function() return list end
@@ -79,21 +79,9 @@ test("ride medal 1: a ranked driver's card shows the title medal of their rung a
 	eq(kim.medal and kim.medal.titleId, W.FX.TitleForRung((W.RankOf(5))), "Kim's medal is her rung's title")
 	medalPlaced(c, kim, "Kim")
 	eq(row.title:GetText(), "Mia's Rides", "the name is whole")
-	-- a founder: the founder's crest, before the Founder word
 	local a = cards.anita
-	eq(a.medal and a.medal.titleId, W.FX.TitleForRung(W.RankOf(40), true), "a founder's medal is the founder's crest")
+	eq(a.medal and a.medal.titleId, W.FX.TitleForRung((W.RankOf(40))), "Anita's medal is her rung's title")
 	medalPlaced(c, a, "Anita")
-	local chip = a.tag
-	ok(chip and H.visible(chip), "the Founder word shows")
-	if chip and a.medal then
-		local M, F, Ti = H.rect(a.medal), H.rect(chip), H.rect(a.title)
-		ok(not overlaps(M, F), "the crest is clear of the Founder word")
-		if F.b < Ti.b + Ti.h and Ti.b < F.b + F.h then
-			ok(M.l + M.w <= F.l + 0.01, "the crest is before the Founder word on the name's line")
-		else
-			ok(F.b + F.h <= M.b + 0.01, "the Founder word, with no room on the name's line, is under it")
-		end
-	end
 	eq(#w.errors, 0, "no Lua errors")
 	T.clean(w)
 end)

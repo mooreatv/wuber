@@ -23,6 +23,8 @@
 --   the stops      (3.0.0) an open driver waits on three stops from the start of the shift (Net.ChannelSpread), main's after twenty
 --                  minutes without a ride: off on both sides of a "same bytes" run, for their questions move other messages by
 --                  parts of a second. That nothing else changes with them: tests/v297/spread_test.lua. To go once main has them
+--   the names      up to 4.2.0 four names were built in and treated differently (asked first, told of every driver, answered with more
+--                  names). They are plain names on both sides of a "same bytes" run, and nobody has a starter list. To go once main has it
 --   the version    both sides say the same one in a "same bytes" run: X.NEXT, version 3.0.0 or this tree's own when that is
 --                  later, so that code which waits for "from 3.0.0 on" runs here before players get it; a mixed ride keeps
 --                  each side's own
@@ -168,8 +170,14 @@ return function(T)
 				ownRandom(env, client, opts.seed or 1)
 				if prepare then prepare(env, client) end
 			end
+			if sides.all then own.seeds = own.seeds or {} end
 			local c = add(self, name, own)
 			proveSide(c, side, oldDir)
+			if sides.all and type(c.W.CREATOR) == "table" then -- (see "the names" above)
+				for k in pairs(c.W.CREATOR) do c.W.CREATOR[k] = nil end
+				c.W.SEED_FOUNDERS = {}
+				if not next(own.seeds) then for rs in pairs(c.W.SEEDS) do c.W.SEEDS[rs] = {} end end
+			end
 			c.W.db.firstOpen = nil -- (3.0.0: the window opens by itself at a new player's first login and asks who drives; tests/v3_first_open/)
 			c.side = side
 			self.sideOf[name] = side

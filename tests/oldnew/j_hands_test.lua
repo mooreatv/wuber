@@ -7,10 +7,11 @@ local P = dofile(T.dir .. "/oldnew/lib.lua")(T)
 local ok, eq = T.ok, T.eq
 
 X.same("a ride by the buttons only: Open, Pause, Resume, Accept invite, Accept summon, BALLER MODE, the stars, Close", function(w)
-	local d, r = P.driver(w), P.rider(w)
+	local d = P.driver(w)
 	T.settle(w)
-	P.noEats(d, r)
+	P.noEats(d)
 	P.open(w, d, true)
+	-- (before the rider is there: whoever asked by whisper hears of a pause by whisper since 3.0.3, and main does not say it)
 	P.clickWords(d, "Pause")
 	w:advance(3)
 	eq(d.W.Drive.IsPaused(), true, "paused by the button")
@@ -18,6 +19,9 @@ X.same("a ride by the buttons only: Open, Pause, Resume, Accept invite, Accept s
 	w:advance(3)
 	eq(d.W.Drive.IsPaused(), false, "and on again")
 	d.W.UI.Toggle(false)
+	local r = P.rider(w)
+	T.settle(w)
+	P.noEats(r)
 	r.W.db.autoAccept = false
 	P.knows(w, r, P.DRIVER)
 	P.request(w, r, P.DRIVER)

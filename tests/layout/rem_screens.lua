@@ -216,7 +216,7 @@ function X.install(L, W)
 
 	-- ranks
 	scene("rank_row", { base = "home", simple = true, unfold = false,
-		title = "Rank chips in the rider's list: a driver at 73, and the Founder with a very long name at 1,000",
+		title = "Rank chips in the rider's list: a driver at 73, and one with a very long name at 1,000",
 		before = function(w)
 			local UI = w.UI
 			if type(UI) ~= "table" or type(UI.Drivers) ~= "function" then return "no W.UI.Drivers" end

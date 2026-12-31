@@ -547,9 +547,8 @@ screen({ id = "a_plates", side = "rider", title = "Nameplates in view: who shoul
 		if type(Pl) ~= "table" or not fn(Pl, "LookFor") then return "skip", "this Wuber has no W.Plates.LookFor" end
 		local realm = str(gameCall("GetRealmName")) or "?"
 		local ruleset = fn(W, "Ruleset") and str(W.Ruleset()) or "?"
-		local founders = fn(W, "OnFounderRuleset") and W.OnFounderRuleset() == true
 		local friendly = fn(Pl, "FriendlyPlatesOn") and Pl.FriendlyPlatesOn() == true
-		local seen, want, got, missing, listed = 0, 0, 0, {}, {}
+		local seen, want, got, missing = 0, 0, 0, {}
 		for i = 1, 40 do
 			local unit = "nameplate" .. i
 			if gameCall("UnitExists", unit) == true and gameCall("UnitIsPlayer", unit) == true and gameCall("UnitIsUnit", unit, "player") ~= true then
@@ -558,8 +557,6 @@ screen({ id = "a_plates", side = "rider", title = "Nameplates in view: who shoul
 				local key = name and fn(W, "Key") and W.Key(name) or nil
 				local okL, kind = pcall(Pl.LookFor, key)
 				kind = okL and str(kind) or nil
-				-- on the founder list but refused (another ruleset, or the check says no)
-				if not kind and key and type(W.CREATOR) == "table" and W.CREATOR[key] then listed[#listed + 1] = name end
 				if kind then
 					want = want + 1
 					local plate = fn(Pl, "GetPlate") and Pl.GetPlate(unit) or nil
@@ -577,10 +574,9 @@ screen({ id = "a_plates", side = "rider", title = "Nameplates in view: who shoul
 			end
 		end
 		local count = fn(Pl, "Count") and num(Pl.Count()) or 0
-		local facts = ('friendly nameplates %s; realm "%s", ruleset %s, the founders\' ruleset here: %s; %d other players\' nameplates in view, %d should wear a crown or badge, %d do (Wuber counts %d drawn)')
-			:format(friendly and "on" or "off", realm, ruleset, founders and "yes" or "no", seen, want, got, count)
+		local facts = ('friendly nameplates %s; realm "%s", ruleset %s; %d other players\' nameplates in view, %d should wear a crown or badge, %d do (Wuber counts %d drawn)')
+			:format(friendly and "on" or "off", realm, ruleset, seen, want, got, count)
 		if seen == 0 then return "skip", facts .. ". Nobody else's nameplate is in view: stand next to your other characters with friendly nameplates on" end
-		if #listed > 0 then return "look", facts .. ". On the founder list but given nothing: " .. table.concat(listed, ", ") end
 		if want == 0 then return "skip", facts .. ". Nobody in view should wear one" end
 		if got < want and count < want then return "look", facts .. ". Nothing drawn over: " .. table.concat(missing, ", ") end
 		return "pass", facts

@@ -243,7 +243,6 @@ local function driverInto(out, rv)
 	-- (3.0.0) Until the driver's yes is here, what their card said: the invite can come before it. The yes names the fare, or that there is none.
 	if not raw.tookAt and not raw.restored and W.GuildRideWith(W.drivers[rv.driverKey]) then d.guild = true end
 	d.service = d.crew and W.L["Crew ride"] or rv.summoner and W.Lf("Summoned by %s", rv.summoner) or rv.service or W.L["Wuber driver"]
-	d.crown = rv.driverKey and (W.IsCreator(rv.driverKey) == true and "creator" or W.IsVig(rv.driverKey) == true and "vig") or nil
 	if d.guild then
 		d.price = W.L["On the house"]
 	elseif d.gift then
@@ -291,8 +290,6 @@ local function portalInto(out, rv)
 	else
 		out.taps = nil
 	end
-	-- the summon of Wuber's maker or a VIG is gold (any doubt: the theme's own colour)
-	p.colour = W.GoldSummon(rv.raw) == true and "founder" or false
 end
 
 -- "You're 2nd in line" and the clock, counting down between the driver's updates. Asked four times a second.
@@ -809,7 +806,7 @@ Mod.Acts = {
 -- [draw]
 -- portal, least: how wide the portal is with room to spare, and on a full page (it gives way first). route: the most the route takes
 -- between Back and the window's x. step: the marks of the five steps. disc: the driver's.
-local SIZE = { baller = 34, portal = 220, least = 78, route = 248, step = 22, disc = 38, gap = 12, crown = 18, share = 118 }
+local SIZE = { baller = 34, portal = 220, least = 78, route = 248, step = 22, disc = 38, gap = 12, share = 118 }
 local CLEAR = 8 -- the page starts this much inside the header row, whose words are lower than it is
 -- The portal's light on the window's glass (UI.Halo) gets weaker in a straight line from its middle to its edge. Words beside it read
 -- when they are this far from the middle (tests/v3_foundation/glass_table_test.lua); nearer ones get as much less light of it.
@@ -956,12 +953,7 @@ end
 -- Who drives and what it costs: the driver's disc, two lines beside it and two at the right edge. Words wrap, a sum never does.
 local function buildDriver(parent)
 	local r = CreateFrame("Frame", nil, parent)
-	-- (a VIG's row lies on a gold card, as wide as the page's other cards, its words inside)
-	r.ground = CreateFrame("Frame", nil, r)
-	r.ground:SetAllPoints(r)
-	r.ground:Hide()
 	local face = CreateFrame("Frame", nil, r)
-	face:SetFrameLevel(r.ground:GetFrameLevel() + 2)
 	r.face = face
 	r.disc = T.Circle(face, SIZE.disc, "accent", "ARTWORK")
 	r.disc:SetPoint("LEFT", face, "LEFT", 0, 0)
@@ -972,10 +964,8 @@ local function buildDriver(parent)
 	r.big = T.Text(face, "display", "fare", "RIGHT", "bold")
 	function r.Fit(self, wide)
 		local x = SIZE.disc + SIZE.gap
-		local side, air = 0, 0
-		if self.ground:IsShown() then side, air = SIZE.gap, 8 end
-		local w = wide - 2 * side
-		T.PlaceOnce(face, "TOPLEFT", self, "TOPLEFT", side, -air)
+		local w = wide
+		T.PlaceOnce(face, "TOPLEFT", self, "TOPLEFT", 0, 0)
 		-- (the name keeps its one line when the note under the sum can do with two, and always its longest word)
 		local name, least = FlowMod.Need(self.name)
 		local room, note = w - x - SIZE.gap, width(self.note)
@@ -1006,12 +996,12 @@ local function buildDriver(parent)
 		T.PlaceOnce(sum, "TOPRIGHT", face, "TOPRIGHT", 0, y2)
 		T.PlaceOnce(self.note, "TOPRIGHT", face, "TOPRIGHT", 0, y2 - b1 - 2)
 		face:SetSize(w, h)
-		self:SetSize(wide, h + 2 * air)
-		return h + 2 * air
+		self:SetSize(wide, h)
+		return h
 	end
 	return r
 end
-local DRIVER_FIELDS = { "name", "service", "key", "crown", "price", "note", "tone", "big" }
+local DRIVER_FIELDS = { "name", "service", "key", "price", "note", "tone", "big" }
 local function paintDriver(r, d)
 	if not T.Changed(r, d, DRIVER_FIELDS) then return end
 	r.name:SetText(d.name or "")
@@ -1024,18 +1014,9 @@ local function paintDriver(r, d)
 	r.big:SetTextColor(T.RGB(d.tone))
 	r.price:SetTextColor(T.RGB(d.tone))
 	r.note:SetText(d.note or "")
-	-- the crown of Wuber's maker, or of a VIG, on the disc
-	r.crowns = r.crowns or {}
-	if d.crown and not r.crowns[d.crown] then
-		r.crowns[d.crown] = T.Crown(r.face, SIZE.crown, d.key, d.crown == "vig" and "gold" or nil)
-		r.crowns[d.crown]:SetPoint("CENTER", r.disc, "TOP", 0, -3)
-	end
-	for which, crown in pairs(r.crowns) do crown:SetShown(which == d.crown) end
-	r.ground:SetShown(d.crown ~= nil)
-	if d.crown then T.Surface(r.ground, d.crown == "vig" and "vig" or "founder") end
-	r.name:SetTextColor(T.RGB(d.crown == "vig" and "vig" or "white"))
-	r.service:SetTextColor(T.RGB(d.crown == "vig" and "vig" or "quiet"))
-	r.disc:SetVertexColor(T.RGB(d.crown and "goldDeep" or "accent"))
+	r.name:SetTextColor(T.RGB("white"))
+	r.service:SetTextColor(T.RGB("quiet"))
+	r.disc:SetVertexColor(T.RGB("accent"))
 end
 
 -- the five steps as short marks: the ones done, this one, the ones to come
@@ -1343,7 +1324,7 @@ local function buildFound(body)
 		s.flash = (s.flash or 0) + 1
 		local mine = s.flash
 		s.portal:Set({ colour = "founder" })
-		W.After(1.4, function() if s.flash == mine then s.portal:Set({ colour = d.portal and d.portal.colour or false }) end end)
+		W.After(1.4, function() if s.flash == mine then s.portal:Set({ colour = false }) end end)
 		return true
 	end
 

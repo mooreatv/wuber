@@ -1,11 +1,11 @@
 -- (3.0.0) A driver's typed service name keeps its letters: with marks, Greek, Cyrillic, Korean, Chinese, as the game's fonts have them. What stays
--- refused: words of gold sellers in letters that look like others, and the name of another driver, a founder or a VIG written so. An older
+-- refused: words of gold sellers in letters that look like others, and the name of another driver written so. An older
 -- Wuber that hears one does what it does with any text.
 -- Made-up names. Loaded by tests/run.lua with its helper table T.   Run: lua5.1 tests/run.lua --files=v3_names/typed_name_test
 local T = ...
 if not T.HAVE_UI then return end
 local test, ok, eq, H = T.test, T.ok, T.eq, T.H
-local V = dofile(T.dir .. "/lib/vig.lua")
+local V = dofile(T.dir .. "/lib/heard.lua")
 
 local function rider(o)
 	local w = T.newWorld()
@@ -93,25 +93,18 @@ test("v3 typed name: a gold seller's word in other letters is refused, honest on
 	T.clean(w)
 end)
 
-test("v3 typed name: not another driver's name, a founder's or a VIG's by letters that look like it", function()
+test("v3 typed name: not another driver's name by letters that look like it", function()
 	local W, w, r = rider()
 	hear(w, r, "Björn Halvard", "")
 	hear(w, r, "Mila Stone", "")
 	hear(w, r, "Метелица Гринвальд", "")
-	V.online(w, "Bob Marlow")
-	V.mark(W, "Bob Marlow")
-	ok(W.VigProven("Bob Marlow"), "setup: a VIG")
-	local ruleset = W.IsFounder
-	W.IsFounder = function(k) return W.CREATOR[W.Key(k)] == true end
-	local maker = next(W.CREATOR)
-	ok(maker and maker:find("a", 1, true), "setup: a founder")
+	hear(w, r, "Bob Marlow", "")
 	for i, s in ipairs({ "Bjorn Halvard", "BJÖRN HALVARD", "Bjørn-Halvard", "Вjörn Наlvаrd", "MiIa Stone", "Мilа Stоnе", "Mi1a St0ne", "МЕТЕЛИЦА ГРИНВАЛЬД", "Bоb Marlow", "Bob Mаrlow", "Böb Marlów",
-		(maker:gsub("a", "а")), (maker:gsub("a", "á", 1)), "Метелица Гринвал", "Mетелица Гpинвaль" }) do
+		"Метелица Гринвал", "Mетелица Гpинвaль" }) do
 		local own = "Sly Fox" .. string.char(96 + i)
 		local d = hear(w, r, own, s)
 		eq(d and d.service, own, "refused: " .. s)
 	end
-	W.IsFounder = ruleset
 	eq(hear(w, r, "Sly Foxy", "Björn's Friend").service, "Björn's Friend", "a name in more words is no pose")
 	eq(hear(w, r, "Björn Halvard", "Björn Halvard").service, "Björn Halvard", "their own")
 	eq(hear(w, r, "Метелица Гринвальд", "").service, "Метелица Гринвальд", "and theirs, longer than a typed one may be")

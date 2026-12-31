@@ -143,34 +143,6 @@ test("mutation b7 ui.map.pins: NewPin falls back to the summon glyph when no por
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Map/Pins.lua:606 (local value -> nil: Plain skips CreateTexture)
--- guards Wuber/UI/Map/Pins.lua:607 (drop statement: Plain skips plainIcon[t] = true)
--- guards Wuber/UI/Map/Pins.lua:608 (drop statement: Plain skips SetTexture)
--- guards Wuber/UI/Map/Pins.lua:609 (drop statement: Plain skips SetSize)
--- guards Wuber/UI/Map/Pins.lua:611 (return -> nil: Plain returns nil)
-test("mutation b7 ui.map.pins: creator pin falls back to Plain star texture when W.FX.Crown is absent", function()
-	local w, r = mapWithBob()
-	local W = r.W
-	r.env.WorldMapFrame:Show()
-	w:advance(1)
-	local pins = visiblePins(r)
-	local pin = pins[1]
-	local d = W.drivers[pin.key]
-	local origCrown = W.FX.Crown
-	W.FX.Crown = nil
-	W.Mod("UI.Map.Pins").Paint(pin, d, false, 0, true)
-	ok(pin.crown ~= nil, "plain crown texture created and assigned")
-	eq(pin.crown:GetWidth(), 14, "plain crown width is 14")
-	local sc = W.Theme.ATLAS.star
-	local l, rr, t, b = pin.crown:GetTexCoord()
-	ok(type(H.state[pin.crown].texture) == "string" and H.state[pin.crown].texture:find("icons", 1, true) ~= nil
-		and math.abs(l - sc[1]) < 1e-4 and math.abs(rr - sc[2]) < 1e-4 and math.abs(t - sc[3]) < 1e-4 and math.abs(b - sc[4]) < 1e-4, "plain crown uses star texture")
-	W.Mod("UI.Map.Pins").SetLevels(pin, 55)
-	eq(pin.crown.GetFrameLevel, nil, "plain crown is a Texture (not a Frame)")
-	W.FX.Crown = origCrown
-	T.clean(w)
-end)
-
 -- guards Wuber/UI/Map/Pins.lua:659 (drop statement: ShowBadge skips CreateTexture fallback)
 -- guards Wuber/UI/Map/Pins.lua:660 (drop statement: ShowBadge skips plainIcon[b] = true)
 -- guards Wuber/UI/Map/Pins.lua:661 (local value -> nil: ShowBadge skips info.tex)

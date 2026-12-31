@@ -97,7 +97,7 @@ test("pst01 noparent: no Wuber frame is created with a parent under the world ma
 			if under(c.frame, map) then made = made + 1 end
 		end
 	end
-	ok(made >= 20, "frames of the map files sit under the world map: " .. made)
+	ok(made >= 19, "frames of the map files sit under the world map: " .. made)
 	-- the canvas children keep their frame level (one above the canvas) and strata
 	local child = map.ScrollContainer.Child
 	for _, f in ipairs({ child:GetChildren() }) do

@@ -12,7 +12,7 @@ rider sees which Warlocks are online, where they are and their price, and reques
 driver (a Warlock running Wuber) sees a queue, summons, and gets paid in the trade window. There is no
 server: drivers announce themselves on a chat channel and by whisper, and the clients gossip. Version
 and history: `Wuber/Wuber.toc` (the version and the load order) and the git log. Older design notes (`SPEC*.md`, the refactor
-notes) are not kept in this repository. Today the addon is 112 modules (the generated map below has the exact count).
+notes) are not kept in this repository. Today the addon is 111 modules (the generated map below has the exact count).
 
 New here? Read this intro, then `AGENTS.md` (rules and commands), then `tests/README.md` (how the fake game works and what it
 cannot prove). To change a screen, find its module in the map, read the module's header block and its `Test:` file.
@@ -46,7 +46,7 @@ Top to bottom is also top to bottom in the TOC: `Core -> Net -> Theme/FX -> UI -
   LATER keeps `local HomeMod = W.Mod("UI.Rider.Home")` and calls `HomeMod.buildHome(...)` inside functions,
   never at load. These are the header's `Later:` line, not dependencies.
 - **Hook slots** replace rebound state. A local that is reassigned and read elsewhere is never exported as a
-  value; the owner exposes a slot or accessor (`Net.Base.onJoined`, `Net.Beacons.noteDirectory`) that the
+  value; the owner exposes a slot or accessor (`Net.Base.onJoined`) that the
   other module fills at load (the header says `sets X.y`). Nothing else may write into another module's table.
 - **Events, not reach-ins.** Game events: `W.On("EVENT", fn)`. Wuber's own bus: `W.Listen("DRIVE_STATE", fn)` /
   `W.Fire(...)`. Login work: `W.OnLogin(fn)`. Handlers of one event run in TOC order, so moving a file can

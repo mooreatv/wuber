@@ -1,5 +1,5 @@
--- Design round 4, group A: the Ride screen's portal turns in place, anticlockwise; Reduce motion and Effects off stop it; a founder's
--- summon is the same picture in gold. (3.0.0: W.FX.Portal draws it, tests/v3_foundation/portal_test.lua; here it is asked on the page.)
+-- Design round 4, group A: the Ride screen's portal turns in place, anticlockwise; Reduce motion and Effects off stop it; the
+-- same picture can be gold. (3.0.0: W.FX.Portal draws it, tests/v3_foundation/portal_test.lua; here it is asked on the page.)
 -- Loaded by tests/run.lua with its helper table T.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
@@ -86,18 +86,14 @@ test("d4 a: effects off stops the turn the same way", function()
 	T.clean(w)
 end)
 
-test("d4 a: a founder's summon is the same portal in gold", function()
-	local w, r, s = stateOf()
+test("d4 a: a ride's portal has the theme's colour, and is really drawn in gold when told so (BALLER MODE)", function()
+	local w, _, s = stateOf()
 	eq(s.portal.role, "accent", "a ride: the theme's colour")
-	local file = s.portal.swirl:GetTextureFilePath()
 	local v = { s.portal.swirl:GetVertexColor() }
+	s.portal:Set({ colour = "founder" }) -- (the name of the gold in the theme)
+	local c = { s.portal.swirl:GetVertexColor() }
+	ok(c[1] > c[3] and math.abs(c[1] - v[1]) + math.abs(c[2] - v[2]) + math.abs(c[3] - v[3]) > 0.2, "really drawn so")
 	T.clean(w)
-	local w2, r2, s2 = stateOf({ setup = function(rr) rr.W.FounderSummon = function() return true end end })
-	eq(s2.portal.swirl:GetTextureFilePath(), file, "founder: the same picture")
-	eq(s2.portal.role, "founder", "founder: in gold")
-	local c = { s2.portal.swirl:GetVertexColor() }
-	ok(c[1] > c[3] and math.abs(c[1] - v[1]) + math.abs(c[2] - v[2]) + math.abs(c[3] - v[3]) > 0.2, "founder: really drawn so")
-	T.clean(w2)
 end)
 
 local function slurp(path)

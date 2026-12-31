@@ -44,7 +44,6 @@ local localInt, myKey, now, seenList = BaseMod.localInt, BaseMod.myKey, BaseMod.
 local CX, comm = CommunityMod.CX, CommunityMod.comm
 local db = FavouritesMod.db
 local goodName, round, sendMentionQ = DiscoveryMod.goodName, DiscoveryMod.round, DiscoveryMod.sendMentionQ
-local amFounder = W.AmFounder
 local plain, str, num = W.Plain, W.Str, W.Num
 
 do
@@ -408,7 +407,6 @@ local function mentionHeard(sender, chanName, chanBase)
 	local name = goodName(W.CleanName(address(sender)))
 	local key = name and W.Key(name)
 	if not key or key == myKey() or key == "?" then return end
-	if W.CREATOR[key] and not W.OnFounderRuleset() then return end
 	local t = now()
 	if not round.loginAt or t - round.loginAt < NETK.MENTION_QUIET then return end
 	if mentionAt[key] and t - mentionAt[key] < NETK.MENTION_GAP then return end
@@ -461,7 +459,6 @@ local function heardChatLine(text, sender, chanName, chanBase)
 	local name = goodName(W.CleanName(address(sender)))
 	local key = name and W.Key(name)
 	if not key or key == myKey() or key == "?" then return nil end
-	if W.CREATOR[key] and not W.OnFounderRuleset() then return nil end
 	local t = now()
 	W.net.advertsHeard = W.net.advertsHeard + 1
 	local where = str(chanBase) or str(chanName) or "chat"
@@ -473,10 +470,10 @@ local function heardChatLine(text, sender, chanName, chanBase)
 	if W.FindLog then W.FindLog.Hint(key, "advert") end
 	local rej = fb.rejected[key]
 	if rej and t - rej < NETK.GOSSIP_FRESH then return key end
-	if not W.CREATOR[key] and not W.IsKeptKnown(key) and not fb.unconfirmed[key] then
+	if not W.IsKeptKnown(key) and not fb.unconfirmed[key] then
 		local n = 0
 		for _ in pairs(fb.unconfirmed) do n = n + 1 end
-		if n < (amFounder() and NETK.UNCONFIRMED_FOUNDER or NETK.UNCONFIRMED_MAX) then
+		if n < NETK.UNCONFIRMED_MAX then
 			fb.unconfirmed[key] = { key = key, name = name, at = t, from = "chat", tries = 0 }
 		end
 	end
@@ -619,10 +616,10 @@ function W.NetStatusLines()
 end
 
 ---------------------------------------------------------------------------
--- The founder's community invites: gone (round 12)
+-- The community invites: gone (round 12)
 ---------------------------------------------------------------------------
 -- This client forbids C_Club.SendCharacterInvitation to addons (the "only available to the
--- Blizzard UI" popup), so Wuber sends no community invites at all; the founder's team invites
+-- Blizzard UI" popup), so Wuber sends no community invites at all; its owners invite
 -- from Guild & Communities (J) by hand. Saved W.db.community.invited/times are left as they are.
 -- CX.tickInvites stays (Net.Inbox calls it every second): it does nothing.
 function CX.tickInvites() return false end

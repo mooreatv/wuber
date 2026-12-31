@@ -23,10 +23,9 @@ test("v292 pi Core.Base: SeedList and IsSeed ignore a guessed ruleset", function
 	eq(W.Ruleset(), "EU-PvE", "helper guess supplies EU-PvE")
 	eq(W.RulesetSource(), "helper", "ruleset source is a guess")
 	eq(W.RulesetKnown(), nil, "a guess is not a known ruleset")
-	eq(W.OnFounderRuleset(), false, "a guess is not on the founder ruleset")
 
 	eq(#W.SeedList(), 0, "SeedList must be empty when the ruleset is only a guess")
-	eq(W.IsSeed("Anita Lift"), false, "founders must not count as seeds on a guessed ruleset")
+	eq(W.IsSeed("Anita Lift"), false, "a listed name must not count as a seed on a guessed ruleset")
 	ok(#W.SeedList("EU-PvE") > 0, "explicit ruleset argument still returns its seeds")
 
 	-- Peer guess is also not a known ruleset.

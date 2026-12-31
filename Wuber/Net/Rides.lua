@@ -443,7 +443,7 @@ W.On("CHAT_MSG_SYSTEM", function(text)
 		if not W.net.telling then W.NetCount("b") end
 		-- our whisper fallback asked someone offline: not again for 5 min (rider), and no
 		-- more of our changes to a rider who left (driver). A name that bounces again is left alone longer each time
-		-- (row.till: NETK.OFFLINE_FOR, OFFLINE_FOUNDER, OFFLINE_AGAIN: 5 min, 30 min, an hour), until a sign that player is on again (Net.Base Mod.backOnline):
+		-- (row.till: NETK.OFFLINE_FOR, OFFLINE_SEED, OFFLINE_AGAIN: 5 min, 30 min, an hour), until a sign that player is on again (Net.Base Mod.backOnline):
 		-- the outbox and the rounds go by that (Net.Base Mod.away). fb.offlineUntil keeps its old length: it is also read as
 		-- "her name bounced just now" by code that asks a name again on purpose to see whether it is real.
 		local row = fb.bounced[key]
@@ -452,10 +452,10 @@ W.On("CHAT_MSG_SYSTEM", function(text)
 			fb.bounced[key] = row
 		end
 		row.n, row.at = row.n + 1, now()
-		local seed = W.IsSeed(key) and not W.IsFounder(key) -- (2.6.5: the founders' names are on the seed list but back off like anyone)
+		local seed = W.IsSeed(key)
 		local step = row.n + ((seed or BaseMod.longGone(key)) and 1 or 0) -- built-in names, drivers not heard for a day: often not on
-		row.till = now() + (step <= 1 and NETK.OFFLINE_FOR or step == 2 and NETK.OFFLINE_FOUNDER or NETK.OFFLINE_AGAIN)
-		fb.offlineUntil[key] = now() + (seed and NETK.OFFLINE_FOUNDER or NETK.OFFLINE_FOR)
+		row.till = now() + (step <= 1 and NETK.OFFLINE_FOR or step == 2 and NETK.OFFLINE_SEED or NETK.OFFLINE_AGAIN)
+		fb.offlineUntil[key] = now() + (seed and NETK.OFFLINE_SEED or NETK.OFFLINE_FOR)
 		fb.riders[key] = nil
 		if fb.direct then fb.direct[key] = nil end -- (her name is in no K of ours until she is heard herself)
 		W.Mod("Net.Beacons").bounced(key, W.drivers[key] or W.hiddenDrivers[key], fb.unconfirmed[key] ~= nil)
@@ -617,7 +617,6 @@ function W.RequestRide(driverKey, most)
 	W.Log("myride.place", r.noAddon and "by-chat-only" or "by-wuber", d.key, W.LogPlace(d.dest))
 	if Mod.noteOther then Mod.noteOther(r) end -- (somebody's group invite was open already)
 	W.SendTo(r.addr, "R", requestArgs(r))
-	if W.VigShow then W.Safe("vig", W.VigShow, d) end
 	fireRide(r)
 	-- 2.3.0: booking any ride ends the rider's bounty
 	local B = W.Bounty

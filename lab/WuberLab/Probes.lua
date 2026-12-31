@@ -8,9 +8,8 @@
 --   probes8  loose checks (after the ride when both are in a run; the same window back to back):
 --            pb_fold (1), pb_worldmap (2), pb_flight + pb_flycal (3; skipped when the character's
 --            last flight map showed no place to fly to), pb_taxinode (4), pb_summoner (6),
---            pb_share_party / pb_share_raid / pb_share_combat (7), pb_bird (8), pb_gold + pb_violet (9)
--- Passive watchers (every window, from login): the summon box (CONFIRM_SUMMON: the game's summoner
--- and Wuber's gold/violet verdict), the arrival, the share button's macro and the group lines it
+--            pb_share_party / pb_share_raid / pb_share_combat (7), pb_bird (8)
+-- Passive watchers (every window, from login): the summon box (CONFIRM_SUMMON: the game's summoner), the arrival, the share button's macro and the group lines it
 -- posted, combat and the last flight map (how many places this character can fly to from there).
 -- (Round 17: the PvP probe (5) is gone, with its enemy nameplate watcher: the zone's PvP type is not
 -- read any more. The lab never touches the combat log: the game no longer lets addons read it.)
@@ -77,7 +76,7 @@ local function taxiMap()
 	return nil
 end
 
--- a summon by the tester's founder (Anita) or a crew window
+-- a summon by one of the tester's characters or a crew window
 local function roleName(key)
 	for _, role in ipairs(L.RUN_ROLE_ORDER or {}) do
 		if J.key(role) == key then return L.RunShort(role) end
@@ -89,31 +88,26 @@ end
 -- Passive watchers
 ---------------------------------------------------------------------------
 
--- The game's summon box: who it names, and Wuber's verdict for the portal (gold only for a
--- genuine founder's summon).
+-- The game's summon box: who it names.
 function L.Probe8Summon()
 	local s = store()
 	if not s then return end
 	local SI = rawget(_G, "C_SummonInfo")
 	local has = type(SI) == "table" and type(SI.GetSummonConfirmSummoner) == "function"
 	local name = has and str(call(SI.GetSummonConfirmSummoner)) or nil
-	local W = L.W()
 	local r = J.ride()
 	local rec = { at = L.Epoch(), has = has, name = name, sim = L.sim or nil }
 	if r then
 		rec.ride = str(r.id)
 		rec.driver = str(r.driver) or str(r.driverKey)
-		rec.gold = fn(W, "FounderSummon") and call(W.FounderSummon, r) == true or false
 	end
-	rec.founder = name and fn(W, "IsCreator") and call(W.IsCreator, name) == true or false
-	rec.ruleset = fn(W, "OnFounderRuleset") and call(W.OnFounderRuleset) == true or false
 	s.summon = rec
-	L.Log("probe", ("summon box: %s names %s%s"):format(has and "GetSummonConfirmSummoner" or "no GetSummonConfirmSummoner",
-		tostring(name), rec.gold ~= nil and (", portal " .. (rec.gold and "gold" or "violet")) or ""))
+	L.Log("probe", ("summon box: %s names %s"):format(has and "GetSummonConfirmSummoner" or "no GetSummonConfirmSummoner",
+		tostring(name)))
 	L.Signal("probe8_summon", rec) -- (a step waiting for the summon box hears it)
 end
 
--- The rider arrived: Wuber's arrival verdict (needs the game's summoner, W.ride.summonedBy).
+-- The rider arrived: who summoned them (the game's summoner, W.ride.summonedBy).
 function L.Probe8Arrival()
 	local r = J.ride()
 	if not r or J.rideRank(r.state) < J.rideRank("arrived") then return end
@@ -122,12 +116,9 @@ function L.Probe8Arrival()
 	P8.arrived = id
 	local s = store()
 	if not s then return end
-	local W = L.W()
 	local by = str(r.summonedBy)
-	s.arrival = { at = L.Epoch(), ride = id, by = by, driver = str(r.driver) or str(r.driverKey),
-		gold = fn(W, "FounderSummon") and call(W.FounderSummon, r, "arrival") == true or false,
-		founder = by and fn(W, "IsCreator") and call(W.IsCreator, by) == true or false, sim = L.sim or nil }
-	L.Log("probe", ("arrival: summoned by %s, %s"):format(tostring(by), s.arrival.gold and "gold" or "violet"))
+	s.arrival = { at = L.Epoch(), ride = id, by = by, driver = str(r.driver) or str(r.driverKey), sim = L.sim or nil }
+	L.Log("probe", ("arrival: summoned by %s"):format(tostring(by)))
 end
 
 -- The share button: the macro it was armed with at the click (after Wuber's PreClick).
@@ -529,39 +520,6 @@ L.AddCheck({ id = "pb_summoner", title = "Who is summoning", scene = "probes8", 
 	watch = { "probe8_summon" },
 	test = function(_, _, rec) if type(rec) == "table" then return summonerVerdict(rec) end end,
 	onTimeout = function() return "skip", "no summon box seen yet (it comes with the ride)" end })
-
--- 9. The founder's gold portal (Anita) and violet for anyone else.
-L.AddCheck({ id = "pb_gold", title = "Gold portal from Anita", scene = "probes8", who = "rider", secs = 10, timeout = 90,
-	say = "think back to Anita's summon in the ride",
-	when = realSummon,
-	begin = function(ctx)
-		local W, s = L.W(), store()
-		if not fn(W, "FounderSummon") then return "skip", "W.FounderSummon is missing (an older Wuber)" end
-		if fn(W, "OnFounderRuleset") and call(W.OnFounderRuleset) ~= true then return "skip", "not the founders' ruleset (EU-PvE): every portal is violet here" end
-		local a, b = s and s.arrival, s and s.summon
-		local rec = (a and a.founder and not a.sim) and a or ((b and b.ride and b.founder and not b.sim) and b or nil)
-		if not rec then return "skip", "no summon by a founder seen yet (the ride does it)" end
-		if not rec.gold then return "fail", "Wuber chose violet for " .. tostring(rec.by or rec.name) .. "'s summon (W.FounderSummon false)" end
-		ctx.data.auto = "W.FounderSummon: gold for " .. tostring(rec.by or rec.name)
-	end,
-	ask = "When Anita summoned Wuber Rocks, were the portal and arrival gold?",
-	answer = function(ctx, yes)
-		return yes and "pass" or "fail", (yes and "Tester: gold; " or "Tester: not gold; ") .. tostring(ctx.data.auto)
-	end })
-
-L.AddCheck({ id = "pb_violet", title = "Violet for a non-founder", scene = "probes8", who = "rider", secs = 2, timeout = 10,
-	say = "a summon by someone who isn't a founder stays violet",
-	when = realSummon,
-	begin = function()
-		local s = store()
-		for _, rec in ipairs({ s and s.arrival or false, s and s.summon or false }) do
-			if rec and rec.ride and not rec.founder and (rec.by or rec.name) then
-				if rec.gold then return "fail", "gold for " .. tostring(rec.by or rec.name) .. ", who isn't a founder" end
-				return "pass", "violet for " .. tostring(rec.by or rec.name)
-			end
-		end
-		return "skip", "needs a summon by someone who isn't a founder (all four of the tester's characters are)"
-	end })
 
 -- 7. The share macro: /p in a party, /ra in a raid, nothing in combat.
 local function shareCheck(prefix, kind, inRaid)

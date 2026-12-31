@@ -81,23 +81,6 @@ test("v300 rare: a toast that ends while the interface is hidden is gone when it
 	T.clean(w)
 end)
 
-test("v300 rare: many crowned drivers one after the other on one pin of the map use one crown", function()
-	local w, r, W = rider()
-	local Mod = W.Mod("UI.Map.Pins")
-	local parent = r.env.CreateFrame("Frame", nil, r.env.UIParent)
-	parent:SetSize(400, 300) parent:SetPoint("CENTER")
-	local pin, made, real = Mod.NewPin(parent), 0, W.FX.Crown
-	W.FX.Crown = function(...) made = made + 1 return real(...) end
-	pin.nx, pin.ny = 0.5, 0.5
-	for i = 1, 8 do
-		pin.key = "driver " .. i
-		Mod.Paint(pin, { key = pin.key, d = { key = pin.key, name = pin.key, dest = "Ratchet", price = 5000, state = "open", team = 3, heard = r.env.GetTime() } }, false, 1, true)
-		ok(pin.crown and pin.crown:IsShown(), "crown " .. i)
-	end
-	eq(made, 1)
-	T.clean(w)
-end)
-
 test("v300 rare: a bar that is set while it glides stands where it was set", function()
 	local w = T.newWorld({ frameStep = 0.02 })
 	local r = T.rider(w, T.TESTCHAR)

@@ -1,27 +1,6 @@
 local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
 
-test("r32 d3: C09b-4: a founder hands out a driver last seen 40 days ago", function()
-	local w = T.newWorld()
-	local f = T.rider(w, T.ANITA, { spot = "Orgrimmar" })
-	T.settle(w)
-	local W = f.W
-	ok(W.AmFounder(), "setup: this client is a founder")
-	local now = f.env.time()
-	local dir = W.db.directory or {}
-	W.db.directory = dir
-	-- (a founder's client passes on only drivers heard in the last 10 minutes: NETK.DIRECTORY_FRESH, tests/net/bounce_source_test.lua)
-	dir["fresh lock"] = { name = "Fresh Lock", lastSeen = now - 300, ruleset = "EU-PvE" }
-	dir["stale lock"] = { name = "Stale Lock", lastSeen = now - 40 * 86400, ruleset = "EU-PvE" }
-	local names = W.DirectoryNames("some rider")
-	local have = {}
-	for _, n in ipairs(names) do have[n] = true end
-	ok(have["Fresh Lock"], "control: the driver seen 5 minutes ago is handed out")
-	ok(not have["Stale Lock"], "a rider asking the founder is told about Stale Lock, a driver unseen for 40 days (names: " .. table.concat(names, ", ") .. ")")
-	T.clean(w)
-end)
-
-
 test("r32 d3: C09b-5: a contact last heard 30 days ago is still asked (Q) after login", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR, { spot = "Orgrimmar" })

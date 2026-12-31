@@ -6,13 +6,12 @@ local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
 local S = H.state
 
-local function stateOf(founder)
+local function stateOf()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR, { screenW = 1365, screenH = 768 })
 	w:advance(15)
 	r.W.ride = { id = "d4p1", driver = "Mia Runner", driverKey = "mia runner", dest = "Undercity",
 		price = 5000, state = "portal", at = r.env.GetTime(), payee = "Mia Runner", payto = "Mia", service = "Mia's Rides" }
-	if founder then r.W.FounderSummon = function() return true end end
 	r.W.Fire("RIDE")
 	r.W.UI.Toggle(true)
 	w:advance(2)
@@ -57,14 +56,12 @@ local function crossing(s)
 	return bad
 end
 
-for _, founder in ipairs({ false, true }) do
-	test("d4 p1: the ride page draws nothing but the portal's own light across the edge under the header row" .. (founder and " (founder)" or ""), function()
-		local w, r, s = stateOf(founder)
-		ok(H.visible(s.portal), "control: the portal shows")
-		eq(table.concat(crossing(s), "; "), "", "regions crossing the edge")
-		T.clean(w)
-	end)
-end
+test("d4 p1: the ride page draws nothing but the portal's own light across the edge under the header row", function()
+	local w, _, s = stateOf()
+	ok(H.visible(s.portal), "control: the portal shows")
+	eq(table.concat(crossing(s), "; "), "", "regions crossing the edge")
+	T.clean(w)
+end)
 
 test("d4 p1: Wuber's tip card has a one-pixel outline in the line token's colour at full alpha, round its card2 fill", function()
 	local w = T.newWorld()

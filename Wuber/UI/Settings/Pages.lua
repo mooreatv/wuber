@@ -105,11 +105,6 @@ local function hasTwoSavedCrew()
 	return n >= ((d.CREW_NEED or 3) - 1)
 end
 
-local function founder()
-	local mine = W.myKey or (W.UnitName and W.Key and W.Key(W.UnitName("player")))
-	return type(W.IsCreator) == "function" and mine ~= nil and W.IsCreator(mine) == true
-end
-
 -- Mod.Value(id) -> how a setting stands now. A driver's options ("drive." and their name) that are on only when they say so:
 local OPT = {}
 for id in ("autoInvite guildHouse autoPublic autoReply writeEnglish takeTurns chooseCaster awayGuard clickersOffline crewOnCall autoAccept shareNotes "
@@ -123,10 +118,7 @@ local VALUE = {
 	ridersWaiting = function() return db().ridersWaiting ~= false end,
 	bgAlerts = function() return db().bgAlerts == true end,
 	groupFinder = function() return db().groupFinder == true end,
-	badge = function()
-		local b = S(char().badge) or ""
-		return b == "" and founder() and "\0founder" or b
-	end,
+	badge = function() return S(char().badge) or "" end,
 	starter = function() return char().starter ~= false end,
 	driverNote = function() return S(char().driverNote) or "" end,
 	["drive.key"] = function() return S(btn().key) end,
@@ -217,25 +209,16 @@ local function asked() return W.L["You Drive, You Decide"] end
 local BADGE_WORDS = W.LWords(function() return { bolt = W.L["Bolt"], star = W.L["Star"], flame = W.L["Flame"], moon = W.L["Moon"],
 	crystal = W.L["Crystal"], skull = W.L["Skull"] } end)
 local function badges()
-	local list, isFounder = {}, founder()
-	-- (r54 B) a founder's crown is the automatic choice: it stands in place of None (it shows unless a badge is picked, so None would be a
-	-- lie). It comes from W.IsCreator on the player's own character; nobody else gets the tile.
-	list[1] = isFounder and { id = "\0founder", founder = true, name = W.L["Founder (automatic)"],
-			tip = W.L["Your founder's crown. It always shows on your pin and over your head. Pick it to show it on your card too, in place of another badge. It can't be given to anyone else."] }
-		or { id = "", name = W.L["None"], tip = W.L["No badge."] }
+	local list = { { id = "", name = W.L["None"], tip = W.L["No badge."] } }
 	for _, b in ipairs(type(W.BADGES) == "table" and W.BADGES or {}) do
 		if type(b) == "table" and S(b.id) then
 			local name = BADGE_WORDS[b.id] or S(b.name) or b.id
 			list[#list + 1] = { id = b.id, name = name, tip = W.Lf("Show the %s badge to riders.", name) }
 		end
 	end
-	local r = item("badges", "badge", W.L["Your badge"], W.L["On your card, pin and over your head."],
+	return item("badges", "badge", W.L["Your badge"], W.L["On your card, pin and over your head."],
 		W.L["A badge riders see next to your name. Pick one, or none."],
 		{ choices = list })
-	if isFounder then
-		r.sub = r.value == "\0founder" and W.L["Founder (automatic): the crown shows on your card."] or W.L["Your badge shows on your card. Pick the crown to show it again."]
-	end
-	return r
 end
 
 local PAGES = {}
@@ -590,7 +573,7 @@ local SAVE = {
 	bgAlerts = function(on) set("bgAlerts", on or nil) end,
 	groupFinder = function(on) set("groupFinder", on) end,
 	badge = function(id)
-		setChar("badge", id == "\0founder" and "" or id) -- (the crown: no pick, it shows by itself)
+		setChar("badge", id)
 		beacon()
 	end,
 	starter = function(on)
@@ -903,9 +886,8 @@ local function badgeTile(part, c, page)
 		ring:SetPoint("CENTER", b, "CENTER")
 	end
 	b.ring:Hide()
-	b.id, b.badgeName, b.founder = c.id, c.name, c.founder
-	if c.founder then b.preview = T.Crown(b, BADGE - 6, "settings")
-	elseif c.id == "" then
+	b.id, b.badgeName = c.id, c.name
+	if c.id == "" then
 		b.icon = T.Icon(b, "close", 16, "muted", "ARTWORK")
 		b.icon:SetPoint("CENTER", b, "CENTER")
 	else b.preview = T.DriverBadge(b, c.id, BADGE - 6) end
@@ -923,7 +905,7 @@ local function badgeTile(part, c, page)
 	-- one colour call: the game drops a second change of a texture's alpha made while the window's opening fade plays
 	function b.Paint(self)
 		self.ring:SetVertexColor(T.RGB("glow"))
-		self.ringOff:SetVertexColor(T.RGB(self.founder and "gold" or "line", self.founder and 0.35 or 0.6))
+		self.ringOff:SetVertexColor(T.RGB("line", 0.6))
 		self.bg:SetVertexColor(T.RGB(self.chosen and "raised" or "panel"))
 	end
 	return b

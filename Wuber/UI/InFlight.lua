@@ -272,7 +272,7 @@ W.Listen("PAGE", UI.HideHelperCopy)
 ---------------------------------------------------------------------------
 -- (2.8.2) "Which server type are you on?": the question
 -- The game names no realm on WoW Forever, and Wuber knows a server's realm type from the player's pick, its memory, the
--- founders' servers or the Wuber Helper's servers table (Core.Base W.Ruleset).
+-- servers it knows (W.SERVER_TYPES) or the Wuber Helper's servers table (Core.Base W.Ruleset).
 -- Only when none of those knows it, where it matters: a row on Ride home while no driver is listed, or while the Helper's list cannot be
 -- picked without the type; REALM_ASK_DELAY s or more after login, so other players had time to say it. A tap on the region and one on the
 -- type, in either order, set it for this server (W.SetRuleset, as Settings' Realm type does). Not now takes the row away on this
@@ -282,7 +282,7 @@ W.Listen("PAGE", UI.HideHelperCopy)
 -- W.HeardRealmClaim), is a suggestion: that region is lit and that type marked, and the player answers it.
 -- What fewer say lights nothing; nor does Wuber pick a region of its own. With a region lit one tap on the type is the answer.
 -- (2.9.6) The type of the Helper's one list ("helperlist") is the weakest guess: the list may be for another character. Then
--- it is asked too, also with drivers listed (VIG proofs, the channel's memory and the right Helper list hang on the answer).
+-- it is asked too, also with drivers listed (the channel's memory and the right Helper list hang on the answer).
 -- (2.9.8) And once more when others on this server say another type than the player tapped (W.RulesetDoubt): theirs is marked. The same
 -- tap again stands.
 ---------------------------------------------------------------------------

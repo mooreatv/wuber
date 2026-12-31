@@ -129,15 +129,13 @@ test("helper cold start: with no Helper list the starter names are asked as befo
 	local at, guesses, firstEight, firstFive, past8 = {}, 0, 0, 0, 0
 	for i, n in ipairs(seeds) do at[n] = i end
 	for _, n in ipairs(asked(w, r)) do
-		if not r.W.IsFounder(r.W.Key(n)) then
-			local i = at[n]
-			ok(i ~= nil, "only founders and starter names, asked " .. n)
-			if i and i <= 8 then firstEight = firstEight + 1 end
-			guesses = guesses + 1
-			if guesses <= 8 and i then
-				if i <= 5 then firstFive = firstFive + 1 end
-				if i > 8 then past8 = past8 + 1 end
-			end
+		local i = at[n]
+		ok(i ~= nil, "only starter names, asked " .. n)
+		if i and i <= 8 then firstEight = firstEight + 1 end
+		guesses = guesses + 1
+		if guesses <= 8 and i then
+			if i <= 5 then firstFive = firstFive + 1 end
+			if i > 8 then past8 = past8 + 1 end
 		end
 	end
 	eq(firstFive, 5, "the list's first 5 are among her first 8 starter questions")

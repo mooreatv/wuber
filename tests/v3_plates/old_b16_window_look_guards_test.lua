@@ -50,20 +50,6 @@ test("mutation b16 emblem SetLook rejects invalid look and clears db on default 
 	T.clean(w)
 end)
 
--- guards Wuber/FX/Emblem.lua:167 (negate if: Kind returns nil for founders even if on Pioneer list)
-test("mutation b16 emblem Kind returns nil for founders even when listed as Pioneer", function()
-	local w, c, W = makeRider()
-	local origPioneers, origCreator, origPioneerKind = W.PIONEERS, W.IsCreator, W.PioneerKind
-	W.PIONEERS = { riders = { [T.H.FOUNDER_REALM] = { "Founder Name" } }, drivers = {} }
-	W.PioneerKind = function(k) return k == W.Key("Founder Name") and "rider" or nil end
-	W.IsCreator = function(k) return k == W.Key("Founder Name") end
-	eq(W.Emblem.Kind(W.Key("Founder Name")), nil, "founder gets no Pioneer emblem")
-	W.IsCreator = function() return false end
-	eq(W.Emblem.Kind(W.Key("Founder Name")), "rider", "non-founder Pioneer gets rider emblem")
-	W.PIONEERS, W.IsCreator, W.PioneerKind = origPioneers, origCreator, origPioneerKind
-	T.clean(w)
-end)
-
 -- guards Wuber/FX/Emblem.lua:200 (negate if: EmblemFlag returns 0 only when Pioneer hid emblem)
 test("mutation b16 emblem EmblemFlag returns 0 only when Pioneer has myEmblem false", function()
 	local w, c, W = makeRider()

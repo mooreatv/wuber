@@ -1,5 +1,5 @@
 -- Promises of the second wave (shell2): CHECK MY GAME, the first-open coach marks step by step, the minimap button's
--- clicks, the share pills, the toast queue, the "A newer Wuber is out" note, the founders' looks, and the Help page.
+-- clicks, the share pills, the toast queue, the "A newer Wuber is out" note, the Pioneers, and the Help page.
 -- Written from what the player was told: Settings > This window > Check my game ("See what your game supports."),
 -- the coach card's own words (TIP n OF 5, Next, Skip tips, Got it, "Settings > Replay tips shows them again"), the
 -- minimap tooltip ("Left-click: open or close. Right-click: your driver console. Shift-right-click: pause or resume
@@ -600,7 +600,6 @@ return function(Hunt)
 	---------------------------------------------------------------------------------------------------------------
 	-- "A newer Wuber is out"
 	---------------------------------------------------------------------------------------------------------------
-	local FOUNDER = "Anita Lift"
 	local NOTE_PAT = "is out%. Get it on CurseForge"
 
 	-- a released build (a plain number: the dev build the author tests with is silent by design)
@@ -617,6 +616,11 @@ return function(Hunt)
 		ctx.w:inject(from, "D~1~Ratchet~1413~500~500~5000~~open~1~0~~" .. ver, "CHANNEL")
 		ctx:note(from .. "'s Wuber says it is version " .. ver)
 		ctx:advance(0.5)
+	end
+	-- two players say it: one player's word is not trusted (Net/Update.lua NEED = 2)
+	local function announced(ctx, ver)
+		heard(ctx, "Ada Reed", ver)
+		heard(ctx, "Bea Jones", ver)
 	end
 
 	-- (2.9.19) the note is a line in the own chat window: the first one not read yet (each window has its own chat). A pop-up is none.
@@ -645,51 +649,31 @@ return function(Hunt)
 	end
 
 	Hunt.promise{
-		id = "update.founders_word_shows_note",
+		id = "update.one_stranger_is_not_enough",
 		area = "Update note",
-		text = "When the founder's Wuber says a newer version is out, a line in your own chat tells you so, with where to get it, within a minute or so of you being idle.",
-		source = "BRIEF11 (the founder's word is enough); Settings > This window > Tell me about updates",
+		text = "One player saying a newer Wuber is out does not make a note, whoever it is; two different players saying it do, and the note names the version.",
+		source = "Net.Update header (two different players)",
 		kind = "scenario",
 		pre = released,
 		when = function(sit) return UPD_WHEN(sit) and sit.updateNotes ~= "off" end,
 		check = function(ctx)
 			if inCombat(ctx) then ctx:na("in combat") end
-			if ctx.W.OnFounderRuleset and not ctx.W.OnFounderRuleset() then ctx:na("not on the founders' ruleset") end
 			if ctx.W.VERSION ~= REL then ctx:cannot("could not give the window a released version number") end
 			settled(ctx)
-			heard(ctx, FOUNDER, NEWV)
+			heard(ctx, "Anita Lift", NEWV)
+			if waitNote(ctx, 40) then ctx:fail("One player says a newer Wuber is out and you are already told.", tostring(ctx.lastNote)) end
+			heard(ctx, "Cal Brown", NEWV)
 			if not waitNote(ctx, 60) then
-				ctx:fail("The founder's Wuber says version " .. NEWV .. " is out, you are idle and have the update note on, and a minute later no note has told you.", onScreen(ctx))
+				ctx:fail("Two different players say version " .. NEWV .. " is out, you are idle with the note on, and a minute later no note has told you.", onScreen(ctx))
 			end
 			if not ctx.lastNote:find(NEWV, 1, true) then ctx:fail("The update note does not name the new version.", tostring(ctx.lastNote)) end
 		end,
 	}
 
 	Hunt.promise{
-		id = "update.one_stranger_is_not_enough",
-		area = "Update note",
-		text = "One ordinary player saying a newer Wuber is out does not make a note, but two different players saying it do.",
-		source = "BRIEF11; Settings > Tell me about updates tooltip (\"the founder's word, or two players'\")",
-		kind = "scenario",
-		pre = released,
-		when = function(sit) return UPD_WHEN(sit) and sit.updateNotes ~= "off" end,
-		check = function(ctx)
-			if inCombat(ctx) then ctx:na("in combat") end
-			if ctx.W.VERSION ~= REL then ctx:cannot("could not give the window a released version number") end
-			settled(ctx)
-			heard(ctx, "Bea Jones", NEWV)
-			if waitNote(ctx, 40) then ctx:fail("One ordinary player says a newer Wuber is out and you are already told.", tostring(ctx.lastNote)) end
-			heard(ctx, "Cal Brown", NEWV)
-			if not waitNote(ctx, 60) then
-				ctx:fail("Two different players say version " .. NEWV .. " is out, you are idle with the note on, and a minute later no note has told you.", onScreen(ctx))
-			end
-		end,
-	}
-
-	Hunt.promise{
 		id = "update.switch_off_is_silent",
 		area = "Update note",
-		text = "With Tell me about updates switched off you are never told a newer Wuber is out, even when the founder says so.",
+		text = "With Tell me about updates switched off you are never told a newer Wuber is out, however many say so.",
 		source = "Settings > This window > Tell me about updates",
 		kind = "scenario",
 		pre = released,
@@ -700,8 +684,8 @@ return function(Hunt)
 			if ctx.W.VERSION ~= REL then ctx:cannot("could not give the window a released version number") end
 			if ctx.W.db.updateNotes ~= false then ctx:na("the switch is not off") end
 			settled(ctx)
-			heard(ctx, FOUNDER, NEWV)
-			if waitNote(ctx, 60) then ctx:fail("You switched Tell me about updates off and the founder says a newer Wuber is out: a note tells you anyway.", tostring(ctx.lastNote)) end
+			announced(ctx, NEWV)
+			if waitNote(ctx, 60) then ctx:fail("You switched Tell me about updates off and two players say a newer Wuber is out: a note tells you anyway.", tostring(ctx.lastNote)) end
 		end,
 	}
 
@@ -719,10 +703,7 @@ return function(Hunt)
 			settled(ctx)
 			ctx.w:enterCombat(ctx.me)
 			ctx:note("a foe attacks: combat starts")
-			heard(ctx, FOUNDER, NEWV)
-			-- r51 (HUNT F005): off the founders' ruleset one player's word is not trusted (Net/Update.lua NEED = 2),
-			-- so a second player is heard too; on the founders' realm the founder alone was already enough.
-			heard(ctx, "Bea Jones", NEWV)
+			announced(ctx, NEWV)
 			if waitNote(ctx, 40) then ctx:fail("You are in a fight and the note that a newer Wuber is out comes in the middle of it.", tostring(ctx.lastNote)) end
 			ctx.w:leaveCombat(ctx.me)
 			ctx:note("the fight ends")
@@ -744,11 +725,10 @@ return function(Hunt)
 			if inCombat(ctx) then ctx:na("in combat") end
 			if ctx.W.VERSION ~= REL then ctx:cannot("could not give the window a released version number") end
 			settled(ctx)
-			heard(ctx, FOUNDER, NEWV)
+			announced(ctx, NEWV)
 			if not waitNote(ctx, 60) then ctx:na("the note did not come (another promise says so)") end
 			ctx:advance(15)
-			heard(ctx, FOUNDER, NEWV)
-			heard(ctx, "Bea Jones", NEWV)
+			announced(ctx, NEWV)
 			heard(ctx, "Cal Brown", NEWV)
 			if waitNote(ctx, 90) then ctx:fail("The note that a newer Wuber is out has shown, and it comes up again in the same session.", tostring(ctx.lastNote)) end
 			ctx:relog()
@@ -779,7 +759,7 @@ return function(Hunt)
 			if inCombat(ctx) then ctx:na("in combat") end
 			if ctx.W.VERSION ~= REL then ctx:cannot("could not give the window a released version number") end
 			settled(ctx)
-			heard(ctx, FOUNDER, NEWV)
+			announced(ctx, NEWV)
 			if not waitNote(ctx, 60) then ctx:na("the note did not come (another promise says so)") end
 			if not shown(ctx) then ctx.W.UI.Toggle(true) end
 			ctx:advance(2)
@@ -877,7 +857,7 @@ return function(Hunt)
 			settled(ctx)
 			ctx.W.UI.Toast("Zed has not paid before.", "nonpayer")
 			ctx:note("a ten-second warning note comes up")
-			heard(ctx, FOUNDER, NEWV)
+			announced(ctx, NEWV)
 			for i = 1, 16 do
 				ctx:advance(0.5)
 				if i <= 17 and noteUp(ctx) and toastTexts(ctx, "Zed has not paid") == 0 and i < 18 then
@@ -1020,10 +1000,8 @@ return function(Hunt)
 
 
 	---------------------------------------------------------------------------------------------------------------
-	-- Founders and Pioneers
+	-- Pioneers
 	---------------------------------------------------------------------------------------------------------------
-	local OTHER_REALM = "CAMWOW US2 Realm 1 PvP"
-
 	-- a driver of the given name opens a shop; the rider's list hears him
 	local function addDriver(ctx, name, price)
 		if ctx.w:player(name) then ctx:cannot("the name " .. name .. " is taken") end
@@ -1038,58 +1016,9 @@ return function(Hunt)
 		return d
 	end
 
-	local function foundersChips(ctx)
-		local n = 0
-		for _, t in ipairs(ctx:texts()) do if t == "Founder" then n = n + 1 end end
-		return n
-	end
-
-	local FOUNDER_WHEN = function(sit) return is(sit, "role", "rider") and is(sit, "ride", "none") and is(sit, "phone", { home = true }) and is(sit, "combat", "no") end
-
 	Hunt.promise{
-		id = "founder.card_chip_for_a_founder",
-		area = "Founders",
-		text = "On the founders' own ruleset a driver who is one of the founders has the gold Founder chip on his card in your list, and an ordinary driver has none.",
-		source = "Kit.lua / Cards.lua (the founder's card: crown, Founder chip); BRIEF2 founders' look",
-		kind = "scenario",
-		when = FOUNDER_WHEN,
-		check = function(ctx)
-			if inCombat(ctx) then ctx:na("in combat") end
-			if ctx.W.OnFounderRuleset and not ctx.W.OnFounderRuleset() then ctx:na("not on the founders' ruleset") end
-			addDriver(ctx, "Zed Hale")
-			ctx:advance(2)
-			if foundersChips(ctx) > 0 then ctx:fail("An ordinary driver (Zed Hale) has the gold Founder chip on his card.", onScreen(ctx)) end
-			addDriver(ctx, FOUNDER)
-			ctx:advance(3)
-			if foundersChips(ctx) == 0 then
-				ctx:fail("Anita Lift, one of the founders, is open as a driver on the founders' ruleset and her card in your list has no Founder chip.", onScreen(ctx))
-			end
-		end,
-	}
-
-	Hunt.promise{
-		id = "founder.no_chip_on_another_ruleset",
-		area = "Founders",
-		text = "On any other ruleset, a driver who happens to have a founder's name gets no Founder chip: the name alone proves nothing.",
-		source = "Base.lua (founder status is locked to the founders' ruleset); CLAUDE.md",
-		kind = "scenario",
-		pre = function(ctx) ctx.clientOpts.realm = OTHER_REALM end,
-		when = function(sit) return FOUNDER_WHEN(sit) end,
-		check = function(ctx)
-			if inCombat(ctx) then ctx:na("in combat") end
-			if ctx.W.OnFounderRuleset and ctx.W.OnFounderRuleset() then ctx:cannot("could not put the player on another ruleset") end
-			addDriver(ctx, FOUNDER)
-			ctx:advance(3)
-			if foundersChips(ctx) > 0 then
-				ctx:fail("You play on a PvP realm of another region and a driver called Anita Lift has the gold Founder chip on her card.", onScreen(ctx))
-			end
-		end,
-	}
-
-
-	Hunt.promise{
-		id = "founder.pioneers_dormant_when_empty",
-		area = "Founders",
+		id = "pioneers.dormant_when_empty",
+		area = "Pioneers",
 		text = "While nobody is named a Pioneer, no Pioneer words, emblems switches or thank-you credits show in Wuber's Settings.",
 		source = "Base.lua (empty lists: nothing shows anywhere); Settings > Map (Pioneer switches only when a Pioneer list names someone)",
 		kind = "scenario",
@@ -1373,7 +1302,7 @@ return function(Hunt)
 			if ctx.W.VERSION ~= REL then ctx:cannot("could not give the window a released version number") end
 			if ctx.W.db.updateNotes ~= false then ctx:na("the switch is not off") end
 			settled(ctx)
-			heard(ctx, FOUNDER, NEWV)
+			announced(ctx, NEWV)
 			ctx:advance(40)
 			local st = openSettingsPage(ctx, "window")
 			if noteUp(ctx) then ctx:fail("Tell me about updates is off and the note came anyway.", onScreen(ctx)) end
@@ -1388,31 +1317,32 @@ return function(Hunt)
 	Hunt.promise{
 		id = "switch.crowns_off_then_on",
 		area = "Switches",
-		text = "Turning Crowns and badges over heads off and then on again brings the founder's crown back over her head.",
+		text = "Turning Crowns and badges over heads off and then on again brings a driver's badge back over his head.",
 		source = "Settings > Map > Crowns and badges over heads; FX.Nameplates header",
 		kind = "scenario",
+		needs = { role = "rider" },
 		when = function(sit) return is(sit, "combat", "no") and sit.session ~= "first" and sit.plates ~= "off" end,
 		check = function(ctx)
 			if inCombat(ctx) then ctx:na("in combat") end
-			if ctx.W.OnFounderRuleset and not ctx.W.OnFounderRuleset() then ctx:na("not on the founders' ruleset") end
 			if ctx.W.db.plates == false then ctx:na("Crowns and badges over heads is off") end
 			ctx.me.cvars.nameplateShowFriends = "1"
-			if not ctx.w:player(FOUNDER) then ctx.w:addBot(FOUNDER, { spot = "Orgrimmar", class = "MAGE" }) end
-			ctx.me:showPlate(FOUNDER, { force = true })
+			local name = "Zed Hale"
+			local d = addDriver(ctx, name)
+			d.W.Char().badge = "star"
+			if d.W.SendBeacon then d.W.SendBeacon() end
+			waitFor(ctx, function() local e = ctx.W.drivers[key(name)] return e and e.badge == "star" end, 30, 1)
+			ctx.me:showPlate(name, { force = true })
 			ctx:advance(3)
-			local function crowned()
-				for _, f in ipairs(ctx.me:onPlate(FOUNDER)) do if f.plateKind == "crown" then return true end end
-				return false
-			end
-			if not crowned() then ctx:na("no crown to start with (another promise says so)") end
+			local function worn() return #ctx.me:onPlate(name) > 0 end
+			if not worn() then ctx:na("no badge to start with (another promise says so)") end
 			local st = openSettingsPage(ctx, "map")
 			clickSwitch(ctx, st, "plates")
 			ctx:advance(2)
-			if crowned() then ctx:fail("You turn Crowns and badges over heads off and the crown is still over her head.") end
+			if worn() then ctx:fail("You turn Crowns and badges over heads off and the badge is still over his head.") end
 			clickSwitch(ctx, st, "plates")
 			ctx:advance(3)
-			if not crowned() then
-				ctx:fail("You turn Crowns and badges over heads off and on again, with the founder still in view, and her crown does not come back.")
+			if not worn() then
+				ctx:fail("You turn Crowns and badges over heads off and on again, with the driver still in view, and his badge does not come back.")
 			end
 		end,
 	}

@@ -163,18 +163,3 @@ test("dec h: Settings writes the chosen badge's name under the badge row", funct
 	eq(st.badgeName.wuberText or st.badgeName:GetText(), "None", "no badge: None, the tile's own name")
 	T.clean(w)
 end)
-
--- (3.0: no tooltip any more, a player asked: it took the mouse in the middle of the game world. More: tests/v3_plates/mouse_test.lua)
-test("dec h: the founder's floating crown has no tooltip and takes no click", function()
-	local w = T.newWorld()
-	local r = T.rider(w, "Anita Lift", { spot = "Orgrimmar" })
-	T.settle(w)
-	local P = r.W.Plates
-	P.EnsureSelf() w:advance(1)
-	local h = P.SelfCrown()
-	ok(h ~= nil, "the founder's own crown exists")
-	eq(h.wuberTip, nil, "it has no tooltip")
-	eq(h:GetScript("OnEnter"), nil, "and does not listen to the mouse")
-	ok(not h:IsMouseEnabled(), "a click goes through it to the game world")
-	T.clean(w)
-end)

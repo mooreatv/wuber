@@ -207,12 +207,11 @@ test("mutation b11 update: trust no-downgrade/refresh, agreed order, prune and U
 	w:advance(6)
 	eq(Upd.shown(), true, "trust schedules the line after U.SOON")
 
-	-- (2.9.6) The founder's word stands in for the higher one; two ordinary players agreeing on a lower one do not
-	eq(r.W.HeardVersion(r.W.Key(ANITA), "2.3.1"), true, "founder heard")
-	eq(r.W.NewerVersion(), "2.3.1", "the founder's 2.3.1 stands in for 2.4.0")
-	eq(r.W.HeardVersion(r.W.Key(ANITA), "2.4.0"), true, "founder heard again")
-	eq(r.W.NewerVersion(), "2.4.0", "and 2.4.0 for that")
-	eq(fired, 3, "NEWER_VERSION fired for each")
+	-- nobody's word alone stands in for what two agreed on, whatever the name; nor do two agreeing on a lower one
+	eq(r.W.HeardVersion(r.W.Key(ANITA), "2.3.1"), true, "a third player heard")
+	eq(r.W.NewerVersion(), "2.4.0", "one 2.3.1 changes nothing")
+	eq(r.W.HeardVersion(r.W.Key(ANITA), "2.4.0"), true, "heard again")
+	eq(fired, 1, "NEWER_VERSION not fired again")
 	r.W.HeardVersion("p3a", "2.3.5") r.W.HeardVersion("p3b", "2.3.5")
 	eq(r.W.NewerVersion(), "2.4.0", "2.4.0 not downgraded by two players on 2.3.5")
 
@@ -221,7 +220,7 @@ test("mutation b11 update: trust no-downgrade/refresh, agreed order, prune and U
 	local oldAt = r.W.db.newer.at
 	eq(r.W.HeardVersion(r.W.Key(ANITA), "2.4.0"), true, "same version heard")
 	ok(r.W.db.newer.at >= oldAt, "timestamp refreshed")
-	eq(fired, 3, "NEWER_VERSION not refired for same version")
+	eq(fired, 1, "NEWER_VERSION not refired for same version")
 
 	-- Prune: advance past U.KEEP (86400s), then a new single player should not agree with stale reports
 	w:advance(90000)
@@ -237,7 +236,7 @@ test("mutation b11 update: trust no-downgrade/refresh, agreed order, prune and U
 	eq(Upd.count(), 50, "count capped at U.MAX = 50")
 	-- Since extra1 was deleted from heard, a single 2.9.0 report must NOT agree with extra1
 	eq(r.W.HeardVersion("pnew", "2.9.0"), true, "pnew heard 2.9.0")
-	eq(r.W.NewerVersion(), "2.4.0", "evicted extra1 is gone from heard")
+	eq(r.W.NewerVersion(), "2.3.5", "evicted extra1 is gone from heard; what fifty say stands in for the older word")
 
 	-- saved() expiry after U.FORGET (14 days)
 	r.W.db.newer.at = r.env.time() - (15 * 86400)
@@ -260,7 +259,8 @@ test("mutation b11 update: Why states (nil, off, shown) and SETTINGS re-enable s
 	local told = r:toldOfNewer()
 
 	eq(Upd.Why(), nil, "Why nil when no newer version")
-	eq(r.W.HeardVersion(r.W.Key(ANITA), "2.3.1"), true, "founder version heard")
+	r.W.HeardVersion("p1", "2.3.1")
+	eq(r.W.HeardVersion(r.W.Key(ANITA), "2.3.1"), true, "a second player heard")
 	eq(r.W.NewerVersion(), "2.3.1", "newer version saved")
 	eq(Upd.Why(), "Update notice: off (type /wuber updates on).", "Why reports updates off")
 	-- Let HeardVersion's initial U.SOON timer fire while updateNotes is still false (waiting resets to false)

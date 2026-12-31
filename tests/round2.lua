@@ -652,11 +652,10 @@ end)
 -- 16. Creator, prominence and sorting
 ---------------------------------------------------------------------------
 
-test("creator: only W.CREATOR names, never claimable; W.Prominence and the tie-break in W.DriversSorted", function()
+test("prominence: W.Prominence goes by price and state, whatever the name, the service or the badge; the order by the price", function()
 	local w = newWorld({ realm = T.H.FOUNDER_REALM })
 	local r = rider(w)
 	settle(w)
-	ok(r.W.IsFounder("Anita Lift") and r.W.IsFounder("Wuber Rocks") and not r.W.IsFounder("Wuber TestCharacter"), "W.IsFounder")
 	local prom = need(r.W.Prominence, "W.Prominence")
 	for _, n in ipairs({ "Aaron Ash", ANITA, BOB, "Cal Brown", "Evil Guy" }) do w:addBot(n) end
 	w:inject("Aaron Ash", D({ price = 15000, service = "Anita Lift" }), "CHANNEL")
@@ -665,23 +664,16 @@ test("creator: only W.CREATOR names, never claimable; W.Prominence and the tie-b
 	w:inject("Cal Brown", D({ price = 16000, state = "busy" }), "CHANNEL")
 	w:inject("Evil Guy", D({ price = 15000, badge = "crown", service = "Anita Lift" }), "CHANNEL")
 	w:advance(1)
-	local function P(k) local g, c = prom(r.W.drivers[k]) return g, c end
-	local ga, ca = P("anita lift")
-	eq(ga, 1, "the creator glows 1.0") eq(ca, true, "isCreator")
-	local gAaron, cAaron = P("aaron ash")
-	local gBob = P("bob stone")
-	local gCal = P("cal brown")
-	local _, cEvil = P("evil guy")
-	ok(not cAaron and not cEvil, "nobody else is the creator (service or badge claims nothing)")
+	local function P(k) return prom(r.W.drivers[k]) end
+	local gAaron, gBob, gCal = P("aaron ash"), P("bob stone"), P("cal brown")
+	eq(P("anita lift"), gAaron, "the same price, the same glow")
+	eq(P("evil guy"), gAaron, "a service name or a badge claims nothing")
 	ok(gAaron > gBob, ("cheaper glows more: %.2f > %.2f"):format(gAaron, gBob))
 	ok(gCal <= 0.7, "a busy driver at most 0.7: " .. gCal)
-	for k, x in pairs(r.W.drivers) do
-		if k ~= "anita lift" then ok(prom(x) < 1, k .. " below the creator: " .. prom(x)) end
-	end
+	for k, x in pairs(r.W.drivers) do ok(prom(x) < 1, k .. ": " .. prom(x)) end
 	local order = {}
 	for i, x in ipairs(r.W.DriversSorted()) do order[x.key] = i end
-	ok(order["anita lift"] < order["aaron ash"], "the creator first among equal price")
-	ok(order["aaron ash"] < order["bob stone"], "then cheapest")
+	ok(order["anita lift"] < order["bob stone"] and order["aaron ash"] < order["bob stone"], "the cheapest first")
 	clean(w)
 end)
 
@@ -1379,7 +1371,8 @@ test("FX: the driver's screen gets a burst on Paid and coins for a 5-star rating
 	for _ = 1, 20 do w:advance(0.1) if #screenFx(d) > 0 then seen = true end end
 	ok(seen, "a burst on the driver's screen when paid")
 	w:advance(4)
-	r.W.Rate(5)
+	eq(#screenFx(d), 0, "control: it is over")
+	d.W.Fire("RATING", "some ride", TESTCHAR, 5)
 	seen = false
 	for _ = 1, 30 do w:advance(0.1) if #screenFx(d) > 0 then seen = true end end
 	ok(seen, "coins for 5 stars")
@@ -1412,13 +1405,17 @@ local function plateRider(w, opts)
 	return r
 end
 
-test("nameplates: a crown over the creator, nothing over others; one anchor, explicit size, no mouse", function()
+-- a driver with a picked badge, heard on the channel just now
+local function badged(w, r, name) w:inject(name, D({ badge = badgeIds(r.W)[1], queue = 0, price = 10000 }), "CHANNEL") end
+
+test("nameplates: a badge over a driver, nothing over others; one anchor, explicit size, no mouse", function()
 	local w = newWorld({ realm = T.H.FOUNDER_REALM })
 	w:addBot(ANITA, { spot = "Orgrimmar" })
 	w:addBot("Zed Ox", { spot = "Orgrimmar" })
 	local r = plateRider(w)
 	settle(w)
 	needPlates(r)
+	badged(w, r, ANITA)
 	r:showPlate(ANITA)
 	r:showPlate("Zed Ox")
 	w:advance(0.5)
@@ -1432,7 +1429,8 @@ test("nameplates: a crown over the creator, nothing over others; one anchor, exp
 	ok(s.w and s.h, "explicit SetSize")
 	ok(not s.mouse, "EnableMouse(false)")
 	for _, d in ipairs(descendants(f)) do ok(not (S[d].kind == "frame" and S[d].mouse), "a child takes the mouse") end
-	ok(#texturesWith(r, "crown", true) >= 1, "a crown texture shows")
+	ok(#texturesWith(r, "badge", true) >= 1, "a badge texture shows")
+	eq(#texturesWith(r, "crown", true), 0, "and no crown")
 	eq(#r.cvarSets, 0, "no CVar touched at login")
 	clean(w)
 end)
@@ -1445,6 +1443,7 @@ test("nameplates: released on NAME_PLATE_UNIT_REMOVED, recycled tokens, re-ADDED
 	local r = plateRider(w)
 	settle(w)
 	needPlates(r)
+	badged(w, r, ANITA)
 	eq(r:showPlate(ANITA), "nameplate1")
 	w:advance(0.5)
 	eq(#r:onPlate(ANITA), 1)
@@ -1453,7 +1452,7 @@ test("nameplates: released on NAME_PLATE_UNIT_REMOVED, recycled tokens, re-ADDED
 	eq(#r:plateFramesShown(), 0, "released on REMOVED")
 	eq(r:showPlate("Zed Ox"), "nameplate1", "the token and frame reused")
 	w:advance(3)
-	eq(#r:onPlate("Zed Ox"), 0, "no stale crown on Zed")
+	eq(#r:onPlate("Zed Ox"), 0, "no stale badge on Zed")
 	-- the game re-uses a token without telling us it was removed
 	r:hidePlate("Zed Ox")
 	r:showPlate(ANITA)
@@ -1472,6 +1471,8 @@ test("nameplates: forbidden plates skipped; a secret name makes no error and no 
 	local r = plateRider(w)
 	settle(w)
 	needPlates(r)
+	badged(w, r, ANITA)
+	badged(w, r, "Wuber Rocks")
 	r:showPlate(ANITA, { forbidden = true })
 	w:advance(3)
 	eq(#r:plateFramesShown(), 0, "nothing on a forbidden plate")
@@ -1481,7 +1482,7 @@ test("nameplates: forbidden plates skipped; a secret name makes no error and no 
 	eq(#r:onPlate("Wuber Rocks"), 0, "a secret name: no frame")
 	r.plates[tonumber(tok:match("%d+"))].secretName = false
 	w:advance(2.5)
-	eq(#r:onPlate("Wuber Rocks"), 1, "the name arrived: the sweep adds the crown")
+	eq(#r:onPlate("Wuber Rocks"), 1, "the name arrived: the sweep adds the badge")
 	clean(w)
 end)
 
@@ -1514,20 +1515,16 @@ test("nameplates: drivers' badges while their beacon is fresh; at most 10 frames
 	clean(w)
 end)
 
-test("nameplates: \"Crowns and badges over heads\" off hides them (W.db.plates); Moo raises the crown 40 px", function()
+test("nameplates: \"Crowns and badges over heads\" off hides them (W.db.plates)", function()
 	local w = newWorld({ realm = T.H.FOUNDER_REALM })
 	w:addBot(ANITA, { spot = "Orgrimmar" })
 	local r = plateRider(w)
-	local m = rider(w, BOB, { mooLoaded = true })
-	m.cvars.nameplateShowFriends = "1"
 	settle(w)
 	needPlates(r)
+	badged(w, r, ANITA)
 	r:showPlate(ANITA)
-	m:showPlate(ANITA)
 	w:advance(0.5)
-	local a, b = r:onPlate(ANITA)[1], m:onPlate(ANITA)[1]
-	ok(a and b, "crowns on both")
-	eq(S[b].points[1].y - S[a].points[1].y, 40, "with Moo the crown sits 40 px higher")
+	eq(#r:onPlate(ANITA), 1, "a badge")
 	r.W.db.plates = false
 	r.W.Fire("SETTINGS", "plates")
 	w:advance(0.5)
@@ -1540,7 +1537,7 @@ test("nameplates: \"Crowns and badges over heads\" off hides them (W.db.plates);
 end)
 
 for _, style in ipairs({ "processor", "legacy" }) do
-	test("tooltip lines: \"Wuber founder\" and \"Wuber driver · 1g to ...\" (" .. style .. ")", function()
+	test("tooltip lines: \"Wuber driver · 1g to ...\" (" .. style .. ")", function()
 		local w = newWorld({ tooltipStyle = style, realm = T.H.FOUNDER_REALM })
 		w:addBot(ANITA, { spot = "Orgrimmar" })
 		local d = driver(w, BOB, { spot = "Ratchet" })
@@ -1550,7 +1547,6 @@ for _, style in ipairs({ "processor", "legacy" }) do
 		needPlates(r)
 		goOnline(d)
 		local function has(lines, pat) for _, l in ipairs(lines) do if l:find(pat) then return l end end end
-		ok(has(r:hover(ANITA), "Wuber founder"), "founder line: " .. list(r:hover(ANITA)))
 		local l = has(r:hover(BOB), "Wuber driver")
 		ok(l and l:find("1g") and l:find("Ratchet"), "driver line: " .. tostring(l))
 		eq(has(r:hover("Zed Ox"), "Wuber"), nil, "nothing for others")
@@ -1907,7 +1903,7 @@ test("Confirm: the time saved is said, and never what it is worth, whatever pric
 	clean(w)
 end)
 
-test("cards: the creator's card has the Founder chip, a crown and the brightest glow; others don't", function()
+test("cards: a picked badge is on the card; no name has a chip or a crown of its own", function()
 	local w = newWorld({ realm = T.H.FOUNDER_REALM })
 	local d = driver(w)
 	local b = driver(w, BOB, { spot = "Crossroads" })
@@ -1921,10 +1917,8 @@ test("cards: the creator's card has the Founder chip, a crown and the brightest 
 	w:advance(2.5)
 	local chips = r:findText("^Founder$")
 	local off = r:findText("^Official$")
-	eq(#chips + #off, 1, "one Founder/Official chip (" .. texts(r) .. ")")
-	-- (design 2) no crown after the name: the Founder badge says it (the crown's words are in the row's tooltip)
-	local founder = r.W.UI.state.cards["anita lift"]
-	ok(founder and not (founder.crown and founder.crown:IsShown()), "no crown on the founder's row")
+	eq(#chips + #off, 0, "no Founder/Official chip (" .. texts(r) .. ")")
+	eq(#texturesWith(r, "crown", true), 0, "no crown")
 	ok(#texturesWith(r, "badge", true) >= 1, "Bob's badge on his card")
 	clean(w)
 end)
@@ -2048,7 +2042,7 @@ test("route line: a small one on Home's mini map too", function()
 	clean(w)
 end)
 
-test("creator pins: bigger, crowned; other pins plain", function()
+test("driver pins: the same size for every name, none crowned", function()
 	local w = newWorld({ realm = T.H.FOUNDER_REALM })
 	local d = driver(w)
 	local b = driver(w, BOB, { spot = "Crossroads" })
@@ -2063,12 +2057,11 @@ test("creator pins: bigger, crowned; other pins plain", function()
 	local pa, pb
 	for _, p in ipairs(ps) do if rawget(p, "key") == "anita lift" then pa = p else pb = p end end
 	local ra, rb = H.rect(pa), H.rect(pb)
-	ok(ra.w > rb.w, ("the creator's pin is bigger: %.1f vs %.1f"):format(ra.w, rb.w))
-	local crowned = false
-	for _, x in ipairs(descendants(pa)) do if S[x].otype == "Texture" and H.visible(x) and type(S[x].texture) == "string" and S[x].texture:lower():find("crown") then crowned = true end end
-	ok(crowned, "a crown on the creator's pin")
-	for _, x in ipairs(descendants(pb)) do
-		ok(not (S[x].otype == "Texture" and H.visible(x) and type(S[x].texture) == "string" and S[x].texture:lower():find("crown")), "no crown on Bob's pin")
+	eq(ra.w, rb.w, "the same size")
+	for _, p in ipairs({ pa, pb }) do
+		for _, x in ipairs(descendants(p)) do
+			ok(not (S[x].otype == "Texture" and H.visible(x) and type(S[x].texture) == "string" and S[x].texture:lower():find("crown")), "no crown on a pin")
+		end
 	end
 	clean(w)
 end)

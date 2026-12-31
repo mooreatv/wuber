@@ -2171,7 +2171,7 @@ function T.FxFrame(fn, ...)
 	return f
 end
 
--- The creator's or VIG's crown at size on parent: W.FX.Crown, else the plain crown glyph in gold.
+-- A crown at size on parent: W.FX.Crown, else the plain crown glyph in gold.
 -- Returns a frame (pos it with SetPoint).
 function T.Crown(parent, size, seed, look)
 	local f = T.FxFrame("Crown", parent, size, seed, look)
@@ -2217,7 +2217,7 @@ end
 
 -- A driver badge (W.BADGES id) at size on parent. still: the face-on icon (T.BadgeTexture) and no
 -- effect sheet (driver cards); else W.FX.Badge (spins), else the same icon, else a plain star token.
--- gold: the VIG gold sheet cell (marks_gold.tga) when true.
+-- gold: the gold sheet cell (marks_gold.tga) when true.
 function T.DriverBadge(parent, id, size, still, gold)
 	if type(id) ~= "string" or id == "" then return nil end
 	local useGold = gold == true
@@ -2245,8 +2245,7 @@ end
 
 ---------------------------------------------------------------------------
 -- Pioneers: Wuber's first riders and drivers, from the shipped lists only (W.PioneerKind).
--- Cosmetic: a small pin disc by the name and one tooltip line. The founder look wins: a founder
--- gets no Pioneer badge. With the shipped (empty) lists nothing is ever made.
+-- Cosmetic: a small pin disc by the name and one tooltip line. With the shipped (empty) lists nothing is ever made.
 ---------------------------------------------------------------------------
 
 T.PIONEER = W.LWords(function() return {
@@ -2254,13 +2253,11 @@ T.PIONEER = W.LWords(function() return {
 	driver = { tip = W.L["Pioneer Driver: one of Wuber's first drivers"], word = W.L["Pioneer Driver"], colour = "teal" },
 } end)
 
--- "rider", "driver" or nil for a name or key: the Pioneer look to show (a founder: nil).
+-- "rider", "driver" or nil for a name or key: the Pioneer look to show.
 function T.PioneerLook(nameOrKey)
 	if nameOrKey == nil or type(W.PioneerKind) ~= "function" then return nil end
 	local ok, kind = pcall(W.PioneerKind, nameOrKey)
 	if not ok or (kind ~= "rider" and kind ~= "driver") then return nil end
-	local okc, founder = pcall(W.IsCreator, nameOrKey)
-	if okc and founder == true then return nil end
 	return kind
 end
 

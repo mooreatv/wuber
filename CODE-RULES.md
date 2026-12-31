@@ -1,6 +1,6 @@
 # CODE-RULES.md: code and test rules for Wuber
 
-Read AGENTS.md first. Its "Hard rules" (personal data, player text, secure clicks, addon messages, forbidden calls, payment, drivers, founders, Mages, public names) come before everything here and are not repeated.
+Read AGENTS.md first. Its "Hard rules" (personal data, player text, secure clicks, addon messages, forbidden calls, payment, drivers, no special treatment, Mages, public names) come before everything here and are not repeated.
 
 ## Find the module for a task
 

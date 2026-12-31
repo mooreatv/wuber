@@ -4,11 +4,10 @@
 //
 //   node tools/build-seeds.js [WTF folder] [--core path/to/Core/Base.lua] [--never file] [--ask file] [--now epoch] [--days 14] [--max 30] [--dry-run]
 //
-// Reads WTF/Account/<account>/SavedVariables/Wuber.lua for every account: the founder
-// directory (WuberDB.directory[key] = { name, lastSeen, dest, ruleset }) and the drivers each
-// client heard (WuberDB.seenDrivers[key] = { name, at, ruleset, unlisted }). Keeps drivers
-// seen in the last 14 days, never the founders (always in on their own ruleset, added by
-// Core/Base.lua itself), never anyone who opted out ("List me in Wuber's starter list" off: the
+// Reads WTF/Account/<account>/SavedVariables/Wuber.lua for every account: the drivers each
+// client heard (WuberDB.seenDrivers[key] = { name, at, ruleset, unlisted }) and, of a Wuber up to
+// 4.2.0, its directory (WuberDB.directory[key] = { name, lastSeen, dest, ruleset }). Keeps drivers
+// seen in the last 14 days, never the first author's own characters, never anyone who opted out ("List me in Wuber's starter list" off: the
 // newest record says unlisted), and writes one list per ruleset ("EU-PvE", "US-PvP"...),
 // the latest seen first, 30 at most each. Records without a ruleset take the account's
 // WuberDB.ruleset (the ruleset at its last login); if that is unknown too, they are skipped.

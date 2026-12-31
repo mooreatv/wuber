@@ -234,7 +234,7 @@ end)
 -- Rulesets and seeds
 ---------------------------------------------------------------------------
 
-test("ruleset: parsed from the realm name; founders whispered only on EU-PvE; seeds by ruleset", function()
+test("ruleset: parsed from the realm name; seeds by ruleset", function()
 	local w = ringsOff(newWorld({ realm = T.H.FOUNDER_REALM }))
 	local d = driver(w)
 	settle(w)
@@ -246,15 +246,13 @@ test("ruleset: parsed from the realm name; founders whispered only on EU-PvE; se
 	eq(W.RulesetOf("CAMWOWEU5Realm5PvE"), "EU-PvE", "normalised")
 	eq(W.RulesetOf("CAMWOW EU4 Realm 7"), nil, "no ruleset in it")
 	eq(W.RulesetOf("Forever"), nil)
-	eq(W.FOUNDER_RULESET, "EU-PvE")
-	eq(W.SeedList("EU-PvE")[1], ANITA, "founders first on theirs")
+	eq(W.SeedList("EU-PvE")[1], ANITA, "the test's starter names, on their ruleset")
 	eq(#W.SeedList("US-PvP"), 0, "none elsewhere yet")
 	eq(#W.SeedList(false), 0, "unknown: none")
-	-- a rider on US-PvP: never a whisper to a founder; its own seeds are asked
+	-- a rider on US-PvP: never a whisper to an EU-PvE seed; its own seeds are asked
 	for _, n in ipairs({ FARRA, HAYLEY, ROCKS }) do w:addClient(n, { spot = "Orgrimmar", class = "MAGE", allowMissing = true }) end
 	local us = w:addClient("Usa Rider", { spot = "Orgrimmar", class = "MAGE", realm = "CAMWOW US2 Realm 1 PvP", allowMissing = true })
 	us.W.SEEDS["US-PvP"] = { "Hub Lock" }
-	us.W.db.favs["anita lift"] = true -- even a favourite with a founder's name
 	local unk = w:addClient("Odd Rider", { spot = "Orgrimmar", class = "MAGE", realm = "Forever", allowMissing = true })
 	local eu = w:addClient("Eu Rider", { spot = "Orgrimmar", class = "MAGE", allowMissing = true })
 	w:advance(20)
@@ -263,93 +261,16 @@ test("ruleset: parsed from the realm name; founders whispered only on EU-PvE; se
 	w:advance(10)
 	for _, f in ipairs({ ANITA, FARRA, HAYLEY, ROCKS }) do
 		eq(#whispered(w, nil, "Usa Rider", f), 0, "US-PvP never whispers " .. f)
-		eq(#whispered(w, nil, "Odd Rider", f), 0, "an unknown ruleset never whispers " .. f)
 	end
+	ok(#whispered(w, "Q", "Odd Rider", ANITA) >= 1, "with no ruleset known every list's names are asked (2.6.5)")
 	ok(#whispered(w, "Q", "Usa Rider", "Hub Lock") >= 1, "its own ruleset's seed is asked")
-	ok(#whispered(w, "Q", "Eu Rider", ANITA) >= 1, "EU-PvE asks the founders")
+	ok(#whispered(w, "Q", "Eu Rider", ANITA) >= 1, "EU-PvE asks its seeds")
 	eq(#whispered(w, "Q", "Eu Rider", "Hub Lock"), 0, "not another ruleset's seeds")
 	ok(table.concat(unk.W.NetStatusLines(), " "):find("Ruleset: unknown.", 1, true), "status says unknown")
 	-- everything else works on an unknown ruleset: the channel driver is listed
 	goOnline(d)
 	w:advance(5)
 	ok(unk.W.drivers["anita lift"], "the driver on the channel is listed")
-	clean(w)
-end)
-
----------------------------------------------------------------------------
--- Announces and the founders' directory
----------------------------------------------------------------------------
-
-test("announce: a driver whispers his D to the founders online at once and every 15 min; offline ones back off; never off-ruleset", function()
-	local w = ringsOff(newWorld({ realm = T.H.FOUNDER_REALM }))
-	local hay = w:addClient(HAYLEY, { spot = "Orgrimmar", class = "MAGE", allowMissing = true })
-	local d = driver(w, BOB)
-	local us = w:addClient("Usa Lock", { spot = "Ratchet", class = "WARLOCK", realm = "CAMWOW US2 Realm 1 PvP", allowMissing = true })
-	settle(w)
-	goOnline(d)
-	goOnline(us)
-	w:advance(5)
-	eq(#whispered(w, "D", BOB, HAYLEY), 1, "announced to Hayley (online)")
-	-- Anita is offline: Bob's own login round found that out ("No player named"), so no
-	-- announce goes to her while that back-off runs (5 min, a founder like anybody since 2.6.5)
-	ok(d.W.fallback.offlineUntil["anita lift"], "Anita known offline")
-	eq(#whispered(w, "D", BOB, ANITA), 0, "no announce to an offline founder")
-	for _, f in ipairs({ ANITA, FARRA, HAYLEY, ROCKS }) do eq(#whispered(w, nil, "Usa Lock", f), 0, "US-PvP never announces to " .. f) end
-	w:advance(300)
-	eq(#whispered(w, "D", BOB, HAYLEY), 1, "not again within 15 min")
-	w:advance(620)
-	eq(#whispered(w, "D", BOB, HAYLEY), 2, "again after 15 min")
-	eq(#whispered(w, "D", BOB, ANITA), 1, "Anita is tried again at the next announce, her back-off over")
-	-- Hayley's client keeps him in its directory, with his ruleset
-	local e = hay.W.db.directory["bob stone"]
-	ok(e, "in the founder's directory")
-	eq(e.name, BOB)
-	eq(e.ruleset, "EU-PvE")
-	eq(d.W.db.directory["bob stone"], nil, "a non-founder keeps no directory")
-	clean(w)
-end)
-
-test("directory: opt-out respected; 30 days and 300 at most; a Q to a founder gets rotating names in a K", function()
-	local w = ringsOff(newWorld({ realm = T.H.FOUNDER_REALM }))
-	local hay = w:addClient(HAYLEY, { spot = "Orgrimmar", class = "MAGE", allowMissing = true })
-	local shy = driver(w, "Shy Lock")
-	settle(w)
-	shy.W.Char().starter = false
-	goOnline(shy)
-	w:advance(5)
-	local D = whispered(w, "D", "Shy Lock", HAYLEY)
-	eq(#D, 1, "announced")
-	eq(fields(D[1])[18], "0", "the opt-out as D's last field")
-	eq(hay.W.db.directory["shy lock"], nil, "never in the directory")
-	-- the directory's limits
-	local dir, now = hay.W.db.directory, hay.env.time()
-	for i = 1, 320 do
-		dir["dir lock" .. string.char(97 + i % 26) .. i] = { name = "Dir Lock" .. string.char(97 + i % 26), lastSeen = now - i }
-	end
-	dir["old lock"] = { name = "Old Lock", lastSeen = now - 31 * 86400 }
-	local n = hay.W.PruneDirectory()
-	eq(n, 300, "300 at most")
-	eq(dir["old lock"], nil, "older than 30 days: gone")
-	-- rotation: two askers get different names
-	for k in pairs(dir) do dir[k] = nil end
-	for i = 1, 12 do
-		local nm = "Lock " .. string.char(64 + i) .. "one"
-		dir[H.key(nm)] = { name = nm, lastSeen = now - i, ruleset = "EU-PvE" }
-	end
-	local a = hay.W.DirectoryNames("x y")
-	local b = hay.W.DirectoryNames("x y")
-	eq(#a, 8, "8 names")
-	eq(a[1], "Lock Aone", "latest first")
-	ok(a[1] ~= b[1], "the next asker gets other names first (" .. list(b) .. ")")
-	-- a Q by whisper to the founder: a K with directory names
-	local r = w:addClient("New Rider", { spot = "Orgrimmar", class = "MAGE", allowMissing = true })
-	w:advance(15)
-	local K = whispered(w, "K", HAYLEY, "New Rider")
-	ok(#K >= 1, "the founder answered the Q with a K")
-	local f = fields(K[1])
-	ok(#f >= 3 and f[3]:find("^Lock "), "directory names in it: " .. K[1].text)
-	ok(r.W.fallback.unconfirmed[H.key(f[3])], "the rider asks them (shown only once they answer)")
-	eq(r.W.drivers[H.key(f[3])], nil, "not shown yet")
 	clean(w)
 end)
 
@@ -488,9 +409,8 @@ test("Settings: advert and starter list toggles under Driving change what happen
 	d.W.UI.CloseSettings(true)
 	goOnline(d)
 	w:advance(3)
-	local D = whispered(w, "D", BOB, HAYLEY)
-	ok(#D >= 1, "announced")
+	local D = w:messages("D", BOB)
+	ok(#D >= 1, "beaconed")
 	eq(fields(D[#D])[18], "0", "opted out on the wire")
-	eq(hay.W.db.directory["bob stone"], nil, "not in the directory")
 	clean(w)
 end)

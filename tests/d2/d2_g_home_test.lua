@@ -41,7 +41,7 @@ end
 
 local function three(env)
 	return {
-		drv(env, "Anita", "Undercity", 5000, { creator = true, service = "Anita's Portals" }),
+		drv(env, "Anita", "Undercity", 5000, { service = "Anita's Portals" }),
 		drv(env, "Mia", "Thunder Bluff", 1234567),
 		drv(env, "Zed", "Feathermoon Stronghold", 7500, { state = "busy", queue = 40, seats = 0, team = 1 }),
 	}
@@ -110,12 +110,6 @@ test("d2 g: drivers are rows with a thin line between two plain ones, and no row
 	local zed = cards.zed
 	ok(zed.subText:find("Busy · 40 waiting · Group full", 1, true), "the state words are in the second line: " .. zed.subText)
 	ok(zed:GetHeight() > cards.mia:GetHeight(), "a row with three lines of words is taller than a two-line row")
-	-- the founder: the word after the name, the crown as the picture (r54 B); the crown's words are in the tooltip
-	local an = cards.anita
-	ok(H.visible(an.tag) and an.tag:GetText() == "Founder", "the Founder word")
-	local Tt, Cc = H.rect(an.title), H.rect(an.tag)
-	ok(Cc.l > Tt.l and Cc.l + Cc.w <= H.rect(an.price).l, "after the name, before the price")
-	ok(H.visible(an.avatar.crown) and not H.visible(an.avatar.initial), "no badge of their own: the crown")
 	T.clean(w)
 end))
 

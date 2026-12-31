@@ -4,7 +4,7 @@
 -- The three stand on the row to read. Run through tests/run.lua.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
-local V = dofile(T.dir .. "/lib/vig.lua")
+local V = dofile(T.dir .. "/lib/heard.lua")
 local SPOT, ONE, TWO = "Ratchet", "One Driver", "Two Driver"
 
 local LITTLE, MUCH = { team = 1, avg = 900 }, { team = 3, avg = 20, count = 9000 } -- (20 s: the least that is believed since 2.9.9)

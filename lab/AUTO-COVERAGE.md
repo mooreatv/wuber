@@ -23,7 +23,6 @@ To run only the ported rows: `/lab auto <id> <id> ...` (an id or its start), or 
 | worldmap | PhotoShots.lua (the photo tour) | unfolded |
 | confirm | PhotoShots.lua (the photo tour) | folded+unfolded |
 | portal | PhotoShots.lua (the photo tour) | folded |
-| portal_founder | PhotoShots.lua (the photo tour) | folded |
 | tracker | PhotoShots.lua (the photo tour) | folded |
 | pass_rider | PhotoShots.lua (the photo tour) | folded |
 | pay | PhotoShots.lua (the photo tour) | folded |

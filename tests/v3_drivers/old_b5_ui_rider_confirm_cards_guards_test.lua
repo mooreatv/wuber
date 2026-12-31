@@ -101,18 +101,17 @@ test("mutation b5 ui rider cards: a name that grows long keeps the signs, the he
 	r.W.RankOf = function() return 1, "Learner" end
 	local drv = r.W.drivers[d.W.myKey]
 	drv.rank = 1
-	r.W.IsCreator = function() return true end
 	for _, name in ipairs({ "Hi", "Anita Express Summons " .. string.rep("Word ", 20), "Hi" }) do
 		drv.service = name
 		r.W.UI.Refresh(true)
 		w:advance(1)
 		r.W.UI.Refresh(true)
 		local card = r.W.UI.state.cards[d.W.myKey]
-		ok(card ~= nil and card.tag:IsShown() and card.medal:IsShown(), "driver card present, with its signs")
+		ok(card ~= nil and card.medal:IsShown(), "driver card present, with its medal")
 		local last = card:GetLeft()
-		for _, part in ipairs({ card.medal, card.tag, card.price }) do
+		for _, part in ipairs({ card.medal, card.price }) do
 			ok(part:GetLeft() >= last - 0.5, "one after the other: " .. name:sub(1, 12))
-			last = part == card.tag and part:GetLeft() + part:GetStringWidth() or part:GetRight()
+			last = part:GetRight()
 		end
 		ok(card.heart:GetLeft() + card.heart:GetWidth() / 2 + 6 <= card.price:GetLeft() + 0.5, "the heart is before the fare")
 	end

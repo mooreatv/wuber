@@ -10,8 +10,8 @@ local NAMES = { "Tamm Forrest", "Nerethis Shadowvale", "Bartholomewx Strongarmer
 local PRICES = { 5000, 30000, 125000, 1250000 }
 local KINDS = {
 	{ rank = 12, glow = 2, danger = 2, avgSummon = 28 },
-	{ rank = 5400, glow = 4, vig = true, avgSummon = 28 },
-	{ rank = 5400, glow = 4, vig = true, danger = 2, avgSummon = 28 },
+	{ rank = 5400, glow = 4, avgSummon = 28 },
+	{ rank = 5400, glow = 4, danger = 2, avgSummon = 28 },
 	{ rank = 640, glow = 1, danger = 1, state = "busy", queue = 3, team = 1 },
 	{ rank = 33, danger = 2, state = "paused", team = 1 },
 }
@@ -115,7 +115,7 @@ for _, loc in ipairs({ "enUS", "deDE", "frFR", "esES", "esMX", "ptBR", "ruRU", "
 					end
 				end
 			end
-			ok(n == 320 and most == 4, ("rows %d, marks at once %d"):format(n, most))
+			ok(n == 320 and most == 3, ("rows %d, marks at once %d"):format(n, most))
 			row:Hide()
 			eq(#w.errors, 0, tostring(w.errors[1]))
 			T.clean(w)

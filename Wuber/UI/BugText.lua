@@ -1151,7 +1151,7 @@ local function character()
 	local doubt = type(W.RulesetDoubt) == "function" and call(W.RulesetDoubt) or nil
 	local kind = word(rs, "^%u%u%-%a+$", nil)
 	-- (the game names no server on this client: what the type rests on, or why there is none)
-	local how = ({ named = "the game names it", chosen = "picked in Settings", founders = "known for this server", servers = "known for this server", memory = "known from an earlier login" })[from or ""]
+	local how = ({ named = "the game names it", chosen = "picked in Settings", servers = "known for this server", memory = "known from an earlier login" })[from or ""]
 		or rs and "a guess, from what other players' Wuber say" or "the game does not name it, and nobody picked it in Settings, Server type"
 	return ("%s level %s, server %s, server type %s (%s%s), %s"):format(type(file) == "string" and file:find("^%u+$") and file or "unknown", level and math.floor(level) or "?",
 		guid and guid:match("^Player%-(%d+)%-") or "?", kind or "not known", how, doubt and ", but others say " .. word(doubt, "^%u%u%-%a+$", "?") or "",

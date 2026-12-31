@@ -1,10 +1,9 @@
 -- Tests of the 2.6.5 moment 12, "Beamed up" (Wuber/FX/Nameplates.lua P.BeamOn on the rider's nameplate in the driver's crew windows,
--- Wuber/FX/Effects.lua BOOKS.beam): the maintainer's pick 12-c, once a ride, never in combat, gold for a VIG or founder rider. (3.0.0) The
+-- Wuber/FX/Effects.lua BOOKS.beam): the maintainer's pick 12-c, once a ride, never in combat. (3.0.0) The
 -- rider's own screen has no beam any more: their summon keeps its toast and its portal. Loaded by tests/run.lua with its helper table T.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 local TESTCHAR, BOB, CAL = T.TESTCHAR, T.BOB, T.CAL
-local V = dofile(T.dir .. "/lib/vig.lua")
 
 local function tgaSize(path)
 	local f = io.open(path, "rb")
@@ -107,17 +106,6 @@ test("fx.beam_up: none with Reduce motion or with the effects off", function()
 	T.clean(w)
 end)
 
-test("fx.beam_up: none for a VIG rider or a gold summon either", function()
-	local w, r = rider()
-	V.give(r.W)
-	r.W.db.vigSeen = true
-	noBeam(w, r, "BU8", true, "a VIG rider")
-	V.take(r.W)
-	r.W.GoldSummon = function() return true end
-	noBeam(w, r, "BU9", true, "a gold summon")
-	T.clean(w)
-end)
-
 ---------------------------------------------------------------------------
 -- The beam on the rider's nameplate, in the driver's crew windows
 ---------------------------------------------------------------------------
@@ -154,7 +142,6 @@ test("fx.beam_up plate: the crew's summon sent beams on that rider's plate only,
 	ok(onPlate(r, BOB, h), "pinned to the rider's nameplate")
 	ok(not onPlate(r, CAL, h), "not on anyone else's")
 	eq(h:GetNumPoints(), 1, "one anchor")
-	eq(run.gold, false, "an ordinary rider: violet")
 	ok(h.fade and h.fade:GetTop() == h:GetTop() and h.fade:GetHeight() < h:GetHeight() / 2, "its top fades out, it is not cut off in a straight line")
 	w:advance(0.5)
 	ok(run.frame and run.frame > 0, "it moves")
@@ -178,7 +165,7 @@ test("fx.beam_up plate: the crew's summon sent beams on that rider's plate only,
 	T.clean(w)
 end)
 
-test("fx.beam_up plate: hidden in combat; never under Reduce motion; gold for a VIG rider", function()
+test("fx.beam_up plate: hidden in combat; never under Reduce motion", function()
 	local w, r = plateWorld()
 	local W, P = r.W, r.W.Plates
 	sent(W, BOB, "PB4")
@@ -194,9 +181,7 @@ test("fx.beam_up plate: hidden in combat; never under Reduce motion; gold for a 
 	sent(W, CAL, "PB6")
 	eq((P.Beam()), nil, "Reduce motion: no beam on plates")
 	W.db.reduceMotion = false
-	V.mark(W, CAL)
 	sent(W, CAL, "PB7")
-	local _, _, _, run = P.Beam()
-	ok(run and run.gold, "a VIG rider: gold")
+	ok((P.Beam()), "and shows again without it")
 	T.clean(w)
 end)

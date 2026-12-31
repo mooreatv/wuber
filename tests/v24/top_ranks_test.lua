@@ -1,7 +1,7 @@
 -- Wuber 2.9.2: Top Ranks V2 (11 new tiers, rungs 6..16, 2,000..99,999 verified summons; gold from rung 9 / 5,000+).
 -- Covers: all 11 thresholds (below/at/above), gold boundary (4,999 non-gold vs 5,000 gold), >= 99,999 cap,
 -- FX.TitleForRung / FX.TitleEmblem / 1024x512 title_emblems_top.tga, Reduce motion still frame,
--- rider row / Confirm / over-head nameplate while selling, VIG & Founder precedence,
+-- rider row / Confirm / over-head nameplate while selling,
 -- Map pins, Driver Console, Trophy Shelf, DRIVE_RANK pop-up & brag grammar for all 11 titles, and all 9 locales.
 -- Loaded by tests/run.lua with its helper table T.
 local T = ...
@@ -127,10 +127,10 @@ test("v292 top ranks: all 11 new thresholds (below/at/above), gold boundary 4999
 end)
 
 ---------------------------------------------------------------------------
--- 2. FX sheet (1024x512, 16 cols), TitleForRung, TitleEmblem, Reduce motion, VIG & Founder
+-- 2. FX sheet (1024x512, 16 cols), TitleForRung, TitleEmblem, Reduce motion, the gold medals
 ---------------------------------------------------------------------------
 
-test("v292 top ranks: 1024x512 title_emblems_top.tga on disk, FX.TitleForRung, FX.TitleEmblem, Reduce motion and VIG/Founder precedence", function()
+test("v292 top ranks: 1024x512 title_emblems_top.tga on disk, FX.TitleForRung, FX.TitleEmblem, Reduce motion and the gold medals", function()
 	local g = tgaInfo(FX_DIR .. "title_emblems_top.tga")
 	ok(g, "Wuber/Media/fx/title_emblems_top.tga exists")
 	if g then
@@ -157,12 +157,10 @@ test("v292 top ranks: 1024x512 title_emblems_top.tga on disk, FX.TitleForRung, F
 	local sh = FX.SheetInfo("title_emblems_top")
 	ok(sh, "title_emblems_top sheet registered")
 	eq(sh.w, 1024) eq(sh.h, 512) eq(sh.cell, 64) eq(sh.cols, 16) eq(sh.blend, "BLEND")
-	eq(#FX.TITLE_IDS, 17, "17 TITLE_IDS (16 driver rungs + founder last)")
-	eq(FX.TITLE_IDS[17], "founder", "founder sits last")
+	eq(#FX.TITLE_IDS, 16, "16 TITLE_IDS, one a driver rung")
 
 	for _, step in ipairs(TOP_STEPS) do
-		eq(FX.TitleForRung(step.rung, false), step.id, "TitleForRung(" .. step.rung .. ")")
-		eq(FX.TitleForRung(step.rung, true), "founder", "Founder wins at rung " .. step.rung)
+		eq(FX.TitleForRung(step.rung), step.id, "TitleForRung(" .. step.rung .. ")")
 		eq(FX.TitleSheet(step.id), "title_emblems_top", step.id .. " TitleSheet is title_emblems_top")
 		local b = FX.BookInfo("title_" .. step.id)
 		ok(b, "book title_" .. step.id .. " exists")
@@ -175,11 +173,11 @@ test("v292 top ranks: 1024x512 title_emblems_top.tga on disk, FX.TitleForRung, F
 		-- rungs 1..5 have their gold medals in marks_gold, the top ladder in a sheet of its own
 		eq((FX.BookInfo("title_" .. step.id .. "_gold") or {}).sheet, "title_emblems_top_gold", step.id .. "'s gold medal has its own sheet")
 	end
-	for _, baseId in ipairs({ "learner", "cabbie", "black_cab", "chauffeur", "knowledge", "founder" }) do
+	for _, baseId in ipairs({ "learner", "cabbie", "black_cab", "chauffeur", "knowledge" }) do
 		eq(FX.TitleSheet(baseId), "title_emblems", baseId .. " TitleSheet is title_emblems")
 	end
 	eq(FX.TitleSheet("no_such"), nil, "unknown TitleSheet returns nil")
-	eq(FX.TitleForRung(99, false), "owns_fleet", "clamps high rung to #W.RANKS (owns_fleet), never founder")
+	eq(FX.TitleForRung(99), "owns_fleet", "clamps high rung to #W.RANKS (owns_fleet)")
 
 	local host = r.env.CreateFrame("Frame", nil, r.env.UIParent)
 	host:SetSize(200, 200)
@@ -207,23 +205,21 @@ test("v292 top ranks: 1024x512 title_emblems_top.tga on disk, FX.TitleForRung, F
 	w:advance(0.4)
 	ok(te.emblem.pos > 0, "Full FX animates top-tier shine frames")
 
-	-- VIG gold flag on rung 2 still uses marks_gold, rungs 6..16 have their own gold sheet, and founder keeps title_emblems
+	-- the gold flag on rung 2 uses marks_gold, rungs 6..16 have their own gold sheet
 	te:SetTitle("cabbie", true)
-	ok(texName(te.emblem.tex):lower():find("marks_gold", 1, true), "VIG keeps marks_gold on rung 2")
-	for rung = 1, 16 do -- a VIG's medal is gold at every rank, not only up to 2,000 summons
+	ok(texName(te.emblem.tex):lower():find("marks_gold", 1, true), "marks_gold on rung 2")
+	for rung = 1, 16 do -- there is a gold medal for every rank
 		local id = FX.TitleForRung(rung)
 		local usual, gold = FX.BookInfo("title_" .. id), FX.BookInfo("title_" .. id .. "_gold")
 		ok(gold, "rank " .. rung .. " has a gold medal")
 		te:SetTitle(id, true)
-		ok(texName(te.emblem.tex):lower():find(rung <= 5 and "marks_gold" or "title_emblems_top_gold", 1, true), "rank " .. rung .. " shows it for a VIG")
+		ok(texName(te.emblem.tex):lower():find(rung <= 5 and "marks_gold" or "title_emblems_top_gold", 1, true), "rank " .. rung .. " shows it when asked for")
 		te:SetTitle(id, false)
-		ok(not texName(te.emblem.tex):lower():find("gold", 1, true), "rank " .. rung .. " without VIG keeps the usual medal")
+		ok(not texName(te.emblem.tex):lower():find("gold", 1, true), "rank " .. rung .. " keeps the usual medal otherwise")
 		if rung > 5 then eq(gold.first .. "/" .. gold.count .. "/" .. gold.fps, usual.first .. "/" .. usual.count .. "/" .. usual.fps, "rank " .. rung .. ": the same run of pictures") end
 	end
 	local gs = tgaInfo(FX_DIR .. "title_emblems_top_gold.tga")
 	ok(gs, "the gold sheet is there")
-	te:SetTitle("founder", true)
-	ok(texName(te.emblem.tex):lower():find("title_emblems", 1, true) and not texName(te.emblem.tex):lower():find("title_emblems_top", 1, true), "founder keeps founder crest")
 	T.clean(w)
 end)
 
@@ -231,7 +227,7 @@ end)
 -- 3. Rider row (Cards.lua) & Confirm card (Confirm.lua): 4999 non-gold vs 5000+ gold
 ---------------------------------------------------------------------------
 
-test("v292 top ranks: rider row and Confirm card gold boundary (4999 white/muted vs 5000/99999 gold) and founder precedence", function()
+test("v292 top ranks: rider row and Confirm card gold boundary (4999 white/muted vs 5000/99999 gold), the same for every name", function()
 	local w = T.newWorld({ realm = T.H.FOUNDER_REALM })
 	local r = T.rider(w, T.TESTCHAR, { spot = "Orgrimmar" })
 	w:addBot("Bob Stone", { spot = "Undercity", class = "WARLOCK" })
@@ -268,8 +264,8 @@ test("v292 top ranks: rider row and Confirm card gold boundary (4999 white/muted
 	local bobRow = cards["bob stone"]
 	local calRow = cards["cal reed"]
 	local danRow = cards["dan moss"]
-	local founderRow = cards[W.Key(T.ANITA)]
-	ok(bobRow and calRow and danRow and founderRow, "all four driver rows built")
+	local anitaRow = cards[W.Key(T.ANITA)]
+	ok(bobRow and calRow and danRow and anitaRow, "all four driver rows built")
 
 	-- Cal (4,999 -> Free Mints, rung 8): NOT gold! White name, muted chip, five_stars badge from title_emblems_top
 	eq(calRow.title.wuberColor, "white", "4999 (Free Mints) driver row name stays white")
@@ -289,8 +285,7 @@ test("v292 top ranks: rider row and Confirm card gold boundary (4999 white/muted
 	ok(danRow.tip():find("Literally Uber: 99999 verified summons", 1, true), "99999: the tooltip has the title and the count")
 	eq(danRow.medal and danRow.medal.titleId, "owns_fleet", "row medal matches Literally Uber")
 
-	-- Founder (99,999): founder crest wins over owns_fleet medal
-	eq(founderRow.medal and founderRow.medal.titleId, "founder", "founder crest wins on driver row even at 99,999")
+	eq(anitaRow.medal and anitaRow.medal.titleId, "owns_fleet", "Anita's is the medal of her rank, like Dan's")
 
 	-- Confirm card for Bob (5,000, rung 9): gold name, rift_captain medal, gold rank chip
 	W.UI.Show("confirm", "bob stone")
@@ -320,11 +315,10 @@ test("v292 top ranks: rider row and Confirm card gold boundary (4999 white/muted
 	eq(conf.medal.art.titleId, "five_stars", "Confirm medal switches to five_stars")
 	ok(H.visible(conf.medal), "Confirm shows the medal beside a rank with room for it")
 
-	-- Switch Confirm to Founder (99,999): founder crest wins
 	W.UI.Show("confirm", W.Key(T.ANITA))
 	w:advance(1)
 	W.UI.Refresh(true)
-	eq(conf.medal.art.titleId, "founder", "Confirm founder crest wins even at 99,999")
+	eq(conf.medal.art.titleId, "owns_fleet", "Confirm: Anita's rank too")
 	T.clean(w)
 end)
 
@@ -348,12 +342,9 @@ test("v292 top ranks: over-head nameplate boundary 4999 vs 5000/99999, Reduce mo
 	W.drivers[dan] = { name = "Dan Moss", key = dan, dest = "Undercity", price = 5000, state = "open", team = 3, badge = "bolt", rank = 4999 }
 	-- Bob selling at 5,000 (Rift Captain, rung 9): gold over-head nameplate begins here
 	W.drivers[bob] = { name = T.BOB, key = bob, dest = "Undercity", price = 5000, state = "open", team = 3, badge = "bolt", rank = 5000 }
-	-- Anita (Founder) selling with 99,999: Founder crown wins
+	-- Anita and Cal selling with 99,999: the same for every name
 	W.drivers[anita] = { name = T.ANITA, key = anita, dest = "Undercity", price = 5000, state = "open", team = 3, badge = "skull", rank = 99999 }
-	-- Cal (VIG) selling with 99,999: VIG gold crown wins
 	W.drivers[cal] = { name = T.CAL, key = cal, dest = "Undercity", price = 5000, state = "open", team = 3, badge = "star", rank = 99999 }
-	local origVig = W.IsVig
-	W.IsVig = function(k) return k == cal or (origVig and origVig(k)) end -- stub: Cal is a VIG: (3.0.0) that changes nothing over the head
 
 	-- Boundary check: 4,999 gets plain driver badge, NOT toprank
 	local kindD, whatD = P.LookFor(dan)
@@ -369,8 +360,8 @@ test("v292 top ranks: over-head nameplate boundary 4999 vs 5000/99999, Reduce mo
 	local kindB, whatB = P.LookFor(bob)
 	eq(kindB, "toprank", "5000 selling driver gets toprank plate look")
 	eq(whatB, "rift_captain", "toprank title id matches Rift Captain at 5,000")
-	eq(P.LookFor(anita), "crown", "Founder crown wins over top-rank nameplate")
-	eq(P.LookFor(cal), "toprank", "a VIG's top rank shows over the head, no crown")
+	eq(P.LookFor(anita), "toprank", "Anita's too")
+	eq(P.LookFor(cal), "toprank", "and Cal's")
 
 	-- Tooltip line at 99,999 (Owns the Fleet) uses 1024:512 sheet coords, title, and gold colour
 	W.drivers[bob].rank = 99999
@@ -455,7 +446,7 @@ test("v292 top ranks: Map pin, Driver Console, Trophy Shelf, all 11 DRIVE_RANK p
 	local r = T.rider(w, T.TESTCHAR, { spot = "Orgrimmar" })
 	T.settle(w)
 
-	-- 5a. Map pin: 4999 gets no gold rim / no top medal; 5000 gets gold rim + rift_captain; 99999 gets owns_fleet; founder keeps crown
+	-- 5a. Map pin: 4999 gets no gold rim / no top medal; 5000 gets gold rim + rift_captain; 99999 gets owns_fleet
 	local Pins = r.W.Mod("UI.Map.Pins")
 	local MapBase = r.W.Mod("UI.Map.Base")
 	local parent = r.env.CreateFrame("Frame", nil, r.env.UIParent)
@@ -480,9 +471,6 @@ test("v292 top ranks: Map pin, Driver Console, Trophy Shelf, all 11 DRIVE_RANK p
 	ok(pin.auraRing and pin.auraRing.gold == true, "map pin aura ring is gold")
 	eq(pin.topMedalId, "owns_fleet", "99999 map pin shows owns_fleet top medal")
 	ok(pin.topMedals and pin.topMedals.owns_fleet and pin.topMedals.owns_fleet:IsShown(), "99999 map pin top medal shown")
-	-- Founder pin keeps crown, no top medal override
-	Pins.Paint(pin, row, false, 1, true)
-	eq(pin.topMedalId, nil, "founder map pin hides top medal so founder crown wins")
 
 	-- 5b. Driver Console (wide): 4999 stays white, 5000+ turns gold
 	d.W.Char().rank = { n = 4999, seen = {} }

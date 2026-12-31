@@ -90,7 +90,6 @@ local WM = {
 	CONT_MAPS = { [1] = 1414, [0] = 1415 }, AZEROTH = 947, CONTINENT_TYPE = 2,
 	LEGACY = { [1] = "Interface\\WorldMap\\Kalimdor\\Kalimdor", [0] = "Interface\\WorldMap\\Azeroth\\Azeroth" },
 	DEBOUNCE = 0.5, TAGS = 3, COINS = 40, NODE_HIT = 10, PIN_FOOT = 2, TAG_AIR = 3,
-	CROWN = 14, CROWN_SIT = 2, -- (a crown over a pin, and how deep it sits on it)
 	HEAD_UP = 11, -- (from a pin's spot up to the middle of its round head: its number and its price stand on that line)
 }
 Mod.WM = WM
@@ -683,8 +682,7 @@ local function driversOf(out)
 		local e, d, open = UI.ItemAt(pins, i, g.id), g.best, g.best.state == "open"
 		at(e, g.cont, g.wx, g.wy)
 		e.key, e.place, e.state, e.price = d.key, d.dest, d.state, N(d.price) or 0
-		e.tone, e.dim = d.creator and "gold" or open and "accent" or "muted", not open
-		e.crown = d.creator and "creator" or d.vig and "vig" or nil
+		e.tone, e.dim = open and "accent" or "muted", not open
 		e.count = #g > 1 and tostring(#g) or nil
 		e.quiet = g.quiet or nil
 		e.tag = g.rank <= WM.TAGS and not g.quiet and fare(d) or nil
@@ -810,7 +808,7 @@ local function nodeTip() return W.L["A flight master."] end
 --   continents    { id, name, where, tone, bounds, cal, calKey }
 --   side          "H" or "A" (unknown counts as Horde); lines { id, kind, cont, to, pts } and points { id, cont, wx, wy, place,
 --                 shown, title, tip }: their number and places change only with side
---   drivers       { id, cont, wx, wy, key, place, state, price, tone, dim, crown, count, quiet, tag,
+--   drivers       { id, cont, wx, wy, key, place, state, price, tone, dim, count, quiet, tag,
 --                 offer }
 --   own, me       your pin as a driver { cont, wx, wy, tag, offer }; where you stand { cont, wx, wy }
 --   wishes        { id, cont, wx, wy, place, count, others, mine, title, tip }
@@ -1276,10 +1274,9 @@ local function firstClear(keep, places, own, x, y, w, h)
 	end
 end
 
--- a pin hangs over its spot: its picture stands from about 20 over it to 2 under it, and its crown over that
-local function pinRect(x, y, crown)
-	local up = crown and WM.CROWN - WM.CROWN_SIT or 0
-	return { x - WM.PIN / 2 + 2, y - WM.PIN + WM.PIN_FOOT - up, WM.PIN - 4, WM.PIN + up }
+-- a pin hangs over its spot: its picture stands from about 20 over it to 2 under it
+local function pinRect(x, y)
+	return { x - WM.PIN / 2 + 2, y - WM.PIN + WM.PIN_FOOT, WM.PIN - 4, WM.PIN }
 end
 -- the room of a tag, with air round it: two tags never touch
 local function aired(r) return { r[1] - WM.TAG_AIR, r[2] - WM.TAG_AIR, r[3] + 2 * WM.TAG_AIR, r[4] + 2 * WM.TAG_AIR } end
@@ -1331,22 +1328,13 @@ local function tagWidth(tag, words)
 	return N(tag:GetWidth()) or 40
 end
 
--- the crown over a pin: the creator's, or a VIG's; made when first needed
-local function crownOf(wm, p, field, on, key, look)
-	if on and not p[field] then
-		p[field] = T.Crown(wm.pinLayer, WM.CROWN, key, look)
-		if p[field] then p[field]:SetPoint("BOTTOM", p.icon, "TOP", 0, -WM.CROWN_SIT) end
-	end
-	if p[field] then p[field]:SetShown(on) end
-end
-
 local function hidePin(p)
 	p:Hide()
-	for _, k in ipairs({ "tag", "crown", "vigCrown" }) do if p[k] then p[k]:Hide() end end
-	T.Forget(p) -- (shown again, it asks for its crown again)
+	if p.tag then p.tag:Hide() end
+	T.Forget(p) -- (shown again, it is painted again)
 end
 
-local PIN_FIELDS = { "id", "key", "tone", "dim", "crown", "count", "tag", "offer" }
+local PIN_FIELDS = { "id", "key", "tone", "dim", "count", "tag", "offer" }
 local function pinFor(wm, i, e)
 	local p = wm.pins[i]
 	if not p then
@@ -1363,8 +1351,6 @@ local function pinFor(wm, i, e)
 		p.count:SetText(e.count or "")
 		-- (several drivers: the pin is whole and carries their number)
 		p.middle:SetVertexColor(T.RGB(e.count and e.tone or "card"))
-		crownOf(wm, p, "crown", e.crown == "creator", e.key)
-		crownOf(wm, p, "vigCrown", e.crown == "vig", e.key, "gold")
 		if e.tag then
 			p.tag = p.tag or newTag(wm, "gold")
 		end
@@ -1607,7 +1593,7 @@ local function drawDrivers(wm, d)
 	end
 	for i, g in ipairs(gs) do
 		local p = pinFor(wm, i, g.e)
-		g.rect = pinRect(g.x, g.y, g.e.crown)
+		g.rect = pinRect(g.x, g.y)
 		placePin(wm, p, g.x, g.y)
 		p:Show()
 	end

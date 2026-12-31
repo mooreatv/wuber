@@ -41,7 +41,7 @@ test("fr g (HUNT-135): the newer version is told in one chat line, no pop-up; He
 	T.settle(w)
 	local told = r:toldOfNewer()
 	local UI = r.W.UI
-	w:inject(T.ANITA, "D~1~Ratchet~1413~500~500~5000~~open~1~0~~2.3.1", "CHANNEL")
+	for _, n in ipairs({ T.ANITA, T.BEA }) do w:inject(n, "D~1~Ratchet~1413~500~500~5000~~open~1~0~~2.3.1", "CHANNEL") end
 	w:advance(6)
 	eq(#told, 1, "told once")
 	eq(told[1].kind, "chat", "in the chat, never a pop-up")

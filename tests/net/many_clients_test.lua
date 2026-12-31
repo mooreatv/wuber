@@ -354,7 +354,7 @@ test("swarm accounting: drops count only from the warm-up end on, for drivers th
 	eq(M.dropped, added, "only the 3 added after the warm-up per client are counted")
 end)
 
-test("swarm scenario: the realm is an option: on the founders' realm the offline founders' names bounce, on another realm nobody asks them", function()
+test("swarm scenario: the realm is an option: on EU-PvE the offline starter names bounce, on another realm nobody asks them", function()
 	local Swarm = lib()
 	local a = Swarm.simulate({ players = 16, minutes = 2, warm = 0, seed = 9 })
 	local b = Swarm.simulate({ players = 16, minutes = 2, warm = 0, seed = 9, realm = "other" })

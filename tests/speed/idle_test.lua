@@ -1,6 +1,5 @@
 -- tests/speed/idle_test.lua (job 2749, speed-idle): what Wuber does while nothing changes.
--- Closed window: no Wuber OnUpdate runs unless something is animating (the founder's own crown over the head is the one
--- that is: it is the shared FX driver). Open on Home, nothing clicked: the redraw each second makes (almost) no
+-- Closed window: no Wuber OnUpdate runs unless something is animating. Open on Home, nothing clicked: the redraw each second makes (almost) no
 -- SetPoint / SetText calls, because the cards, rows and chips are already as they should be.
 local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
@@ -19,14 +18,8 @@ local function upTo(id, opts)
 	error("no step " .. id)
 end
 
-local function crownBook(c)
-	for _, f in ipairs(c.widgets) do
-		if type(f) == "table" and f.wuberFX and f.kind == "crown" and f:IsVisible() then return f end
-	end
-end
-
 test("speed: idle on Home makes under 30 SetPoint and 20 SetText calls a second", function()
-	local w, c, sess = upTo("idle_open", { name = "Plain Rider" }) -- not the founder: no crown over the head
+	local w, c, sess = upTo("idle_open", { name = "Plain Rider" })
 	local m = sess:measure(function() end, { settle = 5 })
 	sess:close()
 	local sp, st = m.calls.setPoint or 0, m.calls.setText or 0
@@ -45,28 +38,16 @@ test("speed: with the window shut and nothing animating no Wuber OnUpdate runs",
 	T.clean(w)
 end)
 
-test("speed: with the window shut the founder's own crown is the only OnUpdate, and it still turns", function()
-	local w, c, sess = upTo("idle_closed")
-	local m = sess:measure(function() end, { settle = 1 })
-	eq(m.idleUpdates, 1, "OnUpdate scripts running: " .. table.concat(m.idleSrc, " "))
-	ok(m.idleSrc[1]:find("FX/Effects.lua", 1, true), "it is the FX driver: " .. tostring(m.idleSrc[1]))
-	local book = crownBook(c)
-	ok(book, "the crown over the player's head is on screen")
-	local m2 = sess:measure(function() end, { settle = 2 })
-	sess:close()
-	-- its glint and motes are placed again each step: the crown is alive, not frozen
-	ok((m2.calls.setPoint or 0) >= 20, "the crown's motes still move: SetPoint calls in 2 s: " .. tostring(m2.calls.setPoint))
-	T.clean(w)
-end)
-
-test("speed: effects off and the window shut: nothing ticks even for the founder", function()
-	local w, c, sess = upTo("idle_closed")
-	c.W.db.fx = "off"
-	c.W.FX.Refresh()
-	local m = sess:measure(function() end, { settle = 3 })
-	sess:close()
-	eq(m.idleUpdates, 0, "OnUpdate scripts running: " .. table.concat(m.idleSrc, " "))
-	T.clean(w)
+test("speed: with the window shut nothing ticks for any name, with effects on or off", function()
+	for _, fx in ipairs({ "full", "off" }) do
+		local w, c, sess = upTo("idle_closed") -- (the scene's own player: Anita Lift)
+		c.W.db.fx = fx
+		c.W.FX.Refresh()
+		local m = sess:measure(function() end, { settle = 3 })
+		sess:close()
+		eq(m.idleUpdates, 0, "effects " .. fx .. ": OnUpdate scripts running: " .. table.concat(m.idleSrc, " "))
+		T.clean(w)
+	end
 end)
 
 -- guard: the redraw that now skips unchanged rows still shows a change

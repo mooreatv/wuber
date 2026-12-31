@@ -30,7 +30,7 @@ r47 g6: pressing the danger shield and releasing off the card is not a click
 r47 g6: the PvP shield on a driver card passes hover and clicks to the card
 r8 c e2e: a hot drop on the driver's beacon warns on Confirm; Request is still there
 r8 c: confirm - PvP card per level; dial + PvP fit 544
-r8 c: found - the passphrase (2.3.0 drivers only), the gold ring for a genuine founder, the PvP line
+r8 c: found - the passphrase (2.3.0 drivers only), the violet ring, the PvP line
 r8 driver e2e: Cal fights an enemy player; Ana's console shows the PvP chip
 r8 driver: pvp - 'Danger nearby · riders are warned' on the console at level 1 (amber) and 2 (red)
 slots-request place: driver, deDE, drawn: Request keeps its place when words change in a fight, and the first click works
@@ -39,7 +39,7 @@ slots-request place: driver, ruRU, drawn: Request keeps its place when words cha
 slots-request place: driver, ruRU, stuck: Request keeps its place when words change in a fight, and the first click works
 ui.driver.draw r19: folded with the PvP warning, no rider row is sliced by the bottom of the list
 ui.rider.cards: DangerOf clamps the level to 0..2 and reads strings and times; DangerLine words each level
-ui.rider.cards: Founder word and rank medal, the PvP shield and the avatar initial come and go with the driver
+ui.rider.cards: the rank medal, the PvP shield and the avatar initial come and go with the driver
 v3 drivers click: pressed on one driver, who goes and leaves the row to another before the button is let go: nothing opens
 v3 drivers data: a very cheap driver is quiet: no card, no word about it, the true fare
 v3 drivers data: what matters most is said first
@@ -59,8 +59,8 @@ v3 drivers names: the longest name with every mark is read at a glance, zhTW
 v3 drivers rows: a very cheap driver is last of those as ready as they are, and lower, readable, and opens like any other
 v3 drivers rows: two lines and a Ride button in no more than 38 of the page's height, all of them alike
 v3 page data: the facts, each with its tone, and nothing without news
-v3 riding data: riding, paid_before to dead_portal
-v3 riding data: riding, wrong_map to vig
+v3 riding data: riding, no_charge to dead_portal
+v3 riding data: riding, wrong_map to paid_part_before
 v3 riding page: a warning, a place in the line and the passphrase together: nothing lies over anything, nothing is cut, and what stood under the warning moves up when it goes
 v3 the driver's page: with everything to say the comparison steps aside whole, and nothing fades away at the edge
 ]==]):gmatch("[^\r\n]+") do on[name] = true end

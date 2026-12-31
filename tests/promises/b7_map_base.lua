@@ -166,25 +166,6 @@ return function(Hunt)
 	}
 
 	Hunt.promise{
-		id = "b7mapbase.prominence_creator_highest",
-		area = "MapBase",
-		text = "Map.Base Prominence marks an open creator driver with glow 1 and creator=true.",
-		source = "Wuber/UI/Map/Base.lua:400-411",
-		kind = "scenario",
-		check = function(ctx)
-			local Base = ctx:mod("UI.Map.Base")
-			if not (Base and Base.Prominence) then ctx:cannot("no UI.Map.Base.Prominence") end
-			local saved = ctx.W.CREATOR
-			local testKey = next(type(saved) == "table" and saved or {})
-			if not testKey then ctx:na("no creator list") end
-			local glow, creator = Base.Prominence({ key = testKey, name = testKey, state = "open", price = 5000 }, {}, 1)
-			if creator and glow < 0.99 then
-				ctx:fail("Open creator driver prominence glow was less than 1.", "glow=" .. tostring(glow))
-			end
-		end,
-	}
-
-	Hunt.promise{
 		id = "b7mapbase.badge_info_formats_media_path",
 		area = "MapBase",
 		text = "Map.Base BadgeInfo returns nil for unknown badge ids and expands bare texture names to Media paths.",

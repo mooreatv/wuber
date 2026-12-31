@@ -193,7 +193,7 @@ function Mod.Forget() seen.key, seen.driver = nil, nil end
 -- { view = "driver", key = }: one driver, at their price.
 --   title, line       "Summon to Ratchet", who comes along and how long it usually takes
 --   to                the place, for the route in the header; nil: the player is there, or the driver has left
---   driver            { name, service, key, crown, price, note, tone, tip }, as Riding's row (UI.Rider.Ride)
+--   driver            { name, service, key, price, note, tone, tip }, as Riding's row (UI.Rider.Ride)
 --   fav, rank, glow, again, note, hour, danger, dial, about: what else there is to say, each nil without it
 --   block             "Block driver", or the way back once that is done (UI.Rider.Cards ToBlock); nil during a ride
 --   pay               how it is paid; stop: what is in the way instead, and the button that helps ({ text, offer })
@@ -232,19 +232,18 @@ function Views.driver(arg, out)
 
 	-- (2.8.2) a driver whose guild rides are on the house, and we are in that guild: no fare shown, none to tip on
 	local house = call(W.GuildRideWith, d) == true
-	local crown = d.creator and "creator" or d.vig and "vig" or nil
 	local name = d.who or d.name
 	local under = d.service ~= name and d.service or nil
-	local title = d.summoner and W.Format(W.LC("driver name", "%s summons"), d.summoner) or d.creator and W.L["Founder"] or nil
+	local title = d.summoner and W.Format(W.LC("driver name", "%s summons"), d.summoner) or nil
 	if title then under = under and under .. " · " .. title or title end
 	local tip = W.Lf("%s summons you to %s.", name, W.PlaceLabel(d.dest))
 	if d.team and d.team >= 3 then tip = tip .. " " .. W.L["You need no clickers."]
 	elseif d.team and not d.onCall then
 		tip = tip .. " " .. W.Plural(3 - d.team, "Bring %d friend to click the portal.", "Bring %d friends to click the portal.")
 	end
-	out.driver = { name = name, service = under, key = d.key, crown = crown, tone = house and "good" or "fare", tip = tip,
+	out.driver = { name = name, service = under, key = d.key, tone = house and "good" or "fare", tip = tip,
 		price = house and W.L["On the house"] or money(price) }
-	out.portal = { open = why and 0 or 0.12, power = why and 0.45 or 0.9, rune = why and 0.4 or 0.85, colour = crown and "founder" or false }
+	out.portal = { open = why and 0 or 0.12, power = why and 0.45 or 0.9, rune = why and 0.4 or 0.85 }
 	out.fav = { key = d.key, name = d.name, on = CardsMod.isFav(d.key) == true }
 	local rank = N(d.rank)
 	rank = rank and rank >= 1 and math.floor(rank) or nil
@@ -252,7 +251,7 @@ function Views.driver(arg, out)
 		local rung, words = call(W.RankOf, rank)
 		if words then
 			local top = rung ~= nil and rung >= (W.TOP_RANK_RUNG or 9)
-			out.rank = { number = rank, rung = rung, title = W.L[words], founder = d.creator == true, gold = crown == "vig", top = top,
+			out.rank = { number = rank, rung = rung, title = W.L[words], top = top,
 				text = W.L[words] .. " · " .. rank,
 				tip = asTip(W.Plural(rank, "%d verified summon. A summon is verified when a rider who asked through Wuber arrives by it.", "%d verified summons. A summon is verified when a rider who asked through Wuber arrives by it.")) }
 		end
@@ -1032,8 +1031,7 @@ end
 -- [draw]
 -- sign: the pictures beside the driver's words. back: where the header row's Back ends. route: its words, at most. portal: with less than this left for the portal, "About this driver" steps aside.
 -- beside: what a driver's row has beside its words, the disc and two gaps.
--- ground: how far the gold under the founder's or a VIG's row reaches past it (UI.Rider.Ride buildDriver).
-local SIZE = { sign = 18, back = 58, route = 248, portal = 100, map = 196, ground = 8, beside = 62 }
+local SIZE = { sign = 18, back = 58, route = 248, portal = 100, map = 196, beside = 62 }
 
 -- A button that is a slot and now and then has an act of its own ("Tell me when a driver opens") gets its click here, before UI.Slot listens
 -- to it: b:Offer's first act sets the click anew, and what listened to the old one hears nothing more.
@@ -1083,14 +1081,14 @@ end
 
 local function paintRank(s, rank)
 	local FX = W.FX
-	local id = rank and rank.rung and FX and FX.TitleForRung and FX.TitleForRung(rank.rung, rank.founder) or nil
+	local id = rank and rank.rung and FX and FX.TitleForRung and FX.TitleForRung(rank.rung) or nil
 	if id and not s.medal.art and FX.TitleEmblem then
 		s.medal.art = FX.TitleEmblem(s.medal, SIZE.sign, SIZE.sign)
 		if s.medal.art then s.medal.art:SetPoint("CENTER", s.medal, "CENTER", 0, 0) end
 	end
-	if id and s.medal.art and (s.medal.id ~= id or s.medal.gold ~= rank.gold) then
-		s.medal.id, s.medal.gold = id, rank.gold
-		s.medal.art:SetTitle(id, rank.gold)
+	if id and s.medal.art and s.medal.id ~= id then
+		s.medal.id = id
+		s.medal.art:SetTitle(id)
 	end
 	s.medal:SetShown(id ~= nil and s.medal.art ~= nil)
 	if rank then s.rank:SetBadge(rank.text, rank.top and "fare" or "muted") end
@@ -1124,9 +1122,6 @@ local function buildConfirm(body)
 		end
 		return tip
 	end)
-	local under = { gap = 0 }
-	under.h = SIZE.ground
-	s.air = c:Add(CreateFrame("Frame", nil, c.body), under) -- (under a row on gold, so that nothing touches the gold)
 	-- (right under the driver: on the fullest page it is the last that may be out of sight)
 	s.danger = c:Add(T.AlertCard(c.body, INNER, 62), { gap = "gap.big" })
 	s.danger:EnableMouse(true)
@@ -1273,7 +1268,6 @@ local function buildConfirm(body)
 		s.sub:SetText(d.line or "")
 		put(s.hour, d.hour)
 		s.card:SetShown(d.driver ~= nil)
-		s.air:SetShown(d.driver ~= nil and d.driver.crown ~= nil)
 		if d.driver then
 			-- (a sum with words, or from and to, can be too long to stand beside "2 open drivers": it goes under it, whole)
 			local who, sum = d.driver, place and d.driver.price
@@ -1282,7 +1276,7 @@ local function buildConfirm(body)
 			end
 			Ride.paintDriver(s.card, d.driver)
 			-- (2.9.2) a driver of the top rank has a gold name
-			if not d.driver.crown then s.card.name:SetTextColor(T.RGB(d.rank and d.rank.top and "fare" or "white")) end
+			s.card.name:SetTextColor(T.RGB(d.rank and d.rank.top and "fare" or "white"))
 			local badge = T.ShowPioneer(s.card, "pioneer", d.driver.key and T.PioneerLook(d.driver.key), 16, s.card.face, true, d.driver.key)
 			if badge then T.PlaceOnce(badge, "CENTER", s.card.disc, "BOTTOMRIGHT", -3, 3) end
 		end

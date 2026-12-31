@@ -33,11 +33,6 @@ local function data(g)
 		for k, x in pairs(one[4] or {}) do v[k] = x end
 		if v.own then v.service = name end
 		if v.ago then v.heard = now - v.ago end
-		if v.gold then -- (2.9.6: the word alone is no mark; here it is one that was checked)
-			W.VigHeard(name, "1")
-			local mark = W.Mod("Net.Vig").marks()[key]
-			mark.serial, mark.by = 1, name
-		end
 		if v.low then low[key] = true end
 		listed[key], glow[key] = v.listed, v.glow
 		if v.fight then v.danger, v.dangerAt = v.fight, now - 120 end
@@ -85,8 +80,8 @@ local BUSY = {
 	{ "Kip Fern", "Thunder Bluff", 14000, { seats = 0 } },
 }
 local MARKS = {
-	{ "Eva Stone", "Undercity", 15000, { gold = true, rank = 640 } },
-	{ "Max Fern", "Ratchet", 15000, { gold = true, badge = "bolt" } },
+	{ "Eva Stone", "Undercity", 15000, { rank = 640 } },
+	{ "Max Fern", "Ratchet", 15000, { badge = "bolt" } },
 	{ "Sam Moss", "Booty Bay", 12000, { wuberHour = true } },
 	{ "Mia Runner", "Thunder Bluff", 14000, { rank = 5400, fav = true } },
 	{ "Bob Stone", "Gadgetzan", 14500, { rank = 33, badge = "star" } },
@@ -99,13 +94,13 @@ local CHEAP = {
 }
 local LONG = {
 	{ "Zebediah Wolfeschlegelsteinhausen", "Feathermoon Stronghold", 1234567, { service = "Zebediah's Overnight Portals", rank = 5400, fight = 2, fav = true } },
-	{ "Maximiliana Featherstonehaugh", "Light's Hope Chapel", 100000, { service = "Maximiliana's Finest Summons", gold = true, state = "busy", queue = 12 } },
+	{ "Maximiliana Featherstonehaugh", "Light's Hope Chapel", 100000, { service = "Maximiliana's Finest Summons", state = "busy", queue = 12 } },
 	{ "Bob Stone", "Feathermoon Stronghold", 1205050, { team = 1, state = "busy", queue = 2 } },
 }
 -- an evening's list: ten drivers, all of them in view on Home
 local TEN = {
 	{ "Nia Walker", "Undercity", 10000, { avgSummon = 45, rank = 120 } }, { "Mia Runner", "Thunder Bluff", 12500 },
-	{ "Tom Reed", "Orgrimmar", 14000 }, { "Eva Stone", "Undercity", 15000, { gold = true, rank = 640 } }, { "Ivy Moss", "Booty Bay", 15000, { ahead = 2 } },
+	{ "Tom Reed", "Orgrimmar", 14000 }, { "Eva Stone", "Undercity", 15000, { rank = 640 } }, { "Ivy Moss", "Booty Bay", 15000, { ahead = 2 } },
 	{ "Kip Fern", "Gadgetzan", 17500, { team = 2 } }, { "Ada Vale", "Ratchet", 17500, { fight = 1 } }, { "Lou Quill", "Light's Hope Chapel", 20000 },
 	{ "Zoe Quill", "Everlook", 22500, { state = "busy", queue = 1 } }, { "Bob Stone", "Undercity", 25000, { state = "busy", queue = 3, team = 1 } },
 	{ "Max Fern", "Ratchet", 27500 }, { "Sam Moss", "Kargath", 30000, { state = "paused" } },
@@ -126,7 +121,7 @@ local TIGHT = {
 	{ "Kip Fern", "Light's Hope Chapel", 5000, { low = true, state = "busy", queue = 2 } },
 }
 -- drivers under their own names, up to the longest the game takes (twelve letters and twelve), with every mark a row can have: the title,
--- GLOW UP, danger, the special row's word and the heart; then without the danger, busy, and very cheap
+-- GLOW UP, danger and the heart; then without the danger, busy, and very cheap
 local WHOLE = {
 	{ "Nerethis Shadowvale", "Gadgetzan", 30000, { own = true, rank = 12, glow = 2, fight = 2, avgSummon = 28 } },
 	{ "Tamm Forrest", "Gadgetzan", 30000, { own = true, rank = 264, glow = 3, avgSummon = 25 } },
@@ -155,7 +150,7 @@ return {
 		{ id = "few", title = "three drivers", data = { drivers = FEW }, shows = { "Ride" } },
 		{ id = "many", title = "thirty drivers", data = { many = 30 }, shows = { "Ride" } },
 		{ id = "states", title = "open, busy, someone ahead, full, danger, a helper to bring, long not heard, paused", data = { drivers = STATES }, shows = { "Ride" } },
-		{ id = "marks", title = "a VIG, WUBER HOUR, titles, a favourite, a note, someone who summons for them", data = { drivers = MARKS }, shows = { "Ride", "VIG" } },
+		{ id = "marks", title = "WUBER HOUR, titles, a favourite, a note, someone who summons for them", data = { drivers = MARKS }, shows = { "Ride" } },
 		{ id = "cheap", title = "two very cheap drivers: last and quiet", data = { drivers = CHEAP }, shows = { "Ride" } },
 		{ id = "ten", title = "an evening's list", data = { drivers = TEN }, shows = { "Ride" } },
 		{ id = "notes", title = "the same evening, a note from every driver", data = { drivers = NOTES }, shows = { "Ride" } },

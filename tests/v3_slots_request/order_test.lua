@@ -1,5 +1,5 @@
 -- tests/v3_slots_request/order_test.lua: whom the button of a place asks first, on both pages that have one, and that the page has said
--- that driver's fare. (3.0.0) A VIG with a proven code is asked like everybody. All go by the price, where fares close to the cheapest count as one and take turns (Net/DriverList.lua, "offer"): a mark nobody has proven and what a driver says of themselves move nobody.
+-- that driver's fare. All go by the price, where fares close to the cheapest count as one and take turns (Net/DriverList.lua, "offer"): what a driver says of themselves moves nobody.
 -- Run through tests/run.lua.
 local T = ...
 local test, ok, eq = T.test, T.ok, T.eq
@@ -7,17 +7,12 @@ local X = dofile(T.dir .. "/v3_slots_request/setup.lua")(T)
 local C = X.C
 local BOB = "Bob Stone"
 
--- two drivers alike, the second at their own price; o.proven: with the VIG mark; o.waiting: one rider waits for them; o.turn: whose turn it
--- is for this rider among close fares ("a", "b"); o.claim: they only say so, and of themselves all there is
--- to say -> who was asked, at what price, what the button and the page said before the click
+-- two drivers alike, the second at their own price; o.waiting: one rider waits for them; o.turn: whose turn it
+-- is for this rider among close fares ("a", "b"); o.claim: they say of themselves all there is to say -> who was asked, at what price, what the button and the page said before the click
 local function first(page, copper, o)
 	o = o or {}
 	local S = X.scene({ second = { price = copper }, turns = true })
-	if o.proven then S.W.IsVig = function(k) return k == S.bkey end end
 	if o.claim then
-		S.W.VigHeard(BOB, "1")
-		ok(S.W.Mod("Net.Vig").marks()[S.bkey], page.id .. ": control: the claim is heard")
-		eq(S.W.IsVig(S.bkey), false, page.id .. ": control: and not proven")
 		local row = S.W.drivers[S.bkey]
 		row.rank, row.speed = 9999, 20
 	end
@@ -50,23 +45,23 @@ local function first(page, copper, o)
 	return who, price
 end
 
-test("slots-request order: a place's button asks a proven VIG like everybody: by the price, and in their turn among close fares", function()
+test("slots-request order: a place's button asks by the price, and in turn among the same fares", function()
 	for _, i in ipairs({ 2, 3 }) do
-		for _, c in ipairs({ { 25000, "b" }, { C.SHOWN + 100, "a" }, { C.SHOWN + 100, "b", true }, { C.SHOWN, "a" }, { C.SHOWN, "b", true } }) do
-			local who, price = first(X.PAGES[i], c[1], { proven = true, turn = c[2] })
-			eq(who .. " " .. price, c[3] and BOB .. " " .. c[1] or T.ANITA .. " " .. C.SHOWN, X.PAGES[i].id .. ": the VIG asks " .. c[1] .. ", turn " .. c[2])
+		for _, c in ipairs({ { 25000, "b" }, { C.SHOWN, "a" }, { C.SHOWN, "b", true } }) do
+			local who, price = first(X.PAGES[i], c[1], { turn = c[2] })
+			eq(who .. " " .. price, c[3] and BOB .. " " .. c[1] or T.ANITA .. " " .. C.SHOWN, X.PAGES[i].id .. ": the other asks " .. c[1] .. ", turn " .. c[2])
 		end
 	end
 end)
 
-test("slots-request order: a proven VIG with a rider waiting goes by the price like everybody", function()
+test("slots-request order: a driver with a rider waiting comes after one who is free", function()
 	for _, i in ipairs({ 2, 3 }) do
-		local who, price = first(X.PAGES[i], C.SHOWN + 100, { proven = true, waiting = true })
-		eq(who .. " " .. price, T.ANITA .. " " .. C.SHOWN, X.PAGES[i].id .. ": the VIG has somebody waiting")
+		local who, price = first(X.PAGES[i], C.SHOWN + 100, { waiting = true })
+		eq(who .. " " .. price, T.ANITA .. " " .. C.SHOWN, X.PAGES[i].id .. ": the other has somebody waiting")
 	end
 end)
 
-test("slots-request order: a mark nobody has proven and claimed numbers move nobody: the cheaper driver is asked first", function()
+test("slots-request order: claimed numbers move nobody: the cheaper driver is asked first", function()
 	for _, i in ipairs({ 2, 3 }) do
 		for _, copper in ipairs({ 25000, C.SHOWN + 100 }) do -- (far dearer; close, where it is the first one's turn)
 			local who, price = first(X.PAGES[i], copper, { claim = true, turn = "a" })
@@ -86,7 +81,7 @@ test("slots-request order: of two close fares the driver whose turn it is is ask
 	end
 end)
 
-test("slots-request order: without a mark a place's button asks the cheaper of two drivers first", function()
+test("slots-request order: a place's button asks the cheaper of two drivers first", function()
 	for _, i in ipairs({ 2, 3 }) do
 		for _, copper in ipairs({ 25000, 19000 }) do -- (not close to the first one's fare: nobody's turn)
 			local who, price = first(X.PAGES[i], copper, { turn = "b" })

@@ -21,7 +21,7 @@ local str, num = W.Str, W.Num
 local MAX_EVENTS = 500
 local SESSION_CAP = 500
 local HINT_TTL = 1800
-local HOW_ORDER = { "channel", "whisper", "guild", "group", "helper", "directory", "advert", "gossip" }
+local HOW_ORDER = { "channel", "whisper", "guild", "group", "helper", "advert", "gossip" }
 
 local loginAt = nil
 local sessionBooted = false
@@ -85,7 +85,6 @@ local function ChatWord(key)
 	elseif key == "guild" then return W.L["guild"] -- Chat
 	elseif key == "group" then return W.L["group"] -- Chat
 	elseif key == "helper" then return W.L["Helper"] -- Chat
-	elseif key == "directory" then return W.L["directory"] -- Chat
 	elseif key == "advert" then return W.L["advert"] -- Chat
 	elseif key == "gossip" then return W.L["gossip"] -- Chat
 	elseif key == "login" then return W.L["login"] -- Chat

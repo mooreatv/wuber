@@ -33,7 +33,7 @@ end
 test("fx.moments: contract (registered, deps, header, public names)", function()
 	local W, w = T.contract("FX.Moments", "tests/fx/moments_test.lua", {
 		["W.FX.OnRide"] = "function", ["W.FX.OnPaid"] = "function", ["W.FX.OnDrivePaid"] = "function",
-		["W.FX.OnRating"] = "function", ["W.FX.OnDriveRitual"] = "function", ["Mod.markRestored"] = "function",
+		["W.FX.OnRating"] = "function", ["Mod.markRestored"] = "function",
 	})
 	eq(W.FX.sendStageHooked, true, "W.SendStage is wrapped (once)") -- Moments.lua:181-195
 	T.clean(w)
@@ -144,14 +144,3 @@ test("fx.moments: the stage burst: once per ride, never right after DRIVE_PAID b
 	T.clean(w)
 end)
 
--- guard: coverage, fable-2411 draft adopted in r52
-test("fx.moments: the gold portal on my own cast is for founders only", function()
-	local W, w = T.contract("FX.Moments", "tests/fx/moments_test.lua", {})
-	local FX = W.FX
-	local calls, restore = spy(W)
-	eq(FX.OnDriveRitual("Dan Miller", "s", { ride = "r1" }), nil, "only the cast phase")
-	eq(FX.OnDriveRitual("Dan Miller", "c", { ride = "r1" }), nil, "not a founder: nothing") -- Moments.lua:94-95
-	eq(has(calls, "portal_open"), 0)
-	restore()
-	T.clean(w)
-end)

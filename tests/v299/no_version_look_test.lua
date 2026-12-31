@@ -6,7 +6,7 @@
 -- Loaded by tests/run.lua with its helper table T; lua tests/run.lua "299 no version look". Without the release tags: SKIP.
 local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
-local V = dofile(T.dir .. "/lib/vig.lua")
+local V = dofile(T.dir .. "/lib/heard.lua")
 local Swarm = dofile(T.dir .. "/lib/swarm.lua")(H)
 local release = dofile(T.dir .. "/lib/release_dir.lua")(T)
 local SPOT, ANA, RIDER = "Ratchet", "Ana Smith", "Gold Rider"
@@ -70,12 +70,7 @@ for _, ver in ipairs(EVERY) do
 		local W = c.W
 		for _, known in ipairs({ false, true }) do
 			if known and W.SetRuleset then W.SetRuleset("EU-PvE") end
-			if known and W.VigProof then
-				V.use(W)
-				W.db.vigProofs = { [W.myKey] = "1.x" }
-				W.VigProof() -- (it has looked at its saved proof before the test's key was there: that answer goes)
-				V.give(W)
-			end
+			if known then V.oldMark(W) end
 			for k = 1, 8 do
 				i, state = k, ({ "open", "busy", "paused" })[k % 3 + 1]
 				W.Char().driverNote = WORDS[k % 4 + 1]
@@ -167,7 +162,6 @@ local function world(seed)
 	local w = T.newWorld({ seed = seed or 31 })
 	Swarm.fastClock(w)
 	local r = T.rider(w, RIDER)
-	V.use(r.W)
 	T.settle(w)
 	r.W.UI.Show("home")
 	w:advance(2)
@@ -340,12 +334,7 @@ test("299 no version look: a driver who updates or steps back in the middle of a
 			local function drive()
 				c.W.SetLocalDriver(function() return { dest = SPOT, mapID = 1413, x = 0.62, y = 0.37, price = PRICE, service = "Ana Rides", state = "open", team = 1, seats = 4, queue = 0 } end)
 				if c.W.SetRuleset then c.W.SetRuleset("EU-PvE") end
-				if c.W.VigProof then
-					V.use(c.W)
-					c.W.db.vigProofs = { [c.W.myKey] = "1.x" }
-					c.W.VigProof()
-					V.give(c.W)
-				end
+				V.oldMark(c.W)
 				c.W.SendBeacon()
 			end
 			drive()

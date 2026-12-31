@@ -1,8 +1,6 @@
--- Version 3, the driver list: two promises of the old rows, kept by the new ones. Loaded by tests/run.lua.
---   1. The founder's sign says what it is when the mouse stands on it, and a click on it is a click on the row
---      (r34/r34_m2_founderchip_test, retired: the sign was a chip of its own that took the mouse; it is a word on the row now).
---   2. A row that is used again shows the right sign after the theme was changed: by night, in Daylight and with colours for the colour-blind,
---      in Chinese and in a small window (v291/vig_zhcn_test, retired: its signs stood under the words, on the next row's name).
+-- Version 3, the driver list: a promise of the old rows, kept by the new ones. Loaded by tests/run.lua.
+--   A row that is used again looks right after the theme was changed: by night, in Daylight and with colours for the colour-blind,
+--   in Chinese and in a small window (its parts once stood under the words, on the next row's name).
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 local CC = dofile(T.dir .. "/lib/callcount.lua")
@@ -12,43 +10,6 @@ local function done(w)
 	eq(#w.errors, 0, "no Lua errors: " .. tostring(w.errors[1]))
 	T.clean(w)
 end
-
-test("v3 drivers kept: the mouse on the founder's sign says what it is, and a click there is the row's", function()
-	local w = T.newWorld()
-	local r = T.rider(w, T.TESTCHAR, { spot = "Orgrimmar", screenW = 1365, screenH = 768 })
-	w:advance(15)
-	local W = r.W
-	W.SetAdvanced(true)
-	W.db.coach, W.db.suggestions, W.db.openMapHint = true, false, true
-	for key in pairs(W.drivers) do W.drivers[key] = nil end
-	W.drivers["mia runner"] = { name = "Mia Runner", key = "mia runner", dest = "Ratchet", price = 5000, state = "open", team = 3, crew = 3, queue = 0,
-		service = "Mia's Rides", heard = r.env.GetTime() }
-	W.IsCreator = function(key) return W.Key(key) == "mia runner" end -- stub: the list of founders holds real names
-	W.UI.Toggle(true)
-	w:advance(1)
-	W.UI.Show("home")
-	W.UI.HomeView("list")
-	W.Fire("DRIVERS")
-	W.UI.Refresh(true)
-	w:advance(1)
-	local row = W.UI.state.cards["mia runner"]
-	ok(row and H.visible(row), "her row is there")
-	ok(row.tag and row.tag:IsVisible() and r:onScreen(row.tag), "with the sign")
-	eq(row.tag:GetText(), "Founder")
-	r:hoverOn(row.tag)
-	w:advance(0.6)
-	local tip = r.env.GameTooltip
-	ok(tip:IsShown(), "the mouse on the sign opens a tooltip")
-	local says = table.concat(T.S[tip].tipLines or {}, "\n")
-	ok(says:find("A Wuber founder", 1, true), "which says what the sign means: " .. says)
-	local did = {}
-	W.UI.Act = function(_, what) did[#did + 1] = tostring(what) return true end -- stub: only what is asked for counts here, not the page behind it
-	eq(r:clickOn(row.tag), row, "the row itself is under the sign")
-	eq(#did, 1, "a click on the sign is one click on the row: " .. table.concat(did, ","))
-	r:clickOn(row.tag, "MiddleButton")
-	eq(#did, 1, "and the middle button does nothing")
-	done(w)
-end)
 
 -- the real letters, as wide as the game draws them in that window
 local function measured(scale, fn)
@@ -61,10 +22,10 @@ local function measured(scale, fn)
 end
 
 local PLAIN = { name = "Mia Runner", service = "Mia's Rides", badge = "bolt" }
-local SPECIAL = { name = "Vig Gold", service = "Gold Express", badge = "star", rank = 35, vig = true }
-local HOUR = { name = "Vig Rush", service = "Golden Hour", dest = "Booty Bay", price = 6700, badge = "flame", vig = true, wuberHour = true }
-local LONG = { name = "Vig Gold", service = "A Very Long Service Name That Wraps Onto Multiple Lines", rank = 35, vig = true, creator = true }
-local PARTS = { "avatar", "title", "medal", "glow", "shield", "tag", "price", "ride", "sub" }
+local SPECIAL = { name = "Kim Gold", service = "Gold Express", badge = "star", rank = 35, wuberHour = true }
+local HOUR = { name = "Kim Rush", service = "Golden Hour", dest = "Booty Bay", price = 6700, badge = "flame", wuberHour = true }
+local LONG = { name = "Kim Gold", service = "A Very Long Service Name That Wraps Onto Multiple Lines", rank = 35 }
+local PARTS = { "avatar", "title", "medal", "glow", "shield", "price", "ride", "sub" }
 
 local function inside(row, where)
 	local R, seen = H.rect(row), {}
@@ -98,14 +59,13 @@ local function same(a, b, where)
 end
 
 for _, one in ipairs({ { "zhCN", 0.6 }, { "zhCN", 1 }, { "enUS", 0.6 } }) do
-	test(("v3 drivers kept: a row used again has the right sign after every change of the theme (%s, window %s)"):format(one[1], one[2]), function()
+	test(("v3 drivers kept: a row used again has the right look after every change of the theme (%s, window %s)"):format(one[1], one[2]), function()
 		measured(one[2], function()
 			local w = T.newWorld()
 			local r = T.rider(w, T.TESTCHAR, { spot = "Orgrimmar", locale = one[1], languageOn = one[1] ~= "enUS" or nil })
 			w:advance(15)
 			local W, Th = r.W, r.W.Theme
 			W.db.scale = one[2]
-			local colours = {}
 			local used
 			-- (every road the old faults took: a tall row before, a plain one painted while the theme changed, a special one before and after)
 			for _, before in ipairs({ LONG, PLAIN, SPECIAL }) do
@@ -122,15 +82,10 @@ for _, one in ipairs({ { "zhCN", 0.6 }, { "zhCN", 1 }, { "enUS", 0.6 } }) do
 						used, fresh = Row(r, d, used), Row(r, d, fresh)
 						same(used, fresh, where)
 						fresh:Hide()
-						ok(used.tag and used.tag:IsShown(), where .. "the sign is there")
-						eq(used.tag:GetText(), W.L["VIG"], where .. "and says the word")
-						ok(inside(used, where) >= 5, where .. "the parts were measured")
-						local c = { used.tag:GetTextColor() }
-						colours[theme] = ("%.2f %.2f %.2f"):format(c[1], c[2], c[3])
+						ok(inside(used, where) >= 4, where .. "the parts were measured")
 					end
 				end
 			end
-			ok(colours.arcane_plasma ~= colours.daylight_deluxe, "setup: the sign's colour by night (" .. colours.arcane_plasma .. ") is another one in Daylight")
 			Th.Skins.SetColorblind(false)
 			done(w)
 		end)

@@ -1,5 +1,5 @@
 -- Version 3, the riding screen: everything stands where it belongs. The way back is as large as the window's x, long words break where
--- they read well, the gold card of a VIG keeps to the page's column, small lines side by side stand on one line, gaps are the same.
+-- they read well, small lines side by side stand on one line, gaps are the same.
 -- Loaded by tests/run.lua.
 local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
@@ -80,36 +80,8 @@ test("v3 riding looks: no word of a title or of the line under it stands alone o
 	ok(broke >= 2, "control: some of them needed two lines (" .. broke .. ")")
 end)
 
-test("v3 riding looks: a VIG's gold card is as wide as the page's cards and lies over nothing; its words stand inside", function()
-	for _, id in ipairs({ "vig", "vig_line", "pay_vig", "creator" }) do
-		local w, c = S.scene(id)
-		local s = pageOf(c)
-		local gold, body, face = rectOf(c, s.card.ground), rectOf(c, s.column.body), rectOf(c, s.card.face)
-		local pad = c.W.Theme.Look("pad.page")
-		ok(H.visible(s.card.ground), id .. ": the gold is there")
-		near(gold.l, body.l + pad, id .. ": the left edge")
-		near(gold.r, body.r - pad, id .. ": the right edge")
-		ok(face.l >= gold.l + 8 and face.r <= gold.r - 8 and face.t <= gold.t - 4 and face.b >= gold.b + 4, id .. ": its words stand inside")
-		for _, name in ipairs({ "name", "service", s.card.big:IsShown() and "big" or "price", "note", "disc" }) do
-			local r = rectOf(c, s.card[name])
-			ok(r.t <= gold.t - 4 and r.b >= gold.b + 4 and r.l >= gold.l + 8 and r.r <= gold.r - 8, id .. ": " .. name .. " stands inside the gold")
-		end
-		local seen = 0
-		for _, part in ipairs({ "payLine", "flight", "hair", "queue", "taps", "route", "tipKey" }) do
-			local f = part == "tipKey" and s.tipKeys[1] or s[part]
-			if f and H.visible(f) and H.rect(f) then
-				local r = rectOf(c, f)
-				seen = seen + 1
-				ok(r.t <= gold.b + 0.5 or r.b >= gold.t - 0.5, id .. ": the gold lies on " .. part)
-			end
-		end
-		ok(seen >= 1, id .. ": control: what stands round it was looked at")
-		T.clean(w)
-	end
-end)
-
 test("v3 riding looks: a driver's service and the note under the sum stand on one line", function()
-	for _, id in ipairs({ "accepted", "ingroup", "arrived", "tip20", "baller", "guild", "vig" }) do
+	for _, id in ipairs({ "accepted", "ingroup", "arrived", "tip20", "baller", "guild" }) do
 		local w, c = S.scene(id)
 		local card = pageOf(c).card
 		if H.visible(card.service) and H.visible(card.note) and (card.service:GetText() or "") ~= "" and (card.note:GetText() or "") ~= "" then

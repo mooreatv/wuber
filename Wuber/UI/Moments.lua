@@ -204,12 +204,6 @@ function Mod.GuildLine(x)
 	return "[Wuber] " .. who .. " has summoned " .. n .. " riders and is now " .. art .. title .. "."
 end
 
--- the player: a VIG (their milestones are gold), and the founder (a crest of their own)
-local function mine(is)
-	local fn, me = W[is], W.myKey or (type(W.Me) == "function" and W.Me()) or nil
-	return type(fn) == "function" and me ~= nil and call(fn, me) == true
-end
-
 -- A milestone or a rider level. One line for all that came at once: the others are counted on it.
 local function medalInto(out, id, ids)
 	local m, level = UI.MilestoneInfo(id) or { name = id }, tonumber(id:match("^tier(%d)$"))
@@ -217,7 +211,7 @@ local function medalInto(out, id, ids)
 	for _, other in ipairs(type(ids) == "table" and ids or {}) do
 		if other ~= id and not tostring(other):match("^tier") then others = others + 1 end
 	end
-	out.tile, out.icon, out.gold = UI.MilestoneTile(id, true), UI.MilestoneIcon(id, m), mine("VigGold")
+	out.tile, out.icon, out.gold = UI.MilestoneTile(id, true), UI.MilestoneIcon(id, m), false
 	if level then
 		out.tile, out.icon = out.icon, nil -- (a level: its medal is the whole picture)
 		local name = type(W.TierName) == "function" and S(call(W.TierName, level)) or W.L["New"]
@@ -234,7 +228,7 @@ end
 local function titleInto(out, x)
 	out.kicker, out.title, out.sub = W.L["New title"], W.L[x.title or "New title"], W.Lf("%s verified summons", x.n)
 	out.line, out.tile, out.icon = out.kicker .. " \194\183 " .. out.title, "ms_tile_ride", "trophy"
-	out.rung, out.founder, out.top = x.rung, mine("IsCreator"), x.rung >= (W.TOP_RANK_RUNG or 9)
+	out.rung, out.top = x.rung, x.rung >= (W.TOP_RANK_RUNG or 9)
 	out.shareTip = W.L["Posts one line in guild chat, on this click: your new title and your verified summons. Party or raid chat when you have no guild. Once for each title."]
 end
 local function fareInto(out, x)
@@ -533,7 +527,7 @@ end
 -- The driver's news. c.view: "title" or "firstFare"; c.news: the engine's own piece of news
 local HERO = {
 	title = function(c, d)
-		local id = W.FX.TitleForRung(d.rung, d.founder)
+		local id = W.FX.TitleForRung(d.rung)
 		local e = id and stand(c, "emblem")
 		if e then e:SetTitle(id, false) end
 		return d.top and "fare" or false, d.top and "milestone_gold" or "milestone"

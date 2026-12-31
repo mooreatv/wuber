@@ -21,7 +21,7 @@ end
 
 -- the drivers of a busy evening, one for each thing a pin can say
 local function crowd(g)
-	g.W.db.fxNoNative = true -- (the crown turned by Wuber itself: the gallery cannot draw the game's own turning of a sheet)
+	g.W.db.fxNoNative = true -- (sheets turned by Wuber itself: the gallery cannot draw the game's own turning)
 	driver(g, "Lou Carter", 0.30, 0.30)
 	driver(g, "Mia Runner", 0.38, 0.30, { price = 9000, badge = "star" })
 	driver(g, "Bob Stone", 0.46, 0.30, { state = "busy" })
@@ -33,9 +33,8 @@ local function crowd(g)
 	driver(g, "Ivy Dale", 0.54, 0.42, { price = 40000 })
 	driver(g, "Rex Hill", 0.62, 0.42, { state = "busy", badge = "moon" })
 	g.W.IsFav = function(key) return key == "tod vale" end
-	g.W.VigGold = function(key) return key == "ivy dale" end
 	local real = g.W.Prominence
-	g.W.Prominence = function(d) if d.key == "sol wren" then return 1, true end return real(d) end
+	g.W.Prominence = function(d) if d.key == "sol wren" then return 1 end return real(d) end
 	g.W.DriverList.Quiet = function(d) return d.key == "una field" end
 end
 local function alone(state, more)
@@ -71,9 +70,8 @@ return {
 		{ kind = "outside", state = "drivers,open,chosen,tip,only,route", key = "^Base%.lua:%d+ auraRing%.frame outside", reason = "the ring stands round the pin, which stays as small as a flight point" },
 		{ kind = "outside", state = "drivers,chosen,route,only", key = "^Base%.lua:%d+ tag outside", reason = "the price hangs under the pin, clear of its ring" },
 		{ kind = "outside", state = "chosen,route", words = { "1g 50s" }, reason = "the price hangs under the pin, clear of its ring" },
-		{ kind = "outside", state = "drivers,only", key = "^Pins%.lua:%d+%(Effects%.lua%) Frame outside", reason = "the crown stands on top of the pin" },
 		{ kind = "boxes", state = "drivers,only", key = "^Base%.lua:%d+ heart over ", reason = "the favourite's heart sits on the pin's edge" },
-		{ kind = "boxes", state = "drivers,only", key = "^Pins%.lua:%d+%(Effects%.lua%) Frame over ", reason = "crown, medal and badge sit on the pin's edge" },
+		{ kind = "boxes", state = "drivers,only", key = "^Pins%.lua:%d+%(Effects%.lua%) Frame over ", reason = "medal and badge sit on the pin's edge" },
 	},
 	states = {
 		{ id = "drivers", title = "a busy evening", data = function(g) crowd(g) return { pin = "lou carter" } end, shows = { { "Wuber only", anywhere = true } } },

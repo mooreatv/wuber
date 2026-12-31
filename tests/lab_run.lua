@@ -956,8 +956,7 @@ test("lab run: login self-test: a failed 'Network channel joined' runs the self-
 	clean(w)
 end)
 
-local PROBE_IDS = { "pb_fold", "pb_worldmap", "pb_flight", "pb_flycal", "pb_taxinode", "pb_bird", "pb_summoner", "pb_gold",
-	"pb_violet", "pb_share_party", "pb_share_raid", "pb_share_combat" }
+local PROBE_IDS = { "pb_fold", "pb_worldmap", "pb_flight", "pb_flycal", "pb_taxinode", "pb_bird", "pb_summoner", "pb_share_party", "pb_share_raid", "pb_share_combat" }
 
 if not H.exists(LAB_DIR .. "/Probes.lua") then
 	test("lab probes: this Wuber Lab has no Probes.lua (2.3 probes) - skipped", function() end)
@@ -1259,12 +1258,11 @@ test("lab probes: the share macro (/p in a party, /ra in a raid, nothing in comb
 	w:advance(1)
 	local seen = db(r).probe8 and db(r).probe8[ROCKS] and db(r).probe8[ROCKS].summon
 	ok(seen and seen.name == ANITA, "the summon box was kept: " .. tostring(seen and seen.name))
-	onlyChecks(L, "zm", { "pb_summoner", "pb_gold", "pb_violet" })
+	onlyChecks(L, "zm", { "pb_summoner" })
 	ok(L.RunStart({ scene = "zm" }))
 	w:advance(1)
 	eq(result(r, "zm_pb_summoner").r, "pass")
 	eq(result(r, "zm_pb_summoner").why, "it named Anita Lift")
-	ok(result(r, "zm_pb_gold").r == "skip" or result(r, "zm_pb_gold").r == nil, "no founder's ride seen: " .. tostring(result(r, "zm_pb_gold") and result(r, "zm_pb_gold").why))
 	for _, c in ipairs({ an, r }) do ok(#find(c, "laberr") == 0, c.player.name .. " lab faults: " .. list(find(c, "laberr"), "\n")) end
 	clean(w)
 end)

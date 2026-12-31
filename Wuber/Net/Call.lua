@@ -5,7 +5,7 @@
 -- API: (none)
 -- Internals: heard (Net.Inbox), standing, turnOf, passOn, K, stats, reset; the test's caller (off): on, start, callsNow, callOut, offer, calls, tally
 -- Uses: Net.Base, Net.Transport, Net.Beacons, Net.DriverList, Net.Discovery
--- Later: Net.Vig (asked; without it no proof goes along), Net.Channels, Net.ChannelSlots (few, openThere, coldId, quick)
+-- Later: Net.Channels, Net.ChannelSlots (few, openThere, coldId, quick)
 -- Events: listens (none); fires (none)
 -- Standalone: no
 -- Test: tests/net/call_test.lua
@@ -22,7 +22,7 @@
 --   9       the realm claim, as in every question
 --   10      "" on one of the first two names. "+": pass it on (the caller is where few drivers are, or whispers to a driver they know).
 --           In a call that was passed on: the caller's name
---   11      "1": the offer should bring the proof of the VIG mark along (Net.Vig), as in a whispered question
+--   11      not read (until 4.2.0 it asked for the proof of a mark that is gone)
 --   12 on   free. Whoever reads a call skips what they don't know
 -- A question with "w" that lacks any of 4 to 8 is no call: it is answered as the ordinary question it is to older drivers.
 -- The answer is a D by whisper, the same as to every question, so a caller has nothing new to read.
@@ -106,7 +106,7 @@ local function mayRead(key, t)
 	return true
 end
 
--- What a rider's booking compares before the price (W.VigStanding and the quiet fares of Net.DriverList), as another driver can know it:
+-- What a rider's booking compares before the price (W.OpenStanding and the quiet fares of Net.DriverList), as another driver can know it:
 -- the smaller goes first. The rider's own price limit is not known here: the one everybody starts with.
 local function standing(price, hour)
 	if hour then return 2 end
@@ -155,7 +155,7 @@ local function passOn(addr, key, c)
 	for i, e in ipairs(order(key, c.place)) do
 		if i > K.PASS or left(passes, t, K.PASSES) <= 0 then break end
 		if not there[e.key] and not BaseMod.away(e.key, t)
-			and ahead(W.SendTo, e.d.addr or e.d.name, "Q", "", "", "", c.place, "w", tostring(c.try), c.ver, c.id, "", addr, c.proof and "1" or "") then
+			and ahead(W.SendTo, e.d.addr or e.d.name, "Q", "", "", "", c.place, "w", tostring(c.try), c.ver, c.id, "", addr) then
 			passes[#passes + 1], n = t, n + 1
 		end
 	end
@@ -169,8 +169,6 @@ local function offer(addr, key, row, c, b)
 	offered[#offered + 1], row.offers[#row.offers + 1] = t, t
 	row.said[c.id] = B.signature(b)
 	Mod.stats.offers = Mod.stats.offers + 1
-	local vig = W.Mod("Net.Vig")
-	if c.proof and vig.asked then vig.asked(addr, key, { [5] = "w", [11] = "1" }, true) end
 	return true
 end
 
@@ -183,7 +181,7 @@ local function read(f)
 	if not (id and try) or type(place) ~= "string" or #place > K.PLACE or not W.VerAtLeast(ver, K.SINCE) then return nil end
 	place = W.Clean(place, K.PLACE)
 	if place == "" then return nil end
-	return { place = place, id = id, try = tonumber(try), ver = ver, proof = f[11] == "1", ten = type(f[10]) == "string" and f[10] or "" }
+	return { place = place, id = id, try = tonumber(try), ver = ver, ten = type(f[10]) == "string" and f[10] or "" }
 end
 
 -- Net.Inbox: a Q from key, on the channel name on (lower letters), or by whisper (on nil). Returns whether it was a call: then nothing

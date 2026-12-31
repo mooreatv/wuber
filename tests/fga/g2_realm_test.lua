@@ -47,14 +47,9 @@ for _, step in ipairs({ 1, 5 }) do
 	end
 end
 
--- guard: the founder lock with no ruleset (unchanged by fga): nobody else is a founder, the founders are not whispered
-test("fga g2: with no realm named a founder's name heard on the channel is no founder, and no founder is whispered", function()
-	local w, d, r = scene(T.ANITA)
-	ok(heardWithin(w, r, "anita lift", 70, 1), "control: the rider hears her")
-	eq(r.W.IsFounder("anita lift"), false, "not a founder to the rider")
-	ok(not r.W.drivers["anita lift"].creator, "her driver entry carries no crown")
-	eq(r.W.OnFounderRuleset(), false, "the rider is not on the founders' ruleset")
+test("fga g2: with no realm named a driver is heard on the channel, and there are no seed drivers", function()
+	local w, _, r = scene(T.ANITA)
+	ok(heardWithin(w, r, "anita lift", 70, 1), "the rider hears her")
 	eq(#r.W.SeedList(), 0, "no seed drivers with no ruleset")
-	eq(d.W.IsFounder("anita lift"), true, "her own character still counts on her own client")
 	T.clean(w)
 end)

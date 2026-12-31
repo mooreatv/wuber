@@ -26,7 +26,7 @@ do
 	assert(#ACCOUNTS > 0, "no account under " .. WTF .. " has SavedVariables/Wuber.lua")
 end
 
--- the author's own characters (W.CREATOR / W.SEED_FOUNDERS in Wuber/Core/Base.lua, the test names) may stay
+-- the first author's own characters and the test names may stay
 local KEEP = { ["anita lift"] = true, ["farra way"] = true, ["hayley cab"] = true, ["wuber rocks"] = true,
 	["wuber testcharacter"] = true, ["fasf asas"] = true }
 local function keepName(n)

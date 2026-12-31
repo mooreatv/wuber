@@ -27,7 +27,7 @@ return {
 		edits = { swap(PAY, "	if paid > 0 and paid < price then left = price - paid end\n", "") } },
 	{ name = "the page asks for gold that has gone to the crew already", file = "pay", tests = { "v3 riding pay: a part of the fare paid to the crew" }, says = "40s are paid",
 		edits = { swap(PAGE, "		local paid = N(raw.paidSoFar) or 0\n		if paid < rv.price then", "		local paid = 0\n		if paid < rv.price then") } },
-	{ name = "a ride for nothing is still to be paid", file = "data", tests = { "v3 riding data: riding, paid_before" }, says = "no_charge: row",
+	{ name = "a ride for nothing is still to be paid", file = "data", tests = { "v3 riding data: riding, no_charge" }, says = "no_charge: row",
 		edits = { swap(PAGE, "		if paid < rv.price then", "		if paid < rv.price or rv.price == 0 then") } },
 	{ name = "the tip is counted on what is left", file = "pay", tests = { "v3 riding pay: a tip chosen after a part" }, says = "40s are left and 20s tip",
 		edits = { swap(PAY, "return left + UI.TipFor(price)", "return left + UI.TipFor(left)") } },
