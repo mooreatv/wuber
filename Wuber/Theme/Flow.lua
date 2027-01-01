@@ -262,7 +262,7 @@ end
 -- a word wider than the room: the game would end it in "...", however many lines there are. The game is only believed for
 -- a word that is at least close: right after a change its answer can still be the old one.
 local function wordTooWide(fs, text, width)
-	if text:find(CJK) then return false end
+	if text:find(CJK) then text = text:gsub(CJK .. "[\128-\191][\128-\191]", " ") end -- (a line may end at each of these: a Latin word among them, a web address, does not break)
 	local _, far = longestWord(fs, text)
 	return far > width or (far * 1.1 > width and Try(fs, "IsTruncated") == true)
 end

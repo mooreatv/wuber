@@ -161,3 +161,30 @@ test("v300 shards: any other reason to pause as well: the invited rider is kept 
 		T.clean(w)
 	end
 end)
+
+test("v300 shards: a loading screen that counts none for a moment neither pauses nor warns; a real none after it does", function()
+	local w, a, DR = open(12)
+	DR.opts().lowShards = 3
+	local alerts, alert = 0, DR.Alert
+	DR.Alert = function(text, kind, ...) if kind == "shards" then alerts = alerts + 1 end return alert(text, kind, ...) end
+	a:fire("PLAYER_LEAVING_WORLD")
+	set(w, a, 0)
+	eq(DR.Shards(), 12, "on the loading screen: the count from before")
+	a:fire("PLAYER_ENTERING_WORLD", false, false)
+	set(w, a, 0)
+	eq(DR.AutoPauseReason(), nil, "just landed: not paused")
+	eq(DR.Shards(), 12, "the count from before")
+	set(w, a, 12)
+	w:advance(15)
+	eq(DR.Shards(), 12, "the bags are there")
+	eq(alerts, 0, "no warning")
+	a:fire("PLAYER_LEAVING_WORLD")
+	a:fire("PLAYER_ENTERING_WORLD", false, false)
+	set(w, a, 0)
+	w:advance(15)
+	eq(DR.Shards(), 0, "still none a while later: it is so")
+	eq(DR.AutoPauseReason(), "shards", "and it pauses")
+	eq(alerts, 1, "and warns once")
+	DR.Alert = alert
+	T.clean(w)
+end)
