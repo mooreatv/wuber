@@ -185,7 +185,7 @@ msg.wait game-throttle  v3_shell/log_reasons_test
 mypay.back the-fare-is-open-again  v3_pay/handed_back_test
 mypay.back the-fare-stays-paid  v3_pay/handed_back_test
 mypay.trade closed-and-not-completed  drive/guild_rides_test
-mypay.trade with-nobody-of-my-ride  v300/food_fee_test
+mypay.trade with-nobody-of-my-ride  taxi260/a_overpay_test
 mypay.went part-of-the-fare  bugsnext/rt_b_part_paid_purse_test
 mypay.went whole-fare  drive/reload_trade_test
 myride.* by-me  v3_shell/log_faults_test
@@ -264,7 +264,7 @@ pay.guild-ride no-the-game-has-no-guild-list-yet  v3_shell/log_reasons_test
 pay.ignored crew-window-that-only-clicks-says-settled  v3_shell/log_reasons_test
 pay.ignored gold-inside-the-crew  v3_shell/log_reasons_test
 pay.ignored i-am-closed  v3_shell/log_reasons_test
-pay.ignored i-gave-something-too  v300/food_fee_test
+pay.ignored i-gave-something-too  v300/paid_after_leaving_test
 pay.ignored no-gold-seen-in-the-trade  drive/glow_count_test
 pay.kept left-before-the-summon  v3_shell/log_faults_test
 pay.kept never-took-the-invite  drive/stop_at_once_303_test
