@@ -19,7 +19,7 @@ local function wishes(g, list, mine)
 	g.W.Bounty.Mine = function() return mine and { place = mine } or nil end
 end
 local function usual(g)
-	g.W.db.fxNoNative = true -- (the crowns turned by Wuber itself: the gallery cannot draw the game's own turning of a sheet)
+	g.W.db.fxNoNative = true -- (sheets turned by Wuber itself: the gallery cannot draw the game's own turning)
 	driver(g, "Bob Stone", "Ratchet", "open", 15000)
 	driver(g, "Mia Runner", "Gadgetzan", "open", 12500, { queue = 2 })
 	driver(g, "Cal Cole", "Gadgetzan", "busy", 20000)
@@ -28,8 +28,6 @@ local function usual(g)
 	driver(g, "Eve Ember", "Kargath", "open", 22500)
 	driver(g, "Fay Fern", "Booty Bay", "busy", 15000)
 	driver(g, "Gil Gray", "Light's Hope Chapel", "paused", 10000)
-	g.W.IsCreator = function(key) return key == "dee dark" end
-	g.W.IsVig = function(key) return key == "nia walker" end
 end
 local function crowded(g)
 	for i, at in ipairs({ "Orgrimmar", "Ratchet", "The Crossroads", "Thunder Bluff", "Gadgetzan", "Everlook", "Splintertree Post", "Camp Taurajo",

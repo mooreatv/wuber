@@ -38,7 +38,6 @@ function X.install(L, W)
 					return "no shot stub (L.PhotoKit)"
 				end
 				shotStub(w, "PIONEER_NO", { [rs] = { [me] = 7 } })
-				shotStub(w, "IsCreator", function() return false end)
 				if w.Driver and w.Driver.RefreshNow then w.Driver.RefreshNow() end
 				return true
 			end,

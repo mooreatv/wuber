@@ -1,12 +1,12 @@
 -- Starter list (W.SEEDS) ranking and caps:
---   - founders 1, favourites/club 2, heard/rode 3, pure seeds 4
+--   - favourites/club, then heard/rode, then pure seeds
 --   - at most NETK.SEEDS_KNOWN (8) pure seeds kept in KnownDrivers
 --   - at most NETK.SEEDS_PER_ROUND (2) pure seeds asked in one WhisperRound; 2.6.5: while the rider lists no driver at all,
 --     every kept seed (the round's own cap NETK.ROUND_MAX still holds)
 --   - 2.6.5: the kept seeds are the list's first 8 (it is built newest-seen first), each client in its own order; a name that
 --     bounced or stayed silent goes to the back, so the whole list is walked 8 at a time
 --   - a driver who is both a seed and a favourite ranks as a favourite
---   - simulated clients start with an empty W.SEEDS unless opts.seeds is passed
+--   - simulated clients start with the four names of H.STARTERS on EU-PvE unless opts.seeds is passed
 
 local T = ...
 local H, test, eq, ok, newWorld, clean = T.H, T.test, T.eq, T.ok, T.newWorld, T.clean
@@ -49,12 +49,6 @@ test("starter list: 30 EU-PvE seeds + favs + heard -> favs & heard before seeds,
 	local kd = r.W.KnownDrivers()
 	local idx = indexMap(kd)
 
-	-- 4 founders first
-	for i, fk in ipairs({ "anita lift", "farra way", "hayley cab", "wuber rocks" }) do
-		eq(kd[i].key, fk, "founder " .. fk .. " at slot " .. i)
-		eq(kd[i].founder, true, fk .. " marked founder")
-	end
-
 	-- 3 favs before all 5 heard, and all heard before all seeds
 	local maxFav, minHeard, maxHeard, minSeed = 0, 999, 0, 999
 	for i = 1, 3 do
@@ -70,7 +64,7 @@ test("starter list: 30 EU-PvE seeds + favs + heard -> favs & heard before seeds,
 	end
 	local pureSeeds = 0
 	for _, e in ipairs(kd) do
-		if e.seed and not e.founder and not e.fav and not e.club and not e.seen and not e.trip then
+		if e.seed and not e.fav and not e.club and not e.seen and not e.trip then
 			pureSeeds = pureSeeds + 1
 			if idx[e.key] < minSeed then minSeed = idx[e.key] end
 		end
@@ -87,7 +81,7 @@ test("starter list: 30 EU-PvE seeds + favs + heard -> favs & heard before seeds,
 	end
 	eq(own, 3, "3 kept seeds of the client's own past the list's first 8")
 
-	-- WhisperRound cap: with 1 fav + 1 heard + 30 seeds (and founders already asked), listing no driver yet (2.6.5): every kept
+	-- WhisperRound cap: with 1 fav + 1 heard + 30 seeds, listing no driver yet (2.6.5): every kept
 	-- seed, up to the round's own cap NETK.ROUND_MAX (8)
 	local r2 = w:addClient("Rider Two", {
 		spot = "Orgrimmar",
@@ -95,9 +89,6 @@ test("starter list: 30 EU-PvE seeds + favs + heard -> favs & heard before seeds,
 		allowMissing = true,
 		seeds = { ["EU-PvE"] = thirty },
 	})
-	for _, fk in ipairs({ "anita lift", "farra way", "hayley cab", "wuber rocks" }) do
-		r2.W.fallback.offlineUntil[fk] = r2.env.time() + 1800
-	end
 	r2.W.db.favs["fav01 lock"] = true
 	r2.W.db.seenDrivers["heard01 lock"] = { name = "Heard01 Lock", at = r2.env.time() - 5 }
 	local n = r2.W.WhisperRound("full", true)
@@ -127,9 +118,9 @@ test("starter list: 30 EU-PvE seeds + favs + heard -> favs & heard before seeds,
 	clean(w)
 end)
 
-test("starter list: no seeds -> exact order (founders, favourites, heard)", function()
+test("starter list: no seeds, as shipped -> exact order (favourites, heard)", function()
 	local w = newWorld({ realm = H.FOUNDER_REALM })
-	local r = w:addClient(TESTCHAR, { spot = "Orgrimmar", class = "MAGE", allowMissing = true })
+	local r = w:addClient(TESTCHAR, { spot = "Orgrimmar", class = "MAGE", allowMissing = true, seeds = {} })
 	local t0 = r.env.time()
 	r.W.db.favs["fav b"] = true
 	r.W.db.favs["fav a"] = true
@@ -140,11 +131,10 @@ test("starter list: no seeds -> exact order (founders, favourites, heard)", func
 	local keys = {}
 	for i, e in ipairs(kd) do keys[i] = e.key end
 	local expected = {
-		"anita lift", "farra way", "hayley cab", "wuber rocks",
 		"fav a", "fav b",
 		"heard new", "heard old",
 	}
-	eq(#keys, #expected, "no extra seeds in default test client")
+	eq(#keys, #expected, "nobody else")
 	for i, exp in ipairs(expected) do
 		eq(keys[i], exp, "slot " .. i .. " is " .. exp)
 	end
@@ -174,7 +164,7 @@ test("starter list: a driver who is both a seed and a favourite ranks as a favou
 	-- Still keeps 8 OTHER pure seeds
 	local pureSeeds = 0
 	for _, e in ipairs(kd) do
-		if e.seed and not e.founder and not e.fav and not e.club and not e.seen and not e.trip then
+		if e.seed and not e.fav and not e.club and not e.seen and not e.trip then
 			pureSeeds = pureSeeds + 1
 		end
 	end
@@ -182,32 +172,21 @@ test("starter list: a driver who is both a seed and a favourite ranks as a favou
 	clean(w)
 end)
 
-test("starter list: founders rank first on EU-PvE and are excluded off founder ruleset", function()
+test("starter list: a favourite ranks first, and another ruleset's names are not known", function()
 	local w = newWorld({ realm = H.FOUNDER_REALM })
 	local thirty = makeSeeds(30)
-	local eu = w:addClient("Eu Rider", {
-		spot = "Orgrimmar",
-		class = "MAGE",
-		allowMissing = true,
-		seeds = { ["EU-PvE"] = thirty },
-	})
-	local kdEu = eu.W.KnownDrivers()
-	for i, fk in ipairs({ "anita lift", "farra way", "hayley cab", "wuber rocks" }) do
-		eq(kdEu[i].key, fk, "EU-PvE founder " .. fk .. " at " .. i)
-	end
-
 	local us = w:addClient("Us Rider", {
 		spot = "Orgrimmar",
 		class = "MAGE",
 		realm = "CAMWOW US2 Realm 1 PvP",
 		allowMissing = true,
-		seeds = { ["US-PvP"] = thirty },
+		seeds = { ["US-PvP"] = thirty, ["EU-PvE"] = { "Other Lock" } },
 	})
 	us.W.db.favs["us fav"] = true
 	local kdUs = us.W.KnownDrivers()
 	eq(kdUs[1].key, "us fav", "US-PvP favourite ranks first")
 	for _, e in ipairs(kdUs) do
-		ok(not us.W.CREATOR[e.key], "founders not in US-PvP KnownDrivers")
+		ok(e.key ~= "other lock", "no EU-PvE name in US-PvP KnownDrivers")
 	end
 	clean(w)
 end)

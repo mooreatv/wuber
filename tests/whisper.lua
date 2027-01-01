@@ -64,7 +64,7 @@ end
 
 ---------------------------------------------------------------------------
 
-test("whisper: a rider in another channel copy sees the founder by whisper, gets her changes, books end to end", function()
+test("whisper: a rider in another channel copy sees a starter driver by whisper, gets her changes, books end to end", function()
 	local w = ringsOff(newWorld())
 	local d = client(w, ANITA, { warlock = true, realm = "CAMWOW EU4 Realm 7 PvE", netOnly = true }) -- accepts by hand below
 	local r = client(w, TESTCHAR, { copy = "realm5", realm = "CAMWOW EU5 Realm 5 PvE" })
@@ -76,7 +76,7 @@ test("whisper: a rider in another channel copy sees the founder by whisper, gets
 	w:advance(2)
 	ok(r.W.drivers["anita lift"], "going online: her D whispered to the rider who asked")
 	eq(r.W.fallback.chanHeard["anita lift"], nil, "still nothing over the channel")
-	-- the rider asks again (Ping drivers): Q on the channel and by whisper to the founder's team
+	-- the rider asks again (Ping drivers): Q on the channel and by whisper to the starter names
 	w:advance(20)
 	ok(r.W.Ping(), "ping")
 	w:advance(4)
@@ -85,7 +85,6 @@ test("whisper: a rider in another channel copy sees the founder by whisper, gets
 	eq(x.via, "WHISPER", "heard by whisper")
 	eq(x.price, 10000, "her own price")
 	eq(x.realm, "CAMWOW EU4 Realm 7 PvE", "her internal realm")
-	ok(x.creator, "the founder's crown (checked locally)")
 	ok(#whispered(w, "D", ANITA, TESTCHAR) >= 1, "D by whisper to Wuber")
 	eq(r.W.net.byWhisper, 1, "one driver by whisper")
 	local lines = table.concat(r.W.NetStatusLines(), " / ")
@@ -130,27 +129,27 @@ test("whisper: a rider in another channel copy sees the founder by whisper, gets
 	clean(w)
 end)
 
-test("whisper: offline founders and favourites: 'No player named' hidden, not asked again for 5 min", function()
+test("whisper: offline starter names and favourites: 'No player named' hidden, not asked again for 30 and 5 min", function()
 	local w = ringsOff(newWorld({ realm = T.H.FOUNDER_REALM }))
 	w:addBot("Bob Stone").online = false
 	local r = client(w, TESTCHAR, { saved = { Wuber = { favs = { ["bob stone"] = true } } } })
 	settle(w, 15)
 	local fb = r.W.fallback
-	ok((w.failedAddonWhispers or 0) >= 5, "whispered the four founders and Bob: " .. tostring(w.failedAddonWhispers))
+	ok((w.failedAddonWhispers or 0) >= 5, "whispered the four starter names and Bob: " .. tostring(w.failedAddonWhispers))
 	eq(notFoundShown(r), 0, "no 'No player named' in chat")
 	for _, k in ipairs({ "anita lift", "farra way", "hayley cab", "wuber rocks" }) do
 		local left = (fb.offlineUntil[k] or 0) - w.time
-		ok(left > 250 and left <= 300, k .. " offline for 5 min, like anybody: " .. left)
+		ok(left > 1750 and left <= 1800, k .. " offline for 30 min, like any starter name: " .. left)
 	end
 	local left = (fb.offlineUntil["bob stone"] or 0) - w.time
 	ok(left > 250 and left <= 300, "a favourite offline for 5 min: " .. left)
 	eq(r.W.drivers["bob stone"], nil, "nobody listed")
-	-- seven minutes of pings: Bob and the founders are asked again after 5 min
+	-- seven minutes of pings: Bob is asked again after 5 min, a starter name is not
 	for _ = 1, 7 do
 		w:advance(60)
 		r.W.Ping()
 	end
-	eq(#whispered(w, "Q", TESTCHAR, FARRA), 2, "Farra asked again after 5 min")
+	eq(#whispered(w, "Q", TESTCHAR, FARRA), 1, "Farra not asked again after 5 min")
 	eq(#whispered(w, "Q", TESTCHAR, "Bob Stone"), 2, "Bob asked again after 5 min")
 	eq(notFoundShown(r), 0, "still nothing in chat")
 	clean(w)
@@ -248,7 +247,7 @@ end)
 -- Gossip
 ---------------------------------------------------------------------------
 
-test("gossip: a stranger who only whispered a founder learns a driver from her K and confirms him directly", function()
+test("gossip: a stranger who only whispered a starter name learns a driver from her K and confirms him directly", function()
 	local w = ringsOff(newWorld())
 	-- internal realm 7: the founder Hayley (not driving) hears Dan on the channel
 	local hub = client(w, HAYLEY, { realm = "CAMWOW EU4 Realm 7 PvE" })
@@ -284,12 +283,12 @@ test("gossip: spoofed K names never show a driver unless that character answers;
 	local r = client(w, TESTCHAR)
 	settle(w)
 	local fb = r.W.fallback
-	-- a liar suggests a made-up name, a real non-driver, junk, our own name and a founder
+	-- a liar suggests two made-up names, a real non-driver, junk and our own name
 	w:addBot("Evil Guy")
 	w:inject("Evil Guy", "K~1~Fake Driver~Bob Stone~|cffff0000Bad~Wuber TestCharacter~Anita Lift~x", "WHISPER", r)
 	w:advance(0.1)
 	ok(fb.unconfirmed["fake driver"] and fb.unconfirmed["bob stone"], "two names to ask")
-	eq(count(fb.unconfirmed), 2, "junk, ourselves and founders not taken")
+	eq(count(fb.unconfirmed), 3, "and Anita, like any name; junk and ourselves not taken")
 	w:advance(10)
 	eq(count(r.W.drivers), 0, "nobody shown")
 	ok(#whispered(w, "Q", TESTCHAR, "Fake Driver") == 1 and #whispered(w, "Q", TESTCHAR, "Bob Stone") == 1, "each asked")

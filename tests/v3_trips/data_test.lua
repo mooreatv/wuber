@@ -109,11 +109,10 @@ test("v3 trips data: the levels, worked out from the one number of rides the pag
 	T.clean(w)
 end)
 
-test("v3 trips data: my own marks: Pioneer (a founder has none) and the Silver Badge with the time its shades have left", function()
+test("v3 trips data: my own marks: Pioneer and the Silver Badge with the time its shades have left", function()
 	local w, _, W, Mod = rider()
-	local kind, founder, left = nil, false, "Gold Aviator Shades: 2 days left"
+	local kind, left = nil, "Gold Aviator Shades: 2 days left"
 	W.PioneerKind = function(key) return key == W.myKey and kind or nil end
-	W.IsCreator = function() return founder end
 	W.BallerShadesLine = function() return left end
 	local d = Mod.Data()
 	eq(d.level.pioneer, nil)
@@ -127,8 +126,6 @@ test("v3 trips data: my own marks: Pioneer (a founder has none) and the Silver B
 	eq(lines[2][1], left)
 	left = nil
 	eq(d.level.silverTip()[2], nil, "asked each time the tooltip opens")
-	founder = true
-	eq(Mod.Data(nil, d).level.pioneer, nil, "a founder")
 	T.clean(w)
 end)
 

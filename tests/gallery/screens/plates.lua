@@ -48,11 +48,10 @@ return {
 		return P.TopRankHolder(who(g, 1))
 	end,
 	states = {
-		{ id = "marks", title = "a top driver's name, a driver's badge, the founder", after = function(g)
-			g.W.OnFounderRuleset = function() return true end
+		{ id = "marks", title = "a top driver's name, a driver's badge", after = function(g)
 			heard(g, "Mia Runner", { rank = 99999, badge = "star" })
 			heard(g, "Bob Stone", { badge = "bolt" })
-			walk(g, { "Mia Runner", "Bob Stone", "Anita Lift" })
+			walk(g, { "Mia Runner", "Bob Stone" })
 		end },
 		{ id = "shades", title = "BALLER shades, over a name and by themselves", after = function(g)
 			heard(g, "Mia Runner", { rank = 99999, badge = "star" })

@@ -16,7 +16,7 @@ local function fake(c, riders, drivers)
 	return function() W.PIONEERS = shipped end
 end
 
-test("r15 a: nameplates - the Pioneer variant over a listed player (no mouse), its tooltip line; the founder keeps the crown", function()
+test("r15 a: nameplates - the Pioneer variant over a listed player (no mouse), its tooltip line, whatever the name", function()
 	local w = T.newWorld({ realm = T.H.FOUNDER_REALM })
 	w:addBot(ANITA, { spot = "Orgrimmar" })
 	w:addBot(DAN, { spot = "Orgrimmar" })
@@ -41,12 +41,13 @@ test("r15 a: nameplates - the Pioneer variant over a listed player (no mouse), i
 	ok(not S[on[1]].mouse, "no mouse")
 	eq(#S[on[1]].points, 1, "one anchor")
 	eq(#r:onPlate("Zed Ox"), 0, "nothing over others")
-	local an = r:onPlate(ANITA)
-	eq(#an, 1) eq(an[1].plateKind, "crown", "the founder keeps the crown")
+	local an = {}
+	for _, f in ipairs(r:onPlate(ANITA)) do if not (f.orb and f.halo and f.ring) then an[#an + 1] = f end end
+	eq(#an, 1) eq(an[1].plateKind, "pioneer", "Anita's is the same as Dan's")
 	local function has(lines, pat) for _, l in ipairs(lines) do if l:find(pat, 1, true) then return l end end end
 	ok(has(r:hover(DAN), RIDER_TIP), "Dan's tooltip line: " .. list(r:hover(DAN)))
 	eq(has(r:hover("Zed Ox"), "Pioneer"), nil, "none for others")
-	eq(has(r:hover(ANITA), "Pioneer"), nil, "the founder: no Pioneer line")
+	ok(has(r:hover(ANITA), RIDER_TIP), "Anita's tooltip line")
 	-- the lists emptied: the sweep drops the frame
 	restore()
 	w:advance(2.5)

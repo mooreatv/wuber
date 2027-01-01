@@ -66,7 +66,7 @@ G.rider2 = {
 	{ id = "Tell me when a driver opens <Button> @Home.lua", action = "click", on = "portal", expect = "changed" },
 	{ id = "More <Button> @Home.lua", action = "click", on = "portal", expect = "changed" },
 	{ id = "STOWAWAYS <Button> @FlightMap.lua", action = "click", on = "portal", expect = "changed" },
-	{ id = "We'll tell you when one's online <Button> @Home.lua", action = "click", on = "portal_founder", expect = "changed" },
+	{ id = "We'll tell you when one's online <Button> @Home.lua", action = "click", on = "tracker", expect = "changed" },
 	{ id = "Tell me when a driver opens \194\183 off <Button> @Toasts.lua", action = "click", on = "tracker", expect = "changed", why = "what the bell for any driver said, still up: a click on it puts it away" },
 }
 G.rider3 = {

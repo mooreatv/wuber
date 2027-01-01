@@ -1,15 +1,13 @@
 -- Tests for "No player named" at the source: names that are offline already when they are passed on.
 -- Real traffic (11 and 12 December 2026): every client had 2 to 7 hidden whispers a minute answered "No player named". Most
--- went to names somebody else passed on: a K's "seen N minutes ago" names (two in three names of a K), and the eight names
--- a founder's client hands every asker from its directory of the last 30 days. What these pin:
+-- went to names somebody else passed on: a K's "seen N minutes ago" names (two in three names of a K). What these pin:
 --   1. A name passed on as seen 10 minutes ago or longer is not asked on that word; a younger one and a name heard just
 --      now are, as before. A "seen N minutes ago" name whose whisper bounced here is not taken again until she is heard.
---   2. A founder's client passes on only drivers heard in the last 10 minutes who have not closed or bounced since.
---   3. A driver whose whisper bounced, or who said she closed, is in no K of this client until she is heard again.
---   4. A saved driver last heard over a day ago is left alone for 30 minutes after her first bounce (a favourite, and a
+--   2. A driver whose whisper bounced, or who said she closed, is in no K of this client until she is heard again.
+--   3. A saved driver last heard over a day ago is left alone for 30 minutes after her first bounce (a favourite, and a
 --      driver at a watched place and a driver heard today, for 5 as before), and the rounds of a closed window do not ask her: she is asked when the
 --      player looks.
---   5. The search for a driver to keep a list with does not ask a bounced name again while her longer back-off runs.
+--   4. The search for a driver to keep a list with does not ask a bounced name again while her longer back-off runs.
 -- Loaded by tests/run.lua with its helper table T.
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
@@ -112,93 +110,6 @@ test("bounce source: a 'seen N minutes ago' name that bounced here is not taken 
 	w:inject("Peer One", "K~1~Young Name", "WHISPER", a)
 	w:advance(1)
 	ok(fb.unconfirmed[key] ~= nil, "passed on as heard just now: she waits to be asked again")
-	T.clean(w)
-end)
-
-test("bounce source: a founder's client passes on only drivers heard in the last 10 minutes", function()
-	local w = T.newWorld({ realm = H.FOUNDER_REALM, seed = SEED })
-	local a = T.rider(w, ANITA)
-	T.settle(w)
-	local W = a.W
-	ok(W.AmFounder(), "(a founder's client)")
-	local NETK = W.Mod("Net.Base").NETK
-	eq(NETK.DIRECTORY_FRESH, 600, "10 minutes")
-	local stamp = a.env.time()
-	W.db.directory = W.db.directory or {}
-	local function entry(name, ago)
-		W.db.directory[W.Key(name)] = { name = name, lastSeen = stamp - ago }
-	end
-	entry("Fresh Lock", 300)
-	entry("Edge Lock", 570)
-	entry("Hour Lock", 3700)
-	entry("Day Lock", 86400 * 2)
-	entry("Month Lock", 86400 * 20)
-	for i = 1, 20 do entry("Past Lock" .. string.char(96 + i), 86400 * 3 + i * 3600) end
-	local seen = {}
-	for _ = 1, 6 do -- (the window moves on at every call: six calls would have walked through all 25)
-		for _, name in ipairs(W.DirectoryNames("nobody")) do seen[name] = true end
-	end
-	ok(seen["Fresh Lock"], "a driver heard 5 minutes ago is passed on")
-	ok(seen["Edge Lock"], "and one heard 9 minutes ago")
-	eq(seen["Hour Lock"], nil, "not one heard an hour ago")
-	eq(seen["Day Lock"], nil, "nor two days ago")
-	eq(seen["Month Lock"], nil, "nor 20 days ago")
-	local n = 0
-	for _ in pairs(seen) do n = n + 1 end
-	eq(n, 2, "only the two")
-	-- the directory itself keeps everybody (30 days)
-	eq(W.PruneDirectory(), 25, "all 25 are still in the directory")
-	-- what an asker is told
-	w:addBot("Asker One")
-	local mark = #w.addonLog
-	w:inject("Asker One", "Q~1~0", "WHISPER", a)
-	w:advance(4)
-	local told = namesTold(w, ANITA, "Asker One", mark)
-	ok(told ~= nil, "the asker got names")
-	if told then
-		ok(told["Fresh Lock"] and told["Edge Lock"], "the two heard lately")
-		for name in pairs(told) do
-			ok(name == "Fresh Lock" or name == "Edge Lock", "nobody else (" .. name .. ")")
-		end
-	end
-	T.clean(w)
-end)
-
-test("bounce source: a founder's client stops passing on a driver who closed or whose whisper bounced, until she is heard again", function()
-	local w = T.newWorld({ realm = H.FOUNDER_REALM, seed = SEED })
-	local a = T.rider(w, ANITA)
-	T.settle(w)
-	local W = a.W
-	local function told(name)
-		for _ = 1, 3 do
-			for _, n in ipairs(W.DirectoryNames("nobody")) do
-				if n == name then return true end
-			end
-		end
-		return false
-	end
-	local p = w:addBot("Shut Lock", { spot = "Gadgetzan" })
-	w:addBot("Left Lock", { spot = "Gadgetzan" })
-	w:inject("Shut Lock", D_OPEN, "WHISPER", a)
-	w:inject("Left Lock", D_OPEN, "WHISPER", a)
-	w:advance(2)
-	ok(told("Shut Lock") and told("Left Lock"), "two drivers who just said they are open are passed on")
-	-- one says she closed
-	w:inject("Shut Lock", "X~1", "WHISPER", a)
-	w:advance(1)
-	ok(not told("Shut Lock"), "the one who closed is not")
-	ok(told("Left Lock"), "the other still is")
-	ok(W.db.directory[W.Key("Shut Lock")] ~= nil, "(she stays in the directory)")
-	w:inject("Shut Lock", D_OPEN, "WHISPER", a)
-	w:advance(1)
-	ok(told("Shut Lock"), "open again: passed on again")
-	-- one logs off without a word, and a whisper to her bounces
-	w:player("Left Lock").online = false
-	W.SendTo("Left Lock", "Q", 0)
-	w:advance(3)
-	ok(W.Mod("Net.Base").away(W.Key("Left Lock"), a.env.GetTime()), "(her name bounced)")
-	ok(not told("Left Lock"), "the one whose whisper bounced is not passed on")
-	ok(p.online and told("Shut Lock"), "the open one still is")
 	T.clean(w)
 end)
 

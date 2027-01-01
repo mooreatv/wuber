@@ -1,7 +1,6 @@
 -- Version 3, the driver list on Home: the rows as drawn, what a click does, what a redraw touches. Loaded by tests/run.lua.
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
-local V = dofile(T.dir .. "/lib/vig.lua")
 
 local function words(fs) return fs.wuberText or fs:GetText() or "" end
 local function done(w)
@@ -186,23 +185,21 @@ test("v3 drivers rows: a very cheap driver is last of those as ready as they are
 	done(w)
 end)
 
-test("v3 drivers rows: a special row lies on its card, and an unknown style on the usual one", function()
+test("v3 drivers rows: a special row lies on its card, and a row takes the card of the kind it is given", function()
 	local w, _, W, hear, show = rider()
-	V.mark(W, "Mia Runner")
-	hear("Mia Runner", "Undercity", 12500)
 	hear("Bob Stone", "Ratchet", 13000, { wuberHour = true })
 	hear("Nia Walker", "Ratchet", 13000)
 	local rows = show()
-	eq(rows["mia runner"].cardKind, "vig")
-	ok(rows["mia runner"].card:IsShown())
 	eq(rows["bob stone"].cardKind, "gold")
+	ok(rows["bob stone"].card:IsShown())
 	eq(rows["nia walker"].card, nil, "a plain row has none")
-	eq(rows["mia runner"]:GetHeight() .. " " .. rows["bob stone"]:GetHeight() .. " " .. rows["nia walker"]:GetHeight(), "38 38 34", "a card has more air inside its edge")
+	eq(rows["bob stone"]:GetHeight() .. " " .. rows["nia walker"]:GetHeight(), "38 34", "a card has more air inside its edge")
 	local Cards = W.Mod("UI.Rider.Cards")
 	local it = Cards.RowInto({ id = "nia walker" }, W.UI.Driver("nia walker"))
-	it.kind = "nothing the look knows"
+	it.kind = "raised"
 	Cards.PaintRow(rows["nia walker"], it)
-	eq(rows["nia walker"].cardKind, "vig")
+	eq(rows["nia walker"].cardKind, "raised")
+	ok(rows["nia walker"].card:IsShown())
 	done(w)
 end)
 

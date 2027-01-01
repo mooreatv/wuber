@@ -93,7 +93,7 @@ end
 --              filter, n (riders to list), empty { kind, title, sub, live, tip }, stay (the waiting room's words)
 --   "crew"     title, team (words), turns, turnsTip, rows (members, see Mod.Member)
 --   "business" which rows of "Your business" show, blockedText, placesText, placesTone
---   "today"    head, gold, avg, avgTip, record, helped; "rank" name, line, share, top, rung, founder, vig, tip; "best" text, less
+--   "today"    head, gold, avg, avgTip, record, helped; "rank" name, line, share, top, rung, tip; "best" text, less
 --   "provider" title, sub, rows { id, who, title, sub, price }: another addon drives
 -- arg.at: the clock (none: now). arg.filter: the place picked. The riders' own rows are UI.Driver.Rows'.
 ---------------------------------------------------------------------------
@@ -692,9 +692,6 @@ local function rankData(out)
 	local from = here and N(here.at) or 0
 	out.share = nextAt and nextAt > from and math.max(0, math.min(1, (n - from) / (nextAt - from))) or 1
 	out.rung, out.top = info.rung, info.rung ~= nil and info.rung >= (W.TOP_RANK_RUNG or 9)
-	local me = W.Me and W.Me()
-	out.founder = type(W.IsCreator) == "function" and call(W.IsCreator, me) == true
-	out.vig = type(W.VigGold) == "function" and call(W.VigGold, me) == true
 	setTip(out, W.L["Your title"], W.L["Verified summons count once a rider who asked through Wuber arrives by your summon: once per rider a day, never your crew."]
 		.. (nextAt and W.Lf(" The next title comes at %s.", nextAt) or ""))
 	return out
@@ -1451,7 +1448,7 @@ local function takingLine(c)
 	return c:Add(f)
 end
 local TODAY = { { "avg", "clock" }, { "record", "check" }, { "helped", "heart" } }
-local TAKINGS, RANK = { "head", "gold", "tip", "tipTitle" }, { "name", "line", "share", "top", "rung", "founder", "vig", "tip", "tipTitle" }
+local TAKINGS, RANK = { "head", "gold", "tip", "tipTitle" }, { "name", "line", "share", "top", "rung", "tip", "tipTitle" }
 local function buildSide(holder)
 	if sides.console then return end
 	local p = { holder = holder, chips = {}, parts = {} }
@@ -1491,13 +1488,12 @@ local function buildSide(holder)
 	sides.console = p
 end
 
--- the title's emblem alone (the founder's crest on the founder's own character). It turns on Full only.
+-- the title's emblem alone. It turns on Full only.
 local function paintEmblem(card, d)
 	local fx = W.FX
 	if not (fx and fx.Flipbook and fx.TitleForRung) then return end
-	local id = fx.TitleForRung(d.rung, d.founder)
+	local id = fx.TitleForRung(d.rung)
 	local book = id and "title_" .. id or nil
-	if book and d.vig and fx.Has and fx.Has(book .. "_gold") then book = book .. "_gold" end
 	if book and not card.emblem then
 		local ok, emblem = pcall(fx.Flipbook, card.emblemRoom, book, 40)
 		if ok and emblem then

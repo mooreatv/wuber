@@ -1,5 +1,5 @@
 -- Final home: tests/ui/map/base_test.lua; add it to the per-module list in tests/run.lua.
--- Pins: the contract (W.Map and the internals other map modules bind); the guarded helpers (call, XY, Text, hex, Seed, ScaleTo) with good and bad input.
+-- Pins: the contract (W.Map and the internals other map modules bind); the guarded helpers (call, XY, Text, hex, ScaleTo) with good and bad input.
 -- Pins: PriceRanks and Prominence (cheaper open driver glows more; busy / unknown price; the fallback rule); Chosen (a live ride beats the focus; done does not).
 -- Pins: Drivers (hidden drivers never listed) and Driver (unknown key); BlizzardPos (same map, edges, outside 0..1, another continent); BadgeInfo (unknown / full path).
 -- Pins: Canvas / MapShown / ShownMapID / PinsOn follow the world map and W.db.mapPins; with OpenMap the stitched helpers answer, without it they say no.
@@ -44,7 +44,6 @@ test("ui.map.base: contract (registered, deps, header, public names)", function(
 		["Mod.IsFav"] = "function",
 		["Mod.PriceRanks"] = "function",
 		["Mod.Prominence"] = "function",
-		["Mod.Seed"] = "function",
 		["Mod.BadgeInfo"] = "function",
 		["Mod.Chosen"] = "function",
 		["Mod.Text"] = "function",
@@ -90,7 +89,7 @@ test("ui.map.base: XY reads a vector's x and y and gives nothing for anything el
 end)
 
 -- guard: coverage, fable-2411 draft adopted in r52
-test("ui.map.base: Text falls back for nothing; OnMap follows the theme; Seed is stable, small and tells names apart", function()
+test("ui.map.base: Text falls back for nothing; OnMap follows the theme", function()
 	local w, r, W, B = setup()
 	eq(B.Text(nil, "?"), "?", "no value: the fallback") -- Base.lua Text: W.Str(v) or fallback
 	eq(B.Text("Bob", "?"), "Bob", "a name stays")
@@ -98,16 +97,6 @@ test("ui.map.base: Text falls back for nothing; OnMap follows the theme; Seed is
 	for i = 1, 3 do ok(violet[i] >= 0 and violet[i] <= 1, "a colour") end
 	W.Theme.ApplyTheme("frost", true)
 	ok(B.OnMap("accent") ~= violet[1], "another theme, another colour")
-	eq(B.Seed(nil), 0, "no text: 0")
-	eq(B.Seed(""), 0, "empty: 0")
-	eq(B.Seed("a"), 97, "one letter: its byte")
-	eq(B.Seed("ab"), (97 * 31 + 98) % 9973, "two letters")
-	eq(B.Seed("abc"), 6597, "three letters: (3105 * 31 + 99) % 9973")
-	eq(B.Seed("Bob Stone"), B.Seed("Bob Stone"), "stable")
-	ok(B.Seed("Bob Stone") ~= B.Seed("Cal Brown"), "two drivers get different seeds")
-	for _, s in ipairs({ "x", "Zed Rides", string.rep("long ", 50) }) do
-		ok(B.Seed(s) >= 0 and B.Seed(s) < 9973, "in range: " .. s)
-	end
 	T.clean(w)
 end)
 
@@ -154,16 +143,13 @@ test("ui.map.base: Prominence without Net's own rule: cheaper open drivers glow 
 	W.Prominence = nil -- the fallback rule of Base.lua Prominence ("else the same rule here")
 	local list = { { state = "open", price = 1000 }, { state = "open", price = 2000 }, { state = "open", price = 3000 }, { state = "busy", price = 500 } }
 	local rank, n = B.PriceRanks(list)
-	local g1, c1 = B.Prominence(list[1], rank, n)
+	local g1 = B.Prominence(list[1], rank, n)
 	local g2 = B.Prominence(list[2], rank, n)
 	local g3 = B.Prominence(list[3], rank, n)
 	near(g1, 0.7, "cheapest: 0.7 (others at most 0.7)")
 	near(g2, 0.425, "middle: 0.15 + 0.55 * (1 - 1/2)")
 	near(g3, 0.15, "dearest: 0.15")
-	eq(c1, false, "not the creator")
-	local gb, cb = B.Prominence(list[4], rank, n)
-	eq(gb, 0, "busy: no glow")
-	eq(cb, false, "busy: not the creator")
+	eq(B.Prominence(list[4], rank, n), 0, "busy: no glow")
 	local gs = B.Prominence({ state = "open", price = 1000 }, { [1000] = 1 }, 1)
 	near(gs, 0.7, "a single open price: 0.7")
 	local gu = B.Prominence({ state = "open" }, rank, n)
@@ -173,15 +159,14 @@ test("ui.map.base: Prominence without Net's own rule: cheaper open drivers glow 
 end)
 
 -- guard: coverage, fable-2411 draft adopted in r52
-test("ui.map.base: Prominence with Net's own rule stays between 0 and 1 and never calls an ordinary driver the creator", function()
+test("ui.map.base: Prominence with Net's own rule stays between 0 and 1", function()
 	local w, r, W, B = setup()
 	ok(type(W.Prominence) == "function", "Net provides W.Prominence")
 	local list = { { key = "zed", state = "open", price = 1000 }, { key = "yan", state = "open", price = 9000 } }
 	local rank, n = B.PriceRanks(list)
 	for _, d in ipairs(list) do
-		local glow, creator = B.Prominence(d, rank, n)
+		local glow = B.Prominence(d, rank, n)
 		ok(type(glow) == "number" and glow >= 0 and glow <= 1, "glow in 0..1: " .. tostring(glow)) -- Base.lua Prominence: clamped
-		eq(creator, false, d.key .. " is not the creator")
 	end
 	T.clean(w)
 end)
@@ -327,7 +312,7 @@ test("ui.map.base: the route shows only while the rider is on the way (not once 
 		eq(B.ROUTE[s], nil, s .. " does not")
 	end
 	ok(B.STATE_LEVEL.open > B.STATE_LEVEL.busy and B.STATE_LEVEL.busy > B.STATE_LEVEL.paused, "open above busy above paused")
-	ok(B.CREATOR_LEVEL > B.STATE_LEVEL.open and B.CHOSEN_LEVEL > B.CREATOR_LEVEL, "the creator above them, the chosen on top")
+	ok(B.CHOSEN_LEVEL > B.STATE_LEVEL.open, "the chosen on top")
 	T.clean(w)
 end)
 

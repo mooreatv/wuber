@@ -191,9 +191,7 @@ test("mutation b5 ui kit: Prominence handles non-open, single open, and multi-op
 	local open1 = { key = "o1", state = "open", price = 2000 }
 	local open2 = { key = "o2", state = "open", price = 5000 }
 
-	local gBusy, crBusy = UI.Prominence(busy, { busy, open1, open2 })
-	eq(gBusy, 0, "busy driver gets 0 glow")
-	eq(crBusy, false, "busy non-creator is false")
+	eq(UI.Prominence(busy, { busy, open1, open2 }), 0, "busy driver gets 0 glow")
 
 	local gSingle = UI.Prominence(open1, { open1, busy })
 	eq(gSingle, 0.7, "single open driver gets 0.7 glow")

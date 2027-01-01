@@ -266,7 +266,7 @@ return function(Hunt)
 		id = "net.cheapest_first",
 		area = "Network",
 		text = "The driver list is in price order, cheapest first.",
-		source = "Net.Beacons header (DriversSorted: price, then the founder, then name); Ride tab",
+		source = "Net.Beacons header (DriversSorted: price first); Ride tab",
 		kind = "scenario",
 		needs = { role = "rider", net = "many" },
 		when = function(sit) return is(sit, "phone", LISTY) and is(sit, "ride", "none") end,
@@ -431,7 +431,7 @@ return function(Hunt)
 		id = "net.newer_one_stranger",
 		area = "Network",
 		text = "One stranger claiming a newer Wuber is not enough to make Wuber tell you an update is out.",
-		source = "Net.Update header (two different players, or the founder, so a forged claim does nothing)",
+		source = "Net.Update header (two different players, so a forged claim does nothing)",
 		kind = "scenario",
 		needs = { role = "rider" },
 		when = function(sit) return is(sit, "ride", "none") and is(sit, "combat", "no") and sit.updateNotes ~= "off" and sit.session ~= "first" end,
@@ -494,77 +494,8 @@ return function(Hunt)
 	}
 
 	---------------------------------------------------------------------------------------------------------------
-	-- 3. The founders' look, only on the founders' ruleset; only [Wuber] drivers
+	-- 3. Only [Wuber] drivers
 	---------------------------------------------------------------------------------------------------------------
-	Hunt.promise{
-		id = "net.founder_first",
-		area = "Network",
-		text = "On the founders' ruleset (EU-PvE) the founder's card comes first among drivers at the same price.",
-		source = "Net.Beacons header (DriversSorted: price, then the founder, then name)",
-		kind = "scenario",
-		needs = { role = "rider" },
-		pre = function(ctx) ctx.worldOpts.realm = ctx.H.FOUNDER_REALM end,
-		when = function(sit) return is(sit, "phone", LISTY) and is(sit, "ride", "none") end,
-		check = function(ctx)
-			if ctx.W.OnFounderRuleset and not ctx.W.OnFounderRuleset() then ctx:na("not on the founders' ruleset") end
-			local d, name = newDriver(ctx, { name = "Anita Lift", spot = "Orgrimmar" })
-			d.W.Char().price = 10000
-			goOnline(ctx, d, name)
-			if not waitFor(ctx, function() return heard(ctx, name) end, 20) then ctx:cannot("her beacon never reached me") end
-			-- another driver at the same price whose name comes before hers
-			local d2, n2 = newDriver(ctx, { name = "Abe Cross", spot = "Orgrimmar" })
-			d2.W.Char().price = 10000
-			goOnline(ctx, d2, n2)
-			if not waitFor(ctx, function() return heard(ctx, n2) end, 20) then ctx:cannot("his beacon never reached me") end
-			ctx:advance(3)
-			showRideTab(ctx)
-			local order = {}
-			for _, t in ipairs(ctx:texts()) do
-				local e = ctx.W.drivers[key(t)]
-				if e and e.price == 10000 then order[#order + 1] = key(e.name) end
-			end
-			local ia, ib
-			for i, k in ipairs(order) do
-				if k == "anita lift" then ia = i end
-				if k == "abe cross" then ib = i end
-			end
-			if not (ia and ib) then ctx:na("both are not on the visible part of the list") end
-			if ia > ib then
-				ctx:fail("Anita Lift (a founder) and Abe Cross drive at the same price and the list shows Abe Cross above the founder.", listText(ctx))
-			end
-		end,
-	}
-
-	Hunt.promise{
-		id = "net.founder_only_eupve",
-		area = "Network",
-		text = "Outside the founders' ruleset a player with a founder's name is just a player: no founder status, no priority.",
-		source = "CLAUDE.md: founder status is locked to EU-PvE + the founders' names; Core.Base header",
-		kind = "scenario",
-		needs = { role = "rider" },
-		check = function(ctx)
-			local W = ctx.W
-			if type(W.IsFounder) ~= "function" then ctx:cannot("no W.IsFounder") end
-			-- I play on a PvP realm of another region: nobody there is a founder
-			local oldRealm = ctx.me.realm
-			ctx.me.realm = "CAMWOW US2 Realm 1 PvP"
-			if W.OnFounderRuleset and W.OnFounderRuleset() then
-				ctx.me.realm = oldRealm
-				ctx:cannot("could not move the player to another ruleset")
-			end
-			local d, name = newDriver(ctx, { name = "Anita Lift", spot = "Orgrimmar", realm = "CAMWOW US2 Realm 1 PvP" })
-			goOnline(ctx, d, name)
-			ctx:advance(15)
-			local e = W.drivers[key(name)]
-			if not e then ctx.me.realm = oldRealm ctx:cannot("her beacon never reached me") end
-			local crowned = e.creator == true or W.IsFounder(name) == true
-			ctx.me.realm = oldRealm
-			if crowned then
-				ctx:fail("You play on a PvP realm of another region and a player called Anita Lift is shown as a Wuber founder.", listText(ctx))
-			end
-		end,
-	}
-
 	Hunt.promise{
 		id = "net.other_faction_hidden",
 		area = "Network",

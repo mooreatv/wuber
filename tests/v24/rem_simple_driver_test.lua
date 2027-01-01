@@ -130,7 +130,6 @@ test("v24 simple driver: 4 no community tip and no Join card, in Simple or Advan
 		W0.CommunityAvailable = function() return true end
 		W0.CommunityMember = function() return false end
 		W0.CommunityInvite = function() return invite end
-		W0.OnFounderRuleset = function() return true end
 	end })
 	local v = W.Driver.ui.console
 	for _, id in ipairs({ false, 7 }) do

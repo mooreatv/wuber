@@ -110,7 +110,7 @@ test("fable M5: a returning rider whose one saved driver is online but not drivi
 	local r = tRider(w, { "Sava Silent" })
 	w:addBot("Sta Rter", { spot = SPOT })
 	T.settle(w)
-	r.W.SEEDS[r.W.FOUNDER_RULESET] = { "Sta Rter" }
+	r.W.SEEDS["EU-PvE"] = { "Sta Rter" }
 	local seen = #qsFrom(w, TESTCHAR)
 	r.W.UI.Toggle(true)
 	local at0, askedAt = now(r), nil

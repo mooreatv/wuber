@@ -100,7 +100,6 @@ test("fx.emblem rank card only: a driver's own title emblem is drawn on the rank
 	w:advance(15)
 	local W = a.W
 	local DR, D = W.Drive, W.Driver
-	ok(not W.IsCreator(W.Me()), "setup: not a founder (no founder's crest)")
 	local n = 0
 	DR.RankCount = function() return n end
 	DR.Shards = function() return 12 end

@@ -20,7 +20,6 @@ local RouteMod = W.Mod("UI.Map.Route")
 local Beside = BaseMod.Beside
 local BlizzardPos = BaseMod.BlizzardPos
 local CHOSEN_LEVEL = BaseMod.CHOSEN_LEVEL
-local CREATOR_LEVEL = BaseMod.CREATOR_LEVEL
 local Canvas = BaseMod.Canvas
 local BaseChosen = BaseMod.Chosen
 local Driver = BaseMod.Driver
@@ -53,7 +52,6 @@ local NewPin = PinsMod.NewPin
 local Draw = PinsMod.Draw
 local PlaceAll = PinsMod.PlaceAll
 local SetLevels = PinsMod.SetLevels
-local StopCreator = PinsMod.StopCreator
 local StopPulse = PinsMod.StopPulse
 local HideRoute = RouteMod.HideRoute
 local UpdateRoute = RouteMod.UpdateRoute
@@ -75,8 +73,6 @@ local function Release(pin)
 	PinsMod.Forget(pin)
 	pin.key, pin.data, pin.chosen, pin.face, pin.placed = nil, nil, false, nil, nil
 	StopPulse(pin)
-	StopCreator(pin)
-	pin.creator = false
 end
 
 local function HideAll()
@@ -359,7 +355,7 @@ local function Data(a, out)
 				n = n + 1
 				local it = UI.ItemAt(pinsOut, n, key)
 				pinArg.d, pinArg.chosen = d, key == a.chosen
-				pinArg.glow, pinArg.creator = Prominence(d, rank, nRank)
+				pinArg.glow = Prominence(d, rank, nRank)
 				if d == own then pinArg.glow = 0 end
 				PinsMod.Data(pinArg, it)
 				it.x, it.y, it.own = cx, cy, d == own and own or nil
@@ -888,8 +884,8 @@ function M.Refresh()
 	for i = 1, n do
 		local v, pin = mapData.pins[i], pins[i]
 		-- (your own pin under everybody else's: a click there is the other driver's)
-		local over = level + (v.own and 0 or v.chosen and CHOSEN_LEVEL or (v.creator and v.state ~= "paused" and CREATOR_LEVEL) or (STATE_LEVEL[v.state] or 0))
-		if not pin.placed or pin.nx ~= v.x or pin.ny ~= v.y or pin.dx ~= v.dx or pin.dy ~= v.dy or pin.level ~= over or pin.chosen ~= v.chosen or pin.creator ~= v.creator then moved = true end
+		local over = level + (v.own and 0 or v.chosen and CHOSEN_LEVEL or (STATE_LEVEL[v.state] or 0))
+		if not pin.placed or pin.nx ~= v.x or pin.ny ~= v.y or pin.dx ~= v.dx or pin.dy ~= v.dy or pin.level ~= over or pin.chosen ~= v.chosen then moved = true end
 		pin.nx, pin.ny, pin.dx, pin.dy, pin.placed = v.x, v.y, v.dx, v.dy, true
 		SetLevels(pin, over)
 		Draw(pin, v)

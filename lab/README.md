@@ -165,8 +165,7 @@ round. The per-screen keep/skip table with timings is in the job report.
     at the same place for every shot (centred for the unfolded width) and goes back where it was.
     Rider: home (drivers near you), home_empty (nobody online: when drivers are usually around,
     bounty, watch), home_bounty, worldmap (unfolded only: routes, boats, driver pins, bounty
-    coins), confirm (the dial with the coin icons), portal (violet), portal_founder (Anita's gold
-    portal), tracker (the live portal tracker), pay (tip buttons, arrival Share pill), stranger,
+    coins), confirm (the dial with the coin icons), portal (violet), tracker (the live portal tracker), pay (tip buttons, arrival Share pill), stranger,
     done_paid (Share pill), done_unpaid, trips, wrapped,
     wrapped_summary. Driver: console_open (shard fuel gauge), button_summoning, button_portal,
     button_waiting, console_closed, menu_chat (Send "Get Wuber"), note (the note sheet),
@@ -261,7 +260,7 @@ Then it is one prompt at the top of the screen on every window:
   folded), the world map's art and CreateLine dashes, a timed flight against its estimate and the estimate's
   calibration (both skipped at once, "no flight paths known on this character", when the character's
   last flight map had no place to fly to), TaxiNodePosition at a flight master, an enemy player's
-  nameplate (his PvP flag) and GetZonePVPInfo, who the summon box names, the gold portal (and violet for a non-founder), the share macro
+  nameplate (his PvP flag) and GetZonePVPInfo, who the summon box names, the share macro
   (/p in a party, /ra in a raid, nothing in combat) and the "Skip the bird" card beside the flight map. What only the tester can judge is one short **Yes / No** on the prompt (No fails it, with a screenshot).
   The summon box, the arrival, share clicks, combat, an enemy player's nameplate and the flight map are watched on
   every window from login (kept in `WuberLabDB.probe8`), so a check about the ride's summon reads what the
@@ -463,7 +462,7 @@ step; `data.waitWhy` becomes the timeout's reason), `sim` (test mode). `L.J` has
 `J.onDrive()`, `J.money(copper)`.
 
 **Worked example** - SPEC7 10.6, "`C_SummonInfo.GetSummonConfirmSummoner()` exists and returns the
-founder's name", judged on Wuber Rocks when the game's summon box comes up:
+summoner's name", judged on Wuber Rocks when the game's summon box comes up:
 
 ```lua
 L.AddScene({ id = "probes23", title = "2.3 probes", linked = false, prio = 4 })

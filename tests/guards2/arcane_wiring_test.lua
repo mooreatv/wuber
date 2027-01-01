@@ -19,8 +19,8 @@ local function findRankCard(c)
 end
 
 -- guards Wuber/UI/Driver/Console.lua:34, Wuber/UI/Driver/Console.lua:51
-test("guards2 b20 fx 1: Console rank card reserves RANK_EMBLEM_ROOM, shows founder crest, updates rung and hides on nil rung", function()
-	-- 1. Founder driver gets title_founder on unfolded console rank card
+test("guards2 b20 fx 1: Console rank card reserves RANK_EMBLEM_ROOM, updates rung and hides on nil rung", function()
+	-- 1. The unfolded console rank card has the title's emblem, whatever the name
 	local wf = T.newWorld({ realm = T.H.FOUNDER_REALM })
 	local f = T.driver(wf, ANITA, { spot = "Undercity" })
 	wf:advance(10)
@@ -32,14 +32,14 @@ test("guards2 b20 fx 1: Console rank card reserves RANK_EMBLEM_ROOM, shows found
 	f.W.Driver.RefreshNow()
 	wf:advance(1)
 	local rankF = findRankCard(f)
-	ok(rankF and rankF.emblem and rankF.emblem:IsShown(), "founder rank card emblem shown")
-	eq(rankF.emblem.name, "title_founder", "founder rank card uses title_founder")
+	ok(rankF and rankF.emblem and rankF.emblem:IsShown(), "rank card emblem shown")
+	eq(rankF.emblem.name, "title_learner", "the first title's")
 	ok(rankF.text:GetLeft() >= rankF.emblem:GetRight(), "the title's words stand clear of the emblem")
 	ok(rankF.sub:GetLeft() >= rankF.emblem:GetRight(), "and the count's")
 	ok(rankF.bar:GetTop() <= rankF.emblem:GetBottom(), "the bar lies under the emblem, not on it")
 	T.clean(wf)
 
-	-- 2. Non-founder switches rung and hides when RankInfo has nil rung
+	-- 2. It switches rung and hides when RankInfo has nil rung
 	local w = T.newWorld()
 	local a = T.driver(w, ANA, { spot = "Undercity" })
 	w:advance(10)
@@ -55,7 +55,7 @@ test("guards2 b20 fx 1: Console rank card reserves RANK_EMBLEM_ROOM, shows found
 	a.W.Driver.RefreshNow()
 	w:advance(1)
 	local rank = findRankCard(a)
-	ok(rank and rank.emblem ~= nil, "non-founder rank card emblem created")
+	ok(rank and rank.emblem ~= nil, "rank card emblem created")
 	eq(rank.emblem.name, "title_learner", "rung 1 shows title_learner")
 
 	curRung = 4

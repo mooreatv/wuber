@@ -1,14 +1,14 @@
 -- Tests of the test-build marker (Net.Update): a test install is marked by one toc line that the published
 -- zip never has. A marked build keeps W.VERSION (Leylines and every version gate read it), but what it SENDS says
--- "a.b.c-dev", which an older Wuber's strict parse ignores, so the founder's test build never makes other players
--- think a newer Wuber is out. A marked build also does not take the founder's word alone. Loaded by tests/run.lua.
+-- "a.b.c-dev", which an older Wuber's strict parse ignores, so a test build never makes other players
+-- think a newer Wuber is out. Loaded by tests/run.lua.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 local ANITA, TESTCHAR, BOB = T.ANITA, T.TESTCHAR, T.BOB
 
 local function mark(c) c.testBuild = true end
 
--- the founder's driver (marked or not) and a 2.6.3 rider in one world; the founder is online
+-- a driver (marked or not) and a 2.6.3 rider in one world; the driver is online
 local function world(marked)
 	local w = T.newWorld({ realm = T.H.FOUNDER_REALM })
 	local d = T.driver(w, ANITA, { netOnly = true })
@@ -21,13 +21,13 @@ local function world(marked)
 	return w, d, r
 end
 
-test("test build: a marked founder says a.b.c-dev on the wire, W.VERSION stays 2.6.4, a 2.6.3 client does not trust it", function()
+test("test build: a marked driver says a.b.c-dev on the wire, W.VERSION stays 2.6.4, a 2.6.3 client does not trust it", function()
 	local w, d, r = world(true)
 	eq(d.W.VERSION, "2.6.4", "W.VERSION is untouched")
 	eq(d.W.IsTestBuild(), true, "the marker is read")
 	eq(d.W.WireVersion(), "2.6.4-dev", "what is sent")
 	local D = T.msgs(w, "D", ANITA, "CHANNEL")
-	ok(#D > 0, "the founder's beacon went out")
+	ok(#D > 0, "the driver's beacon went out")
 	eq(T.fields(D[#D])[13], "2.6.4-dev", "the beacon's version field")
 	eq(r.W.NewerVersion(), nil, "the 2.6.3 client was not told a newer Wuber is out")
 	eq(r.W.Mod("Net.Update").count(), 0, "nobody was counted either")
@@ -35,13 +35,15 @@ test("test build: a marked founder says a.b.c-dev on the wire, W.VERSION stays 2
 	T.clean(w)
 end)
 
-test("test build: a published (unmarked) founder still makes a 2.6.3 client trust the newer version", function()
+test("test build: a published (unmarked) driver is counted by a 2.6.3 client, and a second player makes it trusted", function()
 	local w, d, r = world(false)
 	eq(d.W.IsTestBuild(), false, "no marker")
 	eq(d.W.WireVersion(), "2.6.4", "the plain number")
 	local D = T.msgs(w, "D", ANITA, "CHANNEL")
 	eq(T.fields(D[#D])[13], "2.6.4", "the beacon's version field")
-	eq(r.W.NewerVersion(), "2.6.4", "the founder alone is believed")
+	eq(r.W.Mod("Net.Update").count(), 1, "counted")
+	r.W.HeardVersion(r.W.Key(BOB), "2.6.4")
+	eq(r.W.NewerVersion(), "2.6.4", "two players are believed")
 	T.clean(w)
 end)
 
@@ -56,7 +58,7 @@ test("test build: every version gate still reads the marked build as its number 
 	T.clean(w)
 end)
 
-test("test build: a ride request from a marked founder says a.b.c-dev too", function()
+test("test build: a ride request from a marked rider says a.b.c-dev too", function()
 	local w = T.newWorld({ realm = T.H.FOUNDER_REALM })
 	local r = T.rider(w, ANITA, { version = "2.6.4" })
 	local d = T.driver(w, BOB, { netOnly = true })
@@ -75,24 +77,17 @@ test("test build: a ride request from a marked founder says a.b.c-dev too", func
 	T.clean(w)
 end)
 
-test("test build: a marked client does not take the founder's word alone (two different players are needed)", function()
+test("test build: a marked client needs two different players, like any other", function()
 	local w = T.newWorld({ realm = T.H.FOUNDER_REALM })
 	local r = T.rider(w, TESTCHAR, { version = "2.6.4" })
 	mark(r)
 	T.settle(w)
 	local W = r.W
 	eq(W.HeardVersion(W.Key(ANITA), "2.6.5"), true, "heard")
-	eq(W.NewerVersion(), nil, "the founder alone is not enough on a marked build")
+	eq(W.NewerVersion(), nil, "one player is not enough")
 	eq(W.HeardVersion(W.Key(BOB), "2.6.5"), true, "a second player")
 	eq(W.NewerVersion(), "2.6.5", "two different players are believed")
 	T.clean(w)
-	-- the same without the marker: the founder alone is believed
-	local w2 = T.newWorld({ realm = T.H.FOUNDER_REALM })
-	local r2 = T.rider(w2, TESTCHAR, { version = "2.6.4" })
-	T.settle(w2)
-	r2.W.HeardVersion(r2.W.Key(ANITA), "2.6.5")
-	eq(r2.W.NewerVersion(), "2.6.5", "unmarked: the founder alone")
-	T.clean(w2)
 end)
 
 test("test build: the source toc (what the published zip is built from) carries no marker", function()

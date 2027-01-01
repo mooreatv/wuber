@@ -11,7 +11,7 @@ local function make(w, name, opts)
 		money = 100000, realm = opts.realm, saved = opts.saved, allowMissing = not T.HAVE_UI })
 end
 
--- one earlier login of each character on a realm the game named (nil: the founders' EU PvE realm, H.FOUNDER_REALM); their saved data
+-- one earlier login of each character on a realm the game named (nil: an EU PvE realm, H.FOUNDER_REALM); their saved data
 local function earlierLogin(names, realm)
 	local w = T.newWorld()
 	local cs = {}
@@ -23,47 +23,26 @@ local function earlierLogin(names, realm)
 	return out
 end
 
-local function founderRide(realm, saved)
-	local w = T.newWorld()
-	local d = make(w, T.ANITA, { driver = true, realm = realm, saved = saved and { Wuber = saved[T.ANITA] } })
-	local r = make(w, T.TESTCHAR, { realm = realm, saved = saved and { Wuber = saved[T.TESTCHAR] } })
-	T.settle(w)
-	w:group({ T.ANITA, T.TESTCHAR })
-	local ride = { id = "AbCdEf", driverKey = T.ANITA:lower(), driver = T.ANITA, state = "portal" }
-	return w, d, r, ride
-end
-
-test("r28 REC-02: realm unknown after an earlier named login: a founder's summon is gold and the founder crowned", function()
-	local saved = earlierLogin({ T.ANITA, T.TESTCHAR })
-	eq(saved[T.TESTCHAR].chars[T.TESTCHAR:lower()].ruleset, "EU-PvE", "the rider's character remembered the ruleset the game named")
-	local w, _, r, ride = founderRide(false, saved)
-	eq(r.env.GetRealmName(), nil, "the game names no realm now")
-	eq(r.W.Ruleset(), "EU-PvE", "the remembered ruleset")
-	eq(r.W.IsFounder(T.ANITA), true, "the founder is crowned")
-	eq(r.W.FounderSummon(ride), true, "the founder's summon is gold")
-	T.clean(w)
-end)
-
-test("r28 REC-03: realm unknown after an earlier named login: the rider still has the founders as seed drivers", function()
+test("r28 REC-02, REC-03: realm unknown after an earlier named login: the ruleset is remembered, and the rider still has its seed drivers", function()
 	local saved = earlierLogin({ T.TESTCHAR })
+	eq(saved[T.TESTCHAR].chars[T.TESTCHAR:lower()].ruleset, "EU-PvE", "the rider's character remembered the ruleset the game named")
 	local w = T.newWorld()
 	local r = make(w, T.TESTCHAR, { realm = false, saved = { Wuber = saved[T.TESTCHAR] } })
 	T.settle(w)
-	local list = r.W.SeedList()
-	eq(list[1], T.ANITA, "the founders first")
+	eq(r.env.GetRealmName(), nil, "the game names no realm now")
+	eq(r.W.Ruleset(), "EU-PvE", "the remembered ruleset")
+	eq(r.W.SeedList()[1], T.H.STARTERS[1], "its seed drivers")
 	eq(r.W.db.ruleset, "EU-PvE", "the account's last-login ruleset (tools/build-seeds.js) is the remembered one, not cleared")
 	T.clean(w)
 end)
 
-test("r28 REC-02: a named realm of another ruleset always wins over a remembered founders' ruleset, and replaces it", function()
+test("r28 REC-02: a named realm of another ruleset always wins over a remembered ruleset, and replaces it", function()
 	local saved = earlierLogin({ T.TESTCHAR })
 	local w = T.newWorld()
 	local r = make(w, T.TESTCHAR, { realm = "CAMWOW US2 Realm 1 PvP", saved = { Wuber = saved[T.TESTCHAR] } })
 	T.settle(w)
 	eq(r.W.Ruleset(), "US-PvP", "the realm the game names now")
-	eq(r.W.OnFounderRuleset(), false, "not the founders' ruleset")
-	eq(r.W.IsFounder(T.ANITA), false, "another player's founder name is not crowned")
-	eq(#r.W.SeedList(), 0, "no founders as seed drivers")
+	eq(#r.W.SeedList(), 0, "no seed drivers of the other")
 	eq(r.W.db.chars[T.TESTCHAR:lower()].ruleset, "US-PvP", "the memory now holds the named ruleset")
 	-- the realm goes quiet again: the newer memory is the one used
 	r.realm = false
@@ -79,7 +58,6 @@ test("r28 REC-02: nothing remembered and no realm name: the ruleset stays unknow
 	local r = make(w, T.TESTCHAR, { realm = false })
 	T.settle(w)
 	eq(r.W.Ruleset(), nil, "no ruleset")
-	eq(r.W.IsFounder(T.ANITA), false, "nobody else is crowned")
 	eq(#r.W.SeedList(), 0, "no seed drivers")
 	eq(r.W.db.chars[T.TESTCHAR:lower()] and r.W.db.chars[T.TESTCHAR:lower()].ruleset, nil, "nothing remembered")
 	T.clean(w)

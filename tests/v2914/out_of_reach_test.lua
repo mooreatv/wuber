@@ -245,17 +245,6 @@ test("out of reach 2914: a favourite nothing vouches for keeps their place until
 	w:advance(3)
 	eq(questions(w, "Near Dd"), 1, "the favourite is asked first")
 	for _, n in ipairs(NEAR) do eq(questions(w, n), 0, n .. " waits") end
-	local function order()
-		local out = {}
-		for i, d in ipairs(r.W.DriverList.Sorted("best")) do out[i] = d.key end
-		return table.concat(out, ",")
-	end
-	local before = order()
-	r.W.VigProven = function(who) return r.W.Key(who) == r.W.Key(NEAR[3]) end
-	eq(r.W.IsVig(r.W.Key(NEAR[3])), true, "setup: a proven VIG")
-	eq(r.W.Unchecked(r.W.Key(NEAR[3])), true, "a VIG with a proven code waits like everybody (3.0.0)")
-	eq(order(), before, "and is where they stood without it")
-	eq(offered(r).key, r.W.Key("Near Dd"), "and the favourite is still the first (3.0.0: a mark is no turn)")
 	T.clean(w)
 end)
 

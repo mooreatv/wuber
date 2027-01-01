@@ -116,9 +116,7 @@ local STARTERS = { "Summgolf Four", "Kane Blackdeath", "Craito Go", "Doc Porter"
 	"Enzo Pirelli", "Winston Gravecourt", "Kyscha Velkrath", "Zeus Keinplan", "Lootwig Mcgreed", "Mikesch Schwarzmaler",
 	"Barrie Cinque", "Lynara Pinias", "Vexia Forg" }
 local function starters(c)
-	local list = { unpack(c.W.SEED_FOUNDERS) }
-	for _, n in ipairs(STARTERS) do list[#list + 1] = n end
-	c.W.SEEDS[c.W.FOUNDER_RULESET] = list
+	c.W.SEEDS["EU-PvE"] = { unpack(STARTERS) }
 end
 local LATE_SEEDS = { "Kage Oniyama", "Luna Soulshatter", "Barrie Cinque" } -- starter names 9, 11 and 28
 local function coldWorld(riderName)
@@ -156,7 +154,7 @@ end
 
 test("rest 2.6.5 T2: a new rider whose first 8 starter names are offline still finds the open ones further down the list", function()
 	local w, r = coldWorld()
-	ok(r.W.Ruleset() == r.W.FOUNDER_RULESET, "on the founders' ruleset")
+	eq(r.W.Ruleset(), "EU-PvE", "on the list's ruleset")
 	local mark = #w.addonLog
 	r.W.UI.Show("home")
 	local first
@@ -302,20 +300,18 @@ test("rest 2.6.5 T2: a starter name that bounced gives its place to the next one
 	T.clean(w)
 end)
 
-test("rest 2.6.5 T2: a server the code cannot name still gets a starter list (no founders)", function()
+test("rest 2.6.5 T2: a server the code cannot name still gets a starter list", function()
 	local w = T.newWorld({ seed = SEED })
 	local r = T.rider(w, TESTCHAR)
 	starters(r)
 	T.settle(w)
 	local W = r.W
 	eq(W.Ruleset(), nil, "the ruleset is unknown")
-	local n, founders = 0, 0
+	local n = 0
 	for _, e in ipairs(W.KnownDrivers()) do
 		if e.seed then n = n + 1 end
-		if W.CREATOR[e.key] then founders = founders + 1 end
 	end
 	eq(n, 8, "eight starter names to ask")
-	eq(founders, 0, "never the founders off their ruleset")
 	T.clean(w)
 end)
 
@@ -323,7 +319,6 @@ end)
 -- answer that with a question to every starter name and founder at once (the red team counted 5 to 7 questions a minute).
 local function isStarter(r, target)
 	local k = r.W.Key(target)
-	for _, n in ipairs(r.W.SEED_FOUNDERS) do if r.W.Key(n) == k then return true end end
 	for _, n in ipairs(STARTERS) do if r.W.Key(n) == k then return true end end
 	return false
 end
@@ -377,7 +372,7 @@ test("rest 2.6.5 T2: the cold round's starter names not sent yet when a driver a
 	T.clean(w)
 end)
 
-test("rest 2.6.5 T1: once she lists a driver, a round asks at most 2 starter names, the founders among them", function()
+test("rest 2.6.5 T1: once she lists a driver, a round asks at most 2 starter names", function()
 	local w, r = coldWorld()
 	w:addBot("Bea Early", { spot = "Ratchet" })
 	w:inject("Bea Early", "D~1~Ratchet~1413~500~500~6000~~open~1~0~~2.6.5~~~~Stormrage", "WHISPER", r)
@@ -387,7 +382,7 @@ test("rest 2.6.5 T1: once she lists a driver, a round asks at most 2 starter nam
 	r.W.WhisperRound("full")
 	w:advance(15)
 	local n = qsTo(w, r, TESTCHAR, mark, true)
-	ok(n <= 2, "at most 2 starter names or founders in the round (" .. n .. "; was the 4 founders and 2 starter names)")
+	ok(n <= 2, "at most 2 starter names in the round (" .. n .. ")")
 	T.clean(w)
 end)
 

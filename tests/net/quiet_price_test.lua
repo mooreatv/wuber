@@ -110,17 +110,13 @@ test("quiet price: from 1g on a cheap driver is picked like anyone else, however
 		eq(list[#list].name, "Low Lock", c[1] .. ": asked last")
 		eq(offered(r)["Low Lock"], nil, c[1] .. ": offered first to nobody")
 	end
-	-- one who let this player down is after the others, a cheap one too; a VIG mark changes nothing
+	-- one who let this player down is after the others, a cheap one too
 	beacon(w, "Low Lock", { price = 20000 })
 	local was = r.W.LetDown
 	r.W.LetDown = function(key) return key == "low lock" end
 	eq(DL.OpenFor("Ratchet")[1].name, "Aye One", "let down: the next one")
 	eq(DL.OpenFor("Ratchet")[5].name, "Low Lock", "and they are last")
 	r.W.LetDown = was
-	r.W.IsVig = function(key) return key == "bee two" end
-	local marked = names(DL.OpenFor("Ratchet"))
-	r.W.IsVig = function() return false end
-	eq(marked, names(DL.OpenFor("Ratchet")), "a VIG at 5g stands where the fare puts them")
 	T.clean(w)
 end)
 
@@ -155,14 +151,11 @@ test("quiet price: a free driver under 1g is before a dearer one who has riders 
 		beacon(w, "Fair Lock", { price = 95000, state = "paused" })
 		beacon(w, "Dear Lock", { price = 90000, ver = "2.9.11" })
 		eq(names(DL.OpenFor("Ratchet")), "Dear Lock,Low Lock", what .. "the line is gone: both are free")
-		-- a favourite and a VIG stand where they stood
+		-- a favourite stands first
 		beacon(w, "Dear Lock", { price = 90000, ver = "2.9.11", queue = line.queue, ahead = line.ahead })
 		r.W.ToggleFav("Dear Lock")
 		eq(names(DL.OpenFor("Ratchet")), "Dear Lock,Low Lock", what .. "the rider's favourite first")
 		r.W.ToggleFav("Dear Lock")
-		beacon(w, "Fair Lock", { price = 95000 })
-		r.W.IsVig = function(key) return key == "fair lock" end
-		eq(names(DL.OpenFor("Ratchet")), "Fair Lock,Dear Lock,Low Lock", what .. "a VIG who is free first")
 		T.clean(w)
 	end
 end)
@@ -243,13 +236,8 @@ test("quiet price: Best has the fare last, and a very low one behind everybody w
 	-- the orders the player asks for
 	eq(DL.Sorted("price")[1].name, "Busy Low", "Price is honest")
 	eq(DL.Sorted("ready")[1].name, "Low Lock", "Ready now is honest")
-	-- (3.0.0) a VIG mark moves nobody: a dearer one stays behind, a very low fare stays quiet
-	r.W.IsVig = function(key) return key == "same dear" end
-	eq(names(DL.Sorted("best")), "Same Cheap,Same Dear,Low Lock,Busy Lock,Busy Low", "a dearer VIG")
-	r.W.IsVig = function(key) return key == "low lock" or key == "same dear" or key == "busy low" end
-	eq(names(DL.Sorted("best")), "Same Cheap,Same Dear,Low Lock,Busy Lock,Busy Low", "nor a very low one")
 	eq(names(DL.Sorted("list")), "Same Cheap,Same Dear,Low Lock,Busy Lock,Busy Low", "in the list too")
-	eq(DL.Quiet("low lock"), true, "a VIG's very low fare is in no headline")
+	eq(DL.Quiet("low lock"), true, "a very low fare is in no headline")
 	eq(DL.Quiet("busy low"), true, "a busy one with a very low fare is not")
 	T.clean(w)
 end)

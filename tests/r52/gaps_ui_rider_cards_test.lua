@@ -267,22 +267,20 @@ test("ui.rider.cards: a driver row's second line, price and state words follow t
 end)
 
 -- guard: coverage, fable-2411 draft adopted in r52
-test("ui.rider.cards: Founder word and rank medal, the PvP shield and the avatar initial come and go with the driver", function()
+test("ui.rider.cards: the rank medal, the PvP shield and the avatar initial come and go with the driver", function()
 	local w, c, home, list = world(function(env)
-		return { drv(env, "Ana", "Undercity", 5000, { creator = true, rank = 3 }), drv(env, "Bea", "Ratchet", 5000) }
+		return { drv(env, "Ana", "Undercity", 5000, { rank = 3 }), drv(env, "Bea", "Ratchet", 5000) }
 	end)
 	local W, UI = c.W, c.W.UI
 	W.RankOf = function(n) return n, "Rookie" end
 	UI.Refresh(true)
 	w:advance(1)
 	local a = UI.state.cards["ana"]
-	ok(a.tag:IsShown() and a.tag:GetText() == "Founder", "the Founder word shows") -- Cards.lua:206
 	ok(a.tip():find("Rookie: 3 verified summons. A summon is verified when a rider who asked through Wuber arrives by it.", 1, true), "rank tip, plural: " .. a.tip())
 	ok(a.medal:IsShown(), "rank medal shown")
-	list[1].creator, list[1].rank = false, 1
+	list[1].rank = 1
 	UI.Refresh(true)
 	w:advance(1)
-	ok(not a.tag:IsShown(), "Founder word hidden once not a founder")
 	ok(a.tip():find("Rookie: 1 verified summon. A summon is verified when a rider who asked through Wuber arrives by it.", 1, true), "singular")
 	list[1].rank = 0
 	UI.Refresh(true)

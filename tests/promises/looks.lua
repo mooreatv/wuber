@@ -211,9 +211,6 @@ return function(Hunt)
 	---------------------------------------------------------------------------------------------------------------
 	-- 2. Crowns, badges and the mouse-over line
 	---------------------------------------------------------------------------------------------------------------
-	local FOUNDER = "Anita Lift"
-	local OTHER_REALM = "CAMWOW US2 Realm 1 PvP"
-
 	local function plates(ctx)
 		-- friendly nameplates are the player's own game setting (Settings > Map has a button for it)
 		ctx.me.cvars.nameplateShowFriends = "1"
@@ -233,11 +230,6 @@ return function(Hunt)
 		return out
 	end
 
-	local function hasKind(ctx, name, kind)
-		for _, k in ipairs(kinds(ctx, name)) do if k == kind then return true end end
-		return false
-	end
-
 	local function line(lines, part)
 		for _, l in ipairs(lines) do if tostring(l):find(part, 1, true) then return l end end
 		return nil
@@ -250,76 +242,36 @@ return function(Hunt)
 
 	local PLATE_WHEN = function(sit) return sit.session ~= "first" end
 
-	Hunt.promise{
-		id = "looks.founder_crown",
-		area = "Looks",
-		text = "On the founders' ruleset a founder's nameplate carries the spinning crown.",
-		source = "FX.Nameplates header; Settings > Map > Crowns and badges over heads",
-		kind = "scenario",
-		when = function(sit) return sit.mapPins ~= "off" and not is(sit, "combat", { before = true }) end,
-		check = function(ctx)
-			plateSetting(ctx)
-			if inCombat(ctx) then ctx:na("in combat") end
-			if ctx.W.OnFounderRuleset and not ctx.W.OnFounderRuleset() then ctx:na("not on the founders' ruleset") end
-			plates(ctx)
-			bot(ctx, FOUNDER)
-			show(ctx, FOUNDER)
-			ctx:advance(3)
-			if not hasKind(ctx, FOUNDER, "crown") then
-				ctx:fail("Anita Lift (a founder) stands in view with her nameplate showing and there is no crown over her head.",
-					"frames on her plate: " .. table.concat(kinds(ctx, FOUNDER), ","))
-			end
-		end,
-	}
+	-- an open driver who picked a badge, seen by the player
+	local function badged(ctx)
+		local name = "Zed Hale"
+		if ctx.w:player(name) then ctx:cannot("the name is taken") end
+		local d = ctx.w:addClient(name, { spot = "Orgrimmar", class = "WARLOCK", shards = 10 })
+		if d.W.Char then d.W.Char().welcomed = true d.W.Char().wizard = true d.W.Char().badge = "star" end -- the driver picked a badge
+		if d.W.Driver.SetOnline(true) == false then ctx:cannot("he could not go online") end
+		ctx:note(name .. " goes online")
+		if not waitFor(ctx, function() return ctx.W.drivers and ctx.W.drivers[key(name)] end, 20, 1) then ctx:cannot("his beacon never reached me") end
+		show(ctx, name)
+		ctx:advance(3)
+		return name
+	end
 
 	Hunt.promise{
-		id = "looks.founder_ruleset_only",
+		id = "looks.nobody_is_special",
 		area = "Looks",
-		text = "Outside the founders' ruleset a player called Anita Lift gets no crown and no founder line: the name alone proves nothing.",
-		source = "CLAUDE.md: founder status is locked to EU-PvE and the founders' names",
-		kind = "scenario",
-		when = function(sit) return not is(sit, "combat", { before = true }) end,
-		check = function(ctx)
-			plateSetting(ctx)
-			if inCombat(ctx) then ctx:na("in combat") end
-			local oldRealm = ctx.me.realm
-			ctx.me.realm = OTHER_REALM
-			if ctx.W.OnFounderRuleset and ctx.W.OnFounderRuleset() then
-				ctx.me.realm = oldRealm
-				ctx:cannot("could not move the player to another ruleset")
-			end
-			plates(ctx)
-			bot(ctx, FOUNDER)
-			show(ctx, FOUNDER)
-			ctx:advance(3)
-			local crown = hasKind(ctx, FOUNDER, "crown")
-			local tip = line(ctx.me:hover(FOUNDER), "founder")
-			ctx.me.realm = oldRealm
-			if crown then ctx:fail("You play on a PvP realm of another region and a player called Anita Lift wears the founder's crown.") end
-			if tip then ctx:fail("You play on a PvP realm of another region and the mouse-over of a player called Anita Lift says " .. tostring(tip) .. ".") end
-		end,
-	}
-
-	Hunt.promise{
-		id = "looks.founder_tooltip",
-		area = "Looks",
-		text = "Out of combat, pointing the mouse at the founder shows a Wuber founder line in the tooltip, and at an ordinary player no Wuber line.",
-		source = "FX.Nameplates header: the tooltip line 'Wuber founder'",
+		text = "Out of combat, pointing the mouse at an ordinary player shows no Wuber line, whatever their name is.",
+		source = "AGENTS.md: no character gets special treatment",
 		kind = "scenario",
 		when = function(sit) return is(sit, "combat", "no") end,
 		check = function(ctx)
 			if inCombat(ctx) then ctx:na("in combat") end
-			if ctx.W.OnFounderRuleset and not ctx.W.OnFounderRuleset() then ctx:na("not on the founders' ruleset") end
-			bot(ctx, FOUNDER)
-			bot(ctx, "Dee Nobody")
-			ctx:advance(1)
-			local a = ctx.me:hover(FOUNDER)
-			if not line(a, "Wuber founder") then
-				ctx:fail("You point the mouse at Anita Lift (a founder) and her tooltip has no Wuber founder line.", "tooltip: " .. table.concat(a, " / "))
+			for _, name in ipairs({ "Anita Lift", "Dee Nobody" }) do
+				bot(ctx, name)
+				ctx:advance(1)
+				local b = ctx.me:hover(name)
+				local l = line(b, "Wuber")
+				if l then ctx:fail("You point the mouse at " .. name .. ", an ordinary player, and the tooltip has a Wuber line: " .. l .. ".", "tooltip: " .. table.concat(b, " / ")) end
 			end
-			local b = ctx.me:hover("Dee Nobody")
-			local l = line(b, "Wuber")
-			if l then ctx:fail("You point the mouse at an ordinary player and her tooltip has a Wuber line: " .. l .. ".", "tooltip: " .. table.concat(b, " / ")) end
 		end,
 	}
 
@@ -335,15 +287,7 @@ return function(Hunt)
 			plateSetting(ctx)
 			if inCombat(ctx) then ctx:na("in combat") end
 			plates(ctx)
-			local name = "Zed Hale"
-			if ctx.w:player(name) then ctx:cannot("the name is taken") end
-			local d = ctx.w:addClient(name, { spot = "Orgrimmar", class = "WARLOCK", shards = 10 })
-			if d.W.Char then d.W.Char().welcomed = true d.W.Char().wizard = true d.W.Char().badge = "star" end -- the driver picked a badge
-			if d.W.Driver.SetOnline(true) == false then ctx:cannot("he could not go online") end
-			ctx:note(name .. " goes online")
-			if not waitFor(ctx, function() return ctx.W.drivers and ctx.W.drivers[key(name)] end, 20, 1) then ctx:cannot("his beacon never reached me") end
-			show(ctx, name)
-			ctx:advance(3)
+			local name = badged(ctx)
 			local ks = kinds(ctx, name)
 			if #ks == 0 then
 				ctx:fail("A Wuber driver who picked the star badge is open, in view with his nameplate showing, and has no badge over his head.")
@@ -361,16 +305,14 @@ return function(Hunt)
 		text = "Turning Crowns and badges over heads off in Settings takes every crown and badge off at once.",
 		source = "Settings > Map > Crowns and badges over heads; FX.Nameplates header",
 		kind = "scenario",
+		needs = { role = "rider" },
 		when = function(sit) return is(sit, "combat", "no") and PLATE_WHEN(sit) end,
 		check = function(ctx)
 			plateSetting(ctx)
 			if inCombat(ctx) then ctx:na("in combat") end
-			if ctx.W.OnFounderRuleset and not ctx.W.OnFounderRuleset() then ctx:na("not on the founders' ruleset") end
 			plates(ctx)
-			bot(ctx, FOUNDER)
-			show(ctx, FOUNDER)
-			ctx:advance(3)
-			if not hasKind(ctx, FOUNDER, "crown") then ctx:na("no crown to take away") end
+			local name = badged(ctx)
+			if #kinds(ctx, name) == 0 then ctx:na("no badge to take away (see looks.driver_badge_and_line)") end
 			local UI = ctx.W.UI
 			openSettings(ctx, "map")
 			ctx:advance(1)
@@ -379,8 +321,8 @@ return function(Hunt)
 			ctx.me:clickOn(c)
 			ctx:note("click Crowns and badges over heads (off)")
 			ctx:advance(3)
-			if #kinds(ctx, FOUNDER) > 0 then
-				ctx:fail("You switch Crowns and badges over heads off and the founder still wears her crown.", "frames: " .. table.concat(kinds(ctx, FOUNDER), ","))
+			if #kinds(ctx, name) > 0 then
+				ctx:fail("You switch Crowns and badges over heads off and a driver still wears his badge.", "frames: " .. table.concat(kinds(ctx, name), ","))
 			end
 		end,
 	}
@@ -400,7 +342,7 @@ return function(Hunt)
 	local function pioneers(ctx, riders, drivers)
 		local W = ctx.W
 		if not (type(W.Emblem) == "table" and type(W.Emblem.Command) == "function") then ctx:cannot("this Wuber has no Pioneer emblem (W.Emblem)") end
-		if ctx.me.realm and W.OnFounderRuleset and not W.OnFounderRuleset() and W.Ruleset() == nil then ctx:cannot("the realm names no ruleset") end
+		if ctx.me.realm and W.Ruleset() == nil then ctx:cannot("the realm names no ruleset") end
 		local rs = W.Ruleset() or "EU-PvE"
 		W.PIONEERS = { riders = { [rs] = riders }, drivers = { [rs] = drivers } }
 		ctx:note("the Pioneer lists name " .. table.concat(riders, ", ") .. " (riders) and " .. table.concat(drivers, ", ") .. " (drivers)")
@@ -416,7 +358,7 @@ return function(Hunt)
 	Hunt.promise{
 		id = "looks.emblem_colours",
 		area = "Looks",
-		text = "A Pioneer driver shows a teal emblem and a Pioneer rider a violet one; the founder keeps the crown, and an ordinary player has nothing.",
+		text = "A Pioneer driver shows a teal emblem and a Pioneer rider a violet one, and an ordinary player has nothing.",
 		source = "BRIEF15 / BRIEF16; FX.Emblem header",
 		kind = "scenario",
 		when = EMBLEM_WHEN,
@@ -424,10 +366,9 @@ return function(Hunt)
 			if inCombat(ctx) then ctx:na("in combat") end
 			plateSetting(ctx)
 			if ctx.W.db and ctx.W.db.emblems == false then ctx:na("Pioneer emblems are off") end
-			if ctx.W.OnFounderRuleset and not ctx.W.OnFounderRuleset() then ctx:na("not on the founders' ruleset") end
 			plates(ctx)
-			pioneers(ctx, { PIO_RIDER, FOUNDER }, { PIO_DRIVER })
-			showAll(ctx, { PIO_RIDER, PIO_DRIVER, FOUNDER, "Dee Nobody" })
+			pioneers(ctx, { PIO_RIDER }, { PIO_DRIVER })
+			showAll(ctx, { PIO_RIDER, PIO_DRIVER, "Dee Nobody" })
 			local r, d = emblemOf(ctx, PIO_RIDER), emblemOf(ctx, PIO_DRIVER)
 			if not r then ctx:fail("A Pioneer rider is in view with his nameplate showing and has no emblem over his head.") end
 			if not d then ctx:fail("A Pioneer driver is in view with his nameplate showing and has no emblem over his head.") end
@@ -436,7 +377,6 @@ return function(Hunt)
 			if tr ~= "" and td ~= "" and tr == td then
 				ctx:fail("A Pioneer rider and a Pioneer driver stand side by side and both emblems have the same colour.", tr)
 			end
-			if emblemOf(ctx, FOUNDER) then ctx:fail("A founder who is also on the Pioneer list wears an emblem as well as her crown (the crown should be all).") end
 			if emblemOf(ctx, "Dee Nobody") then ctx:fail("An ordinary player, not on any list, has an emblem over her head.") end
 		end,
 	}
@@ -450,7 +390,6 @@ return function(Hunt)
 		when = EMBLEM_WHEN,
 		check = function(ctx)
 			if inCombat(ctx) then ctx:na("in combat") end
-			if ctx.W.OnFounderRuleset and not ctx.W.OnFounderRuleset() then ctx:na("not on the founders' ruleset") end
 			plates(ctx)
 			pioneers(ctx, { PIO_RIDER }, { PIO_DRIVER })
 			showAll(ctx, { PIO_RIDER, PIO_DRIVER })
@@ -477,7 +416,6 @@ return function(Hunt)
 		when = EMBLEM_WHEN,
 		check = function(ctx)
 			if inCombat(ctx) then ctx:na("in combat") end
-			if ctx.W.OnFounderRuleset and not ctx.W.OnFounderRuleset() then ctx:na("not on the founders' ruleset") end
 			plates(ctx)
 			local names = { "Pia One", "Pia Two", "Pia Three", "Pia Four", "Pia Five", "Pia Six", "Pia Seven", "Pia Eight" }
 			pioneers(ctx, names, {})

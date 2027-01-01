@@ -242,12 +242,6 @@ for _, script in ipairs({
 }) do
 	allowed[#allowed + 1] = { script = script, side = "new", road = "addon messages", words = "^.*| Y~1~%w+$", why = "the driver hears that the summon was accepted" }
 end
--- the outbox has just sent that word, so in one script the second ride's "landed" leaves 0.3 s sooner: left out on both sides (that it
--- arrives is in the script's own list: S:arrived 2)
-for _, side in ipairs({ "old", "new" }) do
-	allowed[#allowed + 1] = { script = "the driver's window open on Drive, with room to unfold: Open and the ride by the docked button, then a ride from another tab",
-		side = side, road = "Wuber TestCharacter, addon messages", words = "^.*| L~1~bKTQqk$", why = "the same word a moment sooner" }
-end
 -- (3.0.3) A driver who takes nobody for now, or does again, says so by whisper too: once to the riders who asked them by whisper, and behind
 -- the "closed" a request gets (tests/net/paused_303_test.lua). It is the D that the channel hears anyway; nothing else in these scripts changes.
 local GOES_ON = "a driver opens, changes the price, moves, pauses, goes on, closes, opens again, logs out"

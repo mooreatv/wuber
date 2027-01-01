@@ -146,9 +146,9 @@ local function levelOf(level, rides)
 	local headTip = W.L["Rider levels"]
 	local levelTip = W.L["Bronze from 3 rides, Silver from 10, Gold from 25. Drivers see your level when you request."]
 	level.tipTitle, level.tip = headTip, levelTip
-	-- my own marks on the medal: a Pioneer's (a founder has none), and the Silver Badge
+	-- my own marks on the medal: a Pioneer's, and the Silver Badge
 	local kind = call(W.PioneerKind, W.myKey)
-	level.pioneer = (kind == "rider" or kind == "driver") and call(W.IsCreator, W.myKey) ~= true and kind or nil
+	level.pioneer = (kind == "rider" or kind == "driver") and kind or nil
 	level.me = W.myKey
 	level.silver = call(W.HasBallerBadge) == true
 	level.silverTitle, level.silverTip, level.silverPicture = W.L["Silver Badge"], silverTip, W.BALLER_BADGE_TEX

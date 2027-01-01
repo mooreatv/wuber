@@ -283,33 +283,6 @@ test("mutation b5 map: clicking open pin plays sound and opens confirm; paused p
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Map/Pins.lua:622 (type(f) == "table" -> ~=: creator crown falls back to plain star)
--- guards Wuber/UI/Map/Pins.lua:626 (drop statement: creator crown not cached on pin.crowns)
-test("mutation b5 map: creator pin uses W.FX.Crown and caches it on pin.crowns", function()
-	local w, r = mapWithBob()
-	local crownCalls = 0
-	local fakeCrown = r.env.CreateFrame("Frame", nil, r.env.UIParent)
-	local origCrown, origCreator = r.W.FX.Crown, r.W.IsCreator
-	r.W.IsCreator = function(k) return k == "bob stone" end
-	r.W.FX.Crown = function()
-		crownCalls = crownCalls + 1
-		return fakeCrown
-	end
-	local wm = r.env.WorldMapFrame
-	wm:SetMapID(1454)
-	wm:Show()
-	w:advance(1)
-	r.W.Map.Refresh()
-	local pins = findVisiblePins(r)
-	ok(#pins >= 1, "creator pin visible")
-	eq(pins[1].crown, fakeCrown, "pin.crown is the W.FX.Crown frame")
-	eq(crownCalls, 1, "W.FX.Crown called once")
-	r.W.Map.Refresh()
-	eq(crownCalls, 1, "cached pin.crowns prevents recreating crown on Refresh")
-	r.W.FX.Crown, r.W.IsCreator = origCrown, origCreator
-	T.clean(w)
-end)
-
 -- guards Wuber/UI/Map/Route.lua:195 (type(W.FindPlace) == "function" -> ~=: FindPlace fallback skipped)
 -- guards Wuber/UI/Map/Route.lua:242 (return nil: ViewRect fallback missing when ScrollContainer edges nil)
 -- guards Wuber/UI/Map/Route.lua:275 (drop statement: mapRoute not created)

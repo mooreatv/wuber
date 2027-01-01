@@ -13,7 +13,7 @@
 --   * one name upward: two drivers who never met know each other after a rider's question named one to the other;
 --   * a table cannot hide or invent a driver for long: "gone" never removes a driver the rider heard herself, and a row only
 --     one driver told, whose owner never answers, goes after 150 s and is not taken from that teller again;
---   * the maintainer's own scene (12 Dec): no channel, a founder the only driver, a ride just finished: the rider who opens
+--   * the maintainer's own scene (12 Dec): no channel, one driver only, a ride just finished: the rider who opens
 --     her window lists the driver within 10 s;
 --   * a closed window asks nobody but a favourite, one question in 10 minutes.
 --   * spec A4: no second D to one asker within 15 s; spec A6: whispers shuffled on the ask-in-turn path change nothing.
@@ -51,7 +51,7 @@ end
 -- A rider as 2.6.5 ships her, cut off from the channel (she hears nobody unless she asks), knowing the named drivers from earlier.
 local function tRider(w, known, opts)
 	opts = opts or {}
-	local r = R.rider(w, opts.name or TESTCHAR, { rewrite = R.onLists, packed = true, turn = true })
+	local r = R.rider(w, opts.name or TESTCHAR, { rewrite = R.onLists, packed = true, turn = true, seeds = {} })
 	w:splitChannel(r, "lonely")
 	if r.W.RINGS_ON then r.W.Mod("Net.Rings").K.MIN_VER = r.W.VERSION end
 	local stamp = r.env.time()
@@ -730,9 +730,9 @@ test("all for one T2: with turns on, a rider who lists one driver still walks th
 	w:advance(5)
 	ok(listed(r, dname(1)), "she lists her own driver")
 	ok(not listed(r, "Bee Starter"), "and not the one nobody knows")
-	local list = { unpack(r.W.SEED_FOUNDERS) }
+	local list = { unpack(T.H.STARTERS) }
 	for _, n in ipairs({ "Cy Away", "Di Away", "Bee Starter", "Ed Away", "Fa Away" }) do list[#list + 1] = n end
-	r.W.SEEDS[r.W.FOUNDER_RULESET] = list
+	r.W.SEEDS["EU-PvE"] = list
 	local mark = #w.addonLog
 	local foundAt, foundTime
 	for s = 1, 300 do

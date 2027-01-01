@@ -114,10 +114,10 @@ test("r15 a: the shipped Pioneer lists are empty - no badge, line or credit anyw
 	T.clean(w2)
 end)
 
-test("r15 a: driver side - a Pioneer rider's queue row has the badge, its tooltip and menu header say so; raid rows too; a founder gets none", function()
+test("r15 a: driver side - a Pioneer rider's queue row has the badge, its tooltip and menu header say so; raid rows too; who is not listed gets none", function()
 	local dan, eve, farra = rider(DAN), rider(EVE), rider(FARRA)
 	local restore
-	local w, a, W = console({ dan, eve, farra }, function(c) restore = fake(c, { DAN, FARRA }) end)
+	local w, a, W = console({ dan, eve, farra }, function(c) restore = fake(c, { DAN }) end)
 	local D = W.Driver
 	local rd, re, rf = rowOf(W, DAN), rowOf(W, EVE), rowOf(W, FARRA)
 	ok(rd and re and rf, "three rows")
@@ -125,12 +125,12 @@ test("r15 a: driver side - a Pioneer rider's queue row has the badge, its toolti
 	eq(rd.pioneer.kind, "rider", "the rider look")
 	eq(rd.pioneer.tipText, RIDER_TIP, "its tooltip")
 	ok(not (re.pioneer and re.pioneer:IsShown()), "Eve: none")
-	ok(not (rf.pioneer and rf.pioneer:IsShown()), "Farra (a founder) on the list: the founder look wins, no badge")
+	ok(not (rf.pioneer and rf.pioneer:IsShown()), "Farra: none")
 	ok(not S[rd.pioneer].mouse, "the badge takes no clicks from the row")
 	ok(D.RowTip(dan):find(RIDER_TIP, 1, true), "the row tip: " .. D.RowTip(dan))
 	ok(tipOf(a, rd):find(RIDER_TIP, 1, true), "hovering the row")
 	ok(not D.RowTip(eve):find("Pioneer", 1, true), "not in Eve's")
-	ok(not D.RowTip(farra):find("Pioneer", 1, true), "not in a founder's")
+	ok(not D.RowTip(farra):find("Pioneer", 1, true), "nor in Farra's")
 	-- the menu's header
 	ok(D.OpenMenu(dan), "menu")
 	w:advance(1)

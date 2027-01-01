@@ -10,7 +10,7 @@ local DRIVER_BOOKS = {
 	summon_build = "summon", summon_loop = "summon", dimensional_rift = "dimensional_rift", wisp_swarm = "wisp_swarm",
 	hourglass = "hourglass", soulshard = "soulshard", portal_key = "portal_key",
 	title_learner = "title_emblems", title_cabbie = "title_emblems", title_black_cab = "title_emblems",
-	title_chauffeur = "title_emblems", title_knowledge = "title_emblems", title_founder = "title_emblems",
+	title_chauffeur = "title_emblems", title_knowledge = "title_emblems",
 }
 
 local function driver()
@@ -90,8 +90,7 @@ test("fx.arcane driver: the row's portal, the landing flourish and the title emb
 	local c = { name = "Eve Night", key = "eve night", state = "summoning", caster = W.myKey, at = 1 }
 	D.PaintRow(r, c, 10)
 	w:advance(0.3)
-	ok(r.portal and r.portal:IsShown(), "full: the portal")
-	ok(FX.Stats().live > 0, "full: it moves")
+	ok(r.portal and r.portal:IsShown(), "full: the portal") -- (that it turns: tests/v3_foundation/portal_test.lua)
 	c.state = "arrived"
 	W.Fire("DRIVE_STATE", c, "waiting")
 	D.PaintRow(r, c, 11)

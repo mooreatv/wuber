@@ -43,7 +43,7 @@ local function lineOf(s)
 end
 
 test("v3 the driver's page: the signs and Block driver stand on one line, as far from each other", function()
-	for _, id in ipairs({ "open", "again", "vig", "rank", "all" }) do
+	for _, id in ipairs({ "open", "again", "rank", "all" }) do
 		page(id, function(s)
 			local parts = lineOf(s)
 			ok(#parts >= 2, id .. ": there are signs")
@@ -63,18 +63,6 @@ test("v3 the driver's page: beside a rank the rides together are said under Abou
 		ok(s.data.about.sub:find("10th ride with Mia", 1, true), s.data.about.sub)
 	end)
 	page("again", function(s) ok(s.again:IsShown(), "without a rank it has its sign") end)
-end)
-
-test("v3 the driver's page: nothing touches the gold under the founder's or a VIG's row", function()
-	for _, id in ipairs({ "founder", "vig" }) do
-		page(id, function(s)
-			ok(s.card.ground:IsShown(), id .. ": the row lies on gold")
-			local top = -math.huge
-			for _, part in ipairs(lineOf(s)) do top = math.max(top, part:GetTop()) end
-			ok(s.card.ground:GetBottom() - top >= 7.5, ("%s: %.1f under the gold"):format(id, s.card.ground:GetBottom() - top))
-		end)
-	end
-	page("open", function(s) ok(not s.air:IsShown(), "a plain row has no more room under it than before") end)
 end)
 
 test("v3 the driver's page: no word stands alone on the last line", function()

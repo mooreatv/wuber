@@ -10,7 +10,6 @@ test("breakit Net.Discovery: a name gossiped on another realm is asked by whispe
     local w = ringsOff(T.newWorld())
     local r = T.rider(w, T.TESTCHAR)
     T.settle(w)
-    r.W.OnFounderRuleset = function() return false end
     w:inject("Evil Guy", "K~1~Bob Stone", "WHISPER", r)
     w:advance(10)
     local n = 0
@@ -66,24 +65,6 @@ test("breakit Net.Discovery: a fresh whisper contact is asked ahead of a stale o
     end
     ok(fresh ~= nil and stale ~= nil, "both whisper contacts are asked")
     ok(fresh ~= nil and stale ~= nil and fresh < stale, "the newer contact is asked first")
-    T.clean(w)
-end)
-
--- gap drop:497:3:1, written by an automated writer
-test("breakit Net.Discovery: an opted-out driver disappears from the founder's directory", function()
-    local w = T.newWorld()
-    local f = T.rider(w, T.TESTCHAR)
-    T.settle(w)
-    f.W.CREATOR["wuber testcharacter"] = true
-    ok(f.W.AmFounder(), "founder window")
-    local listed = "D~1~Ratchet~1413~500~500~5000~~open~1~0~~2.3.1"
-    local unlisted = listed .. "~~~~~0"
-    w:inject("Shy Lock", listed, "WHISPER", f)
-    w:advance(1)
-    ok(f.W.db.directory["shy lock"], "listed in directory")
-    w:inject("Shy Lock", unlisted, "WHISPER", f)
-    w:advance(1)
-    eq(f.W.db.directory["shy lock"], nil, "opted out: gone from directory")
     T.clean(w)
 end)
 

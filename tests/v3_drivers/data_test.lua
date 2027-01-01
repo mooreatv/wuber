@@ -1,7 +1,6 @@
 -- Version 3, the driver list: what its rows, chips and foot say, for every kind of driver. No window is built here. Loaded by tests/run.lua.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
-local V = dofile(T.dir .. "/lib/vig.lua")
 
 local function has(text, part, what) ok(type(text) == "string" and text:find(part, 1, true), (what or part) .. ": " .. tostring(text)) end
 local function hasNot(text, part, what) ok(not tostring(text):find(part, 1, true), (what or part) .. " is not said: " .. tostring(text)) end
@@ -134,31 +133,12 @@ test("v3 drivers data: the place searched for is not said again in every row, a 
 	done(w)
 end)
 
-test("v3 drivers data: a special driver's row has its card, its word and its picture; a founder's has no card", function()
-	local w, r, W = rider()
-	V.mark(W, "Mia Runner")
-	local it = row(r)
-	eq(it.kind, "vig")
-	eq(it.tag, "VIG")
-	eq(it.picture, "gold")
-	has(it.tip(), "Very Important Geezer")
-	it = row(r, { badge = "bolt" })
-	eq(it.picture, nil, "their own picture wins")
-	eq(it.goldBadge, true)
-	W.IsCreator = function(key) return W.Key(key) == "mia runner" end
-	it = row(r)
-	eq(it.kind, nil)
-	eq(it.tag, "Founder")
-	eq(it.picture, "crown")
-	eq(it.goldBadge, false)
-	has(it.tip(), "A Wuber founder")
-	-- in WUBER HOUR the row has the gold card, like everybody's
-	it = row(r, { wuberHour = true, badge = "bolt" })
+test("v3 drivers data: a card of its own only in WUBER HOUR", function()
+	local w, r = rider()
+	eq(row(r).kind, nil)
+	local it = row(r, { wuberHour = true, badge = "bolt" })
 	eq(it.kind, "gold")
-	eq(it.tag, "Founder")
-	eq(it.goldBadge, false, "their picture stays as it is")
 	has(says(it), "WUBER HOUR")
-	has(it.tip(), "A Wuber founder")
 	done(w)
 end)
 
@@ -190,11 +170,9 @@ end)
 test("v3 drivers data: a very cheap driver is quiet: no card, no word about it, the true fare", function()
 	local w, r, W = rider()
 	W.DriverList.Quiet = function(d) return d.key == "mia runner" end
-	V.mark(W, "Mia Runner")
 	local it = row(r, { price = 5000 })
 	eq(it.quiet, true)
 	eq(it.kind, nil)
-	eq(it.tag, nil)
 	eq(it.price, "50s")
 	eq(says(it), "Undercity")
 	eq(must(it), "Undercity")
@@ -206,10 +184,8 @@ end)
 
 test("v3 drivers data: Held keeps everybody where they stand; who is new comes last; the thin lines go with the order", function()
 	local w, r, W, List = rider()
-	V.mark(W, "Mia Runner")
-	-- (2.9.6: a VIG is first among drivers at the same price)
 	hear(r, "Bob Stone", "Ratchet", 15000)
-	hear(r, "Mia Runner", "Undercity", 15000)
+	hear(r, "Mia Runner", "Undercity", 14000, { wuberHour = true })
 	hear(r, "Nia Walker", "Undercity", 20000)
 	local items = List.Data().items
 	eq(keys(items), "Mia Bob Nia")
@@ -230,21 +206,14 @@ test("v3 drivers data: Held keeps everybody where they stand; who is new comes l
 	done(w)
 end)
 
--- (3.0.0) a VIG with a proven code stands where everybody else would: the mark is a look
-test("v3 drivers data: a VIG mark, proven or claimed, moves nobody: not in the list, a search, an order the player picks, nor in whom Wuber asks or picks", function()
+test("v3 drivers data: a dearer driver is last by the price: in the list, a search, and in whom Wuber asks or picks", function()
 	for what, o in pairs({ free = {}, waiting = { queue = 2 }, ahead = { ahead = 1 }, full = { seats = 0 } }) do
 		local w, r, W, List = rider()
 		hear(r, "Bob Stone", "Undercity", 12000)
 		hear(r, "Nia Walker", "Undercity", 20000)
 		o.price = 45000
 		hear(r, "Mia Runner", "Undercity", 45000, o)
-		eq(keys(List.Data().items), "Bob Nia Mia", what .. ": no mark: by the price")
 		W.db.listButtons = true
-		local was = {}
-		for _, order in ipairs({ "price", "ready", "best" }) do List.SetOrder(order) was[order] = keys(List.Data().items) end
-		W.VigHeard("Mia Runner", "1")
-		eq(keys(List.Data().items), "Bob Nia Mia", what .. ": a mark nobody has proven moves nobody")
-		V.mark(W, "Mia Runner")
 		local d = List.Data()
 		eq(keys(d.items), "Bob Nia Mia", what .. ": last in the list")
 		eq(d.items[3].price, "4g 50s", what .. ": at the real fare")
@@ -253,11 +222,6 @@ test("v3 drivers data: a VIG mark, proven or claimed, moves nobody: not in the l
 		local asked = W.Booking.Plan("Undercity").drivers[1]
 		eq(asked.name, "Bob Stone", what .. ": who is asked first")
 		eq(W.DriverList.Sorted("best")[1].name, "Bob Stone", what .. ": whom Wuber picks by itself")
-		for _, order in ipairs({ "price", "ready" }) do
-			List.SetOrder(order)
-			eq(keys(List.Data().items), was[order], what .. ": as without the mark by " .. order)
-		end
-		List.SetOrder("best")
 		List.SetFreeOnly(true)
 		eq(keys(List.Data().items), free and "Bob Nia Mia" or "Bob Nia", what .. ": Open now hides who cannot take a rider")
 		List.SetFreeOnly(false)
@@ -265,10 +229,8 @@ test("v3 drivers data: a VIG mark, proven or claimed, moves nobody: not in the l
 	end
 end)
 
-test("v3 drivers data: a VIG in the list goes by the rules for everybody: who is open, who was heard first-hand, who did not let this player down, the price", function()
+test("v3 drivers data: the list goes by one set of rules for everybody: who is open, who was heard first-hand, who did not let this player down, the price", function()
 	local w, r, W, List = rider()
-	V.mark(W, "Mia Runner")
-	V.mark(W, "Ivy Moss")
 	hear(r, "Bob Stone", "Undercity", 12000)
 	hear(r, "Nia Walker", "Undercity", 20000)
 	hear(r, "Eve Stone", "Undercity", 15000, { state = "busy", queue = 1 })
@@ -349,8 +311,7 @@ end)
 
 test("v3 drivers data: a thin line stands between two plain rows only", function()
 	local w, r, W, List = rider()
-	V.mark(W, "Mia Runner")
-	hear(r, "Mia Runner", "Undercity", 15000)
+	hear(r, "Mia Runner", "Undercity", 14000, { wuberHour = true })
 	hear(r, "Bob Stone", "Ratchet", 15000)
 	hear(r, "Nia Walker", "Undercity", 20000)
 	local it = List.Data().items

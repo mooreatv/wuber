@@ -7,11 +7,11 @@
 --   the band    who shares and who does not, the edges to the copper, who sets the lowest price
 --   steady      the order heard in changes nothing; one rider always gets the same driver
 --   even        over many riders everybody in the band gets the same share (fixed names: the same numbers at every run)
---   as before   a VIG, WUBER HOUR, own word first, let down last, riders waiting, counts, the lists
+--   as before   WUBER HOUR, own word first, let down last, riders waiting, counts, the lists
 -- Loaded by tests/run.lua with its helper table T; lua tests/run.lua "close prices"
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
-local V = dofile(T.dir .. "/lib/vig.lua")
+local V = dofile(T.dir .. "/lib/heard.lua")
 local ME, SPOT = T.TESTCHAR, "Ratchet"
 local G = 10000 -- one gold in copper
 
@@ -238,23 +238,6 @@ end)
 ---------------------------------------------------------------------------
 -- As before
 ---------------------------------------------------------------------------
-
-test("close prices: a VIG with a proof is no exception: last when dearer than the band, one of the others within it", function()
-	local w, r = rider({ { "Near Ax", 2 * G }, { "Near Bx", 2 * G }, { "Marked Cx", 5 * G } })
-	V.mark(r.W, "Marked Cx")
-	for i = 1, 40 do
-		as(r, i)
-		eq(offered(r), table.concat(byRank(r, { "Near Ax", "Near Bx" }), ",") .. ",Marked Cx", "rider " .. i)
-	end
-	T.clean(w)
-	w, r = rider({ { "Near Ax", 2 * G }, { "Near Bx", 2 * G }, { "Marked Cx", 2 * G } })
-	V.mark(r.W, "Marked Cx")
-	for i = 1, 40 do
-		as(r, i)
-		eq(offered(r), table.concat(byRank(r, { "Near Ax", "Near Bx", "Marked Cx" }), ","), "at one price, rider " .. i)
-	end
-	T.clean(w)
-end)
 
 test("close prices: a WUBER HOUR driver is before a normal one at a close or lower price", function()
 	local w = T.newWorld()

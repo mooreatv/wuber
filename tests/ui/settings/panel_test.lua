@@ -102,34 +102,22 @@ test("ui.settings.panel: BRIEF22 T3 Driving opens with its always rows (whisper 
 	T.clean(w)
 end)
 
--- a founder sees the Founder badge in Your badge, automatic, never stored or clickable
-test("ui.settings.panel: BRIEF22 T2 a founder sees 'Founder (automatic)' in Your badge; others do not; it is not clickable", function()
-	local w = T.newWorld()
-	local d = T.driver(w, T.ANITA)
-	T.settle(w)
-	d.W.Char().badge = "star"
-	local st = open(d, w, "driving")
-	local f
-	for _, b in ipairs(st.badges) do if b.founder then f = b end end
-	ok(f, "the founder tile is there")
-	ok(f.wuberTip and tostring(f.wuberTip.title or f.wuberTip[1] or ""):find("Founder (automatic)", 1, true), "tooltip title says Founder (automatic)")
-	eq(st.badgeName:GetText(), "Star", "(r54 B) a founder with Star picked: the label names Star")
-	ok(not f.chosen, "a founder with Star picked: the crown tile is not ringed")
-	d:scrollIntoView(f)
-	d:click(f) -- (r54 B) the crown tile is a choice: it clears the pick
-	eq(d.W.Char().badge, "", "clicking it picks the automatic crown")
-	d.W.UI.UpdateSettings()
-	local chosen = 0
-	for _, b in ipairs(st.badges) do if b.chosen then chosen = chosen + 1 end end
-	eq(chosen, 1, "only one tile has the chosen ring")
-	ok(f.chosen, "the crown tile has it")
-	T.clean(w)
-	local w2 = T.newWorld()
-	local d2 = T.driver(w2, T.BOB)
-	T.settle(w2)
-	local st2 = open(d2, w2, "driving")
-	for _, b in ipairs(st2.badges) do ok(not b.founder, "a non-founder never gets the tile") end
-	T.clean(w2)
+test("ui.settings.panel: Your badge names the picked one and rings it alone, with the same tiles for every name", function()
+	local counts = {}
+	for i, who in ipairs({ T.ANITA, T.BOB }) do
+		local w = T.newWorld()
+		local d = T.driver(w, who)
+		T.settle(w)
+		d.W.Char().badge = "star"
+		local st = open(d, w, "driving")
+		eq(st.badgeName:GetText(), "Star", who .. ": the label names Star")
+		local chosen = 0
+		for _, b in ipairs(st.badges) do if b.chosen then chosen = chosen + 1 end end
+		eq(chosen, 1, who .. ": one tile has the ring")
+		counts[i] = #st.badges
+		T.clean(w)
+	end
+	eq(counts[1], counts[2], "the same tiles")
 end)
 
 test("ui.settings.panel: G1 - the most used rows first: Riding starts with No pop-ups, Sound and effects with Sounds", function()

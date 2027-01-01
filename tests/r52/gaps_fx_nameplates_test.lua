@@ -1,26 +1,26 @@
 -- Final home: tests/fx/nameplates_test.lua; add it to the per-module list in tests/run.lua.
--- Pins: who gets what over their head (LookFor: founder crown wins, a Pioneer, a driver's badge, a hidden driver nothing);
--- Pins: a crown shows on the founder's plate and goes with the plate; a recycled token never keeps the old crown;
+-- Pins: who gets what over their head (LookFor: a Pioneer, a driver's badge, a hidden driver nothing);
+-- Pins: a badge shows on the driver's plate and goes with the plate; a recycled token never keeps the old badge;
 -- Pins: the plates setting (off: nothing, back on: picked up from plates already there), a new zone rebuilds the plates;
--- Pins: the tooltip line (founder, driver with price and destination, Pioneer, nothing);
--- Pins: TurnOnFriendlyPlates (refused in combat without touching the game's settings, on: friendly plates appear);
--- Pins: the founder's own crown (only the founder, hidden with the setting, 34 px over the head on foot).
--- Why it matters to a player: the crown and badges are how riders spot the founder and the real drivers in a crowd. If this
--- broke, a hidden driver would still wear a badge, a stale crown would float over a stranger, or friendly plates would never come on.
+-- Pins: the tooltip line (driver with price and destination, Pioneer, nothing);
+-- Pins: TurnOnFriendlyPlates (refused in combat without touching the game's settings, on: friendly plates appear).
+-- Why it matters to a player: the badges are how riders spot the real drivers in a crowd. If this
+-- broke, a hidden driver would still wear a badge, a stale badge would float over a stranger, or friendly plates would never come on.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 
 local function world()
-	-- the founder's crown only shows on the founders' ruleset (Core/Base.lua W.IsCreator -> W.OnFounderRuleset)
 	local w = T.newWorld({ realm = T.H.FOUNDER_REALM })
 	local r = T.rider(w, T.TESTCHAR, { spot = "Orgrimmar" })
 	w:addBot(T.ANITA, { spot = "Orgrimmar", class = "WARLOCK" })
 	w:addBot(T.BOB, { spot = "Orgrimmar", class = "MAGE" })
 	T.settle(w)
+	-- (Anita drives, with a badge she picked)
+	r.W.drivers["anita lift"] = { key = "anita lift", name = T.ANITA, addr = T.ANITA, badge = "star", state = "open", dest = "Undercity", price = 5000, heard = r.env.GetTime() }
 	return w, r, r.W, r.W.Plates
 end
 
--- the kinds of Wuber frame (crown, badge, pioneer) shown on a player's plate
+-- the kinds of Wuber frame (badge, pioneer) shown on a player's plate
 local function kinds(r, name)
 	local out = {}
 	for _, f in ipairs(r:onPlate(name)) do if f.plateKind then out[#out + 1] = f.plateKind end end
@@ -41,25 +41,22 @@ test("fx.nameplates: contract (registered, deps, header, public names)", functio
 		["W.Plates"] = "table", ["W.Plates.Refresh"] = "function", ["W.Plates.TurnOnFriendlyPlates"] = "function",
 		["W.Plates.FriendlyPlatesOn"] = "function", ["W.Plates.Count"] = "function", ["W.Plates.LookFor"] = "function",
 		["W.Plates.TooltipLine"] = "function", ["W.Plates.OnPlateAdded"] = "function", ["W.Plates.OnPlateRemoved"] = "function",
-		["W.Plates.ReleaseAll"] = "function", ["W.Plates.Sweep"] = "function", ["W.Plates.EnsureSelf"] = "function",
-		["W.Plates.SelfCrown"] = "function", ["W.Plates.GetPlate"] = "function", ["W.Plates.HookTooltip"] = "function",
+		["W.Plates.ReleaseAll"] = "function", ["W.Plates.Sweep"] = "function", ["W.Plates.GetPlate"] = "function", ["W.Plates.HookTooltip"] = "function",
 	})
 	ok(Mod, "W.Mod(\"FX.Nameplates\")")
 	T.clean(w)
 end)
 
 -- guard: coverage, fable-2411 draft adopted in r52
-test("fx.nameplates: LookFor - the founder's crown wins, then a Pioneer, then a driver's badge; a hidden driver gets nothing", function()
+test("fx.nameplates: LookFor - a Pioneer, then a driver's badge; a hidden driver gets nothing", function()
 	local w, r, W, P = world()
-	local bob, anita = W.Key(T.BOB), W.Key(T.ANITA)
+	local bob = W.Key(T.BOB)
 	eq(P.LookFor(nil), nil, "no key") -- Nameplates.lua:116-117
 	eq(P.LookFor(bob), nil, "a plain player")
-	eq(P.LookFor(anita), "crown", "the founder")
 	W.PIONEERS = { riders = { ["EU-PvE"] = { T.BOB, T.ANITA } }, drivers = {} }
 	local kind, what = P.LookFor(bob)
 	eq(kind, "pioneer", "a Pioneer")
 	eq(what, "rider")
-	eq(P.LookFor(anita), "crown", "a founder who is also a Pioneer keeps the crown") -- Nameplates.lua:118-119
 	W.drivers[bob] = { badge = "bolt" }
 	kind, what = P.LookFor(bob)
 	eq(kind, "pioneer", "a Pioneer's look beats the plain badge") -- Nameplates.lua:119-124
@@ -73,12 +70,12 @@ test("fx.nameplates: LookFor - the founder's crown wins, then a Pioneer, then a 
 end)
 
 -- guard: coverage, fable-2411 draft adopted in r52
-test("fx.nameplates: the founder's plate gets a crown and loses it when the plate goes", function()
+test("fx.nameplates: a driver's plate gets a badge and loses it when the plate goes", function()
 	local w, r, W, P = world()
 	eq(P.Count(), 0, "control: none")
 	r:showPlate(T.ANITA, { force = true })
-	eq(P.Count(), 1, "one crown") -- Nameplates.lua:220-233
-	ok(has(kinds(r, T.ANITA), "crown"), "a crown frame is on her plate")
+	eq(P.Count(), 1, "one badge") -- Nameplates.lua:220-233
+	ok(has(kinds(r, T.ANITA), "badge"), "a badge frame is on her plate")
 	r:hidePlate(T.ANITA)
 	eq(P.Count(), 0, "released with the plate") -- Nameplates.lua:244-250
 	T.clean(w)
@@ -94,13 +91,13 @@ test("fx.nameplates: a plain player's plate gets nothing", function()
 end)
 
 -- guard: coverage, fable-2411 draft adopted in r52
-test("fx.nameplates: a plate token handed to someone else does not keep the old crown", function()
+test("fx.nameplates: a plate token handed to someone else does not keep the old badge", function()
 	local w, r, W, P = world()
 	local unit = r:showPlate(T.ANITA, { force = true })
 	eq(P.Count(), 1)
 	-- the game re-uses the token for another player without a REMOVED (a missed event)
 	r:showPlate(T.BOB, { force = true, index = tonumber(unit:match("%d+")) })
-	eq(P.Count(), 0, "the old crown is dropped, Bob earns none") -- Nameplates.lua:236-242
+	eq(P.Count(), 0, "the old badge is dropped, Bob earns none") -- Nameplates.lua:236-242
 	eq(#kinds(r, T.BOB), 0, "nothing on the plate")
 	T.clean(w)
 end)
@@ -120,14 +117,14 @@ test("fx.nameplates: a driver's badge shows on his plate and goes when the rider
 end)
 
 -- guard: coverage, fable-2411 draft adopted in r52
-test("fx.nameplates: with the plates setting off there are no crowns; turning it on again picks up plates already there", function()
+test("fx.nameplates: with the plates setting off there are no badges; turning it on again picks up plates already there", function()
 	local w, r, W, P = world()
 	W.db.plates = false
 	r:showPlate(T.ANITA, { force = true })
-	eq(P.Count(), 0, "off: no crown") -- Nameplates.lua:73-75
+	eq(P.Count(), 0, "off: no badge") -- Nameplates.lua:73-75
 	W.db.plates = nil
 	W.Fire("SETTINGS", "plates")
-	eq(P.Count(), 1, "on: the plate that was already there gets its crown")
+	eq(P.Count(), 1, "on: the plate that was already there gets its badge")
 	W.db.plates = false
 	W.Fire("SETTINGS", "plates")
 	eq(P.Count(), 0, "off again: released")
@@ -147,15 +144,12 @@ test("fx.nameplates: a new zone drops every frame and the sweep puts them back a
 end)
 
 -- guard: coverage, fable-2411 draft adopted in r52
-test("fx.nameplates: the tooltip line - founder, driver with price and destination, Pioneer, nothing", function()
+test("fx.nameplates: the tooltip line - driver with price and destination, Pioneer, nothing", function()
 	local w, r, W, P = world()
-	local bob, anita = W.Key(T.BOB), W.Key(T.ANITA)
-	local text, red, green, blue = P.TooltipLine(anita)
-	ok(text:find(" Wuber founder$"), "founder: " .. tostring(text)) -- Nameplates.lua:447-450
-	ok(near(red, 0.976) and near(green, 0.773) and near(blue, 0.243), "gold")
+	local bob = W.Key(T.BOB)
 	eq(P.TooltipLine(bob), nil, "a plain player has none")
 	W.drivers[bob] = { badge = "bolt", price = 5000, dest = "Undercity" }
-	text, red, green, blue = P.TooltipLine(bob)
+	local text, red, green, blue = P.TooltipLine(bob)
 	ok(text:find("Wuber driver \194\183 " .. W.Money(5000) .. " to Undercity", 1, true), "driver: " .. tostring(text)) -- Nameplates.lua:453-470
 	-- (3.0: the theme's violet, paler, as the words over the world have it; it was a violet of its own)
 	local pale = P.TINT.word
@@ -193,40 +187,16 @@ test("fx.nameplates: TurnOnFriendlyPlates refuses in combat and leaves the game'
 end)
 
 -- guard: coverage, fable-2411 draft adopted in r52
-test("fx.nameplates: TurnOnFriendlyPlates switches them on and the founder's crown appears on a plate that was waiting", function()
+test("fx.nameplates: TurnOnFriendlyPlates switches them on and a driver's badge appears on a plate that was waiting", function()
 	local w, r, W, P = world()
 	r:showPlate(T.ANITA) -- friendly plates are off: the game shows nothing
-	eq(P.Count(), 0, "control: no plate, no crown")
+	eq(P.Count(), 0, "control: no plate, no badge")
 	eq(P.TurnOnFriendlyPlates(), true)
 	eq(r.cvars.nameplateShowFriends, "1", "the setting is on") -- Nameplates.lua:418-430
 	eq(P.FriendlyPlatesOn(), true)
 	w:advance(1)
-	eq(P.Count(), 1, "her plate came up and got its crown")
+	eq(P.Count(), 1, "her plate came up and got its badge")
 	T.clean(w)
-end)
-
--- guard: coverage, fable-2411 draft adopted in r52
-test("fx.nameplates: the founder's own crown shows 34 px over her head, hides with the setting; others have none", function()
-	local w = T.newWorld()
-	local r = T.rider(w, T.ANITA, { spot = "Orgrimmar" })
-	T.settle(w)
-	local W, P = r.W, r.W.Plates
-	local crown = P.SelfCrown()
-	ok(crown and crown:IsShown(), "the founder's own crown") -- Nameplates.lua:294-358
-	local _, _, _, _, y = crown:GetPoint(1)
-	eq(y, 34, "on foot, 34 up (r47_m2)")
-	W.db.plates = false
-	W.Fire("SETTINGS", "plates")
-	ok(not crown:IsShown(), "hidden with the setting off")
-	W.db.plates = nil
-	W.Fire("SETTINGS", "plates")
-	ok(P.SelfCrown():IsShown(), "back on")
-	T.clean(w)
-	local w2 = T.newWorld()
-	local g = T.rider(w2, T.TESTCHAR, { spot = "Orgrimmar" })
-	T.settle(w2)
-	eq(g.W.Plates.SelfCrown(), nil, "nobody else has one")
-	T.clean(w2)
 end)
 
 -- NEEDS FAKE-GAME: a mouse-over tooltip (UPDATE_MOUSEOVER_UNIT with GameTooltip:NumLines / AddLine and OnTooltipSetUnit or

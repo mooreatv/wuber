@@ -50,7 +50,6 @@ local function forgetful(seed, faction, ago)
 		if k == "favs" or k == "rides" then r.W.db[k] = {} end
 	end
 	for rs in pairs(r.W.SEEDS or {}) do r.W.SEEDS[rs] = {} end
-	r.W.SEED_FOUNDERS = {}
 	r.W.CommunitySeeds = function() return {} end
 	r.W.HelperChannelHint = nil
 	out()

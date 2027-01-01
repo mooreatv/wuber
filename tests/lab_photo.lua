@@ -108,7 +108,7 @@ local function joined(texts) return table.concat(texts, " | ") end
 -- what each shot must show (a plain substring, any case); folded, and a few unfolded ones
 local EXPECT = {
 	home = "Mia", home_empty = "No drivers online", home_bounty = "Gadgetzan", confirm = "Mia", portal = "Accept summon",
-	portal_founder = "Nia", tracker = "Clickers | 1 of 2 have clicked", pay = "20%", stranger = "isn't your driver", done_paid = "Share",
+	tracker = "Clickers | 1 of 2 have clicked", pay = "20%", stranger = "isn't your driver", done_paid = "Share",
 	done_unpaid = "Not paid", trips = "Your trips", wrapped = "Azeroth", wrapped_summary = " in short",
 	console_open = "Summon Dan", button_summoning = "Summoning Dan", button_portal = "CLICK THE PORTAL",
 	button_waiting = "Waiting for Eve", console_closed = "Closed", menu_chat = "Get Wuber", note = "Never the rider",

@@ -35,9 +35,10 @@ test("driver list D: a rider keeps passing a closed driver's name on, and the pr
 	ok(found, "the rider's K to a peer still names the driver two minutes after the last D")
 	local LW = r.W.Mod("UI.Settings.Rows").LISTWORDS
 	ok(not LW.seenText:find("nothing about you is sent", 1, true), "the old promise is gone")
-	for _, part in ipairs({ "service name", "summons for you", "group is full", "PvP", "passes your name", "30 minutes", "24 hours", "30 days" }) do
+	for _, part in ipairs({ "service name", "summons for you", "group is full", "PvP", "passes your name", "30 minutes", "24 hours" }) do
 		ok(LW.seenText:find(part, 1, true), "the words mention: " .. part)
 	end
+	ok(not LW.seenText:find("founder", 1, true), "nobody keeps a name longer than the others")
 	T.clean(w)
 end)
 

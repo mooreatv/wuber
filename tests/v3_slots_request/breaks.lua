@@ -29,9 +29,6 @@ return {
 	{ name = "the fee on the Mage's name is not looked at when it is pressed", file = "../v3_slots_eats/order", tests = { "v3 slots eats order: a Mage's fee that rose" }, says = "nothing is ordered",
 		edits = { swap("UI/Eats/Shop.lua", "sh.fees.order.Pick(sh.said[c.key] and sh.said[c.key].Read(c.key))", "sh.fees.order.Pick()") } },
 
-	-- who is asked first (Net/DriverList.lua, Net/Beacons.lua W.VigStanding)
-	{ name = "a proven VIG is first", file = "order", tests = { "slots-request order: a place's button asks a proven VIG" }, says = "the VIG asks 25000",
-		edits = { swap("Net/DriverList.lua", " + W.VigStanding(d, shown) end", " + (W.IsVig(d.key) and 1 or W.VigStanding(d, shown)) end") } },
 	-- a ride on the house before any that costs something (tests/v3_guild_rides/rider_test.lua)
 	{ name = "a ride on the house goes by its driver's fare like the others", file = "../v3_guild_rides/rider", tests = { "v3 guild rides: a ride on the house is asked for before" }, says = "Ana is first",
 		edits = { swap("Net/Beacons.lua", "	if not shown and DL and W.GuildRideWith(d) and DL.FreeOnly(type(d.raw) == \"table\" and d.raw or d) then return 0 end\n", "") } },
@@ -72,8 +69,6 @@ return {
 		edits = { swap("UI/Rider/Done.lua", 'UI.Drivers(nil, "best")', "UI.Drivers()") } },
 	{ name = "a close fare takes no turn", file = "order", tests = { "slots-request order: of two close fares" }, says = "the dearer one's turn",
 		edits = { swap("Net/DriverList.lua", "	if order == \"offer\" then shareCloseFares(list) end\n", "") } },
-	{ name = "a mark that is only claimed counts for the order", file = "order", tests = { "slots-request order: a mark nobody has proven" }, says = "control: and not proven",
-		edits = { swap("Net/Vig.lua", "	if not (m and m.serial and claims(m)) then return false end\n	local d = ", "	if m and claims(m) and not m.serial then return true end\n	if not (m and m.serial and claims(m)) then return false end\n	local d = ") } },
 	{ name = "a tile names the lowest fare, not the fare of who is asked first", file = "order", tests = { "slots-request order: of two close fares" }, says = "where: the fare of who is asked stood",
 		edits = { swap(CONFIRM, "	local first, house = N((plan and plan.drivers and plan.drivers[1] or open).price) or 0, houseFirst(plan)\n", "	local first, house = N(open.price) or 0, houseFirst(plan)\n	for _, e in ipairs(plan and plan.drivers or {}) do first = math.min(first, N(e.price) or 0) end\n") } },
 

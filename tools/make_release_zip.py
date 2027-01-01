@@ -21,7 +21,7 @@ It REFUSES to build (exit 1, file:line:word on stderr) if any shipped file, the 
 (release/CHANGELOG-<version>.md, else the newest CHANGELOG-*.md; release/ is untracked, so it is looked for
 in this checkout and then in the main checkout when run from a worktree) or the CurseForge page text
 (wuber-curseforge-flat.html / -now.html in the folder $WUBER_CF_DIR names) holds a personal
-word (the list in the file $WUBER_PERSONAL_WORDS names; none when unset), an email address or a local path. Game character names in W.CREATOR are fine.
+word (the list in the file $WUBER_PERSONAL_WORDS names; none when unset), an email address or a local path. Game character names are fine.
 
     python tools/make_release_zip.py --check-only [git ref] [--changelog F] [--curseforge DIR]
         scans without building (default ref HEAD); same exit codes.

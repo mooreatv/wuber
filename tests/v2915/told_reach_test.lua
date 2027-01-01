@@ -27,7 +27,7 @@ local function rider(o)
 		self:after(self:whisperDelay(), function() client:chatEvent("CHAT_MSG_SYSTEM", ("No player named '%s' is currently playing."):format(target)) end, client, "whisper bounce")
 		return false
 	end
-	local r = R.rider(w, ME, { rewrite = R.onLists, packed = true, turn = true, reach = true, saved = o.saved })
+	local r = R.rider(w, ME, { rewrite = R.onLists, packed = true, turn = true, reach = true, saved = o.saved, seeds = {} })
 	-- (days: so many drivers of an earlier day in the saved list, none of them online now; soon: the window opens so long after the login)
 	for i, x in ipairs(names("Olden", o.days or 0)) do r.W.db.seenDrivers[r.W.Key(x)] = { name = x, addr = x, at = r.env.time() - 10000 - i, place = SPOT } end
 	r.W.Mod("Net.Rings").K.MIN_VER = r.W.VERSION
@@ -304,6 +304,7 @@ test("told 2915: after a /reload whoever was out of reach stays out, and whoever
 	eq(listed(r, near), 5, "setup: five listed")
 	local before = asked(w, far)
 	r = w:reload(r) or r
+	r.W.SEEDS["EU-PvE"] = {}
 	T.settle(w)
 	r.W.UI.Toggle(true)
 	w:advance(3)
@@ -495,16 +496,16 @@ test("told 2915: a word that fails when it is taken holds up nobody else, and th
 	T.clean(w)
 end)
 
--- (Whoever is left out because their D fits no version lies aside too, unasked: Net/Vig.lua settle puts them back.)
+-- (Whoever is left out because their D fits no version lies aside too, unasked: Net/Fit.lua puts them back.)
 test("told 2915: a driver left out by their version who comes back into the list is asked like any other", function()
 	local w, r = rider({ wait = 70 })
 	ok(r.W.SetRuleset("EU-RPPvP"), "setup: my type")
 	w:advance(3)
-	local key, V = r.W.Key("Far Aax"), r.W.Mod("Net.Vig")
-	local out, hides = {}, r.W.VigHides
+	local key, V = r.W.Key("Far Aax"), r.W.Mod("Net.Fit")
+	local out, hides = {}, r.W.MisfitHides
 	for _, x in ipairs({ "Far Aax", "Near Aax" }) do out[r.W.Key(x)] = true end
-	r.W.VigHides = function(k) return out[k] or hides(k) end -- (what two D that fit no version do)
-	r.W.Mod("Net.Beacons").anyMarked = true
+	r.W.MisfitHides = function(k) return out[k] or hides(k) end -- (what two D that fit no version do)
+	r.W.Mod("Net.Beacons").anyUnfit = true
 	w:addBot("Near Aax", { spot = SPOT })
 	say(w, r, "Far Aax") say(w, r, "Near Aax")
 	w:advance(3)

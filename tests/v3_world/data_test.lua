@@ -116,17 +116,8 @@ local STATES = {
 		eq(d.drivers[1].state, "paused") eq(d.drivers[1].dim, true)
 		eq(d.drivers[1].offer.tip, "Cal · 50s · paused\nClick to see this driver.", "never called busy")
 	end },
-	{ id = "creator", set = function(s)
-		driver(s, "dee dark", "Ratchet")
-		s.creator = "dee dark"
-	end, check = function(d)
-		eq(d.drivers[1].tone, "gold") eq(d.drivers[1].crown, "creator") eq(d.drivers[1].dim, false)
-	end },
-	{ id = "vig", set = function(s)
-		driver(s, "eve ember", "Ratchet")
-		s.vig = "eve ember"
-	end, check = function(d)
-		eq(d.drivers[1].tone, "accent") eq(d.drivers[1].crown, "vig")
+	{ id = "every_name", set = function(s) driver(s, "anita lift", "Ratchet", "open", 10000) end, check = function(d)
+		eq(d.drivers[1].tone, "accent") eq(d.drivers[1].crown, nil) eq(d.drivers[1].dim, false)
 	end },
 	{ id = "shared_place", set = function(s)
 		driver(s, "bob stone", "Gadgetzan", "busy", 1000)
@@ -267,11 +258,8 @@ local STATES = {
 
 local function setup(s, st)
 	clear(s)
-	s.creator, s.vig = nil, nil
 	s.w:placePlayer(s.r.player, st.spot or "Orgrimmar")
 	if st.set then st.set(s) end
-	s.W.IsCreator = function(key) return key ~= nil and key == s.creator end
-	s.W.IsVig = function(key) return key ~= nil and key == s.vig end
 end
 
 for _, st in ipairs(STATES) do

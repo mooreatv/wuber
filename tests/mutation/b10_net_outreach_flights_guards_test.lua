@@ -120,7 +120,6 @@ test("mutation b10 net: AdvertPlan enforces combat/test blocks and channel fallb
 end)
 
 -- guards Wuber/Net/Outreach.lua:394 (swap or->and: HeardChatLine ignores our own Wuber channel)
--- guards Wuber/Net/Outreach.lua:398 (swap and->or: HeardChatLine ignores creator off founder ruleset)
 -- guards Wuber/Net/Outreach.lua:408 (drop statement: HeardChatLine clears offlineUntil for heard driver)
 test("mutation b10 net: HeardChatLine ignores Wuber channel and clears offlineUntil on public advert", function()
 	local w, _, W = setupClient()
@@ -129,14 +128,6 @@ test("mutation b10 net: HeardChatLine ignores Wuber channel and clears offlineUn
 
 	local ignored = W.HeardChatLine("[Wuber] Selling summons to Orgrimmar, 50s", "Bea Jones", W.CHANNEL, "channel")
 	eq(ignored, nil, "our own channel is ignored")
-
-	local origRuleset, origCreator = W.OnFounderRuleset, W.IsCreator
-	W.OnFounderRuleset = function() return false end
-	W.CREATOR["creator one"] = true
-	local creatorIgnored = W.HeardChatLine("[Wuber] Selling summons to Orgrimmar, 50s", "Creator One", "2. Trade - City", "trade")
-	eq(creatorIgnored, nil, "creator ignored off founder ruleset")
-	W.CREATOR["creator one"] = nil
-	W.OnFounderRuleset, W.IsCreator = origRuleset, origCreator
 
 	local key = W.Key("Bea Jones")
 	fb.offlineUntil[key] = netMod.now() + 300

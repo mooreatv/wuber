@@ -54,20 +54,17 @@ test("guards2 b20 motion 1: SETTINGS reduceMotion refreshes live books, overlays
 end)
 
 -- guards Wuber/FX/Effects.lua:111, Wuber/FX/Effects.lua:114, Wuber/FX/Effects.lua:116, Wuber/FX/Effects.lua:124, Wuber/FX/Effects.lua:129
-test("guards2 b20 motion 2: TitleFirst, TitleForRung clamping and founder override, SheetInfo and BookInfo", function()
+test("guards2 b20 motion 2: TitleFirst, TitleForRung clamping, SheetInfo and BookInfo", function()
 	local w = T.newWorld()
 	local r = T.rider(w, TESTCHAR, {})
 	local FX = r.W.FX
 	eq(FX.TitleFirst("learner"), 0, "learner first frame")
-	eq(FX.TitleFirst("founder"), 50, "founder first frame")
 	eq(FX.TitleFirst("missing"), nil, "unknown title id returns nil")
 
-	eq(FX.TitleForRung(nil, true), "founder", "founder=true always returns founder even with nil rung")
-	eq(FX.TitleForRung(2, true), "founder", "founder=true overrides numeric rung")
-	eq(FX.TitleForRung(nil, false), nil, "nil rung without founder returns nil")
-	eq(FX.TitleForRung(0, false), "learner", "rung < 1 clamps to learner")
-	eq(FX.TitleForRung(99, false), "owns_fleet", "rung > 16 clamps to top driver rank, never founder")
-	eq(FX.TitleForRung(3.9, false), "black_cab", "fractional rung floors to 3")
+	eq(FX.TitleForRung(nil), nil, "nil rung returns nil")
+	eq(FX.TitleForRung(0), "learner", "rung < 1 clamps to learner")
+	eq(FX.TitleForRung(99), "owns_fleet", "rung > 16 clamps to top driver rank")
+	eq(FX.TitleForRung(3.9), "black_cab", "fractional rung floors to 3")
 
 	eq(FX.SheetInfo("no_such_sheet"), nil, "unknown sheet returns nil")
 	local sh = FX.SheetInfo("soulshard")
@@ -108,22 +105,17 @@ test("guards2 b20 motion 3: FX.Clip", function()
 end)
 
 -- guards Wuber/FX/Effects.lua:700, Wuber/FX/Effects.lua:710, Wuber/FX/Effects.lua:732, Wuber/FX/Effects.lua:734
-test("guards2 b20 motion 4: FX.TitleEmblem SetTitle switching/hiding and FX.MyTitle founder vs needDriven", function()
+test("guards2 b20 motion 4: FX.TitleEmblem SetTitle switching/hiding and FX.MyTitle needDriven", function()
 	local w = T.newWorld({ realm = T.H.FOUNDER_REALM })
-	local fClient = T.driver(w, ANITA, { spot = "Undercity" })
-	local nClient = T.driver(w, ANA, { spot = "Undercity" })
+	local nClient = T.driver(w, ANITA, { spot = "Undercity" })
 	w:advance(5)
 
-	-- Founder character gets "founder" even with 0 driven rides and needDriven = true
-	fClient.W.Drive.RankInfo = function() return { rung = 1, n = 0, title = "Learner" } end
-	eq(fClient.W.FX.MyTitle(true), "founder", "founder gets founder crest even with 0 rides")
-
-	-- Non-founder with 0 rides gets nil when needDriven = true, and learner when needDriven = false
+	-- 0 rides: nil when needDriven = true, and learner when needDriven = false
 	nClient.W.Drive.RankInfo = function() return { rung = 1, n = 0, title = "Learner" } end
-	eq(nClient.W.FX.MyTitle(true), nil, "non-founder with 0 rides has no rider-side title")
-	eq(nClient.W.FX.MyTitle(false), "learner", "non-founder with needDriven=false gets learner")
+	eq(nClient.W.FX.MyTitle(true), nil, "0 rides: no rider-side title")
+	eq(nClient.W.FX.MyTitle(false), "learner", "needDriven=false gets learner")
 	nClient.W.Drive.RankInfo = function() return { rung = 2, n = 5, title = "Cabbie" } end
-	eq(nClient.W.FX.MyTitle(true), "cabbie", "non-founder with verified rides gets cabbie")
+	eq(nClient.W.FX.MyTitle(true), "cabbie", "verified rides give cabbie")
 
 	local parent = nClient.env.CreateFrame("Frame", nil, nClient.env.UIParent)
 	parent:SetSize(100, 100)

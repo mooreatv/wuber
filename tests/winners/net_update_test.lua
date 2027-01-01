@@ -156,11 +156,12 @@ test("breakit Net.Update: a newer-version notice already waiting is not shown ea
 	local r = T.rider(w, T.TESTCHAR, { version = "2.3.0" })
 	T.settle(w)
 	w:addBot(T.ANITA)
+	w:addBot(T.BOB)
 	w:enterCombat(r)
-	w:inject(T.ANITA, "D~1~Ratchet~1413~500~500~5000~~open~1~0~~2.3.1", "CHANNEL")
+	for _, who in ipairs({ T.ANITA, T.BOB }) do w:inject(who, "D~1~Ratchet~1413~500~500~5000~~open~1~0~~2.3.1", "CHANNEL") end
 	w:advance(5.5)
 	w:leaveCombat(r)
-	w:inject(T.ANITA, "D~1~Ratchet~1413~500~500~5000~~open~1~0~~2.3.2", "CHANNEL")
+	for _, who in ipairs({ T.ANITA, T.BOB }) do w:inject(who, "D~1~Ratchet~1413~500~500~5000~~open~1~0~~2.3.2", "CHANNEL") end
 	w:advance(7)
 	eq(r.W.NewerVersion(), "2.3.2", "the newer one is trusted")
 	eq(#r:findText("Wuber 2.3.2 is out", false, true), 0, "nothing on screen")

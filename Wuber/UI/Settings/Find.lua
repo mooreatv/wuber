@@ -140,11 +140,7 @@ end
 local function badgeName()
 	local ch = type(W.Char) == "function" and call(W.Char)
 	local id = type(ch) == "table" and S(ch.badge) or nil
-	if not id or id == "" then -- (r54 B) a founder with no pick shows the crown (no badge saved at all counts too)
-		local mine = W.myKey
-		if type(W.IsCreator) == "function" and mine and W.IsCreator(mine) == true then return W.L["Founder (automatic)"] end
-		return W.L["none"]
-	end
+	if not id or id == "" then return W.L["none"] end
 	for _, b in ipairs(type(W.BADGES) == "table" and W.BADGES or {}) do
 		if type(b) == "table" and b.id == id then return S(b.name) and W.L[b.name] or id end
 	end

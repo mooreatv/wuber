@@ -53,7 +53,6 @@ test("zero setup 282: three players on this server who know their type teach a n
 	local me = rider.W.db.chars[rider.W.myKey]
 	eq(me and me.ruleset, nil, "not saved as this character's type (the Helper reads it)")
 	eq(rider.W.RealmClaimTag(), nil, "a guess is never claimed to others")
-	eq(rider.W.OnFounderRuleset(), false, "a guess never lets the founders be whispered")
 	clean(w)
 end)
 
@@ -110,12 +109,12 @@ test("zero setup 282: the player's own pick is never overridden by claims or the
 	clean(w)
 end)
 
-test("zero setup 282: the founders' servers are known and claimed; the Helper's servers table and one list are guesses", function()
+test("zero setup 282: the servers of the built-in list are known and claimed; the Helper's servers table and one list are guesses", function()
 	local w = newWorld({ realm = "" })
-	local f = add(w, "Founder Server Rider", 6945)
+	local f = add(w, "Known Server Rider", 6945)
 	settle(w)
 	eq(f.W.Ruleset(), "EU-PvE")
-	eq(f.W.RulesetSource(), "founders")
+	eq(f.W.RulesetSource(), "servers")
 	eq(f.W.RealmClaimTag(), "A6945")
 
 	local h = add(w, "Helper Rider", 7201)

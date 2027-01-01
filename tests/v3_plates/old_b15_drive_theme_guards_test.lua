@@ -18,7 +18,7 @@ test("mutation b15 nameplates db.plates false disables nameplate overlays", func
 	r.env.UnitIsPlayer = function() return true end
 	r.env.UnitIsUnit = function() return false end
 	W.UnitName = function() return "Anita Lift" end
-	W.IsCreator = function() return true end
+	W.PioneerKind = function() return "rider" end
 
 	W.db.plates = false
 	P.OnPlateAdded("nameplate1")
@@ -43,8 +43,8 @@ test("mutation b15 nameplates caps active overlays at MAX_FRAMES", function()
 	}
 	r.env.UnitIsPlayer = function() return true end
 	r.env.UnitIsUnit = function() return false end
-	W.UnitName = function(u) return "Creator " .. tostring(u) end
-	W.IsCreator = function() return true end
+	W.UnitName = function(u) return "Pioneer " .. tostring(u) end
+	W.PioneerKind = function() return "rider" end
 	W.db.plates = true
 
 	for i = 1, 12 do

@@ -57,7 +57,6 @@ test("other worlds 2924: on a server of the built-in list the realm type is know
 	eq(r.W.RulesetSource(), "servers")
 	eq(r.W.RulesetKnown(), "US-RP", "no guess")
 	eq(r.W.RealmClaimTag(), "H6928", "said to the others")
-	eq(r.W.OnFounderRuleset(), false)
 	driver(w, r, "Far Driver", "EU-PvE", 6939)
 	driver(w, r, "Near Driver", "US-RP", 7055)
 	mage(w, r, "Far Mage", "EU-PvE", 6939)
@@ -69,9 +68,8 @@ test("other worlds 2924: on a server of the built-in list the realm type is know
 	T.clean(w)
 end)
 
-test("other worlds 2924: the built-in list agrees with the founders' servers, and the player's own pick goes before it", function()
+test("other worlds 2924: the player's own pick goes before the built-in list", function()
 	local w, r = rider(6842, "EU-RP")
-	for id in pairs(r.W.FOUNDER_SERVERS) do eq(r.W.SERVER_TYPES[id], r.W.FOUNDER_RULESET, "server " .. id) end
 	eq(r.W.Ruleset(), "EU-RP", "the pick stands")
 	eq(r.W.RulesetDoubt(), "EU-PvP", "but in doubt")
 	driver(w, r, "Some Driver", "EU-PvP", 6950)

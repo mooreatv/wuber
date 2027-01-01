@@ -136,31 +136,23 @@ test("v3 riding page: words take the portal's room, the portal never gets too sm
 	ok(least < most - 40, "control: a full page has a smaller one (" .. least .. ")")
 end)
 
-test("v3 riding page: BALLER MODE turns the portal gold for a moment, and a golden ride keeps its gold", function()
-	for _, id in ipairs({ "arrived", "vig" }) do
-		local w, c = S.scene(id)
-		local s = pageOf(c)
-		local colours, real = {}, s.portal.Set
-		s.portal.Set = function(p, o)
-			if o and o.colour ~= nil then colours[#colours + 1] = o.colour end
-			return real(p, o)
-		end
-		if id == "arrived" then
-			local x, y = S.spot(c, words.baller)
-			c:clickAt(x, y)
-			w:advance(0.8)
-			c:clickAt(x, y) -- (the question)
-			w:advance(0.2)
-			ok(colours[#colours] == "founder" or colours[1] == "founder", "BALLER MODE: gold")
-			w:advance(2)
-			eq(colours[#colours], false, "then as before")
-		else
-			c.W.UI.Refresh(true)
-			w:advance(2)
-			eq(colours[#colours], "founder", "a golden ride: gold, and it stays")
-		end
-		H.release()
+test("v3 riding page: BALLER MODE turns the portal gold for a moment", function()
+	local w, c = S.scene("arrived")
+	local s = pageOf(c)
+	local colours, real = {}, s.portal.Set
+	s.portal.Set = function(p, o)
+		if o and o.colour ~= nil then colours[#colours + 1] = o.colour end
+		return real(p, o)
 	end
+	local x, y = S.spot(c, words.baller)
+	c:clickAt(x, y)
+	w:advance(0.8)
+	c:clickAt(x, y) -- (the question)
+	w:advance(0.2)
+	ok(colours[#colours] == "founder" or colours[1] == "founder", "BALLER MODE: gold")
+	w:advance(2)
+	eq(colours[#colours], false, "then as before")
+	H.release()
 end)
 
 test("v3 riding page: the arrow beside the GLOW UP stars is as dark as the words in a light theme, also when the theme changes under it", function()

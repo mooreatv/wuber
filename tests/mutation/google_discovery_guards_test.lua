@@ -215,28 +215,6 @@ test("mutation discovery: K gossip sends the latest-heard drivers, not older one
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Discovery.lua:493 (== to ~=)
-test("mutation discovery: PruneDirectory evicts the oldest lastSeen entry past DIRECTORY_MAX", function()
-	local w = H.NewWorld({ realm = H.FOUNDER_REALM })
-	local hay = w:addClient(ANITA, { spot = "Orgrimmar", class = "MAGE", allowMissing = true })
-	T.settle(w)
-
-	local NETK = hay.W.Mod("Net.Base").NETK
-	local dir, stamp = hay.W.db.directory, hay.env.time()
-	for k in pairs(dir) do dir[k] = nil end
-	dir["zzz oldest"] = { name = "Zzz Oldest", lastSeen = stamp - 500 }
-	for i = 1, NETK.DIRECTORY_MAX do
-		local k = string.format("aa lock%03d", i)
-		dir[k] = { name = string.format("Aa Lock%03d", i), lastSeen = stamp - i }
-	end
-
-	local left = hay.W.PruneDirectory()
-	eq(left, NETK.DIRECTORY_MAX, "trimmed to DIRECTORY_MAX")
-	eq(dir["zzz oldest"], nil, "oldest entry is evicted")
-	ok(dir["aa lock001"] ~= nil, "newest entry with smaller key is kept")
-	T.clean(w)
-end)
-
 -- guards Wuber/Net/Discovery.lua:576 (return nil)
 test("mutation discovery: IsKeptKnown returns boolean false when seen driver is trimmed past KNOWN_MAX", function()
 	local w = T.newWorld()

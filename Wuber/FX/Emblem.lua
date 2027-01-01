@@ -1,7 +1,7 @@
 -- Module: FX.Emblem
 -- Purpose: the Pioneers' floating emblem: Wuber's own small swirling portal
 --   over a listed Pioneer's nameplate, seen by other Wuber users in the open world; Pioneer Drivers in
---   teal; the founders' crown wins; a local-only preview over your own head.
+--   teal; a local-only preview over your own head.
 -- API: W.Emblem, W.EmblemHeard, W.EmblemFlag
 -- Internals: (none)
 -- Uses: FX.Effects, FX.Nameplates, Theme.Widgets
@@ -14,8 +14,7 @@
 --
 -- Who gets one: ONLY a name on the shipped list (W.PioneerKind, Core.Base). No network field, saved
 -- value or other player's claim can ever give an emblem. With the shipped lists empty nothing is
--- made: no frame, no model, no ticker, nothing sent. The founders (W.IsCreator) keep their crown and
--- never get an emblem. A Pioneer can hide their own: WuberDB.myEmblem = false hides it over their own
+-- made: no frame, no model, no ticker, nothing sent. A Pioneer can hide their own: WuberDB.myEmblem = false hides it over their own
 -- head and adds a hide-only flag ("0") to the messages they already send (driver beacon field 20,
 -- the Q ping's field 2). The flag can only ever hide an emblem the list already gives.
 --
@@ -58,7 +57,7 @@ local HEARD_TTL = 6 * 3600  -- s: a heard "emblem off" is forgotten after this
 local TICK = 1 / 30         -- s: the spin's frame step
 
 -- The colours: the Pioneer badge's own theme tokens (T.PIONEER[kind].colour: riders "glow" violet,
--- drivers "teal"), so badge and emblem are one colour. Gold stays the founders'. (3.0.0) It is a light in the game world: a light
+-- drivers "teal"), so badge and emblem are one colour. (3.0.0) It is a light in the game world: a light
 -- theme's dark ink is as bright there as it takes to be seen (FX.Nameplates P.Shine).
 -- { r, g, b } for kind ("rider"/"driver"; anything else: the riders').
 function E.Colour(kind)
@@ -155,7 +154,6 @@ end
 function E.Kind(key)
 	if type(W.XmasHatOn) == "function" and W.XmasHatOn() == true then return nil end
 	if not key or listsEmpty() then return nil end
-	if W.IsCreator(key) then return nil end -- the founders' crown wins
 	local kind = W.PioneerKind(key)
 	if not kind or hiddenByFlag(key) then return nil end
 	return kind
@@ -178,7 +176,7 @@ local function myKey() return W.myKey or W.Key(W.Me()) end
 local function iAmPioneer()
 	if listsEmpty() then return nil end
 	local k = myKey()
-	if not k or W.IsCreator(k) then return nil end
+	if not k then return nil end
 	return W.PioneerKind(k)
 end
 
@@ -200,7 +198,7 @@ end
 -- Frames a second: the atlas's turn at the holder's spin (radians a second).
 local function fps(h) return A.frames * (h.speed or 0.6) / A.turn end
 
--- Effects off: the orb holds still (as the founder's crown).
+-- Effects off: the orb holds still.
 local function still()
 	local FX = EffectsMod and W.FX
 	return FX and type(FX.Mode) == "function" and FX.Mode() == "off" or false
@@ -379,7 +377,7 @@ local function kindForUnit(unit)
 	local name = W.UnitName(unit)
 	local key = name and W.Key(name)
 	if not key then return nil end
-	-- the preview over my target: anyone, even a founder (it is only on my screen; it sits above the crown)
+	-- the preview over my target: anyone (it is only on my screen)
 	if preview.on and api(UnitIsUnit, unit, "target") == true then return preview.kind, key end
 	return E.Kind(key), key
 end
@@ -444,13 +442,6 @@ local function placeSelf()
 	local k = zoom and zoom > 0 and math.max(0.35, math.min(2.5, 12 / zoom)) or 1
 	local up = 40 + E.LOOKS[look()].lift
 	if api(IsMounted) == true then up = up + 22 end
-	local P = plates()
-	local crown = P and P.SelfCrown and P.SelfCrown()
-	if crown and crown:IsShown() then -- (2.8.2) your own crown (a founder's preview, a VIG Pioneer's own) is over the head: the emblem sits above it (crown is 46 high)
-		local _, _, _, _, cy = crown:GetPoint(1)
-		cy = W.Num(cy)
-		if cy then up = math.max(up, cy + 46 + E.LOOKS[look()].lift) end
-	end
 	if h.lastK ~= k or h.lastUp ~= up then
 		h.lastK, h.lastUp = k, up
 		call(h, "SetScale", k)

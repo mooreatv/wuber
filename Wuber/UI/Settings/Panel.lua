@@ -681,7 +681,7 @@ local function makeHead(win)
 	st.making, st.back = p, back
 	-- (a page that grew while nobody saw it, or while Help stood here: RowsMod.AskLayout)
 	p:HookScript("OnShow", function(self) if st.layDue and st.panel == self then UI.LayoutSettings() end end)
-	st.builtKey = Mod.playerKey() -- (the name the name-based rows were built for: founder crown, Pioneer switch)
+	st.builtKey = Mod.playerKey() -- (the name the name-based rows were built for: the Pioneer switch)
 	st.title = T.Text(p, "display", "white", "LEFT", "bold")
 	st.title:SetText(W.L["Settings"])
 	st.hint = T.Text(p, "caption", "muted", "LEFT", "regular")
@@ -1280,7 +1280,7 @@ function UI.OpenSettings(where)
 	if not ui then return false end
 	if making then build(ui.win) end
 	-- built while the game gave no player name ("?"), and the name is known now: build again so the
-	-- founder crown tile and the Pioneer switch are there (the old page stays hidden, unused)
+	-- Pioneer switch is there (the old page stays hidden, unused)
 	-- (not once the wide page's left list exists: the fold keeps that holder, and a new page would come up without it)
 	if st.panel and st.builtKey == "?" and W.myKey and W.myKey ~= "?" and not st.nav then
 		st.panel:Hide()

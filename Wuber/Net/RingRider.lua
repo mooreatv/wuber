@@ -180,13 +180,12 @@ end
 
 -- Wraps the round's tier function (lower is asked first): favourites 1, then the community's members and drivers who
 -- answered lately 2, then seen drivers 3.001 to 3.991 in a fresh random order (one key per name, new each round), then
--- today's order for the rest (names to confirm 4, contacts 5, the Helper file 6, built-in names 7), founders last 8.
+-- today's order for the rest (names to confirm 4, contacts 5, the Helper file 6, built-in names 7).
 function Mod.tier(today, t)
 	local fb = base().fb
 	local key = {}
 	return function(e)
 		if e.fav then return 1 end
-		if e.founder then return 8 end
 		if e.club or e.rode then return 2 end
 		local a = fb.answeredAt[e.key]
 		if a and t - a < K.ANSWERED_FOR then return 2 end
@@ -497,7 +496,6 @@ local function buildRow(r, place, from, t)
 	d.team = nil -- (unknown: hearsay never says the crew; 1 would read as "Bring 2 clickers". Her own D fills it)
 	d.seats = nil -- (unknown: hearsay never says the seats left; 0 would read as "Group full". Her own D fills it)
 	d.badge = W.ValidBadge("")
-	d.creator = W.IsCreator(r.key)
 	d.proto = W.PROTO
 	d.heard = t - r.age -- (hearsay is as old as the home says it is)
 	d.via = "WHISPER" -- (as a driver heard by whisper is)
@@ -623,8 +621,8 @@ function Mod.firstHand(d)
 end
 
 -- What a driver said themselves (3.0.0), kept for the time their row is only passed on: the count of summons, the crew at the summon
--- spot, the picture and the name of the service. For the row to show, nothing else: no order, pick, price or "open" asks for it, and
--- a VIG's mark is never part of it (W.IsVig: a proof that holds now). This session only, K.FACTS_MAX names, the longest unheard goes
+-- spot, the picture and the name of the service. For the row to show, nothing else: no order, pick, price or "open" asks for it.
+-- This session only, K.FACTS_MAX names, the longest unheard goes
 -- first. A name is one player only on its own server, and a passed-on row names none: so what each server's driver of that name said
 -- is kept apart (D field 32), and nothing is shown while more than one of them has spoken.
 local facts, nFacts = {}, 0 -- key -> { [server as claimed, or ""] = { at, rank, crew, badge, service } }, two servers at most
@@ -669,7 +667,7 @@ function Mod.facts(d)
 	local crew = e.crew and e.crew < 3 and fresh(e, t, K.CREW_KEEP) and e.crew or nil
 	-- (a title that is by now the name of somebody else who counts is not shown: Net.Beacons posesAs)
 	local titled = W.Key(e.service)
-	local poses = titled and titled ~= d.key and (W.drivers[titled] ~= nil or W.IsFounder(titled) or W.IsVig(titled))
+	local poses = titled and titled ~= d.key and W.drivers[titled] ~= nil
 	return e.rank, crew, e.badge, not poses and e.service or nil
 end
 
@@ -813,7 +811,7 @@ local function usable(key, t)
 end
 
 -- Who to ask: ring-capable open drivers I hold first-hand at the place; then drivers seen lately at the place; then other
--- ring-capable drivers; then the order of the whisper rounds (favourites, seen, others, Helper file, built-in, founders).
+-- ring-capable drivers; then the order of the whisper rounds (favourites, seen, others, Helper file, built-in).
 -- Random inside a tier. Never a hidden driver, never one tried in this search lately.
 local function pickCandidate(place, t, except)
 	local B = base()
@@ -836,7 +834,7 @@ local function pickCandidate(place, t, except)
 		local best, bestRank = {}, 99
 		for _, e in ipairs(W.Mod("Net.Discovery") and W.KnownDrivers() or {}) do
 			if not have[e.key] and e.key ~= except and e.addr and usable(e.key, t) then
-				local rank = (e.fav and 1) or (e.founder and 6) or (e.seed and 5) or (e.helper and 4) or (e.unconfirmed or e.contact) and 3 or 2
+				local rank = (e.fav and 1) or (e.seed and 5) or (e.helper and 4) or (e.unconfirmed or e.contact) and 3 or 2
 				if rank < bestRank then best, bestRank = {}, rank end
 				if rank == bestRank then best[#best + 1] = { key = e.key, name = e.name, addr = e.addr } end
 			end
@@ -1554,7 +1552,7 @@ end
 ---------------------------------------------------------------------------
 
 -- A driver who opens knowing no ring member: the round Net.Rings starts at this second asks only her favourites and the
--- drivers she has seen (no founders, no starter names, no names passed on).
+-- drivers she has seen (no starter names, no names passed on).
 function Mod.openRound()
 	S.openRoundAt = base().now()
 end
@@ -1613,7 +1611,7 @@ end
 -- rounds ("Ping drivers") and the closed window's rounds are as in section A.
 -- round: the round's own list (see amOpenIn); without it "am I an open driver?" is asked every time, as before.
 -- Is a turn waiting on somebody? Only while somebody is listed: with nobody listed the turn asks its two saved names and the
--- rounds ask the Helper's drivers, founders and starter names as before (saved names online but not driving never answer, and
+-- rounds ask the Helper's drivers and starter names as before (saved names online but not driving never answer, and
 -- a turn reaches only the freshest few of them, so waiting on them stopped the rounds for the whole look).
 local function turnWaitsOn(t)
 	if next(W.drivers) == nil then return false end
@@ -1644,7 +1642,7 @@ function Mod.skip(e, scope, force, round)
 			if scope == "confirm" then return false end -- (a name passed on in a K: asked at once, as before; no table has her)
 			-- (a starter name nobody has heard from: the round's own cap walks them, all while she lists nobody and 2 a round once
 			-- she lists anybody, so a driver only a starter name leads to is still found; pre-mortem T2)
-			if e.seed and not (e.founder or e.fav or e.club or e.seen or e.trip or e.helper) then return false end
+			if e.seed and not (e.fav or e.club or e.seen or e.trip or e.helper) then return false end
 			if next(L.old) == nil and not opening then return true end
 		end
 		local t, at, named = now(), L.oldAsked[e.key], tt().named[e.key]

@@ -52,10 +52,10 @@ L.STEPS = {
 		S("r_decline", "Edge", "Declined -> try another", "Fake drivers: book 'Mid' or 'Dear'.", "ride_declined"),
 		S("r_timeout", "Edge", "No answer -> timed out", "Fake drivers: book 'Spam' and wait 40 s.", "ride_timeout"),
 		S("r_spam", "Edge", "Spammy service name hidden", "Fake drivers: 'Cheap Gold Sale' shows as a name.", "spam_filtered"),
-		S("r_crown", "Looks", "Crown over the team's heads", "Nameplates on (Settings button), stand near the team."),
+		S("r_crown", "Looks", "Badges over the team's heads", "Nameplates on (Settings button), stand near the team."),
 		S("r_badges", "Looks", "Badges on cards, pins, heads", "Fake drivers carry badges; check list and map."),
 		S("r_fx", "Looks", "Effects play well", "Tools > Play every effect."),
-		S("r_glow", "Looks", "Founder card glows brightest", "Fake drivers on: Anita's card glows most, cheap ones more."),
+		S("r_glow", "Looks", "Cheap cards glow more", "Fake drivers on: the cheaper the fare, the more the card glows; nobody else stands out."),
 		S("r_sort", "Looks", "Sorting: open first, cheapest", "Fake drivers on: check the order of cards."),
 	},
 	driver = {

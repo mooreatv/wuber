@@ -342,7 +342,7 @@ end)
 --    (a) closed window: founder never heard gets no Q; founder heard two hours ago gets <= 4 in 1800 s;
 --    (b) 12 due in one ordinary round: founder not picked ahead of a driver who answered 100 s ago;
 --    (c) login round still asks a founder.
-test("hotfix 03 (9): founders like anybody else in closed/ordinary rounds, still asked at login", function()
+test("hotfix 03 (9): starter names in closed/ordinary rounds and at login", function()
 	local w = ringsOff(T.newWorld({ realm = T.H.FOUNDER_REALM }))
 	local fNever = "Hayley Cab"
 	local fSeen = "Farra Way"

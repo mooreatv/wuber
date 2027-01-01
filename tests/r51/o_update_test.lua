@@ -14,14 +14,17 @@ local function beacon(w, from, ver)
 	w:inject(from, "D~1~Ratchet~1413~500~500~5000~~open~1~0~~" .. ver, "CHANNEL")
 	w:advance(0.5)
 end
+local function both(w, ver) -- (two players: believed)
+	beacon(w, ANITA, ver)
+	beacon(w, T.BEA, ver)
+end
 
 -- the promise: told during a fight, the note comes once the fight ends (never in combat), once per version
 for _, step in ipairs({ 1, 5 }) do
-	-- guard: Net.Update is right (F005 is the hunt promise's check: the founder's word counts only on the founders' ruleset)
 	test("r51 o: the note told of in a fight comes after it (steps of " .. step .. " s)", function()
 		local w, r, told = setup()
 		w:enterCombat(r)
-		beacon(w, ANITA, "2.3.1")
+		both(w, "2.3.1")
 		for _ = 1, math.floor(40 / step) do
 			w:advance(step)
 			eq(#told, 0, "no note in the fight")
@@ -38,16 +41,14 @@ end
 -- guard: out of combat the note shows at once (no fight involved)
 test("r51 o: out of combat the note shows without a fight", function()
 	local w, r, told = setup()
-	beacon(w, ANITA, "2.3.1")
+	both(w, "2.3.1")
 	w:advance(30)
 	eq(#told, 1, "the note came")
 	T.clean(w)
 end)
 
--- guard: on a realm that names no ruleset the founder's word is only one player's word (Core.Base IsCreator):
--- the hunt's F005 was this (its check heard the founder alone); two players tell it, and after a fight too
--- guard: Net.Update is right, the hunt promise's check was wrong
-test("r51 o: off the founders' ruleset one player is not enough, two are, and the note waits for the fight", function()
+-- guard: two players tell it, and after a fight too
+test("r51 o: one player is not enough, two are, and the note waits for the fight", function()
 	local w = T.newWorld({ realm = "Nowhere" })
 	local r = T.rider(w, TESTCHAR, { version = "2.3.0" })
 	T.settle(w)
@@ -55,7 +56,7 @@ test("r51 o: off the founders' ruleset one player is not enough, two are, and th
 	w:enterCombat(r)
 	beacon(w, ANITA, "2.3.1")
 	w:advance(60)
-	eq(r.W.NewerVersion(), nil, "one player alone: not trusted off the founders' ruleset")
+	eq(r.W.NewerVersion(), nil, "one player alone: not trusted")
 	beacon(w, T.BEA, "2.3.1")
 	w:advance(40)
 	eq(#told, 0, "no note in the fight")

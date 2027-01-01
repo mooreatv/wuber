@@ -87,25 +87,3 @@ test("r55 236 guard: a long several-word name wraps by its spaces", wrapping(fun
 	end
 	T.clean(w)
 end))
-
--- the Founder badge joins the price under the words: nothing overlaps, everything shows
-test("r55 236: a founder with a one-word long name: name whole, word and price both inside the row", function()
-	local w, c, row = world("Wolfgangbertson's Rides", 1234567)
-	local d = c.W.UI.Drivers()[1]
-	d.creator = true
-	c.W.UI.Refresh(true)
-	w:advance(2)
-	row = c.W.UI.state.cards[d.key]
-	ok(row and H.visible(row), "the driver's row shows")
-	if row then
-		whole(row, "founder")
-		local R, P = H.rect(row), H.rect(row.price)
-		ok(row.tag and H.visible(row.tag), "the Founder badge shows")
-		local C = H.rect(row.tag)
-		ok(C.b >= R.b - 0.01 and C.l + C.w <= R.l + R.w + 0.01, "the badge is inside the row")
-		ok(P.b >= R.b - 0.01 and P.l + P.w <= R.l + R.w + 0.01, "the price is inside the row")
-		local overlap = not (C.l + C.w <= P.l or P.l + P.w <= C.l or C.b + C.h <= P.b or P.b + P.h <= C.b)
-		ok(not overlap, "the badge and the price do not overlap")
-	end
-	T.clean(w)
-end)

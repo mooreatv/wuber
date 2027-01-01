@@ -7,7 +7,7 @@
 --   Rides.of(page), Rides.get(id)   -> the states of one page; one state
 --   Rides.gallery(page, decl)       -> decl, a declared screen of the gallery, with these states
 -- A state's fields: ride (over the standard ride), group ("driver" by default, "none", "other"), simple, tip (percent), db, driver (over the
--- driver's row in the list), invite (the game's invite box is up), map (what W.SummonerMapOK answers), crown ("creator" | "vig"), gold,
+-- driver's row in the list), invite (the game's invite box is up), map (what W.SummonerMapOK answers),
 -- dead (the rider is dead), hour (WUBER HOUR is on), far (the driver stands too far away for a trade), endAsked, ballerAsked (End ride, BALLER MODE was clicked once),
 -- over (the words the mouse is on, in the gallery), booking (W.Booking.State's answer), fight, trade (who opened it), typed (copper), custom (the tip choice is open).
 -- shows: the words that stand on it (English keys), for the gallery. says: what the page must say, whatever it looks like (setup.lua, look()).
@@ -115,9 +115,6 @@ st("crew_ride", "a crew ride: no fare", { ride = { state = "ingroup", crewRide =
 	shows = { "Undercity", "Crew ride", "Cancel ride" }, says = WAITS })
 st("guild_ride", "a guild ride on the house", { ride = { state = "ingroup", guildRide = true, price = 0 }, shows = { "Undercity", "Cancel ride" }, says = WAITS })
 st("gift", "the driver gives the ride as a gift", { ride = { state = "ingroup", gifted = true, price = 0 }, shows = { "Undercity", "Gift", "Cancel ride" }, says = WAITS })
-st("creator", "a summon of Wuber's maker", { ride = { state = "ingroup" }, crown = "creator", gold = true, shows = { "Undercity", "Cancel ride" }, says = WAITS })
-st("vig", "a summon of a VIG", { ride = { state = "portal", summonUp = true }, crown = "vig", gold = true,
-	shows = { "Undercity", "Accept summon" }, says = { act = "summon", cancel = false, finish = false } })
 local function row(words) return { act = false, cancel = true, finish = false, row = words } end
 st("paid_before", "the fare was traded before the summon", { ride = { state = "ingroup", paidSoFar = 5000, paid = 5000 },
 	shows = { "Undercity", "Nothing to pay", "Paid %s to %s", "Waiting for the portal", "Cancel ride" }, says = row("Nothing to pay | Paid 50s to Mia") })
@@ -132,7 +129,7 @@ st("riding_fight", "the summon can be accepted, in a fight", { ride = { state = 
 st("riding_long", "the longest names, a line, a warning", { ride = { state = "summoning", driver = LONG, dest = "Light's Hope Chapel", summoner = "Maximiliana Longfellow",
 	service = "Bartholomewx's Very Fine Rides", ritual = rit("h", 1, { danger = 2, caster = "Maximiliana Longfellow" }) },
 	shows = { "Light's Hope Chapel", "Summon on its way", "Cancel ride" }, says = { act = false, cancel = true, finish = false, note = true } })
-st("vig_line", "a VIG, long names, while the clickers click", { ride = { state = "summoning", driver = LONG, summoner = "Maximiliana Longfellow", ritual = rit("h", 1) }, crown = "vig", gold = true,
+st("long_line", "long names, while the clickers click", { ride = { state = "summoning", driver = LONG, summoner = "Maximiliana Longfellow", ritual = rit("h", 1) },
 	shows = { "Clickers", "Cancel ride" }, says = WAITS })
 st("dead", "the rider is dead: no summon reaches them", { ride = { state = "ingroup" }, dead = true,
 	shows = { "Undercity", "Come back to life first.", "Waiting for the portal", "Cancel ride" }, says = WAITS })
@@ -203,8 +200,6 @@ st("pay_fight", "landed in a fight", { ride = LANDED, fight = true, shows = { "5
 st("pay_max", "the most there is to say: long names, a big sum, a rest, flying, a tip of 50 percent, BALLER MODE", { ride = landed({ driver = LONG, dest = "Light's Hope Chapel",
 	price = 1230000, paidSoFar = 200000, baller = true, flightCost = 8730, flightExact = 1, summoner = "Maximiliana Longfellow", payee = "Maximiliana Longfellow", payto = "Maximiliana" }),
 	tip = 50, driver = { ver = "2.9.0", glow = "4" }, shows = { "169g 50s", "End ride" }, says = pays(1695000, "Maximiliana", { baller = "on" }) })
-st("pay_vig", "a VIG: the gold card and what stands under it", { ride = landed({ flightCost = 2300, flightExact = 1 }), tip = 10, crown = "vig",
-	shows = { "55s", "BALLER MODE", "End ride" }, says = pays(5500) })
 
 ---------------------------------------------------------------------------
 -- The strip under the game's trade window (Wuber's own window is shut)
@@ -283,12 +278,6 @@ function Rides.before(w, c, s)
 	W.drivers[r.driverKey] = row
 	if s.map then W.SummonerMapOK = function() return s.map[1], s.map[2] end
 	elseif r.state == "portal" then W.SummonerMapOK = function() return true, "Undercity" end end
-	if s.crown then
-		W.db.fxNoNative = true -- (the crown turned by Wuber itself: the gallery cannot draw the game's own turning of a sheet)
-		W.IsCreator = function(k) return s.crown == "creator" and W.Key(k) == r.driverKey end
-		W.IsVig = function(k) return s.crown == "vig" and W.Key(k) == r.driverKey end
-	end
-	if s.gold then W.GoldSummon = function() return true end end
 	if s.hour then W.WuberHourWindow = function() return "active" end end
 	if s.booking then W.Booking.State = function() return s.booking end end
 	if s.invite then c.popups.PARTY_INVITE = { which = "PARTY_INVITE" } end

@@ -12,7 +12,6 @@ local function setup(opts)
 	w:advance(15)
 	r.W.db.coach = true
 	if opts.simple then r.W.Advanced = function() return false end end
-	if opts.founder then r.W.FounderSummon = function() return true end end
 	r.W.UI.Toggle(true)
 	w:advance(3)
 	return w, r, r.W.UI.state, r.W.UI
@@ -131,10 +130,6 @@ test("d4 a2: the live ride page draws the portal large, clear of the header, the
 	local sizes = run("violet")
 	eq(sizes["portal"], MOST, "with the room the portal is drawn at its full size")
 	ok(sizes["tracker"] >= 134 and sizes["accepted, queue line"] >= 134, "with a line and the driver: 134 or more: " .. tostring(sizes["tracker"]) .. ", " .. tostring(sizes["accepted, queue line"]))
-end)
-
-test("d4 a2: the same for a founder's gold summon", function()
-	run("founder", { founder = true })
 end)
 
 test("d4 a2: and in Simple mode", function()

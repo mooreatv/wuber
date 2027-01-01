@@ -279,7 +279,7 @@ local function bounceVerify(W)
 	end
 	out[#out + 1] = result("the game's line", "pass", "Wuber reads the name out of the game's own line for a missing player (ERR_CHAT_PLAYER_NOT_FOUND_S)", S)
 	local sendTo = K.real(W, "SendTo")
-	local waits = { num(NETK.OFFLINE_FOR) or 300, num(NETK.OFFLINE_FOUNDER) or 1800, num(NETK.OFFLINE_AGAIN) or 3600 }
+	local waits = { num(NETK.OFFLINE_FOR) or 300, num(NETK.OFFLINE_SEED) or 1800, num(NETK.OFFLINE_AGAIN) or 3600 }
 	local names = { "first bounce", "second bounce", "third bounce" }
 	for i = 1, 3 do
 		local t = clock(base)

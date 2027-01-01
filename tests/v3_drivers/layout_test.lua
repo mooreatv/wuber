@@ -181,9 +181,9 @@ test("v3 drivers layout: a short row stays short: a danger the shield shows, a l
 		ok(av.b >= R.b and av.b + av.h <= R.b + R.h, "the picture is inside the row")
 		row = Row(r, { dest = "Feathermoon Stronghold", price = 1234567, state = "busy", queue = 12, service = "Nia's Overnight Portals", rank = 5400 })
 		eq(lines(row), 1, row.subText)
-		-- a VIG's long name: Ride keeps the same distance to the card's two edges as the name does
+		-- a long name: Ride keeps the same distance to the card's two edges as the name does
 		W.GlowOf = function() return 4 end
-		row = Row(r, { dest = "Gadgetzan", price = 1250000, name = "Wolfgangster Shadowmended", service = "Wolfgangster Shadowmended", vig = true, rank = 5400, danger = 2 })
+		row = Row(r, { dest = "Gadgetzan", price = 1250000, name = "Wolfgangster Shadowmended", service = "Wolfgangster Shadowmended", rank = 5400, danger = 2 })
 		eq(lines(row), 1, row.subText)
 		R, ride = H.rect(row), H.rect(row.ride)
 		local title = ink(W, row.title)
@@ -197,7 +197,7 @@ test("v3 drivers layout: a short row stays short: a danger the shield shows, a l
 				ends = l + sign.wide
 			end
 		end
-		eq(#gaps, 3)
+		eq(#gaps, 2)
 		for _, gap in ipairs(gaps) do ok(math.abs(gap - gaps[1]) <= 0.6, "gap " .. gap .. " beside " .. gaps[1]) end
 		eq(row.glow:GetWidth(), 18, "the GLOW UP picture is not drawn smaller than it was made for")
 		row:Hide()

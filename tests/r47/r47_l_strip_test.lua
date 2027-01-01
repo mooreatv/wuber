@@ -50,7 +50,7 @@ test("r47 l: C53r-2: control: a driver (fare shown) with a big take shrinks the 
 end)
 
 test("r47 l: C53r-2: a crew helper (no fare pill shown) still gets the take shrunk and 'today' dropped for it", function()
-  local w, W, v = strip("Thunder Bluff", { 16, 46055 }, true, true)
+  local w, W, v = strip("Thunder Bluff", { 16, 46055 }, false, true)
   ok(W.Driver.Role() == "helper", "setup: this window is a helper's")
   ok(not v.fare:IsShown(), "setup: the fare pill is hidden for a helper")
   local gold = v.status.gold
@@ -62,7 +62,7 @@ test("r47 l: C53r-2: a crew helper (no fare pill shown) still gets the take shru
   ok((gold.wuberPx or full) == full and (rides == "today (16)" or rides == "(16)" and m.room - m.fuel < m.take.full[1]),
     "the fare pill is hidden, yet the strip made room for it: take drawn at " .. tostring(gold.wuberPx) .. "pt (" .. full .. " wanted), ride count reads '" .. tostring(rides) .. "' (wanted 'today (16)')")
   T.clean(w)
-  w, W, v = strip("Thunder Bluff", { 16, 30000 }, true, true)
+  w, W, v = strip("Thunder Bluff", { 16, 30000 }, false, true)
   eq(v.status.rides:GetText(), "today (16)", "a shorter take has it")
   T.clean(w)
 end)

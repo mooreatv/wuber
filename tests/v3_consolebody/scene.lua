@@ -74,7 +74,7 @@ function S.data(g)
 		GF.On, GF.MyListing, GF.StillListed = always(true), always(d.finder ~= "open"), always(d.finder == "still")
 	end
 	W.CommunityAvailable, W.CommunityMember = always(d.community == true), always(false)
-	if d.community then W.OnFounderRuleset, W.CommunityInvite = always(true), always(77) end -- (the page shows nothing of either)
+	if d.community then W.CommunityInvite = always(77) end -- (the page shows nothing of it)
 	W.Bounty.Demand = always(d.demand or {})
 	W.BusyZones.Summary = always(d.asked)
 	W.DriverList.PlaceSummary = always(d.places or {})

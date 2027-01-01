@@ -27,7 +27,7 @@ Wuber is a World of Warcraft addon for WoW Forever (Interface 16001, Lua 5.1) th
 - **Forbidden calls:** `C_TradeInfo.SetTradeMoney` and everything in `tools/forbidden.lua`, the one list. Wuber never puts gold in a trade; the player does.
 - **No one-click payment claims.** Never word or design anything as if one click pays: the trade needs the players' own steps, and Wuber only says what to type.
 - **Only `[Wuber]` drivers appear as drivers** in the rider's list. A line tagged `[Wuber]` is another driver's advert, never a buyer. Sellers heard in public chat may be shown only in the separate "Heard in chat" block (off unless the player turns it on), never as drivers: never in `W.drivers`, on a map, in a count or in a ride record.
-- **Founder status is locked** to EU-PvE and `W.CREATOR` (`Core/Base.lua`: `W.FOUNDER_RULESET`, `W.IsCreator`). Do not loosen it or add another way to become a founder.
+- **No character gets special treatment.** `W.SEEDS`, `W.PIONEERS` and `W.PIONEER_LIST` ship empty (`Core/Base.lua`, `Core/PioneerList.lua`; `tests/net/no_favourites_test.lua`). Do not put names in them or add another way to favour a character.
 - **Mages get only Wuber Eats deliveries:** no Mage portals. The Scroll of Liminal Passage (item 213548, spell 434752) is allowed only as (a) driver protection, on by default, and (b) an opt-in Wuber-to-Wuber hop route behind `W.SCROLL_HOP_ON` (off); neither lets a Mage sell portals.
 - **Public names never change** (`W.*`, `UI.*`, `DR.*`, `D.*`, `T.*`, `FX.*`, `W.Map.*`, `WuberAPI.*`): they keep name and behaviour even if you move the code.
 - **New files need a full game restart** (a `/reload` does not find them); say so in the pull request. The other steps for a new file: `CODE-RULES.md`, "Add a new module".

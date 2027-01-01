@@ -7,8 +7,7 @@ number, because Leylines and every version gate read it. It is marked by ONE lin
     ## X-Wuber-Test-Build: 1
 
 The addon reads that field at run time (W.IsTestBuild). While it is there, the build says "a.b.c-dev" on the wire
-(W.WireVersion), so players on an older Wuber do not think a newer one is out, and it does not take the founder's
-word alone. The published zip never has the line: tools/make_release_zip.py refuses a zip whose toc has it.
+(W.WireVersion), so players on an older Wuber do not think a newer one is out. The published zip never has the line: tools/make_release_zip.py refuses a zip whose toc has it.
 
   python tools/test-build.py mark   <Wuber folder>     add the line (nothing else changes; running it twice is fine)
   python tools/test-build.py unmark <Wuber folder>     take the line out

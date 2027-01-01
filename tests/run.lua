@@ -22,9 +22,9 @@ local dir = (arg and arg[0] or "tests/run.lua"):gsub("\\", "/"):match("^(.*)/[^/
 package.path = dir .. "/?.lua;" .. package.path
 local H = require("harness")
 local S = H.state
-local FOUNDER_LOOK = dofile(dir .. "/lib/founder_look.lua")
 local LOW_FARES = dofile(dir .. "/lib/low_fares.lua")
 local DANGER_ON = dofile(dir .. "/lib/danger_on.lua")
+local STARTERS = dofile(dir .. "/lib/starters.lua")
 
 local filter, flags, split = nil, {}, {}
 do
@@ -209,9 +209,9 @@ function test(name, fn)
 		if mf then mf:write(name, "\n") mf:close() end
 	end
 	Safe.start(CUR_PART)
-	H.founderLook = FOUNDER_LOOK[name] == true -- (3.0.0: tests/lib/founder_look.lua)
 	H.lowFares = LOW_FARES[name] == true -- (3.0.1: tests/lib/low_fares.lua)
 	H.dangerOn = DANGER_ON[name] == true -- (3.0.2: tests/lib/danger_on.lua)
+	H.starters = STARTERS[name] == true -- (tests/lib/starters.lua)
 	local ok, err = Safe.judge(runOne(fn))
 	H.textMetrics, H.TEXT_PIXELS, H.ALPHA_HOLD = BASE_TEXT.metrics, BASE_TEXT.pixels, BASE_TEXT.hold
 	local okr = false
@@ -295,7 +295,7 @@ local function driver(w, name, opts)
 		secrets = opts.secrets, openMap = opts.openMap, allowMissing = not HAVE_UI or opts.addonDirs ~= nil, addonDirs = opts.addonDirs,
 		roundOne = opts.roundOne, mooLoaded = opts.mooLoaded, saved = opts.saved, faction = opts.faction, prepare = opts.prepare,
 		lockEngine = opts.netOnly or opts.lockEngine, loadRR = opts.loadRR, shards = opts.shards, simple = opts.simple,
-		locale = opts.locale, languageOn = opts.languageOn, realm = opts.realm, version = opts.version })
+		locale = opts.locale, languageOn = opts.languageOn, realm = opts.realm, version = opts.version, seeds = opts.seeds })
 	if c.W and c.W.Char and opts.frontDoor ~= false then c.W.Char().frontDoor = true end
 	if opts.netOnly then netOnly(c) end
 	return c
@@ -307,7 +307,7 @@ local function rider(w, name, opts)
 		money = opts.money or 100000, secrets = opts.secrets, openMap = opts.openMap, screenW = opts.screenW, screenH = opts.screenH,
 		physH = opts.physH, allowMissing = not HAVE_UI or opts.addonDirs ~= nil, addonDirs = opts.addonDirs, roundOne = opts.roundOne,
 		mooLoaded = opts.mooLoaded, saved = opts.saved, faction = opts.faction, prepare = opts.prepare, version = opts.version, simple = opts.simple,
-		locale = opts.locale, languageOn = opts.languageOn, realm = opts.realm, noPopups = opts.noPopups })
+		locale = opts.locale, languageOn = opts.languageOn, realm = opts.realm, noPopups = opts.noPopups, seeds = opts.seeds })
 	if c.W and c.W.Char and opts.frontDoor ~= false then c.W.Char().frontDoor = true end
 	return c
 end
@@ -2334,10 +2334,10 @@ end
 -- (tests/lib/contract.lua: registered, deps = header Uses, public names and their types).
 local contract = dofile(dir .. "/lib/contract.lua")({ newWorld = newWorld, rider = rider, eq = eq, ok = ok, list = list,
 	readFile = readFile, dir = dir })
-for _, part in ipairs(H.live({ "core/registry_test", "core/base_test", "core/vig_codes_test", "core/proof_test", "core/runtime_cache_test", "core/places_dest_test", "core/place_words_test",
+for _, part in ipairs(H.live({ "core/registry_test", "core/base_test", "core/runtime_cache_test", "core/places_dest_test", "core/place_words_test",
 	"net/many_clients_test",
 	"core/flightpaths_test", "core/flighttimes_test", "core/flightknown_test", "net/explore_test", "ui/rider/flightmap_test", "ui/rider/explore_join_test", "ui/rider/timegold_test", "core/wrapped_test", "core/flight_places_test",
-	"net/portal_test", "net/test_build_quiet_test", "net/raincheck_test", "net/offers_missing_test", "net/bounty_test", "net/vig_test", "net/marks_reach_test", "net/update_test", "net/counts_296_test", "net/own_word_first_296_test", "net/close_prices_test", "net/place_eyes_299_test", "net/version_two_digit_test", "net/grouproute_test", "net/scroll_hop_wire_test", "net/find_without_channel_test", "net/find_log_test", "net/booking_test", "net/for_you_test", "net/heading_layer_test", "net/heading_polestar_test", "net/heading_spf_test", "net/heading_rxp_test", "net/heading_tomtom_test", "net/heading_pin_test", "net/usual_hours_test", "net/hotfix_flight_spread_test", "net/hotfix_beacon_first_test", "net/hotfix_tell_askers_test", "net/hotfix_ask_when_looking_test", "net/hotfix_keep_seat_test", "net/channel_join_265_test", "net/channels_keep_general_trade_test", "net/faction_channel_reload_273_test", "net/helper_channels_265_test", "net/reload_rides_test", "net/paid_reload_scene_test", "net/baller_mode_test", "net/review_fixes_281_test",
+	"net/portal_test", "net/test_build_quiet_test", "net/raincheck_test", "net/offers_missing_test", "net/bounty_test", "net/update_test", "net/counts_296_test", "net/own_word_first_296_test", "net/close_prices_test", "net/place_eyes_299_test", "net/version_two_digit_test", "net/grouproute_test", "net/scroll_hop_wire_test", "net/find_without_channel_test", "net/find_log_test", "net/booking_test", "net/for_you_test", "net/heading_layer_test", "net/heading_polestar_test", "net/heading_spf_test", "net/heading_rxp_test", "net/heading_tomtom_test", "net/heading_pin_test", "net/usual_hours_test", "net/hotfix_flight_spread_test", "net/hotfix_beacon_first_test", "net/hotfix_tell_askers_test", "net/hotfix_ask_when_looking_test", "net/hotfix_keep_seat_test", "net/channel_join_265_test", "net/channels_keep_general_trade_test", "net/faction_channel_reload_273_test", "net/helper_channels_265_test", "net/reload_rides_test", "net/paid_reload_scene_test", "net/baller_mode_test", "net/review_fixes_281_test",
 	"net/price_floor_test", "net/quiet_price_test", "net/price_offer_test", "net/call_test", "net/map_look_test", -- (3.0.0) prices: 1g to set, 50s still heard; very low fares are quiet
 	"net/rings_switch_test", -- rings build: the switch, the hook guard, off = unchanged
 	"net/rings_outbox_test", -- rings build: placeholder, filled by its part
@@ -2432,14 +2432,14 @@ for _, part in ipairs(H.live({ "core/registry_test", "core/base_test", "core/vig
 	"drive/whisper_wuber_only_test", -- 2.8.2: who gets the busy and the pay-by-mail whisper
 	"drive/reset_earnings_test", -- 2.9.2: Reset my earnings
 	"drive/guild_rides_test", -- 2.9.6: "Guild rides on the house" for every way a guild member rides
-	"ui/driver/demand_test", "ui/driver/reach_row_test", "ui/driver/customers_test", "ui/driver/draw_test", "ui/driver/build_test", "ui/driver/rows_test", "ui/driver/sheets_test", "ui/accessibility_esc_test", "ui/accessibility_enter_test", "ui/driver/raid_test", "ui/driver/mini_test", "ui/driver/mini_main_button_test", "ui/driver/earnings_test", "fx/gold_test", "fx/emblem_test", "fx/badge_test", "fx/phone_emblems_test", "fx/flat_effects_test", "fx/portal_pin_spin_test", "fx/arcane_test", "fx/arcane_pack_test", "fx/arcane_final_test", "fx/arcane_wired_test", "fx/arcane_driver_test", "fx/emblem_rank_card_only_test", "fx/arcane_ride_layout_test", "fx/hearthstone_tip_test", "fx/after_dark_test", "fx/beam_up_test", "fx/fx_easy_off_test", "fx/glow_up_test", "fx/no_founder_look_test", "fx/baller_stack_test", "fx/xmas_hat_test", "fx/custom_plates_test", "ui/openmap_card_test", "fx/living_fx_test", "fx/living_readability_test", "fx/living_still_test", "fx/living_crossfade_test", "fx/living_layers_test", "fx/living_glass_stack_test",
+	"ui/driver/demand_test", "ui/driver/reach_row_test", "ui/driver/customers_test", "ui/driver/draw_test", "ui/driver/build_test", "ui/driver/rows_test", "ui/driver/sheets_test", "ui/accessibility_esc_test", "ui/accessibility_enter_test", "ui/driver/raid_test", "ui/driver/mini_test", "ui/driver/mini_main_button_test", "ui/driver/earnings_test", "fx/gold_test", "fx/emblem_test", "fx/badge_test", "fx/phone_emblems_test", "fx/flat_effects_test", "fx/portal_pin_spin_test", "fx/arcane_test", "fx/arcane_pack_test", "fx/arcane_final_test", "fx/arcane_wired_test", "fx/arcane_driver_test", "fx/emblem_rank_card_only_test", "fx/arcane_ride_layout_test", "fx/hearthstone_tip_test", "fx/after_dark_test", "fx/beam_up_test", "fx/fx_easy_off_test", "fx/glow_up_test", "net/no_favourites_test", "fx/baller_stack_test", "fx/xmas_hat_test", "fx/custom_plates_test", "ui/openmap_card_test", "fx/living_fx_test", "fx/living_readability_test", "fx/living_still_test", "fx/living_crossfade_test", "fx/living_layers_test", "fx/living_glass_stack_test",
 	"theme/tokens_test", "theme/living_themes_test", "theme/living_default_test", "theme/living_logo_test", "theme/living_phone_shape_test", "theme/living_contrast_test", "theme/widgets_test", "theme/noglow_test", "theme/segmented_test", "harness_draw", "theme/forms_test", "theme/fit_test", "theme/flow_test", "ui/lists_test", "drive/button_test",
 	"drive/button_seen_test", "ui/tiny_window_test", "drive/blocked_toast_test", "drive/scroll_hop_test", "drive/leads_test", "drive/lead_ping_race_test", "ui/chatclear_test", "ui/client_calls_270_test", "fakegame/fake_shapes_270_test", "fakegame/fake_taxi_270_test", "ui/crewoffer_clear_test", "ui/crewoffer_weekly_test", "run1_h_removal",
 	"scenes/scenes_test",
 	"upgrade/upgrade_saved_vars", -- F2: saved data of older versions upgrades cleanly
 	"upgrade/upgrade_truncated_totals", -- saved totals cut short (no drivers or places table) are counted again
 	-- missing-test notes for the 2.8.2 release: one small test file per helper (first-ever tests of each)
-	"drive/apply_binding_test", "core/lab_stranger_test", "ui/stow_settings_open_test", "drive/button_clicked_test", "drive/caster_busy_test", "ui/flight_quote_test", "ui/credits_info_test", "drive/pumplines_test", "ui/copy_name_test", "net/cold_ask_test", "ui/count_flight_saved_test", "core/place_wire_text_test", "net/group_keys_test", "theme/refresh_shown_test", "theme/pioneer_label_test", "drive/oops_migrate_test", "fx/play_thanks_test", "core/is_seed_test", "fx/rider_gold_test", "net/channel_test_d_test", "net/ring_rider_sync_field_test", "theme/outline_test", "net/ring_sync_note_test", "fx/set_still_test", "theme/roomy_test", "net/may_leave_again_test", "drive/settle_short_test",
+	"drive/apply_binding_test", "core/lab_stranger_test", "ui/stow_settings_open_test", "drive/button_clicked_test", "drive/caster_busy_test", "ui/flight_quote_test", "ui/credits_info_test", "drive/pumplines_test", "ui/copy_name_test", "net/cold_ask_test", "ui/count_flight_saved_test", "core/place_wire_text_test", "net/group_keys_test", "theme/refresh_shown_test", "theme/pioneer_label_test", "drive/oops_migrate_test", "fx/play_thanks_test", "core/is_seed_test", "net/channel_test_d_test", "net/ring_rider_sync_field_test", "theme/outline_test", "net/ring_sync_note_test", "fx/set_still_test", "theme/roomy_test", "net/may_leave_again_test", "drive/settle_short_test",
 	"r24_d_hold", -- BRIEF24 F1 (group D): the alpha hold covers a texture's SetAlpha
 	"r24_e_proof", -- BRIEF24 F2 (group E): SetAlpha held during A.SlideIn / A.ZoomIn
 	"round8_d",

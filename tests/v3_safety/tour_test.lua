@@ -35,7 +35,7 @@ test("tour: every file of shots in tests/layout is named by one part, once", fun
 	end
 	for name in pairs(named) do bad[#bad + 1] = name .. " (there is no such file)" end
 	eq(table.concat(bad, ", "), "", "files named never or twice")
-	ok(n >= 70, "files of shots: " .. n)
+	ok(n >= 69, "files of shots: " .. n)
 end)
 
 test("tour: on a real client every entry runs, and no shot comes twice", function()

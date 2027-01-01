@@ -28,7 +28,7 @@
 --       callers and hooks; ownRandom = true draws its particles from a private generator, so an effect
 --       2.2.3 never played leaves the shared math.random sequence (ride ids) untouched
 --   W.FX.Flipbook(parent, name, size) -> a looping flipbook frame
---   W.FX.Crown(parent, size, seed, look) -> the founder's or VIG's spinning crown (static when fx is off)
+--   W.FX.Crown(parent, size, seed, look) -> a spinning crown (static when fx is off)
 --   W.FX.Badge(parent, id, size, gold)   -> a driver badge token (static unless fx is "full")
 --   W.FX.Portal(parent, size, opts) -> the portal: rune ring, swirl, clicker dots (its own chapter below)
 --   W.FX.Has(name), W.FX.Mode(), W.FX.Refresh(), W.FX.StopAll()
@@ -96,14 +96,14 @@ local BOOKS = {
 for id, first in pairs(BADGE_FIRST) do
 	BOOKS["badge_" .. id] = { sheet = "badges", first = first, count = 10, fps = 12, loop = true, badge = id }
 end
--- the VIG look: one still gold frame per badge and per rank medal (marks_gold.tga; its cell 6 is the gold milestone tile)
+-- in gold: one still gold frame per badge and per rank medal (marks_gold.tga; its cell 6 is the gold milestone tile)
 for n, id in ipairs(FX.BADGE_IDS) do
 	BOOKS["badge_" .. id .. "_gold"] = { sheet = "marks_gold", first = n - 1, count = 1, fps = 1, loop = true, badge = id }
 end
 
 -- 2.6.5 "after dark": the round-2 moments (tools/make_fx_after_dark.py makes Media/fx/ad_<moment>_<letter>.tga). Each
 -- sheet is 1024 x 512, 32 frames in an 8 x 4 grid of cell px played at 18 fps, white light in alpha (ADD), tinted here:
--- violet, and gold only where it means money, the founder or a VIG (the rider's own moments: FX.RiderGold).
+-- violet, and gold only where it means money or a top rank.
 -- still: the frame shown face-on under Reduce motion.
 local AD_VIOLET = { 0.663, 0.455, 0.961 } -- #A974F5
 local AD_GOLD = { 0.976, 0.773, 0.243 } -- C.gold (C is defined below)
@@ -208,9 +208,9 @@ BOOKS.hourglass = { sheet = "hourglass", first = 0, count = 24, fps = 12, loop =
 BOOKS.portal_key = { sheet = "portal_key", first = 0, count = 24, fps = 16, loop = true, fullOnly = true }
 BOOKS.soulshard = { sheet = "soulshard", first = 0, count = 32, fps = 16, loop = true, fullOnly = true }
 
--- Driver titles (W.RANKS rung 1..5 + founder in title_emblems.tga; rungs 6..16 in title_emblems_top.tga)
+-- Driver titles (W.RANKS rung 1..5 in title_emblems.tga; rungs 6..16 in title_emblems_top.tga)
 local TITLE_FIRST = {
-	learner = 0, cabbie = 10, black_cab = 20, chauffeur = 30, knowledge = 40, founder = 50,
+	learner = 0, cabbie = 10, black_cab = 20, chauffeur = 30, knowledge = 40,
 	night_shift = 0, surge_pricing = 10, five_stars = 20, rift_captain = 30,
 	shard_baron = 40, portal_tycoon = 50, closet_captain = 60, grand_summoner = 70,
 	rift_lord = 80, astral_cablord = 90, owns_fleet = 100,
@@ -225,16 +225,14 @@ FX.TITLE_IDS = {
 	"night_shift", "surge_pricing", "five_stars", "rift_captain",
 	"shard_baron", "portal_tycoon", "closet_captain", "grand_summoner",
 	"rift_lord", "astral_cablord", "owns_fleet",
-	"founder",
 }
 function FX.TitleFirst(id) return TITLE_FIRST[id] end
 function FX.TitleSheet(id) return id and TITLE_FIRST[id] and (TOP_TITLES[id] and "title_emblems_top" or "title_emblems") or nil end
--- the emblem for a rank rung; founder = true (the caller checked W.IsCreator) gives the founder's crest
-function FX.TitleForRung(rung, founder)
-	if founder then return "founder" end
+-- the emblem for a rank rung
+function FX.TitleForRung(rung)
 	rung = W.Num(rung)
 	if not rung then return nil end
-	local cap = #FX.TITLE_IDS - 1 -- founder sits last and is never reached by numeric rung
+	local cap = #FX.TITLE_IDS
 	if type(W.RANKS) == "table" and #W.RANKS > 0 and #W.RANKS < cap then cap = #W.RANKS end
 	return FX.TITLE_IDS[math.max(1, math.min(cap, math.floor(rung)))]
 end
@@ -245,7 +243,7 @@ for id, first in pairs(TITLE_FIRST) do
 		BOOKS["title_" .. id .. "_gold"] = { sheet = "title_emblems_top_gold", first = first, count = 10, fps = 12, loop = true, badge = id, still = 0 }
 	end
 end
-for n = 1, 5 do -- rungs 1..5 have VIG gold twins in marks_gold, rungs 6..16 in title_emblems_top_gold (above); the founder's crest keeps its own art
+for n = 1, 5 do -- rungs 1..5 have gold twins in marks_gold, rungs 6..16 in title_emblems_top_gold (above)
 	BOOKS["title_" .. FX.TITLE_IDS[n] .. "_gold"] = { sheet = "marks_gold", first = 7 + n, count = 1, fps = 1, loop = true, badge = FX.TITLE_IDS[n] }
 end
 -- (for the tests) a sheet's grid and a book's frame run, copied
@@ -788,9 +786,9 @@ loadSprites = function(book)
 	for _, m in ipairs(book.motes or {}) do loadSprite(m) end
 end
 
--- The founder's or VIG's crown: glow behind, the Cycles-rendered crown turning, a glint on its gems
--- and motes circling it. seed (name or number) sets where in the turn it starts. look: nil (founder),
--- "gold" (VIG), or "goldBig" (VIG celebration, no native FlipBook).
+-- A crown: glow behind, the Cycles-rendered crown turning, a glint on its gems
+-- and motes circling it. seed (name or number) sets where in the turn it starts. look: nil (violet),
+-- "gold", or "goldBig" (no native FlipBook). Nothing in Wuber puts one over a player.
 function FX.Crown(parent, size, seed, look)
 	local ok, res = pcall(function()
 		size = W.Num(size) or 32
@@ -834,7 +832,7 @@ function FX.Crown(parent, size, seed, look)
 	return nil
 end
 
--- A driver's badge token (W.BADGES id). Unknown ids: nil (nothing shows). gold: VIG gold cell when true.
+-- A driver's badge token (W.BADGES id). Unknown ids: nil (nothing shows). gold: the gold cell when true.
 function FX.Badge(parent, id, size, gold)
 	id = W.Str(id)
 	if not id or not BADGE_FIRST[id] then return nil end
@@ -902,20 +900,15 @@ function FX.TitleEmblem(parent, size, ringSize)
 	return nil
 end
 
--- The player's own driver title id (W.Drive.RankInfo's rung; the founder's crest on the founder's character), or nil.
+-- The player's own driver title id (W.Drive.RankInfo's rung), or nil.
 -- needDriven: nil unless this character has a verified summon (for rider pages: a rider who never drove has no title).
 function FX.MyTitle(needDriven)
 	local DRv = W.Drive
 	if type(DRv) ~= "table" or type(DRv.RankInfo) ~= "function" then return nil end
 	local okI, info = pcall(DRv.RankInfo)
 	if not okI or type(info) ~= "table" then return nil end
-	local founder = false
-	if type(W.IsCreator) == "function" and type(W.Me) == "function" then
-		local okF, yes = pcall(function() return W.IsCreator(W.Me()) end)
-		founder = okF and yes == true
-	end
-	if needDriven and not founder and (W.Num(info.n) or 0) <= 0 then return nil end
-	return FX.TitleForRung(info.rung, founder)
+	if needDriven and (W.Num(info.n) or 0) <= 0 then return nil end
+	return FX.TitleForRung(info.rung)
 end
 
 -- Any looping flipbook by name ("crown", "badge_star", "portal_loop", "coin", ...)
@@ -985,7 +978,7 @@ end
 EFFECTS.booking = adEffect("booking", 260, AD_VIOLET)
 EFFECTS.found = adEffect("found", 260, AD_VIOLET)
 EFFECTS.arrival = adEffect("arrival", 260, AD_VIOLET)
--- the milestone pop (UI.ShowNextPop), and the VIG look: the same pop in gold
+-- the milestone pop (UI.ShowNextPop), and the same pop in gold
 EFFECTS.milestone = adEffect("milestone", 220, AD_VIOLET)
 EFFECTS.milestone_gold = adEffect("milestone", 220, C.gold)
 EFFECTS.milestone_gold.layers[1].book = "milestone_gold"
@@ -996,7 +989,7 @@ EFFECTS.coins = adEffect("bigfare", 260, C.gold)
 EFFECTS.coins.layers[1].book = "coins"
 EFFECTS.fivestar = adEffect("fivestar", 260, AD_VIOLET)
 EFFECTS.goal = adEffect("goal", 260, C.gold)
--- The VIG celebration's light round the crown as it lands at 0.55 s (FX.Moments plays it once; the crown and the words
+-- The golden light round BALLER MODE's shades as they land at 0.55 s (FX.Moments; the shades and the words
 -- are its card's, not layers here).
 EFFECTS.vig = {
 	size = 500, dur = 3.6,
@@ -1017,7 +1010,7 @@ EFFECTS.vig = {
 	},
 }
 
--- Founder gold: each portal effect again with the gold flipbooks and rune ring, and its
+-- Gold: each portal effect again with the gold flipbooks and rune ring, and its
 -- violets mapped to golds, so it reads as the same effect in gold. Built once at load from the
 -- definitions above (no texture is touched until first play).
 local GOLD_MAP = {
@@ -1046,7 +1039,7 @@ EFFECTS.portal_open_gold = goldOf(EFFECTS.portal_open)
 EFFECTS.portal_loop_gold = goldOf(EFFECTS.portal_loop)
 EFFECTS.arrival_gold = goldOf(EFFECTS.arrival)
 
--- The name to play for a portal moment: the gold twin for a genuine founder's summon.
+-- The name to play for a portal moment: its gold twin when gold is asked for.
 function FX.Goldify(name, gold)
 	if gold and (name == "portal_open" or name == "portal_loop" or name == "arrival") then return name .. "_gold" end -- (milestone_gold: UI.ShowNextPop names it)
 	return name
@@ -1472,7 +1465,7 @@ end
 --       accent), and hot (0 .. 1, 1 the moment the summon can be accepted: Full plays the burst once), power, rune, spin (its
 --       light, the ring's strength and its speed), which follow open and the dots unless they are given.
 --       false puts colour, hot, power, rune or spin back to what it is by itself. A nil in the table says nothing at all (Lua
---       leaves it out), so a portal that serves one ride after another is told colour = isFounder and "founder" or false.
+--       leaves it out), so a portal that serves one ride after another is told colour = "founder" (gold) or false.
 --   p:Stop(): it stands still, at its end. p:Play(): it moves again (it does from the start).
 -- It moves only on screen: hidden, in a fight, with Reduce motion or Effects off it is one still picture and no script runs for
 -- it. All portals share the driver frame above and leave nothing behind in memory while they turn. A turn is drawn when its rim
@@ -1812,7 +1805,7 @@ do
 			colour(p.swirl, P.mid)
 			colour(p.streak, P.hot)
 		else
-			-- the old picture has its own colours: only a founder's gold is drawn over it, as before 3.0
+			-- the old picture has its own colours: only gold is drawn over it, as before 3.0
 			local gold = p.role ~= "accent"
 			call(p.swirl, "SetDesaturated", gold)
 			colour(p.swirl, gold and P or C.white)

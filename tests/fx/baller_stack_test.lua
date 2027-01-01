@@ -49,7 +49,7 @@ local function markOn(client, name)
 	end
 end
 
-test("baller stack: on a nameplate the shades sit above the VIG crown, and move up when it comes later", function()
+test("baller stack: on a nameplate the shades sit above the badge, and move up when it comes later", function()
 	local w = T.newWorld()
 	local driver = T.driver(w, BOB, { dest = "Undercity", price = 5000 })
 	T.rider(w, TESTCHAR)
@@ -66,27 +66,27 @@ test("baller stack: on a nameplate the shades sit above the VIG crown, and move 
 	eq(lift(h, plate), DP.StackBottom(key, "shades"), "placed at the stack's shades layer")
 	eq(lift(h, plate), 2, "nothing under them: just over the plate")
 
-	-- the rider turns out to be the founder: the crown comes onto the plate, the shades go above it
-	DW.IsCreator = function(k) return k == key end
+	-- the rider turns out to drive too, with a badge: it comes onto the plate, the shades go above it
+	DW.drivers[key] = { key = key, name = TESTCHAR, addr = TESTCHAR, badge = "bolt", state = "open", dest = "Undercity", price = 5000, heard = driver.env.GetTime() }
 	DP.Sweep()
 	DP.BallerSweep()
-	local crown = markOn(driver, TESTCHAR)
-	ok(crown and crown.plateKind == "crown", "the crown is on the plate")
-	local crownTop = lift(crown, plate) + 46
-	ok(lift(h, plate) >= crownTop, "shades above the crown's top (" .. tostring(lift(h, plate)) .. " >= " .. crownTop .. ")")
-	eq(DP.MarkTop(key), crownTop, "MarkTop is the crown's top")
+	local badge = markOn(driver, TESTCHAR)
+	ok(badge and badge.plateKind == "badge", "the badge is on the plate")
+	local markTop = DP.MarkTop(key)
+	ok(markTop > lift(badge, plate), "MarkTop is over the badge's foot")
+	ok(lift(h, plate) >= markTop, "shades above the badge's top (" .. tostring(lift(h, plate)) .. " >= " .. markTop .. ")")
 
-	-- a Pioneer emblem over the crown (FX.Emblem's top): the shades go above that too
+	-- a Pioneer emblem over the badge (FX.Emblem's top): the shades go above that too
 	local E = DW.Emblem
 	local oldTop = E.PlateTop
 	E.PlateTop = function(k) return k == key and 140 or nil end
 	DP.BallerSweep()
 	ok(lift(h, plate) >= 140, "shades above the emblem's top")
 	E.PlateTop = oldTop
-	-- the emblem's own base is the crown's top (one stack, not the old fixed lifts)
-	eq(E.PlateBottom(key), 2 + E.LOOKS[E.Look()].lift + crownTop + 2, "the emblem starts above the crown")
+	-- the emblem's own base is the badge's top (one stack, not the old fixed lifts)
+	eq(E.PlateBottom(key), 2 + E.LOOKS[E.Look()].lift + markTop + 2, "the emblem starts above the badge")
 
-	-- "Badges over heads" off: no crown drawn, and (3.0.0) no shades either
+	-- "Badges over heads" off: no badge drawn, and (3.0.0) no shades either
 	DW.db.plates = false
 	DW.Fire("SETTINGS", "plates")
 	DP.BallerSweep()
@@ -100,7 +100,7 @@ test("baller stack: on a nameplate the shades sit above the VIG crown, and move 
 	T.clean(w)
 end)
 
-test("baller stack: your own shades over your head, above your crown and your emblem, hidden in combat, instances, first person", function()
+test("baller stack: your own shades over your head, above your emblem, hidden in combat, instances, first person", function()
 	local w = T.newWorld()
 	local rider = T.rider(w, TESTCHAR)
 	T.settle(w)
@@ -125,27 +125,17 @@ test("baller stack: your own shades over your head, above your crown and your em
 	h = P.BallerSelf()
 	ok(h and h:IsShown(), "on again: they are back")
 
-	-- the founder's own crown over the head: the shades sit above it
-	W.IsCreator = function(k) return k == me end -- stub: the test character is no founder
-	P.EnsureSelf()
-	local crown = P.SelfCrown()
-	ok(crown and crown:IsShown(), "your crown shows")
-	w:advance(0.5)
-	ok(h.lastUp >= crown.lastUp + 46, "shades above your crown (" .. tostring(h.lastUp) .. " >= " .. tostring(crown.lastUp + 46) .. ")")
-	eq(h:GetScale(), crown:GetScale(), "one scale for the stack")
-
-	-- your emblem over the crown (the preview stands in for a Pioneer's own): crown < emblem < shades
+	-- your emblem (the preview stands in for a Pioneer's own): emblem < shades
 	W.Emblem.Preview(true)
 	w:advance(0.5)
 	local e = W.Emblem.SelfHolder()
 	ok(e and e:IsShown(), "your emblem shows")
-	ok(e.lastUp >= crown.lastUp + 46, "the emblem sits above the crown")
 	ok(h.lastUp >= e.lastUp + e.stackSize, "the shades sit above the emblem (" .. tostring(h.lastUp) .. " >= " .. tostring(e.lastUp + e.stackSize) .. ")")
 
 	-- mounted: the whole stack goes up, still in order
 	rider.mounted = true
 	w:advance(0.5)
-	ok(h.lastUp >= e.lastUp + e.stackSize and e.lastUp >= crown.lastUp + 46, "mounted: still in order")
+	ok(h.lastUp >= e.lastUp + e.stackSize, "mounted: still in order")
 	rider.mounted = false
 	W.Emblem.Preview(false)
 

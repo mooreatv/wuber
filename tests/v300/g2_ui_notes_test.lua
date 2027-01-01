@@ -70,32 +70,6 @@ test("v300 notes: the line at the top takes no click while it goes", function()
 	done(w)
 end)
 
-test("v300 notes: two drivers at one place on the map: the second one's crown stands on them", function()
-	local w, r, W = rider()
-	local Pins = W.Mod("UI.Map.Pins")
-	local parent = r.env.CreateFrame("Frame", nil, r.env.UIParent)
-	parent:SetSize(1000, 600)
-	local pin, set = Pins.NewPin(parent), {}
-	W.FX.Crown = function(p, _, seed) -- stub: the crown's own look comes from its number
-		local f = r.env.CreateFrame("Frame", nil, p)
-		set[1] = seed
-		f.SetSeed = function(_, n) set[#set + 1] = n end
-		return f
-	end
-	W.VigGold = function() return true end
-	local function paint(id)
-		Pins.Paint(pin, { key = id, name = id, service = id, state = "open", price = 50000, dest = "Ratchet", team = 1 })
-		return set[#set]
-	end
-	local ana, zed = paint("ana"), paint("zed")
-	ok(ana and zed and ana ~= zed, "control: two crowns that look different")
-	eq(paint("ana"), ana, "the first one again: their own crown again")
-	local n = #set
-	paint("ana")
-	eq(#set, n, "nothing is done for one that is up")
-	done(w)
-end)
-
 test("v300 notes: a tip that waited for the first look at the window does not come up in a fight", function()
 	for _, fight in ipairs({ false, true }) do
 		local w, r, W = rider()

@@ -1,8 +1,7 @@
 -- Module: Net.Portal
--- Purpose: the live portal tracker's wire (kind G, driver -> rider), the two-word passphrase, and
---   the founder's genuine gold portal check (W.FounderSummon; W.ride.summonedBy at CONFIRM_SUMMON).
--- API: W.SendRitual, W.Passphrase, W.PASS_WORDS, W.FounderSummon, W.VigSummon, W.GoldSummon
--- Internals: ADJ, NOUN, PHASES, PK, out, heardCount, groupMember, foreignRealm, trustedCaster,
+-- Purpose: the live portal tracker's wire (kind G, driver -> rider) and the two-word passphrase.
+-- API: W.SendRitual, W.Passphrase, W.PASS_WORDS
+-- Internals: ADJ, NOUN, PHASES, PK, out, heardCount,
 --   casterOf, sendNow, prune; hook slot heard (kind G, called by Net.Base's W.NetKind handler)
 -- Uses: Net.Base, Net.Transport, Net.Requests
 -- Later: (none)
@@ -22,13 +21,12 @@
 --
 --   W.SendRitual(rideId, buyer, phase, tapped, need, caster, danger) -> true when sent or waiting
 --   W.Passphrase(rideId, riderKey) -> "Violet Otter" (nil without both)
---   W.FounderSummon(r, what) -> true only for a genuine founder's summon (any doubt: false = violet)
 
 local _, W = ...
 local Mod = W.Module("Net.Portal", { "Net.Base", "Net.Transport", "Net.Requests" })
 local BaseMod = W.Mod("Net.Base")
 local RequestsMod = W.Mod("Net.Requests")
-local ENDED, address, clamp, localInt, myKey = BaseMod.ENDED, BaseMod.address, BaseMod.clamp, BaseMod.localInt, BaseMod.myKey
+local ENDED, address, clamp, localInt = BaseMod.ENDED, BaseMod.address, BaseMod.clamp, BaseMod.localInt
 local netInt, now, rideId = BaseMod.netInt, BaseMod.now, BaseMod.rideId
 local verByRide = RequestsMod.verByRide
 local str = W.Str
@@ -200,95 +198,4 @@ function W.Passphrase(id, riderKey)
 	local h = 0
 	for i = 1, #s do h = (h * 31 + s:byte(i)) % 2147483647 end
 	return ADJ[h % 64 + 1] .. " " .. NOUN[math.floor(h / 64) % 64 + 1]
-end
-
----------------------------------------------------------------------------
--- The founder's gold portal: never on a name in a message alone
----------------------------------------------------------------------------
-
--- Whether a group member's name as the game gives it carries another realm ("Name-Realm",
--- or a second part that is a realm rather than a surname).
-local function foreignRealm(first, second)
-	if second and W.IsRealmTail(second) then return true end
-	local full = second and (first .. " " .. second) or first
-	if full:match("^%S+ %S+%-.+$") then return true end
-	local tail = full:match("%-([^%-]+)$")
-	return tail ~= nil and W.IsRealmTail(tail)
-end
-
--- Whether this key is in my party or raid now, under a name of my own realm.
-local function groupMember(key)
-	if type(UnitName) ~= "function" then return false end
-	local units = {}
-	for i = 1, 4 do units[#units + 1] = "party" .. i end
-	for i = 1, 40 do units[#units + 1] = "raid" .. i end
-	for _, unit in ipairs(units) do
-		local ok, first, second = pcall(UnitName, unit)
-		first, second = ok and str(first) or nil, ok and str(second) or nil
-		if first then
-			local full = second and (first .. " " .. second) or first
-			if W.Key(full) == key or W.Key(first) == key then return not foreignRealm(first, second) end
-		end
-	end
-	return false
-end
-
--- Who cast the ride's summon, from the ride's trusted messages only: the G caster (from the
--- ride's driver), the S payee (the same), else the driver. Two that disagree: nil (doubt).
-local function trustedCaster(r)
-	local g = nil
-	if type(r.ritual) == "table" then g = casterOf(r, r.ritual) end
-	if g == false then return nil end -- (a short name that is neither payee nor driver: doubt)
-	local p = r.payee and W.Key(str(r.payee)) or nil
-	if g and p and g ~= p then return nil end
-	return g or p or (r.driverKey and W.Key(str(r.driverKey))) or nil
-end
-
--- Shared trust check for a summon's caster (used by W.FounderSummon and W.VigSummon).
-local function summonCaster(r, what)
-	local me = myKey()
-	if r.own then
-		local c = r.caster and W.Key(str(r.caster)) or me
-		if c ~= me then return nil end
-		return me
-	end
-	local caster = trustedCaster(r)
-	if not caster or caster == me then return nil end
-	if not groupMember(caster) then return nil end
-	local by = r.summonedBy and W.Key(str(r.summonedBy)) or nil
-	if what == "arrival" and not by then return nil end
-	if by and by ~= caster then return nil end
-	return caster
-end
-
--- true only when the ride's summoner is a genuine founder: a W.CREATOR name (W.IsCreator: on
--- the founders' ruleset) taken from the ride's trusted messages, in my group under a name of my
--- realm, and (once the game's summon box named its caster, W.ride.summonedBy, and always for
--- what = "arrival") the same person the game named. r.own (the founder's own screen): the
--- caster is me, a founder character on the founders' ruleset. Any doubt: false (violet).
-function W.FounderSummon(r, what)
-	if type(r) ~= "table" then return false end
-	if not W.OnFounderRuleset() then return false end
-	local caster = summonCaster(r, what)
-	return caster ~= nil and W.IsCreator(caster) == true
-end
-
--- true when the same trust checks pass and the caster is a non-founder VIG (any ruleset).
-function W.VigSummon(r, what)
-	if type(r) ~= "table" then return false end
-	local caster = summonCaster(r, what)
-	return caster ~= nil and type(W.VigGold) == "function" and W.VigGold(caster) == true
-end
-
--- true when either W.FounderSummon or W.VigSummon answers exactly true (looked up at call time).
-function W.GoldSummon(r, what)
-	if type(W.FounderSummon) == "function" then
-		local ok, res = pcall(W.FounderSummon, r, what)
-		if ok and res == true then return true end
-	end
-	if type(W.VigSummon) == "function" then
-		local ok, res = pcall(W.VigSummon, r, what)
-		if ok and res == true then return true end
-	end
-	return false
 end

@@ -1,12 +1,11 @@
 -- Tests of Net.Portal. Loaded by tests/run.lua with its helper table T.
--- Kind G (the live portal tracker's wire), the passphrase, the founder's gold portal check.
+-- Kind G (the live portal tracker's wire), the passphrase.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 local ANITA, TESTCHAR, BOB = T.ANITA, T.TESTCHAR, T.BOB
 
 test("net.portal: contract (registered, deps, header, public names); idle with no ride", function()
 	local W, w, r, Mod = T.contract("Net.Portal", "tests/net/portal_test.lua", {
-		["W.FounderSummon"] = "function",
 		["W.Passphrase"] = "function",
 		["W.SendRitual"] = "function",
 		["W.PASS_WORDS"] = "table",
@@ -16,8 +15,6 @@ test("net.portal: contract (registered, deps, header, public names); idle with n
 	local sent = #w.addonLog
 	eq(W.SendRitual("rIdAbc", "Wuber TestCharacter", "c", 0, 2, "Anita Lift", 0), false, "no 2.3.0 R from them: nothing sent")
 	eq(#w.addonLog, sent, "no addon message")
-	eq(W.FounderSummon(nil), false, "no ride: violet")
-	eq(W.FounderSummon({ driverKey = "anita lift" }), false, "not in my group: violet")
 	eq(W.ride, nil, "no ride")
 	T.clean(w)
 end)
@@ -215,107 +212,7 @@ test("net.portal: passphrase words: 64 + 64, unique, friendly (every pair passes
 	T.clean(w)
 end)
 
----------------------------------------------------------------------------
--- The founder's gold portal
----------------------------------------------------------------------------
-
--- a rider in a group with these players; a ride from Anita
-local function founderRide(opts)
-	opts = opts or {}
-	local w = T.newWorld({ realm = T.H.FOUNDER_REALM })
-	local d = T.driver(w, opts.driver or ANITA)
-	local r = T.rider(w, TESTCHAR, { prepare = opts.prepare })
-	if opts.realm then r.realm = opts.realm end
-	local names = { opts.driver or ANITA, TESTCHAR }
-	if opts.with then names[#names + 1] = opts.with end
-	if opts.with then w:addBot(opts.with, { spot = "Ratchet" }) end
-	if opts.grouped ~= false then w:group(names) end
-	local ride = { id = "AbCdEf", driverKey = (opts.driver or ANITA):lower(), driver = opts.driver or ANITA, state = "portal" }
-	return w, d, r, ride
-end
-
-test("net.portal: FounderSummon: a genuine founder's ride is gold; arrival needs the game's own summoner", function()
-	local w, d, r, ride = founderRide()
-	local W = r.W
-	eq(W.FounderSummon(ride), true, "Anita, a founder, in my group, on the founders' ruleset")
-	eq(W.FounderSummon(ride, "arrival"), false, "arrival: the game hasn't named the summoner yet")
-	ride.summonedBy = "anita lift"
-	eq(W.FounderSummon(ride, "arrival"), true, "arrival: the game named Anita")
-	ride.summonedBy = "bob stone"
-	eq(W.FounderSummon(ride), false, "the game named someone else: violet")
-	eq(W.FounderSummon(ride, "arrival"), false, "arrival too")
-	T.clean(w)
-end)
-
-test("net.portal: FounderSummon: forged or doubtful founders stay violet", function()
-	-- a non-founder driver
-	local w, d, r, ride = founderRide({ driver = BOB })
-	eq(r.W.FounderSummon(ride), false, "Bob is no founder")
-	-- Bob's ride claims Anita as payee / G caster: Anita isn't in the group
-	ride.payee = ANITA
-	eq(r.W.FounderSummon(ride), false, "payee Anita, not in my group: violet")
-	ride.payee = nil
-	ride.ritual = { casterKey = "anita lift", phase = "c" }
-	eq(r.W.FounderSummon(ride), false, "G caster Anita, not in my group: violet")
-	T.clean(w)
-	-- Anita Lift's name on another ruleset
-	local w2, d2, r2, ride2 = founderRide({ realm = "CAMWOW US2 Realm 1 PvP" })
-	eq(r2.W.FounderSummon(ride2), false, "Anita Lift on a non-founder ruleset: violet")
-	T.clean(w2)
-	-- not grouped
-	local w3, d3, r3, ride3 = founderRide({ grouped = false })
-	eq(r3.W.FounderSummon(ride3), false, "Anita not in my group: violet")
-	T.clean(w3)
-	-- the G caster and the S payee disagree
-	local w4, d4, r4, ride4 = founderRide({ with = T.BEA })
-	ride4.payee = T.BEA
-	eq(r4.W.FounderSummon(ride4), false, "payee Bea (no founder): violet")
-	ride4.ritual = { casterKey = "anita lift" }
-	eq(r4.W.FounderSummon(ride4), false, "caster Anita but payee Bea: doubt, violet")
-	ride4.payee = ANITA
-	eq(r4.W.FounderSummon(ride4), true, "both Anita: gold")
-	T.clean(w4)
-end)
-
-test("net.portal: FounderSummon: G's short caster name (Drive.Kitchen's W.Short) counts only for the ride's payee or driver", function()
-	local w, d, r, ride = founderRide()
-	local W = r.W
-	ride.ritual = { caster = "Anita", casterKey = "anita", phase = "c" }
-	eq(W.FounderSummon(ride), true, "\"Anita\" = the first word of the driver Anita Lift: gold")
-	ride.summonedBy = "anita lift"
-	eq(W.FounderSummon(ride, "arrival"), true, "arrival: the game named Anita Lift")
-	ride.summonedBy = nil
-	ride.payee = ANITA
-	eq(W.FounderSummon(ride), true, "the payee Anita Lift too: gold")
-	ride.ritual = { caster = "Anita Lift", casterKey = "anita lift" }
-	eq(W.FounderSummon(ride), true, "a full name still counts")
-	-- mismatch: a short name that is neither the payee nor the driver is doubt, even on a founder's ride
-	ride.payee = nil
-	ride.ritual = { caster = "Bea", casterKey = "bea" }
-	eq(W.FounderSummon(ride), false, "\"Bea\" on Anita's ride: doubt, violet")
-	ride.ritual = { caster = "Ani", casterKey = "ani" }
-	eq(W.FounderSummon(ride), false, "a part of a word is no match")
-	ride.ritual = { caster = "Lift", casterKey = "lift" }
-	eq(W.FounderSummon(ride), false, "the surname alone is no match")
-	T.clean(w)
-	-- forged: Bob's ride names "Anita" as its caster
-	local w2, d2, r2, ride2 = founderRide({ driver = BOB })
-	ride2.ritual = { caster = "Anita", casterKey = "anita" }
-	eq(r2.W.FounderSummon(ride2), false, "Bob's ride, caster \"Anita\": violet")
-	ride2.payee = ANITA
-	eq(r2.W.FounderSummon(ride2), false, "payee Anita Lift, but she isn't in my group: violet")
-	T.clean(w2)
-end)
-
-test("net.portal: FounderSummon: the founder's own cast; a CONFIRM_SUMMON fills W.ride.summonedBy", function()
-	local w = T.newWorld({ realm = T.H.FOUNDER_REALM })
-	local d = T.driver(w, ANITA)
-	local r = T.rider(w)
-	eq(d.W.FounderSummon({ own = true }), true, "Anita's own screen")
-	eq(d.W.FounderSummon({ own = true, caster = BOB }), false, "someone else's cast on my screen")
-	eq(r.W.FounderSummon({ own = true }), false, "Wuber is no founder")
-	T.clean(w)
-	-- the game's own summoner, read at CONFIRM_SUMMON
+test("net.portal: a CONFIRM_SUMMON fills W.ride.summonedBy", function()
 	local w2 = T.newWorld({ realm = T.H.FOUNDER_REALM })
 	local d2 = T.driver(w2, ANITA)
 	local r2 = T.rider(w2)
@@ -326,9 +223,6 @@ test("net.portal: FounderSummon: the founder's own cast; a CONFIRM_SUMMON fills 
 	w2:summon(d2, TESTCHAR)
 	w2:advance(1)
 	eq(r2.W.ride and r2.W.ride.state, "portal", "the summon is up")
-	do
-		eq(r2.W.ride.summonedBy, "anita lift", "W.ride.summonedBy from the game's summon box")
-		eq(r2.W.FounderSummon(r2.W.ride, "arrival"), true, "a real summon by Anita: gold")
-	end
+	eq(r2.W.ride.summonedBy, "anita lift", "W.ride.summonedBy from the game's summon box")
 	T.clean(w2)
 end)
