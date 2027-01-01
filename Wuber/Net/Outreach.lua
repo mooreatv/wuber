@@ -547,6 +547,12 @@ local function onBookLinkClick(link)
 end
 W.BookLinkClick = onBookLinkClick
 
+-- Wuber's links in the chat: [Book], and the bug report's (W.Error, Core.Runtime)
+local function onChatLink(link)
+	if str(link) == "addon:wuber:bug" then return W.SlashCommand and W.SlashCommand("bug") end
+	return onBookLinkClick(link)
+end
+
 local bookFilterAdded = false
 local bookLinkHooked = false
 local bookLinkOwner = {}
@@ -566,12 +572,12 @@ local function wireBookFromChat()
 	if not bookLinkHooked then
 		local er = _G["EventRegistry"]
 		if type(er) == "table" and type(er.RegisterCallback) == "function" then
-			if pcall(er.RegisterCallback, er, "SetItemRef", function(_, link) onBookLinkClick(link) end, bookLinkOwner) then
+			if pcall(er.RegisterCallback, er, "SetItemRef", function(_, link) onChatLink(link) end, bookLinkOwner) then
 				bookLinkHooked = true
 			end
 		end
 		if not bookLinkHooked and type(hooksecurefunc) == "function" and type(_G["SetItemRef"]) == "function" then
-			if pcall(hooksecurefunc, "SetItemRef", function(link) onBookLinkClick(link) end) then
+			if pcall(hooksecurefunc, "SetItemRef", function(link) onChatLink(link) end) then
 				bookLinkHooked = true
 			end
 		end

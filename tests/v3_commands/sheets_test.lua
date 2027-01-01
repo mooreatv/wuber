@@ -30,7 +30,7 @@ end
 test("v3 sheets data: the bug report: two steps, the text; a tick once it was copied; the Mac has its own key", function()
 	local w, c, _, UI, Mod = start()
 	local d = Mod.Data({ mode = "bug", report = "the text" })
-	eq(d.title, "Bug report") eq(d.step1, "1. Press Ctrl+C") eq(d.step2, "2. Paste it at wuber.io/bug")
+	eq(d.title, "Bug report") eq(d.step1, "1. Press Ctrl+C") eq(d.step2, "2. Paste it at github.com/mooreatv/wuber/issues")
 	eq(d.report, "the text") eq(d.copied, false)
 	for _, k in ipairs({ "other", "ask", "askTitle", "askTip", "under", "sent", "main" }) do eq(d[k], nil, "nothing else is said: " .. k) end
 	d = Mod.Data({ mode = "bug", report = "the text", copied = true }, d)

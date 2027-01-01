@@ -13,7 +13,7 @@ use this key once converted); **places**: the format places to keep; **max**: th
 where known (else keep a label within about 1.3 times the English); **notes**: context, and where a game
 word comes from the client instead.
 
-4404 keys (ruRU has 73 more: the plural few forms).
+4405 keys (ruRU has 73 more: the plural few forms).
 
 | key | where | kind | places | max | notes |
 |---|---|---|---|---|---|
@@ -147,19 +147,20 @@ word comes from the client instead.
 | Complete a summon during WUBER HOUR while opted in. | Core/Stats.lua:451 | sentence |  |  | glossary: summon |
 | WUBER HOUR Driver | Core/Stats.lua:451 | label |  |  | glossary: driver |
 | Take %s rides. | Core/Stats.lua:474 (+1) | format | s |  | glossary: ride |
-| Driver %d | Core/Runtime.lua:361 | format | d |  | glossary: driver |
-| Seller %d | Core/Runtime.lua:362 | format | d |  |  |
-| Clicker %d | Core/Runtime.lua:363 | format | d |  |  |
-| Rider %d | Core/Runtime.lua:364 | format | d |  | glossary: rider |
-| price: free | Core/Runtime.lua:484 (+1) | context |  |  |  |
-| just now | Core/Runtime.lua:573 (+1) | label |  |  |  |
-| %d min ago | Core/Runtime.lua:575 (+1) | format | d |  |  |
-| %d h ago | Core/Runtime.lua:576 | format | d |  |  |
-| the game blocked one of Wuber's actions. | Core/Runtime.lua:959 | sentence |  |  |  |
-| the game blocked %s. | Core/Runtime.lua:960 (+1) | format | s |  |  |
-| Master | Core/Runtime.lua:607 (+2) | pending, label |  |  |  |
-| Combat | Core/Runtime.lua:719 | pending, label |  |  |  |
-| Encounter | Core/Runtime.lua:719 | pending, label |  |  |  |
+| Type %s to report it. | Core/Runtime.lua:70 | format | s |  |  |
+| Driver %d | Core/Runtime.lua:364 | format | d |  | glossary: driver |
+| Seller %d | Core/Runtime.lua:365 | format | d |  |  |
+| Clicker %d | Core/Runtime.lua:366 | format | d |  |  |
+| Rider %d | Core/Runtime.lua:367 | format | d |  | glossary: rider |
+| price: free | Core/Runtime.lua:487 (+1) | context |  |  |  |
+| just now | Core/Runtime.lua:576 (+1) | label |  |  |  |
+| %d min ago | Core/Runtime.lua:578 (+1) | format | d |  |  |
+| %d h ago | Core/Runtime.lua:579 | format | d |  |  |
+| the game blocked one of Wuber's actions. | Core/Runtime.lua:962 | sentence |  |  |  |
+| the game blocked %s. | Core/Runtime.lua:963 (+1) | format | s |  |  |
+| Master | Core/Runtime.lua:610 (+2) | pending, label |  |  |  |
+| Combat | Core/Runtime.lua:722 | pending, label |  |  |  |
+| Encounter | Core/Runtime.lua:722 | pending, label |  |  |  |
 | Sl | Core/Perf.lua:80 | pending, label |  |  |  |
 | Perf (%.1fs, %s, %d calls): | Core/Perf.lua:134 | pending, format | f s d |  |  |
 | Top total: | Core/Perf.lua:151 | pending, sentence |  |  |  |
@@ -259,20 +260,20 @@ word comes from the client instead.
 | UI.RiderPlaces is missing | Net/Discovery.lua:1386 | pending, sentence |  |  |  |
 | Book | Net/Outreach.lua:526 (+1) | label |  |  |  |
 | Leave combat first | Net/Outreach.lua:540 (+6) | label |  |  |  |
-| Network: channel joined, %d driver by whisper. | Net/Outreach.lua:589 | plural | d |  | glossary: driver, whisper |
-| Network: channel joined, %d drivers by whisper. | Net/Outreach.lua:589 | plural | d |  | glossary: driver, whisper |
-| Network: joined (channel %s). | Net/Outreach.lua:590 (+1) | format | s |  |  |
-| Network: channel not joined, %d driver by whisper. | Net/Outreach.lua:592 | plural | d |  | glossary: driver, whisper |
-| Network: channel not joined, %d drivers by whisper. | Net/Outreach.lua:592 | plural | d |  | glossary: driver, whisper |
-| Network: not joined. Requests still work by whisper. | Net/Outreach.lua:593 (+1) | sentence |  |  | glossary: whisper |
-| This account can't send addon messages: listening only. | Net/Outreach.lua:601 | sentence |  |  |  |
-| realm unknown | Net/Outreach.lua:608 | label |  |  |  |
-| by whisper | Net/Outreach.lua:609 | label |  |  | glossary: whisper |
-| on the channel | Net/Outreach.lua:609 | label |  |  |  |
-| Drivers online: %s (%s). | Net/Outreach.lua:612 | format | s s |  | glossary: driver |
-| Drivers online: %s. | Net/Outreach.lua:613 (+1) | format | s |  | glossary: driver |
-| Ruleset: %s. | Net/Outreach.lua:617 | format | s |  |  |
-| unknown | Net/Outreach.lua:617 (+1) | label |  |  |  |
+| Network: channel joined, %d driver by whisper. | Net/Outreach.lua:595 | plural | d |  | glossary: driver, whisper |
+| Network: channel joined, %d drivers by whisper. | Net/Outreach.lua:595 | plural | d |  | glossary: driver, whisper |
+| Network: joined (channel %s). | Net/Outreach.lua:596 (+1) | format | s |  |  |
+| Network: channel not joined, %d driver by whisper. | Net/Outreach.lua:598 | plural | d |  | glossary: driver, whisper |
+| Network: channel not joined, %d drivers by whisper. | Net/Outreach.lua:598 | plural | d |  | glossary: driver, whisper |
+| Network: not joined. Requests still work by whisper. | Net/Outreach.lua:599 (+1) | sentence |  |  | glossary: whisper |
+| This account can't send addon messages: listening only. | Net/Outreach.lua:607 | sentence |  |  |  |
+| realm unknown | Net/Outreach.lua:614 | label |  |  |  |
+| by whisper | Net/Outreach.lua:615 | label |  |  | glossary: whisper |
+| on the channel | Net/Outreach.lua:615 | label |  |  |  |
+| Drivers online: %s (%s). | Net/Outreach.lua:618 | format | s s |  | glossary: driver |
+| Drivers online: %s. | Net/Outreach.lua:619 (+1) | format | s |  | glossary: driver |
+| Ruleset: %s. | Net/Outreach.lua:623 | format | s |  |  |
+| unknown | Net/Outreach.lua:623 (+1) | label |  |  |  |
 | Allgemein | Net/Outreach.lua:94 | pending, label |  |  |  |
 | Generale | Net/Outreach.lua:94 | pending, label |  |  |  |
 | Geral | Net/Outreach.lua:94 | pending, label |  |  |  |
@@ -1854,10 +1855,10 @@ word comes from the client instead.
 | Matches: %s | UI/Settings/Find.lua:392 | format | s |  |  |
 | Clears the search. | UI/Settings/Find.lua:448 | sentence |  |  |  |
 | Click and type a word (sound, invite, map, price) to find a setting. Esc or the x clears it. | UI/Settings/Find.lua:458 (+1) | sentence |  |  |  |
-| No settings match | UI/Settings/Find.lua:550 | label |  |  |  |
-| Try another word, like sound, invite or map. | UI/Settings/Find.lua:554 | sentence |  |  |  |
-| Clears the search and shows every section again. | UI/Settings/Find.lua:558 | sentence |  |  |  |
-| matches: %s | UI/Settings/Find.lua:744 (+1) | format | s |  |  |
+| No settings match | UI/Settings/Find.lua:551 | label |  |  |  |
+| Try another word, like sound, invite or map. | UI/Settings/Find.lua:555 | sentence |  |  |  |
+| Clears the search and shows every section again. | UI/Settings/Find.lua:559 | sentence |  |  |  |
+| matches: %s | UI/Settings/Find.lua:745 (+1) | format | s |  |  |
 | You Drive, You Decide | UI/Settings/Pages.lua:206 (+4) | label |  |  |  |
 | Bolt | UI/Settings/Pages.lua:209 | label |  |  |  |
 | Flame | UI/Settings/Pages.lua:209 | label |  |  |  |

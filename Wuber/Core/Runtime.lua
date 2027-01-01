@@ -40,6 +40,8 @@ function W.LogPlace() return nil end
 function W.LogRefused() end
 
 local seenErrors, errorCount = {}, 0
+-- a click on it opens the bug report (Net.Outreach answers Wuber's chat links)
+local BUG_LINK = "|cffa974f5|Haddon:wuber:bug|h[/wuber bug]|h|r"
 -- (2.3.2, R3) the last 10 errors, for /wuber bug (UI.Bug): { at, where, text, n }, oldest
 -- first; the same error again only counts (n) and moves its time. Session only, never sent.
 W.errorLog = W.errorLog or {}
@@ -65,6 +67,7 @@ function W.Error(where, err)
 	seenErrors[err] = true
 	errorCount = errorCount + 1
 	W.Print("|cffff5050error|r in " .. tostring(where) .. ": " .. err)
+	if errorCount == 1 then W.Print(W.Lf("Type %s to report it.", BUG_LINK)) end
 end
 
 -- Runs fn(...) and reports an error instead of raising it. Returns ok, results.

@@ -153,7 +153,7 @@ Settings are shorter and grouped. Resetting a window position, the big button's 
 
 **A text or a control looks cut off.** Long names and notes wrap instead of being cut off. A long toast message widens to fit a long word and stays on the screen. A cut-off label shows its whole text first in its tooltip. "Tell me when one opens" and "Raid summons" are no longer cut off.
 
-**Bug report.** The first row of Settings opens it, or `/wuber bug`. The whole report is ready and selected: press Ctrl+C (Cmd+C on a Mac) and paste it at wuber.io/bug. It holds no names of other players and no chat, and nothing is sent by itself. Escape closes it.
+**Bug report.** The first row of Settings opens it, or `/wuber bug`. The whole report is ready and selected: press Ctrl+C (Cmd+C on a Mac) and paste it at github.com/mooreatv/wuber/issues. It holds no names of other players and no chat, and nothing is sent by itself. Escape closes it.
 
 ## 11. Not yet proven in the real game
 
