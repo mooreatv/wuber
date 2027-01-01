@@ -339,6 +339,7 @@ if [ -n "${QC_SHARD:-}" ]; then
     esac
     _c+=("${cmds[$k]}"); _l+=("${labels[$k]}")
   done
+  export -n QC_SHARD # (the tests that run this script themselves want all of their own list, not a share)
   notes+=("share $QC_SHARD: ${#_c[@]} of ${#cmds[@]} commands")
   cmds=("${_c[@]}"); labels=("${_l[@]}")
   [ "$list" = 1 ] && { printf 'run: %s\n' "${cmds[@]}"; exit 0; }
