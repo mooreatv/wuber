@@ -550,15 +550,15 @@ function DR.SendBlocklist()
 	sendBlockBatch(keys, 1, 0, blockRun)
 end
 
--- The captain's crew list, as texts that each fit a message: the captain first, then name:role pairs, who is in the group before who is
--- not (first: a key that comes before them all). Plain helpers ("Add anyway", no Wuber) go as P, so no member window takes them for riders.
+-- The captain's crew list, as texts that each fit a message: the captain first, then name:role pairs. When they need more than one: who is
+-- in the group before who is not (first: a key that comes before them all). Plain helpers ("Add anyway", no Wuber) go as P, so no member window takes them for riders.
 local LIST_BYTES = 230 -- (DR.OFFERS.LIST names in each: an older Wuber reads that many beside the captain's, and no second text)
-local function crewParts(first)
+local function crewTexts(passes, first)
 	local texts, text, n = {}, W.Clean((W.myName or W.Me()):gsub("[,:]", ""), 48) .. ":" .. ((DR.IsWarlock and DR.IsWarlock()) and "L" or "H"), 0
-	for pass = 1, 3 do
+	for pass = 1, passes do
 		for _, m in ipairs(DR.char().crew) do
 			local k = W.Key(m.name)
-			if pass == (k == first and 1 or DR.units[k or "?"] and 2 or 3) then
+			if passes == 1 or pass == (k == first and 1 or DR.units[k or "?"] and 2 or 3) then
 				-- P: a helper without Wuber; S: a summoner without Wuber (2.1)
 				local role = (m.app == false and (m.role == "lock" and "S" or "P")) or (m.role == "lock" and "L") or "H"
 				local pair = W.Clean(tostring(m.name):gsub("[,:]", ""), 48) .. ":" .. role
@@ -573,6 +573,10 @@ local function crewParts(first)
 	end
 	texts[#texts + 1] = text
 	return texts
+end
+local function crewParts(first)
+	local texts = crewTexts(1)
+	return #texts == 1 and texts or crewTexts(3, first)
 end
 -- The first of them: what one whisper says. to: who it is for
 function DR.CrewList(to) return crewParts(to)[1] end
