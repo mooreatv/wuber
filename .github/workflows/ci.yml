@@ -29,13 +29,27 @@ jobs:
         run: lua5.1 tools/check.lua
       - name: The marked parts of the screen files
         run: lua5.1 tools/marks.lua
+  # the tests the changed files reach, dealt over six jobs (tools/quick-check.sh, QC_SHARD): a large pull request ran past one job's time
+  tests:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        share: [1, 2, 3, 4, 5, 6]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # the base branch to compare with
+      - name: Install Lua 5.1
+        run: sudo apt-get install -y --no-install-recommends lua5.1 || { sudo apt-get update && sudo apt-get install -y --no-install-recommends lua5.1; }
       - name: The original's released versions some tests play against (their files alone)
-        if: github.event_name == 'pull_request'
         run: git fetch -q --no-tags --depth=1 https://github.com/WuberAddon/wuber 'refs/tags/v2.*:refs/tags/v2.*' 'refs/tags/v3.*:refs/tags/v3.*'
       - name: The tests of the changed files
-        if: github.event_name == 'pull_request'
         env:
           QC_GATES: scoped
+          QC_SHARD: ${{ matrix.share }}/6
         run: QC_JOBS="$(nproc)" bash tools/quick-check.sh --no-map --no-plain --since "origin/${{ github.base_ref }}"
   full:
     if: github.event_name == 'workflow_dispatch'
