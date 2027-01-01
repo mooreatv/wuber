@@ -319,7 +319,7 @@ test("r6 engine: curse (#29): TOC metadata: Author Anita Lift, Category, X-Categ
 	local toc = T.readFile(T.dir .. "/../Wuber/Wuber.toc")
 	ok(toc:find("\n## Author: Anita Lift\n", 1, true), "author")
 	ok(toc:find("\n## Category: ", 1, true) and toc:find("\n## X-Category: ", 1, true), "categories")
-	ok(toc:find("\n## X-Curse-Project-ID: 1813140\n", 1, true), "the CurseForge project id (18 Nov)")
+	ok(toc:find("\n## X-Curse-Project-ID: 1925819\n", 1, true), "the CurseForge project id (18 Nov)")
 	ok(not toc:find("\n# ## X-Curse-Project-ID", 1, true), "no commented placeholder left")
 end)
 

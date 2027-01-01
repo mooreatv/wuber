@@ -1442,6 +1442,7 @@ L["Each page remembers whether you opened or closed it with the button at the to
 L["Driving: riders and notes"] = "駕駛：乘客與備註"
 L["Two words you and the rider both see."] = "你和乘客都看得到的兩個字。"
 L["Typed commands: /wuber drive help"] = "輸入指令：/wuber drive help"
+L["A cleaned-up fork of Anita Lift's Wuber: no character gets special treatment."] = "Anita Lift 的 Wuber 的清理版分支：任何角色都沒有特殊待遇。"
 L["Wuber %s · summons on demand · wuber.io\n/wuber opens this app."] = "Wuber %s · 隨需召喚 · wuber.io\n輸入 /wuber 開啟此應用程式。"
 L["Look of the Wuber window."] = "Wuber 視窗的外觀。"
 L["Changes the colours of the Wuber window at once."] = "立即變更 Wuber 視窗的色彩。"

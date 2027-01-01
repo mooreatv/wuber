@@ -232,7 +232,7 @@ class Release(unittest.TestCase):
         for f in ("CHANGELOG-%s.md" % VER, "curseforge-changelog-%s.md" % VER, "github-release-%s.md" % VER):
             self.assertTrue(os.path.isfile(os.path.join(self.out, f)), f)
         body = read(os.path.join(self.out, "github-release-%s.md" % VER))
-        self.assertEqual(body, "# Wuber %s\n\nThe driver list keeps its place.\n\n[Get Wuber on CurseForge](https://www.curseforge.com/wow/addons/wuber)\n" % VER, "the GitHub release body is the player part and the CurseForge link")
+        self.assertEqual(body, "# Wuber %s\n\nThe driver list keeps its place.\n\n[Get Wuber on CurseForge](https://www.curseforge.com/wow/addons/wuber-summons)\n" % VER, "the GitHub release body is the player part and the CurseForge link")
         tested = read(os.path.join(self.out, "TESTED.txt"))
         self.assertIn("commit=" + head, tested)
         self.assertIn("release: READY " + VER, out)

@@ -1,8 +1,10 @@
-# Wuber
+# Wuber Summons Reborn
 
-**[Get Wuber on CurseForge](https://www.curseforge.com/wow/addons/wuber)** · [Website](https://wuber.io/) · [Watch live](https://www.youtube.com/@WuberAddon/live) · [Support on Ko-fi](https://ko-fi.com/wuber)
+A cleaned-up fork of Anita Lift's Wuber 4.2.0: no character gets special treatment. It works with the original: same folder, settings and channel.
 
-**Wuber - Summoning Portals, Food & Water Delivery.** Warlock summon service and summoning portals, plus Mage conjured food and water delivery, in WoW Forever: book in one click.
+**[Get Wuber Summons Reborn on CurseForge](https://www.curseforge.com/wow/addons/wuber-summons)** · [Code](https://github.com/mooreatv/wuber)
+
+**Summoning Portals, Food & Water Delivery.** Warlock summon service and summoning portals, plus Mage conjured food and water delivery, in WoW Forever: book in one click.
 
 Wuber is a World of Warcraft addon that lets you call a summon the way you would call a ride. It shows which Warlocks are online, where they are and what they charge, and you book one with a click. Warlocks can drive too: the Drive tab runs a queue, invites riders, opens the trade for the fare and keeps a small ledger.
 
@@ -16,7 +18,7 @@ In game, type `/wuber` (or `/ride`) to open Wuber. Useful subcommands: `/wuber a
 In Settings under Window, the `Theme` control switches the Wuber window live without `/reload` (`Classic`, `Daylight`, `Night`, `Fel`).
 
 ## Install
-1. Get the latest version from [Wuber on CurseForge](https://www.curseforge.com/wow/addons/wuber) (or download the release zip from this repository's Releases when it has one).
+1. Get the latest version from [Wuber on CurseForge](https://www.curseforge.com/wow/addons/wuber-summons) (or download the release zip from this repository's Releases when it has one).
 2. Unzip so that the folder `Wuber` sits inside your game's `Interface\AddOns` folder.
 3. Start the game, tick Wuber on the AddOns list and type `/wuber`.
 
@@ -46,7 +48,7 @@ You need Lua 5.1 (not LuaJIT; the tests rely on 5.1's table order), Python 3, an
 - `AGENTS.md`, `ROLES.md`, `CODE-RULES.md`: how a person or an AI assistant should work in this repository.
 
 ## Contributing
-Work is tracked in the Issues tab. Open a branch, make the change with a test, open a pull request. Any new words that players see need the maintainer's approval first. See CONTRIBUTING.md.
+Open a branch, make the change with a test, open a pull request. Any new words that players see need the maintainer's approval first. See CONTRIBUTING.md.
 
 ## Credits
 Font: Inter (SIL Open Font License 1.1). Logo art by Anita Lift. Arcane effects pack: six pieces from the Google pack and three from the Claude pack, rendered with Blender (see docs/FX-REPORT.md).

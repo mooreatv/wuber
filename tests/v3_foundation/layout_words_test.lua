@@ -95,7 +95,8 @@ for _, loc in ipairs({ "deDE", "ruRU", "frFR", "esES", "esMX", "ptBR", "koKR", "
 			local w, c, Th, page = world(loc)
 			-- (no column can break a word: one longer than the narrowest column in these letters is tried in the next smaller ones,
 			-- and one longer than it even in the smallest is not for such a column)
-			local function fits(text, size) return longest(Th, page, size or "caption", text, not spaced and "[!-~]+[\227\239\128-\191]*" or nil) <= 144 end
+			-- (a dash between two times, "%02d:00–%02d:00", holds them together as a hyphen does: one word)
+			local function fits(text, size) return longest(Th, page, size or "caption", (text:gsub("\226\128\147", "-")), not spaced and "[!-~]+[\227\239\128-\191]*" or nil) <= 144 end
 			local texts, all, own = sample(c.W, 40, fits)
 			ok(#texts >= 40 and own > #texts * 0.8, "enough texts, in this language: " .. own .. " of " .. #texts .. " of " .. all)
 			local col = Th.Column(page, { scroll = true })

@@ -40,7 +40,7 @@ NAME_OK = re.compile(r"^(?:[0-9]+|[a-z0-9][a-z0-9._-]*)\.md$")
 SKIP = {"readme.md"}
 FIELD = re.compile(r"^([A-Za-z][A-Za-z ]*?)\s*:\s*(.*)$")
 KNOWN = {"for", "changelog", "player text", "restart"}
-DOWNLOAD_LINE = "[Get Wuber on CurseForge](https://www.curseforge.com/wow/addons/wuber)"
+DOWNLOAD_LINE = "[Get Wuber on CurseForge](https://www.curseforge.com/wow/addons/wuber-summons)"
 RELOAD = "~~/reload~~".replace("~~", chr(96))
 
 

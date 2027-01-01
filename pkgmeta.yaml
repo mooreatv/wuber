@@ -1,0 +1,38 @@
+# For BigWigsMods/packager (.github/workflows/packaging.yaml): only the folder Wuber/ ships, without its features' tests.
+package-as: Wuber
+
+ignore:
+    - Wuber/Features/*/tests
+    - .agents
+    - .github
+    - brand
+    - docs
+    - lab
+    - release
+    - site
+    - streamer-kit
+    - tests
+    - tools
+    - AGENTS.md
+    - ARCHITECTURE.md
+    - CLAUDE.md
+    - CODE-RULES.md
+    - CODE_OF_CONDUCT.md
+    - CONTRIBUTING.md
+    - GEMINI.md
+    - LICENSE
+    - NOTICE
+    - PROMISES-B20.md
+    - PROMISES-W4.md
+    - README.md
+    - ROLES.md
+    - SECURITY.md
+    - pkgmeta.yaml
+    - scrub-check.py
+    - scrub-patterns.public.txt
+    - test_scrub_check.py
+
+move-folders:
+  Wuber/Wuber: Wuber
+
+enable-nolib-creation: no

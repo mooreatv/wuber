@@ -70,8 +70,11 @@ local function buildSplash(win)
 	local badge = T.Tex(sp.art, "badge", "ARTWORK")
 	badge:SetAllPoints(sp.art)
 	T.Try(sp.art, "SetClipsChildren", true) -- (2.6.0) the shimmer sweeps inside the logo's box only
+	sp.edition = T.Text(sp, "heading", "glow", "CENTER", "bold") -- under the logo, which says Wuber
+	sp.edition:SetPoint("TOP", sp.art, "BOTTOM", 0, -4)
+	sp.edition:SetText(W.EDITION)
 	sp.caption = T.Text(sp, "sub", "muted", "CENTER", "medium")
-	sp.caption:SetPoint("TOP", sp.art, "BOTTOM", 0, -22)
+	sp.caption:SetPoint("TOP", sp.art, "BOTTOM", 0, -34)
 	sp.caption:SetText(W.L["Summons, on demand"])
 	sp:Hide()
 	return sp

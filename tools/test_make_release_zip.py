@@ -96,7 +96,7 @@ class Cli(unittest.TestCase):
         self.assertIn("CHANGELOG.md:1:", r.stderr)
 
 
-TOC = ("## Interface: 16001\n## Title: Wuber\n## Version: 1.2.3-dev\n## X-License: GPL-3.0-only\n## X-Curse-Project-ID: 1813140\n"
+TOC = ("## Interface: 16001\n## Title: Wuber\n## Version: 1.2.3-dev\n## X-License: GPL-3.0-only\n## X-Curse-Project-ID: 1925819\n"
        "Core\\Base.lua\na.lua\n")
 BASE = '-- the author\nlocal _, W = ...\nW.VERSION = "1.2.3-dev"\nW.PREFIX = "WUBER"\n'
 

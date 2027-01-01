@@ -1,15 +1,5 @@
-# The heavy checks: suite x18, layout x9, layout-extra, layout-languages x5 (33 jobs).
-# Split (the maintainer, 14 Dec 2026: "alternate and just try and fill them that way"): a run that may use the overflow
-# runs input part=home here (13 jobs) and part=overflow there (20 jobs), about 40:60 like the two pools, at the same time.
-# Every job is in exactly one of the two shares (tools/test_ci_overflow.py). part=all (the default) runs all 33.
-# ONE file, called two ways, so the two sides can never differ:
-#   at home:   .github/workflows/ci.yml, job "heavy" (uses: ./.github/workflows/checks-heavy.yml), on WuberAddon/wuber's own runners
-#   overflow:  tools/ci-overflow/split.yml, copied into the overflow repository in the wuber-garage org, which calls THIS file
-#              (WuberAddon/wuber/.github/workflows/checks-heavy.yml@main) on that org's runners when ours are all busy.
-# Every step reads the tested commit and the pull request facts from the inputs, never from github.*, because in the
-# overflow repository github.* describes the overflow run, not Wuber's pull request.
-# The overflow side's result only counts when tools/ci-overflow/wait.py has checked that the run used this file's exact
-# bytes (referenced_workflows) and the split.yml of this tree; tools/test_ci_overflow.py checks the wiring.
+# The full checks: suite x18, layout x9, layout-extra, layout-languages x5 (33 jobs). Only ci.yml calls this, for a run by hand.
+# (The inputs event, base_ref, head_ref, pr_head and part are from the original's setup, where pull requests ran this too.)
 name: checks-heavy
 on:
   workflow_call:

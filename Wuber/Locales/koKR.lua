@@ -1442,6 +1442,7 @@ L["Each page remembers whether you opened or closed it with the button at the to
 L["Driving: riders and notes"] = "운행: 승객과 메모"
 L["Two words you and the rider both see."] = "나와 승객 모두에게 보이는 두 단어."
 L["Typed commands: /wuber drive help"] = "입력 명령: /wuber drive help"
+L["A cleaned-up fork of Anita Lift's Wuber: no character gets special treatment."] = "Anita Lift의 Wuber를 정리한 포크입니다. 어떤 캐릭터도 특별 대우를 받지 않습니다."
 L["Wuber %s · summons on demand · wuber.io\n/wuber opens this app."] = "Wuber %s · 필요할 때 소환 · wuber.io\n/wuber로 이 앱을 엽니다."
 L["Look of the Wuber window."] = "Wuber 창의 모양."
 L["Changes the colours of the Wuber window at once."] = "Wuber 창의 색을 바로 바꿉니다."

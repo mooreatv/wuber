@@ -565,8 +565,9 @@ end
 -- the footer under the window's section (UI.Settings.Panel's st.about)
 local function aboutText()
 	local v = type(W.NewerVersion) == "function" and S(call(W.NewerVersion)) or nil
-	if v then return W.Lf("Wuber %s · Wuber %s is out. Get it on CurseForge.\n/wuber opens this app.", tostring(W.VERSION or ""), v) end
-	return W.Lf("Wuber %s · summons on demand · wuber.io\n/wuber opens this app.", tostring(W.VERSION or ""))
+	local line = v and W.Lf("Wuber %s · Wuber %s is out. Get it on CurseForge.\n/wuber opens this app.", W.ShownVersion(), v)
+		or W.Lf("Wuber %s · summons on demand · wuber.io\n/wuber opens this app.", W.ShownVersion())
+	return line .. "\n" .. W.L["A cleaned-up fork of Anita Lift's Wuber: no character gets special treatment."]
 end
 
 -- [acts]
@@ -1599,7 +1600,7 @@ function Mod.buildAboutPage(makePage)
 	st.about:SetWidth(INNER)
 	Try(st.about, "SetWordWrap", true)
 	st.about:SetText(aboutText())
-	winFoot.baseH = 60
+	winFoot.baseH = 88
 end
 
 local function syncUpdates()
