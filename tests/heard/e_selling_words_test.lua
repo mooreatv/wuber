@@ -238,7 +238,8 @@ test("heard selling words: the advert filter and the chat reader still refuse or
 	w:advance(3)
 	for _, line in ipairs({ "Selling summons to Orgrimmar 1g", "cheap summons to Orgrimmar 50s", "WTS summons to Orgrimmar 1 gold" }) do
 		eq(DR.SellerLine(line), "Orgrimmar", "heard as a seller: " .. line)
-		eq(W.SentenceSpam(line, true), "word", "refused in a driver's own line: " .. line)
+		-- ("selling" is a driver's own sales word, W.Words.ALLOWED_OWN; cheap and gold are not)
+		eq((W.SentenceSpam(line, true)), not line:find("Selling", 1, true) and "word" or nil, "in a driver's own line: " .. line)
 		eq((DR.Careful(line, "public", "Dan Miller")), "ignore", "never a rider: " .. line)
 	end
 	T.clean(w)

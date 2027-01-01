@@ -1831,7 +1831,8 @@ local function isSpamWord(set, word)
 	return #word > 3 and word:sub(-1) == "s" and set[word:sub(1, -2)] == true
 end
 
--- Why a service name is refused ("word", "digits", "letters", "link"), or nil if it is fine.
+-- Why a service name is refused ("word", "digits", "letters", "link"), or nil if it is fine. For "word" also the word, in small
+-- letters (nil when the lists are not loaded).
 -- Whole words only, so "Orgrimmar Express", "Goldshire Cabs" and "Wuber Network" pass;
 -- "g o l d" and "go ld" are caught by joining the short pieces.
 local function spamReason(text, sentence, own)
@@ -1862,31 +1863,33 @@ local function spamReason(text, sentence, own)
 	local singles, run, runCount = 0, "", 0
 	local function endRun()
 		if runCount >= 2 then
-			if isSpamWord(set, run) then return true end
+			if isSpamWord(set, run) then return run end
 			for w in pairs(set) do
-				if #w >= 4 and run:find(w, 1, true) then return true end
+				if #w >= 4 and run:find(w, 1, true) then return w end
 			end
 		end
 		run, runCount = "", 0
-		return false
+		return nil
 	end
 	for token in low:gmatch("[^%s'%-]+") do
-		if isSpamWord(set, token) then return "word" end
+		if isSpamWord(set, token) then return "word", token end
 		if sentence and #token == 1 then singles = singles + 1 end
 		if #token <= 2 then
 			run, runCount = run .. token, runCount + 1
-		elseif endRun() then
-			return "word"
+		else
+			local found = endRun()
+			if found then return "word", found end
 		end
 	end
-	if endRun() then return "word" end
+	local found = endRun()
+	if found then return "word", found end
 	if not sentence then
 		-- (plain letters that stand alone; short words of one Cyrillic letter are words)
 		for word in tostring(raw):gsub("[^%w\128-\255]", " "):gmatch("%S+") do if #word == 1 then singles = singles + 1 end end
 	end
 	if singles >= 2 then return "letters" end
 	local joined = low:gsub("[%s'%-]", "")
-	if isSpamWord(set, joined) then return "word" end
+	if isSpamWord(set, joined) then return "word", joined end
 	return nil
 end
 
@@ -1905,11 +1908,12 @@ function W.SpamReason(text)
 	return why
 end
 
--- own = true: the driver's OWN advert line or message (W.Words.ALLOWED_OWN words, "WTS", pass there).
+-- own = true: the driver's OWN advert line or message (W.Words.ALLOWED_OWN words, "WTS" and "selling", pass there).
+-- For "word" also the refused word.
 function W.SentenceSpam(text, own)
-	local why = spamReason(text, true, own == true)
+	local why, word = spamReason(text, true, own == true)
 	if why == "letters" then return nil end
-	return why
+	return why, word
 end
 
 -- What is left of a character's name in plain English letters ("Bjrn" of Björn), "Driver" when none are: until 3.0.0 a driver

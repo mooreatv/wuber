@@ -60,7 +60,7 @@ local function hasLink(text)
 end
 
 -- The cleaned note and nil, or nil and why it was refused ("empty" is nil, nil: no note). why: "codes" (a colour
--- code, link or texture), "link", or the reason W.SentenceSpam gives.
+-- code, link or texture), "link", or the reason W.SentenceSpam gives (for "word" the refused word comes third).
 function DL.CleanNote(text)
 	local raw = W.Plain(text)
 	if type(raw) ~= "string" then return nil, nil end
@@ -68,13 +68,14 @@ function DL.CleanNote(text)
 	if hasLink(raw) then return nil, "link" end
 	local s = raw:gsub("[^%w '%-,%.!%?:%(%)]", "")
 	if hasLink(s) then return nil, "link" end
-	local why = W.SentenceSpam and W.SentenceSpam(raw, true)
-	if why then return nil, why end
+	local why, word
+	if W.SentenceSpam then why, word = W.SentenceSpam(raw, true) end
+	if why then return nil, why, word end
 	s = W.Clean(s, DL.NOTE_MAX)
 	if s == "" then return nil, nil end
 	-- cutting may leave digits that read as gold-selling only in the cut text: check the result too
-	local why2 = W.SentenceSpam and W.SentenceSpam(s, true)
-	if why2 then return nil, why2 end
+	if W.SentenceSpam then why, word = W.SentenceSpam(s, true) end
+	if why then return nil, why, word end
 	return s, nil
 end
 

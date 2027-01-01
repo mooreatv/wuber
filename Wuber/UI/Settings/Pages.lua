@@ -585,8 +585,8 @@ local SAVE = {
 			st.noteWhy = nil
 			return setChar("driverNote", nil) -- emptied: no note, nothing new is sent
 		end
-		local clean, why = W.DriverList.CleanNote(text)
-		st.noteWhy = not clean and (LISTWORDS.noteWhy[why or "none"] or LISTWORDS.noteWhy.other) or nil
+		local clean, why, word = W.DriverList.CleanNote(text)
+		st.noteWhy = not clean and (word and W.Lf("\"%s\" is a word Wuber's spam check blocks", word) or LISTWORDS.noteWhy[why or "none"] or LISTWORDS.noteWhy.other) or nil
 		if not clean then return false, "refused" end -- (the saved note stays; why stands under the box)
 		setChar("driverNote", clean) -- the next regular beacon carries it (no send now)
 	end,

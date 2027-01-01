@@ -140,6 +140,8 @@ test("v3 messages data: too long, refused by the spam check, and refused by Save
 	local e = data(Mod).editor
 	has(e.why, "The spam check would refuse this (it has ") ok(not e.why:find("(link)", 1, true), "a sentence, not the engine's word")
 	eq(e.save.off, e.why, "Save says why")
+	Mod.Acts.typed("Wuber summons, cheap")
+	eq(data(Mod).editor.why, "The spam check would refuse this (\"cheap\" is a word Wuber's spam check blocks). Change the words.", "which word")
 	local long = ("summon time "):rep(17)
 	Mod.Acts.typed(long)
 	e = data(Mod).editor

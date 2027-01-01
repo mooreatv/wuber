@@ -1288,6 +1288,9 @@ function DR.SellerLine(text)
 	-- a link or a long number is never a seller's; a blocked word ("selling", "cheap", "gold") only in a plain advert
 	local spam = W.SentenceSpam(text, true)
 	if spam and spam ~= "word" then return nil end
+	-- (a driver may write "selling" in their own advert, W.Words.ALLOWED_OWN; in a stranger's line it still asks for a plain one)
+	local low = text:lower()
+	if low:find("%f[%w]sells?%f[%W]") or low:find("%f[%w]sellings?%f[%W]") then spam = "word" end
 	local plain, plainCost = plainAdvert(text)
 	if plain then return plain[1], plainCost end
 	if spam then return nil end

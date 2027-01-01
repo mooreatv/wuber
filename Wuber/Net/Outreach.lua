@@ -178,7 +178,7 @@ end
 
 -- The driver's own advert line (2.0, the driver engine's "My advert line"): the tag always
 -- first, no links or codes, at most 200 bytes. Returns the line, or nil and why ("text":
--- nothing left; "spam" and W.SpamReason's reason). A short word like "a" or "I" is fine in a
+-- nothing left; "spam", W.SpamReason's reason and the refused word). A short word like "a" or "I" is fine in a
 -- sentence: only W.SpamReason's "letters" rule is not applied to whole lines.
 -- An advert line without what Wuber filled in (for the spam check): the player's guild name,
 -- the service name and money amounts ("1000g", "5g 25s", "80s") taken out.
@@ -238,8 +238,10 @@ function W.AdvertOwnText(text)
 	end
 	-- (the spam check reads the driver's own words, not what Wuber
 	-- filled in: the guild's name, the service name and the fare never trip it)
-	local why = W.SentenceSpam and W.SentenceSpam(W.AdvertWords(t), true)
-	if why and why ~= "letters" then return nil, "spam", why end
+	if W.SentenceSpam then
+		local why, word = W.SentenceSpam(W.AdvertWords(t), true)
+		if why and why ~= "letters" then return nil, "spam", why, word end
+	end
 	-- the editor's limit counts the driver's own words; the tag and its space go in front on top of it
 	return W.Clean(W.ADVERT_TAG .. " " .. t, NETK.ADVERT_MAX + #W.ADVERT_TAG + 1)
 end
