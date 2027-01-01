@@ -11,7 +11,7 @@
 --   UI.Tips' card shows (the frame WuberTipCard, read by its name).
 --   The common rules (combat, a cinematic, the first seconds after login, another card up) are UI.MayOpen("coach") (UI.Kit); its own
 --   rules are that the player asked for it, Home in the Ride tab, no ride and no summon.
--- Events: listens MAYOPEN_CLOSED, EATS, On CONFIRM_SUMMON; fires SETTINGS
+-- Events: listens MAYOPEN_CLOSED, On CONFIRM_SUMMON; fires SETTINGS
 -- Standalone: no
 -- Test: tests/v3_cards/draw_test.lua, tests/v3_cards/data_test.lua, tests/v24/f3_l_coach_test.lua
 -- From: UI.lua 4354-4522 (Wuber 2.2.1)
@@ -580,14 +580,6 @@ maybeCoachAgain = function() UI.MaybeCoach() end
 -- a fight or a cinematic closes it (UI.GameClosed): never "done", and it comes back when the rules allow
 W.Listen("MAYOPEN_CLOSED", function(reason)
 	if ui.coaching then GUIDE.aside(reason) end
-end)
-
--- (2.8.2) a Wuber Eats offer or order went live while the guide is up: it goes away for now (never "done")
--- and comes back once nothing is live (UI.MayOpen holds it while UI.EatsLive())
-W.Listen("EATS", function(what)
-	if what ~= "offer" and what ~= "order" and what ~= "accepted" then return end
-	if not (type(UI.EatsLive) == "function" and UI.EatsLive()) then return end
-	if ui.coaching then GUIDE.aside("eats") end
 end)
 
 -- internals other modules use (bound at load by later modules, or called late)

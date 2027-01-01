@@ -319,11 +319,11 @@ end
 -- nothing sent, saved, matched or whispered ever goes through it (those keep the real name). Off (the default) it is
 -- W.Short(name) (first name), W.Full(name) with form "full" (crew, who share first names) or the name as given with form "as". On (W.db.streamHide) every
 -- player but me shows as "Rider 1", "Driver 2", ...: one number per player for the whole session, counted per role, and
--- the role a player is first drawn in stays theirs. role: "rider", "driver", "seller" (heard in public chat, never a driver), "clicker" (UI.Driver.FindClickers) or "mage" (Wuber Eats); none = a rider.
+-- the role a player is first drawn in stays theirs. role: "rider", "driver", "seller" (heard in public chat, never a driver), "clicker" (UI.Driver.FindClickers); none = a rider.
 -- A text that is no name ("", "?", a placeholder like "your driver" the caller leaves alone) is returned as it is.
 local STREAM_ALIAS_CAP = 2000
 local streamOrder, streamHead, streamSize = {}, 1, 0
-W.streamAlias = { byKey = {}, shown = {}, count = { rider = 0, driver = 0, seller = 0, clicker = 0, mage = 0 } }
+W.streamAlias = { byKey = {}, shown = {}, count = { rider = 0, driver = 0, seller = 0, clicker = 0 } }
 function W.StreamOn() return type(W.db) == "table" and W.db.streamHide == true end
 function W.ShowName(name, role, form)
 	if type(name) ~= "string" then return "?" end
@@ -347,7 +347,7 @@ function W.ShowName(name, role, form)
 				a.byKey[oldKey] = nil
 			end
 		end
-		if role ~= "rider" and role ~= "driver" and role ~= "seller" and role ~= "clicker" and role ~= "mage" then
+		if role ~= "rider" and role ~= "driver" and role ~= "seller" and role ~= "clicker" then
 			role = "rider"
 		end
 		a.count[role] = a.count[role] + 1
@@ -361,7 +361,6 @@ function W.ShowName(name, role, form)
 		if hit.role == "driver" then text = W.Lf("Driver %d", hit.n)
 		elseif hit.role == "seller" then text = W.Lf("Seller %d", hit.n)
 		elseif hit.role == "clicker" then text = W.Lf("Clicker %d", hit.n)
-		elseif hit.role == "mage" then text = W.Lf("Mage %d", hit.n)
 		else text = W.Lf("Rider %d", hit.n) end
 		hit.text, a.shown[text] = text, true
 	end
@@ -583,14 +582,14 @@ end
 
 -- What plays for each name: a file of Wuber's own (Media/sound, 3.0.0), or the number of a sound of the game's.
 -- request: a rider asks this driver; yes: the driver said yes; ready: the summon is up; coin/tip: a fare paid; click: a button; wrong:
--- something did not work; meal: the food is on its way; served: it is here; baller: BALLER MODE; hour: WUBER HOUR begins; lead: somebody in
+-- something did not work; baller: BALLER MODE; hour: WUBER HOUR begins; lead: somebody in
 -- chat may want a ride; trade: the gold is in the trade window; milestone: a ride milestone. (GLOW UP's three: FX.Moments.)
 -- Of the game's: open/close the bag sounds; found the ready check; alert (the driver's alerts) the raid warning; ping; invite: somebody
 -- joined the raid while driving; fare1..fare8: the rising run of fares.
 local OWN = "Interface\\AddOns\\Wuber\\Media\\sound\\"
 W.SOUND = {
 	request = OWN .. "ride_request.ogg", yes = OWN .. "driver_yes.ogg", ready = OWN .. "summon_ready.ogg", coin = OWN .. "paid.ogg", tip = OWN .. "paid.ogg",
-	click = OWN .. "tap.ogg", wrong = OWN .. "error.ogg", meal = OWN .. "food_on_way.ogg", served = OWN .. "food_arrived.ogg",
+	click = OWN .. "tap.ogg", wrong = OWN .. "error.ogg",
 	baller = OWN .. "baller_mode.ogg", hour = OWN .. "wuber_hour.ogg", lead = OWN .. "chat_lead.ogg", trade = OWN .. "payment_ready.ogg",
 	milestone = OWN .. "milestone.ogg",
 	open = 850, close = 851, ping = 3175, found = 8960, alert = 8959,
@@ -740,8 +739,8 @@ W.blocked = {}
 -- cap names: "accept" (AcceptGroup), "trade" (AcceptTrade / SetTradeMoney), "leave" (LeaveParty);
 -- 2.0's driver engine adds "invite" (InviteUnit), "chat" (SendChatMessage), "comm" (the
 -- crew's addon messages), "bell" (the alert character's whispers) and "trade-open"
--- (InitiateTrade); "trade-close" (CloseTrade, 2.7.0: a gifted ride's trade); "trade-item" and "trade-item-click" (3.0.0, Eats.Handover:
--- a stack from the bags into the trade window, by itself and inside the Mage's click).
+-- (InitiateTrade); "trade-close" (CloseTrade, 2.7.0: a gifted ride's trade); "trade-item" and "trade-item-click" (3.0.0:
+-- a stack from the bags into the trade window, by itself and inside a click; nothing uses them since 5.1.0).
 local CAP_OF = { { "AcceptGroup", "accept" }, { "DeclineGroup", "decline" }, { "AcceptTrade", "trade" }, { "SetTradeMoney", "trade" },
 	{ "LeaveParty", "leave" }, { "InitiateTrade", "trade-open" }, { "CloseTrade", "trade-close" }, { "InviteUnit", "invite" },
 	{ "SendChatMessage", "chat" }, { "PickupContainerItem", "trade-item" }, { "ClickTradeButton", "trade-item" } }
@@ -830,7 +829,7 @@ function W.Try(cap, fn, ...)
 		W.Log("call.error", cap, nil, result)
 		return false
 	end
-	-- (Wuber Eats, design U6) a call that returned with no block is proven on this build: W.IsProven(cap)
+	-- a call that returned with no block is proven on this build: W.IsProven(cap)
 	local db = W.db
 	if not NOT_PROVEN[cap] and type(db) == "table" then
 		local build = W.Build()

@@ -822,12 +822,11 @@ end
 -- The views (G1): the home, a search's matches, one section
 ---------------------------------------------------------------------------
 
--- where a row asked for by name lies: "bell" the alert character, "realm" Server type, "eats" Wuber Eats
+-- where a row asked for by name lies: "bell" the alert character, "realm" Server type
 local function rowPlace(where)
 	local top = st.frameTop or {}
 	if where == "bell" then return (top[st.driveAdv] or st.driveTop or 0) + (st.bellY or 0) - 8 end
-	if where == "realm" then return (top[st.rest] or 0) + (st.realmY or 0) - 8 end
-	return (top[st.riding] or 0) + (st.eatsY or 0) - 8
+	return (top[st.rest] or 0) + (st.realmY or 0) - 8
 end
 
 -- the chosen section: the scroll area's height and range are that section's
@@ -1304,9 +1303,9 @@ function UI.OpenSettings(where)
 	if st.find then st.find.box:SetText("") FindMod.paint("") end
 	st.view = "home"
 	UI.UpdateSettings()
-	-- "drive": the Driving section; "bell": its alert character row; "eats": the Wuber Eats row in Riding; "realm": Server
+	-- "drive": the Driving section; "bell": its alert character row; "realm": Server
 	-- type in Look and size, its choices open; a section key: that section
-	local key = (where == "drive" or where == "bell") and "driving" or (where == "eats" and "riding") or where == "realm" and "window" or S(where)
+	local key = (where == "drive" or where == "bell") and "driving" or where == "realm" and "window" or S(where)
 	local shown = false
 	for _, r in ipairs(Mod.sectionRanges()) do
 		if r.key == key then shown = true end
@@ -1314,8 +1313,8 @@ function UI.OpenSettings(where)
 	if shown then Mod.openSection(key, true) end
 	if shown and where == "realm" and LookMod.SetRealmTypePickerOpen then LookMod.SetRealmTypePickerOpen(true) end
 	local function toRow()
-		if not shown or (where ~= "bell" and where ~= "eats" and where ~= "realm") then return end
-		if where == "bell" or where == "realm" then st.bellRow, st.bellUntil = where, (N(GetTime()) or 0) + 5 end
+		if not shown or (where ~= "bell" and where ~= "realm") then return end
+		st.bellRow, st.bellUntil = where, (N(GetTime()) or 0) + 5
 		scrollTo(st, rowPlace(where), true)
 		if where == "realm" then FindMod.flash(st.realmTypeRow) end
 	end

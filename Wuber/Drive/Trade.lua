@@ -191,8 +191,6 @@ local function update()
 	t.money = theirMoney() or 0
 	t.mine_money = myMoney()
 	t.giving = giving()
-	local Eats = W.Eats
-	if type(Eats) == "table" and type(Eats.IsOrderMage) == "function" and Eats.IsOrderMage(t.key) then t.food = true end
 	local c = customer(t.key)
 	if c then
 		t.due = tonumber(call("Due", c)) or 0
@@ -287,8 +285,7 @@ function tradeDone(t)
 		if m and m > t.start then amount = m - t.start end
 	end
 	-- (3.0.0) gold went the other way: what they paid early may be handed back. The purse shows it a moment after the window has shut
-	-- (not the price of the food a Mage brought for my order)
-	if amount < 0 and t.key and not t.food and not call("IsCrewKey", t.key) then
+	if amount < 0 and t.key and not call("IsCrewKey", t.key) then
 		local m = purse()
 		if m and t.start and m < t.start then
 			t.counted = true

@@ -1408,8 +1408,7 @@ function Mod.acceptInvite() return acceptInvite({}) end
 -- the driver's own invite is accepted for us automatically (a stranger could time an invite
 -- to the same moment); a teammate's leaves the "Accept invite" button to the rider.
 -- (2.9.6) It is the ride's only from the driver or from somebody the driver named (rideTeam). Any other invite is the
--- rider's own business: it moves nothing, Wuber's button never answers it, and Wuber never declines it by itself (but for the
--- Mage of the rider's own food order, whose Wuber invites by itself: below). But the game
+-- rider's own business: it moves nothing, Wuber's button never answers it, and Wuber never declines it by itself. But the game
 -- turns the driver's invite away while another one is open, so the rider is told whose it is, and once it is gone the driver
 -- hears the request again (a 2.9.6 driver then invites again at once).
 local BOX = { KEPT = 120, OLD = 60, NAMED = 3, NO = 2, AGAIN = 4, TIMES = 8 }
@@ -1627,12 +1626,6 @@ W.On("PARTY_INVITE_REQUEST", function(inviter)
 	if ofRide(r, key) then
 		quick.ride, quick.at, r.otherDeclined = r, now(), nil
 		sameMoment()
-	end
-	-- the Mage of the player's food order invites by itself (Eats.Track): never this ride's invite, and turned down, or the driver's
-	-- own could not come through (one open group invite at a time). Where the game does not let us, the rider is told whose it is
-	local Ea = W.Eats
-	if not ofRide(r, key) and type(Ea) == "table" and type(Ea.IsOrderMage) == "function" and Ea.IsOrderMage(key) then
-		if W.InGroup() or turnDown() then return end
 	end
 	if Mod.takeBox(r) or not key then return end
 	-- the player has just declined this player: the next one, faster than a person can click, is that no once more

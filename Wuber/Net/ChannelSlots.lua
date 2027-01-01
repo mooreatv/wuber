@@ -3,13 +3,10 @@
 --   Whispers are the network; one small hidden channel per world sits on top, where only open drivers speak.
 --   B1: only those who use it now are in it. An open driver holds LIVE and NEXT from the start of her shift until
 --   K.AFTER s after she closes; a rider holds her name(s) while her Wuber window is open and K.AFTER s after it closes.
---   A Wuber Eats Mage who is Delivering holds them as a rider does, window shut too (her courier beacon goes only there),
---   and K.AFTER s after Delivering stops. (2.8.3) A player Wuber Eats is quietly listening for (low on food or water:
---   W.Eats.Listening, Eats.Mage) holds them as a rider does too, window shut, and sends nothing; that ends when
---   Eats.Listening does (its own short tail), with no K.AFTER s after it. (3.0.0) A player with a bell on (W.AnyWatch: "Tell me when a driver
---   opens", a watched place, a wish) listens in the same way, or the bell could never ring with the window shut; it ends with the bell,
---   after 24 h at the latest. Once a name of the walk has refused a player who only listens (a bell, Wuber Eats), she holds nothing and
---   joins nothing more until she uses Wuber herself.
+--   (3.0.0) A player with a bell on (W.AnyWatch: "Tell me when a driver opens", a watched place, a wish) holds them as a rider does,
+--   window shut, and sends nothing, or the bell could never ring with the window shut; it ends with the bell, after 24 h at the
+--   latest. Once a name of the walk has refused a player who only listens (a bell), she holds nothing and joins nothing more until
+--   she uses Wuber herself.
 --   Nobody else is in any Wuber name; nothing is joined at login. At most one join of ours every K.JOIN_GAP s; every
 --   name hidden, nothing printed. Leftovers (v3): for as long as Wuber is not in use, every look (K.TICK s) leaves any walk
 --   name found joined (the game brings a crashed session's channels back seconds after the first screen).
@@ -45,7 +42,7 @@
 --   left.
 --   B3: only open drivers send on a channel, and only D and X (W.SendChannel asks Mod.maySend); an X whose echo does not
 --   come back within K.X_ECHO s goes once more K.X_AGAIN s after the first. Riders never send there, except (ChatGPT's
---   review, item 8) "Find clickers" (H), a bounty (W), the Wuber Eats courier beacon (E) and (2.8.2) the BALLER
+--   review, item 8) "Find clickers" (H), a bounty (W) and (2.8.2) the BALLER
 --   shades (U), which have no other way to players nobody whispered: anybody holding a name of ours may send them,
 --   K.SIDE_MAX in K.SIDE_WINDOW s at most between them.
 --   B8 (with Net.Channels, which owns the test, the control and the look down): a driver's join that did not take, with room
@@ -214,7 +211,7 @@ local K = {
 	-- place; and when it gives her no driver's D for SAVED_QUIET s since she was in it (no voice), it is set aside
 	SAVED_LIFE = 86400,
 	SAVED_QUIET = 60,
-	SIDE_MAX = 4,       -- H (clickers wanted), W (a bounty) and E (a courier) on the channel: at most this many ...
+	SIDE_MAX = 4,       -- H (clickers wanted) and W (a bounty) on the channel: at most this many ...
 	SIDE_WINDOW = 60,   -- ... in this many seconds
 	-- Faction first, the 2.6.4 bridge (13 Dec 2026)
 	OLD_KEEP = 1800,    -- s: a driver who heard a 2.6.4 client this recently holds WuberNet in NEXT's slot
@@ -325,7 +322,7 @@ end
 local S = {
 	driveAt = nil,     -- the last look at which this client was an open driver (B1: she stays K.AFTER s after her close)
 	uiAt = nil,        -- the last look at which her Wuber window was open (B1: a rider stays K.AFTER s after)
-	eatsAt = nil,      -- the last look at which Wuber Eats "Delivering" was on (B1: a courier stays K.AFTER s after)
+	clicksAt = nil,    -- the last look at which Net.Clickers held the names (B1: K.AFTER s after too)
 	drove = false,     -- this client was an open driver this session (her X may still go)
 	pending = {},      -- [lower name] = when our join of it went
 	leaving = {},      -- [lower name] = true while we leave it
@@ -373,7 +370,7 @@ local S = {
 	otherDAt = {},     -- [lower name] = now(): the last D heard there
 	skip = {},         -- [lower name] = until: a rider with no voice set that name aside (dead, refused, no echo)
 	uiWas = false,     -- her window was open at the last quick look
-	sideAt = {},       -- now() of each H, W, E or U let on the channel in the last K.SIDE_WINDOW s (Mod.maySend)
+	sideAt = {},       -- now() of each H, W or U let on the channel in the last K.SIDE_WINDOW s (Mod.maySend)
 	-- the 2.6.4 bridge (faction first)
 	oldAt = nil,       -- now() a 2.6.4 client was last heard (Mod.noteVersion)
 	oldD = -1e9,       -- now() her last D went on WuberNet
@@ -443,22 +440,6 @@ local function uiShown()
 	return ok and shown == true
 end
 
--- (2.8.3) Whether Wuber Eats listens for Mages now: a player low on food or water (Eats.Mage's Eats.Listening).
-local function eatsListening()
-	local E = W.Eats
-	if type(E) ~= "table" or type(E.Listening) ~= "function" then return false end
-	local ok, on = pcall(E.Listening)
-	return ok and on == true
-end
-
--- Whether this Mage is Delivering for Wuber Eats now.
-local function delivering()
-	local E = W.Eats
-	if type(E) ~= "table" or type(E.Delivering) ~= "function" then return false end
-	local ok, on = pcall(E.Delivering)
-	return ok and on == true
-end
-
 -- (3.0.0) Whether this player asks for clickers or has said that they can click (Net.Clickers): 30 minutes at most.
 local function clickersOn()
 	local C = W.Clickers
@@ -471,19 +452,18 @@ end
 
 local refusedAny -- (below, with the places)
 
--- B1: "driver" (an open driver, or one who closed less than K.AFTER s ago), "rider" (her window is open or she is a
--- Delivering courier, or either ended less than K.AFTER s ago; 2.8.3: or Wuber Eats listens for Mages now; 3.0.0: or a bell
--- is on, or this player looks for clickers or for a driver to click for), or nil (not in use: no Wuber name is held).
+-- B1: "driver" (an open driver, or one who closed less than K.AFTER s ago), "rider" (her window is open, or
+-- was less than K.AFTER s ago; 3.0.0: or a bell is on, or this player looks for clickers or for a driver to click for), or nil (not in use: no Wuber name is held).
 function Mod.role()
 	local t = now()
 	if driving() then S.driveAt = t end
 	if uiShown() or W.Mod("Net.Discovery").mapHolds() then S.uiAt = t end -- (3.0.0: or a map that has looked is still open)
-	if delivering() or clickersOn() then S.eatsAt = t end
+	if clickersOn() then S.clicksAt = t end
 	if recent(S.driveAt, t) then return "driver" end
-	if recent(S.uiAt, t) or recent(S.eatsAt, t) then return "rider" end
-	-- (2.8.3; 3.0.0: a bell) listens only: every send of a rider waits for her window, S.uiAt. Not once a name of the walk has
+	if recent(S.uiAt, t) or recent(S.clicksAt, t) then return "rider" end
+	-- (3.0.0: a bell) listens only: every send of a rider waits for her window, S.uiAt. Not once a name of the walk has
 	-- refused her: a listener holds nothing then and joins nothing more (no dead names while Wuber is not in use)
-	if (eatsListening() or W.AnyWatch and W.AnyWatch()) and not refusedAny() then return "rider" end
+	if W.AnyWatch and W.AnyWatch() and not refusedAny() then return "rider" end
 	return nil
 end
 
@@ -2115,7 +2095,7 @@ function Mod.coldAsk(joined)
 	if not Mod.on() or Mod.tester() or Mod.role() ~= "rider" then return false end
 	local D = W.Mod("Net.Discovery")
 	if D.mapOnly() and not D.mapAsks() then return false end -- (3.0.0: the world map listens first)
-	if not recent(S.uiAt, now()) then return false end -- (a courier with her window shut is not looking for a ride)
+	if not recent(S.uiAt, now()) then return false end -- (with her window shut she is not looking for a ride)
 	if not (W.OnNetwork and W.OnNetwork()) or silenced() then return false end
 	-- (only on the name her plan holds: never on one she is leaving, whose echo would also clear its leave tries)
 	local here = lower(W.CHANNEL)
@@ -2524,7 +2504,7 @@ end
 function Mod.riderBridgeOn()
 	local visit = Mod.oldVisit()
 	if not (W.CHANNEL_OLD_ON or visit) or not Mod.on() or Mod.tester() or Mod.role() ~= "rider" then return false end
-	-- (a Delivering Wuber Eats Mage with her window shut is a rider only for her courier beacon: she looks for no driver)
+	-- (with her window shut she only clicks or listens: she looks for no driver)
 	if not recent(S.uiAt, now()) then
 		S.rbOn = false
 		return false
@@ -2623,7 +2603,7 @@ end
 function Mod.oneSlotSwap()
 	local visit = Mod.oldVisit()
 	if not (W.CHANNEL_OLD_ON or visit) or not Mod.on() or Mod.tester() or Mod.role() ~= "rider" then return swapEnd("role") end
-	if not recent(S.uiAt, now()) then return swapEnd("role") end -- (a courier with her window shut: her faction name)
+	if not recent(S.uiAt, now()) then return swapEnd("role") end -- (with her window shut: her faction name)
 	local C = chan()
 	if (C.off and C.off()) or (C.usable and C.usable(oldName()) ~= true) then return swapEnd("unusable", true) end
 	if Mod.riderFree() ~= 1 then return swapEnd("room") end -- (none: nothing at all; two: the rider's bridge)
@@ -2720,13 +2700,12 @@ function Mod.maySend(kind, ...)
 	if kind == "D" and driving() then return true end
 	-- (ChatGPT's review, item 8) a bounty (W) and "Find clickers" (H, Net.Clickers) have only the channel to reach players she never
 	-- whispered: while she holds a name of ours they go there, K.SIDE_MAX in K.SIDE_WINDOW s at most (each module
-	-- already sends at most one a minute). The Wuber Eats courier beacon (E) is the same: a delivering Mage is never a
-	-- driver, and the channel is how buyers who never whispered her see her (one a minute while Delivering is on)
+	-- already sends at most one a minute).
 	-- (2.8.2) BALLER shades (U) are shades everyone sees: a rider is never a driver, so they go through the same side
 	-- window, no budget of their own: the shades going on ("1", "2", "4" with their seconds; the "4" reminder comes at most
 	-- every W.BALLER_SHADES_EVERY and never in combat, an instance or while this account cannot send) and coming off
 	-- ("0" undo, "3" hidden). Any other flag stays off the channel.
-	local side = kind == "H" or kind == "W" or kind == "E"
+	local side = kind == "H" or kind == "W"
 	if kind == "U" then
 		local flag = select(2, ...)
 		side = flag == "0" or flag == "1" or flag == "2" or flag == "3" or flag == "4"
@@ -2808,7 +2787,7 @@ function Mod.reset()
 	S.driveAt, S.uiAt, S.drove, S.pending, S.leaving, S.retry, S.named = nil, nil, false, {}, {}, {}, {}
 	S.look, S.lookedAt, S.roundAt, S.askedOn = nil, nil, nil, {}
 	S.homeAt, S.homeN, S.homeIn = nil, 0, nil
-	S.eatsAt = nil
+	S.clicksAt = nil
 	S.bridges, S.leftAt, S.x = {}, {}, nil
 	S.msgAt, S.inSince, S.aside, S.lockSeen, S.asideName = {}, {}, {}, {}, nil
 	S.noneIn, S.left, S.slowJoin = 0, {}, 0

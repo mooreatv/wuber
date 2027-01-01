@@ -1429,7 +1429,6 @@ L["List players who offer a summon in public chat. They are not Wuber drivers."]
 L["Lists players who offer a summon in public chat you can already see, even if they don't use Wuber. They are not Wuber drivers and Wuber can't check them. Nothing about them is sent. On this PC Wuber only remembers who you already thanked. A row lasts 5 minutes. Off: nothing is listed."] = "Liste les joueurs qui proposent une invocation dans le chat public que vous pouvez déjà voir, même s'ils n'utilisent pas Wuber. Ce ne sont pas des chauffeurs Wuber et Wuber ne peut pas les vérifier. Rien à leur sujet n'est envoyé. Sur ce PC, Wuber retient seulement qui vous avez déjà remercié. Une rangée dure 5 minutes. Désactivé : rien n'est listé."
 L["Hidden messages ask your guild and group which Wuber drivers they know. Nothing shows in chat."] = "Des messages cachés demandent à votre guilde et à votre groupe quels chauffeurs Wuber ils connaissent. Rien ne s'affiche dans le chat."
 L["Wuber sends your guild, and your group when strangers are in it, one small hidden message about every 10 minutes: a question about which Wuber drivers they know, or the names of drivers you heard yourself. Drivers who hear the question answer you by whisper. Names you hear this way show only once each driver answers. Nothing shows in chat, and nothing is sent in combat or in an instance. Off: nothing is sent or answered this way."] = "Wuber envoie à votre guilde, et à votre groupe quand des inconnus en font partie, un petit message caché environ toutes les 10 minutes : une question sur les chauffeurs Wuber qu'ils connaissent, ou les noms des chauffeurs que vous avez entendus vous-même. Les chauffeurs qui entendent la question vous répondent par chuchotement. Les noms entendus ainsi ne s'affichent qu'une fois que chaque chauffeur a répondu. Rien ne s'affiche dans le chat, et rien n'est envoyé en combat ni en instance. Désactivé : rien n'est envoyé ni répondu de cette façon."
-L["Wuber Eats: on/off"] = "Wuber Eats : activé/désactivé"
 L["Wuber's own text in English instead of your game's language; a change takes effect after a /reload."] = "Wuber en anglais au lieu de la langue du jeu, après un /reload."
 L["Some pages open out to two panes."] = "Certaines pages s'ouvrent en deux volets."
 L["Auto: pages that need room (the drivers, booking, trips, settings and the Drive screens) open wide when your game window has room. Always narrow: Wuber stays phone-sized. The button at the top of the window opens or closes a page too."] = "Auto : les pages qui ont besoin de place (les chauffeurs, la réservation, les trajets, les paramètres et les écrans Conduire) s'ouvrent en large quand la fenêtre de votre jeu a assez de place. Toujours étroit : Wuber garde la taille d'un téléphone. Le bouton en haut de la fenêtre ouvre ou ferme aussi une page."
@@ -1528,8 +1527,8 @@ L["\"Block driver\" is on a driver's page and on the page after a ride, or right
 L["%d driver is back"] = "%d chauffeur est de retour"
 L["%d drivers are back"] = "%d chauffeurs sont de retour"
 L["No blocked drivers"] = "Aucun chauffeur bloqué"
-L["Only the driver you booked, or the Mage bringing your Wuber Eats order; nobody else."] = "Seulement le chauffeur que vous avez réservé ou le mage qui apporte votre commande Wuber Eats ; personne d'autre."
-L["When the driver you booked, or the Mage bringing your Wuber Eats order, invites you, Wuber joins their group for you. Invites from anyone else are left alone."] = "Quand le chauffeur que vous avez réservé ou le mage qui apporte votre commande Wuber Eats vous invite, Wuber rejoint son groupe pour vous. Les invitations de n'importe qui d'autre sont ignorées."
+L["Only the driver you booked; nobody else."] = "Seulement le chauffeur que vous avez réservé ; personne d'autre."
+L["When the driver you booked invites you, Wuber joins their group for you. Invites from anyone else are left alone."] = "Quand le chauffeur que vous avez réservé vous invite, Wuber rejoint son groupe pour vous. Les invitations de n'importe qui d'autre sont ignorées."
 L["Leaves the driver's group by itself a few seconds after you've paid (never in combat)."] = "Quitte tout seul le groupe du chauffeur quelques secondes après votre paiement (jamais en combat)."
 L["Whispers and Wuber app requests."] = "Chuchotements et demandes de l'appli Wuber."
 L["Invites whisperers and app requests, 1.5 s apart. A place you don't summon to waits in your list. Off: click a name to invite."] = "Invite ceux qui chuchotent et les demandes de l'appli, à 1,5 s d'écart. Un lieu où vous n'invoquez pas attend dans votre liste. Désactivé : cliquez sur un nom pour inviter."
@@ -3315,141 +3314,18 @@ L["Bug"] = "Bug"
 L["Show"] = "Afficher"
 L["BINDING_NAME_CLICK WuberDriveButton:LeftButton"] = "BINDING_NAME_CLICK WuberDriveButton:LeftButton"
 
--- Eats/Switch.lua
-L["Wuber Eats is off (Settings)"] = "Wuber Eats est désactivé (Paramètres)"
-L["Wuber Eats is unavailable on this client"] = "Wuber Eats n'est pas disponible sur ce client"
-L["Wuber Eats is unavailable on this client (it hit an error)"] = "Wuber Eats n'est pas disponible sur ce client (une erreur s'est produite)"
-
--- Eats/Items.lua
-L["Conjured food"] = "Nourriture invoquée"
-L["Conjured water"] = "Eau invoquée"
-L["Ready now"] = "Prêt maintenant"
-
--- Eats/Order.lua
-L["No answer from this Mage"] = "Pas de réponse de ce mage"
-L["Orders aren't getting through on this client"] = "Les commandes ne passent pas sur ce client"
-L["Your Mage switched Eats off"] = "Votre mage a désactivé Eats"
-L["Order cancelled"] = "Commande annulée"
-L["Your Mage cancelled the order"] = "Votre mage a annulé la commande"
-L["Your Mage couldn't reach you. The order ended."] = "Votre mage n'a pas pu vous rejoindre. La commande est terminée."
-L["Your Mage handed the order back. Choose another Mage."] = "Votre mage a rendu la commande. Choisissez un autre mage."
-L["The order ran out of time"] = "La commande a expiré"
-L["Delivered"] = "Livré"
-L["The buyer cancelled the order"] = "L'acheteur a annulé la commande"
-L["Accepted. The buyer is waiting for you."] = "Acceptée. L'acheteur vous attend."
-L["Try again"] = "Réessayer"
-L["Hand over to another Mage"] = "Confier à un autre mage"
-L["%s ordered food or water. Open Wuber to answer."] = "%s a commandé de la nourriture ou de l'eau. Ouvrez Wuber pour répondre."
 L["Waiting for %s to answer"] = "En attente de la réponse de %s"
-L["%s accepted. Your Mage is on the way."] = "%s a accepté. Votre mage est en route."
-L["%s declined the order"] = "%s a refusé la commande"
-L["%s is busy right now"] = "%s est occupé pour le moment"
-L["%s is out of stock"] = "%s n'a plus de stock"
-L["%s in %s"] = "%s à %s"
-L["Fee: %s"] = "Frais : %s"
 
--- Eats/Handover.lua
-L["Right-click %s's portrait, then Trade."] = "Clic droit sur le portrait de %s, puis Échanger."
 L["Type %s"] = "Tapez %s"
-L["Check the trade: %s needs level %d."] = "Vérifiez l'échange : %s requiert le niveau %d."
-L["You ordered %s."] = "Vous avez commandé %s."
 
--- Eats/Track.lua
-L["Position not shared by the game here"] = "Position non partagée par le jeu ici"
-L["Your Mage's position stopped arriving."] = "La position de votre mage n'arrive plus."
-L["Your Mage is somewhere without a map. Probably a boat."] = "Votre mage est quelque part sans carte. Sûrement sur un bateau."
-L["This is really where your Mage is. We checked."] = "Votre mage est vraiment ici. Nous avons vérifié."
-L["Your Mage has stopped. Probably drinking their own stock."] = "Votre mage s'est arrêté. Il boit sûrement son propre stock."
-L["Your courier is exploring new business opportunities."] = "Votre livreur explore de nouvelles opportunités commerciales."
-L["Your Mage is nearby. Try to look like the one who ordered water."] = "Votre mage est tout près. Essayez d'avoir l'air de celui qui a commandé de l'eau."
-L["About %d yards. About %d min (a guess)."] = "Environ %d mètres. Environ %d min (estimation)."
-L["Your Mage is in %s"] = "Votre mage est à %s"
-L["Last seen %s ago"] = "Vu pour la dernière fois il y a %s"
-L["Your Mage: %s"] = "Votre mage : %s"
-L["Your Mage took a shortcut through %s."] = "Votre mage a pris un raccourci par %s."
-
--- Eats/Titles.lua
-L["Unpaid Intern"] = "Stagiaire non payé"
-L["Water Boy"] = "Porteur d'eau"
-L["Crumb Courier"] = "Coursier des miettes"
-L["Muffin Mule"] = "Mule à muffins"
-L["Senior Water Boy"] = "Porteur d'eau senior"
-L["Assistant to the Regional Baker"] = "Assistant du boulanger régional"
-L["Employee of the Month (Unpaid)"] = "Employé du mois (non payé)"
-L["Promoted to Water Boy. No raise."] = "Promu porteur d'eau. Sans augmentation."
-L["Crumb Courier. Your bag smells of bread now."] = "Coursier des miettes. Votre sac sent le pain maintenant."
-L["Muffin Mule. Carry on."] = "Mule à muffins. Continuez."
-L["Senior Water Boy. Same job, longer name."] = "Porteur d'eau senior. Même travail, titre plus long."
-L["Assistant to the Regional Baker. Not 'Assistant Regional Baker'."] = "Assistant du boulanger régional. Pas « boulanger régional adjoint »."
-L["Employee of the Month. The plaque is conjured; it vanishes in 15 minutes."] = "Employé du mois. La plaque invoquée disparaît dans 15 minutes."
-L["Counted by the Mage's own Wuber."] = "Compté par le propre Wuber du mage."
-
--- UI/Eats/Card.lua
-L["Details"] = "Détails"
-L["Thirsty? A Mage can bring it."] = "Soif ? Un mage peut vous l'apporter."
-L["Deliver as a Mage"] = "Livrer en tant que mage"
 L["The game didn't answer an addon message check."] = "Le jeu n'a pas répondu à une vérification des messages d'addon."
 L["The game didn't answer an item check."] = "Le jeu n'a pas répondu à une vérification d'objet."
 L["The game didn't answer a class check."] = "Le jeu n'a pas répondu à une vérification de classe."
-L["%d Mage delivering"] = "%d mage livre"
-L["%d Mages delivering"] = "%d mages livrent"
 
--- UI/Eats/Console.lua
-L["Start delivering"] = "Commencer à livrer"
-L["Delivering: on"] = "Livraison : oui"
-L["Delivering: off"] = "Livraison : non"
-L["Water ready"] = "Eau prête"
-L["Food ready"] = "Nourriture prête"
-L["Fee per order"] = "Frais par commande"
-L["Advertise deliveries"] = "Annoncer les livraisons"
-
--- UI/Eats/Shop.lua
-L["No Mages are delivering right now"] = "Aucun mage ne livre pour le moment"
-L["In your zone"] = "Dans votre zone"
-L["Your Mage comes to you. Your spot is shared with them until the order ends."] = "Votre mage vient jusqu'à vous et voit votre position jusqu'à la fin de la commande."
-L["Up to 6 stacks (one trade)"] = "Jusqu'à 6 piles (un échange)"
-L["Add a stack"] = "Ajouter une pile"
-L["Take a stack off"] = "Retirer une pile"
-L["Order"] = "Commander"
 L["Decline"] = "Refuser"
-L["Can't reach them"] = "Impossible de les rejoindre"
-L["You already have an order"] = "Vous avez déjà une commande"
-L["Wait %d s before ordering again"] = "Attendez %d s avant de recommander"
-L["Too many orders. Try again in a few minutes."] = "Trop de commandes. Réessayez dans quelques minutes."
-L["The game didn't say which zone you're in"] = "Le jeu n'a pas indiqué dans quelle zone vous êtes"
-L["That Mage isn't delivering any more"] = "Ce mage ne livre plus"
-L["Rank %d"] = "Rang %d"
 
--- UI/Eats/Handover.lua
-L["Open trade"] = "Ouvrir l'échange"
-L["Get close first"] = "Approchez-vous d'abord"
-L["The game refused the trade"] = "Le jeu a refusé l'échange"
-L["I got it"] = "Je l'ai reçu"
-L["Order again"] = "Commander à nouveau"
-
--- Eats quick wins (2.6.1)
-L["%s ordered. Open Wuber to answer."] = "%s a commandé. Ouvrez Wuber pour répondre."
-L["Wuber Eats is on."] = "Wuber Eats est activé."
-L["Mages deliver conjured water and food to you."] = "Les mages vous livrent de l'eau et de la nourriture invoquées."
-
--- UI/Eats/Shop.lua (2.6.1 rank picker)
-L["Water"] = "Eau"
-L["Food"] = "Nourriture"
 L["%s · level %d+"] = "%s · niveau %d+"
-L["Best for your level"] = "Le mieux pour votre niveau"
-L["Made to order"] = "Sur commande"
-L["This Mage hasn't said what they can make."] = "Ce mage n'a pas indiqué ce qu'il peut préparer."
-L["This Mage's best"] = "Le meilleur de ce mage"
-L["Stronger"] = "Plus fort"
-L["Weaker"] = "Plus faible"
-L["You can make"] = "Vous pouvez invoquer"
-L["Water: up to %s"] = "Eau : jusqu'à %s"
-L["Food: up to %s"] = "Nourriture : jusqu'à %s"
-L["In your bags"] = "Dans vos sacs"
 L["%s in %s · level %d"] = "%s à %s · niveau %d"
-L["%d stack ready, conjure %d more"] = "%d pile prête, invoquez-en %d de plus"
-L["%d stacks ready, conjure %d more"] = "%d piles prêtes, invoquez-en %d de plus"
-L["conjure %d"] = "invoquez-en %d"
 
 -- Scroll of Liminal Passage (2.6.1)
 L["Scroll abuse blocked"] = "Abus de parchemin bloqué"
@@ -3565,8 +3441,6 @@ L["Paused · %s waiting"] = "En pause · %s en attente"
 L["Open · waiting for riders"] = "Ouvert · en attente de passagers"
 L["%s to %s · whisper word: %s"] = "%s vers %s · mot à chuchoter : %s"
 L["Note..."] = "Note..."
-
-
 
 -- 2.6.3 03a place page (TODO: 12t)
 L["%d open driver"] = "%d chauffeur ouvert"
@@ -3954,7 +3828,6 @@ L["Average tip: %s"] = "Pourboire moyen : %s"
 L["Driver %d"] = "Chauffeur %d"
 L["Rider %d"] = "Passager %d"
 L["Seller %d"] = "Vendeur %d"
-L["Mage %d"] = "Mage %d"
 L["Streaming: hide names"] = "Streaming : masquer les noms"
 L["Other players show as Rider 1 or Driver 2 in Wuber."] = "Les autres joueurs apparaissent dans Wuber comme Passager 1 ou Chauffeur 2."
 L["On: Wuber's own windows show other players as Rider 1, Driver 2 and so on instead of their names, so a stream of your screen does not show them there. A player keeps the same number until you log out. Whispers, invites and trades still use their real names, and the game's own windows and chat do not change. Nothing about it is sent to other players. Off: names show as usual."] = "Activé : les fenêtres de Wuber montrent les autres joueurs comme Passager 1, Chauffeur 2, etc. au lieu de leur nom, pour que votre stream ne les montre pas à cet endroit. Un joueur garde le même numéro jusqu'à votre déconnexion. Les chuchotements, les invitations et les échanges utilisent toujours les vrais noms, et les fenêtres et le chat du jeu ne changent pas. Rien n'est envoyé aux autres joueurs à ce sujet. Désactivé : les noms s'affichent comme d'habitude."
@@ -4083,20 +3956,6 @@ L["next stop quest guide arrow waypoint map pin card offer"] = "prochaine étape
 
 -- UI/Bird.lua (the offer card's x: where to switch the offers off)
 L["Closes this card. You can turn these off in Settings, Riding."] = "Ferme cette carte. Vous pouvez les désactiver dans Paramètres, Course."
-L["Deliver it with Wuber Eats: riders order from you, and you set your own fee."] = "Livrez-les avec Wuber Eats : les passagers vous passent commande et vous fixez vos frais."
-L["Riders order from you, and you set your own fee."] = "Les passagers vous passent commande et vous fixez vos propres frais."
-
--- (2.7.7) the Wuber Eats offer cards and the minimap mark (UI.Eats.Offer)
-L["A Mage can bring you food and water."] = "Un mage peut vous apporter de la nourriture et de l'eau."
-L["Show when Mages are delivering"] = "Afficher quand des mages livrent"
-L["Wuber Eats: %d Mage delivering. Click to order."] = "Wuber Eats : %d mage livre. Cliquez pour commander."
-L["Wuber Eats: %d Mages delivering. Click to order."] = "Wuber Eats : %d mages livrent. Cliquez pour commander."
-
--- (2.8.0) Wuber Eats, simpler: the gold Order buttons on the card and Change Mage on the order screen (UI.Eats.Card, UI.Eats.Shop)
-L["Order water"] = "Commander de l'eau"
-L["Order food"] = "Commander à manger"
-L["Change Mage"] = "Changer de mage"
-L["Try the next Mage"] = "Essayer un autre mage"
 
 -- Wuber/UI/WhatsNew.lua, UI/Settings/Rows.lua (2.8.0: the small card after an update, time saved)
 L["%s minute"] = "%s minute"
@@ -4247,10 +4106,6 @@ L["Other players here say %s. If that's right, change Server type in Settings."]
 L["Alerts in battlegrounds"] = "Alertes en champ de bataille"
 L["Off: Wuber keeps its news quiet inside every dungeon, raid, battleground and arena. On: inside a battleground only, news that still reaches you there rings and shows as in the open world, such as a favourite driver coming online. Trade chat isn't there, and while a match runs the game keeps most chat from addons, so possible buyers and riders' requests usually reach you only after you leave. Pop-ups wait until your fight ends. Arenas, dungeons and raids stay quiet, and Wuber never invites or whispers anyone for you in a battleground."] = "Désactivé : Wuber garde ses nouvelles silencieuses dans chaque donjon, raid, champ de bataille et arène. Activé : dans un champ de bataille seulement, les nouvelles qui vous y parviennent encore sonnent et s'affichent comme dans le monde ouvert, par exemple un chauffeur favori qui se connecte. Le canal Commerce n'y est pas et, pendant un match, le jeu cache la plupart du chat aux addons : les acheteurs possibles et les demandes de passagers ne vous parviennent souvent qu'après votre sortie. Les pop-ups attendent la fin de votre combat. Arènes, donjons et raids restent silencieux, et Wuber n'invite ni ne chuchote jamais personne pour vous dans un champ de bataille."
 L["battleground bg pvp warsong arathi alterac alerts sounds pop-ups news instance"] = "champ de bataille bg jcj pvp goulet des chanteguerres arathi alterac alertes sons fenêtres nouvelles instance"
-L["Your Mage went offline. The order ended."] = "Votre mage s'est déconnecté. La commande est terminée."
-L["You missed %d orders in a row, so Delivering is off. Turn it on again when you're back."] = "Vous avez manqué %d commandes d'affilée, la livraison est donc désactivée. Réactivez-la à votre retour."
-L["Delivering is paused while you are Away."] = "La livraison est en pause tant que vous êtes absent."
-L["Learn Conjure Water or Conjure Food to deliver."] = "Apprenez Invocation d'eau ou Invocation de nourriture pour livrer."
 
 -- (2.8.2) Guild rides on the house (Settings, Driving; the rider's list, request, ride and pay cards; the driver's rows)
 L["Guild rides on the house"] = "Trajets de guilde offerts par la maison"
@@ -4353,21 +4208,6 @@ L["Not today"] = "Pas aujourd'hui"
 L["67s summons for an hour, and riders see you first."] = "Invocations à 67s pendant une heure, et les passagers vous voient en premier."
 L["Every day"] = "Tous les jours"
 
--- Eats/Track.lua, UI/Eats/Handover.lua, UI/Eats/Console.lua (2.9.2: finding the buyer)
-L["Invite %s"] = "Inviter %s"
-L["Target %s"] = "Cibler %s"
-L["%s is in %s"] = "%s est à %s"
-L["%s is near %s in %s"] = "%s est près de %s à %s"
-L["About %d yards east. About %d min (a guess)."] = "Environ %d mètres à l'est. Environ %d min (estimation)."
-L["About %d yards northeast. About %d min (a guess)."] = "Environ %d mètres au nord-est. Environ %d min (estimation)."
-L["About %d yards north. About %d min (a guess)."] = "Environ %d mètres au nord. Environ %d min (estimation)."
-L["About %d yards northwest. About %d min (a guess)."] = "Environ %d mètres au nord-ouest. Environ %d min (estimation)."
-L["About %d yards west. About %d min (a guess)."] = "Environ %d mètres à l'ouest. Environ %d min (estimation)."
-L["About %d yards southwest. About %d min (a guess)."] = "Environ %d mètres au sud-ouest. Environ %d min (estimation)."
-L["About %d yards south. About %d min (a guess)."] = "Environ %d mètres au sud. Environ %d min (estimation)."
-L["About %d yards southeast. About %d min (a guess)."] = "Environ %d mètres au sud-est. Environ %d min (estimation)."
-L["Invite my buyers so we can find each other"] = "Inviter mes acheteurs pour qu'on se trouve"
-
 -- (2.9.2) Reset my earnings
 L["Reset my earnings"] = "Réinitialiser mes gains"
 L["reset earnings gold money copper tips zero clear stats log"] = "réinitialiser gains or argent cuivre pourboires zéro effacer stats journal"
@@ -4405,16 +4245,6 @@ L["One open driver in %s asks %s now"] = "Un chauffeur ouvert à %s demande %s a
 L["Open drivers in %s now (%d): lowest %s, middle %s, highest %s"] = "Chauffeurs ouverts à %s (%d) : min %s, médian %s, max %s"
 L["No other open drivers in %s. Across all places: one asks %s"] = "Aucun autre chauffeur ouvert à %s. Tous lieux confondus : un demande %s"
 L["No other open drivers in %s. Across all places: lowest %s, middle %s, highest %s"] = "Aucun autre chauffeur ouvert à %s. Tous lieux confondus : min %s, médian %s, max %s"
-
-
-L["Faster delivery: wait at an Inn or in a city."] = "Livraison plus rapide : attendez dans une auberge ou une ville."
-L["You're at an Inn: your Mage can reach you fast."] = "Vous êtes à l'auberge : votre mage peut arriver vite."
-L["Your Mage is on a flight and can come to you by scroll when they land. Wait at an Inn to be ready."] = "Votre mage est en vol et peut venir à vous par parchemin à l'atterrissage. Attendez dans une auberge pour être prêt."
-L["Buyer is at an Inn."] = "L'acheteur est à l'auberge."
-L["Buyer is not at an Inn."] = "L'acheteur n'est pas à l'auberge."
-L["Your buyer is at an Inn: Scroll of Liminal Passage gets you there fast."] = "Votre acheteur est à l'auberge : Parchemin de passage liminal vous y mène vite."
-L["Ask to meet at an Inn"] = "Proposer une auberge"
-L["To get your order faster, wait at an Inn or in a city and I'll come to you."] = "Pour recevoir votre commande plus vite, attendez dans une auberge ou une ville et j'arrive."
 
 L["Summoning %s, please click the portal!"] = "Invocation de %s, cliquez sur le portail s'il vous plaît !"
 L["Summoning the next rider, please click the portal!"] = "Invocation du passager suivant, cliquez sur le portail s'il vous plaît !"
@@ -4487,12 +4317,10 @@ L["Nobody goes there yet. Drivers see what you'd like to pay."] = "Personne n'y 
 L["Which town?"] = "Quelle ville ?"
 L["%s goes there now."] = "%s y va maintenant."
 L["to pay now"] = "à payer"
-L["%s wants food or water"] = "%s veut à manger ou à boire"
 L["%s is still in the group. Right-click their portrait to remove them."] = "%s est encore dans le groupe. Clic droit sur son portrait pour l'exclure."
 L["Skip works again when this ride is done."] = "Passer fonctionnera de nouveau à la fin de cette course."
 L["Pauses you when a rider has waited 4 minutes and you have done nothing."] = "Vous met en pause quand un passager attend depuis 4 minutes et que vous n'avez rien fait."
 L["A group invite is on its way in about %d min."] = "Une invitation de groupe arrive dans environ %d min."
-L["Your orders aren't getting through. Try again soon."] = "Vos commandes ne passent pas. Réessayez bientôt."
 L["Pause me when a rider has waited 4 minutes"] = "Me mettre en pause quand un passager attend depuis 4 minutes"
 L["%s chooses who summons"] = "%s choisit qui invoque"
 L["%s's turn: %s"] = "Au tour de %s : %s"
@@ -4742,7 +4570,6 @@ L["Not a tip? Ask for %s back."] = "Pas un pourboire ? Demandez qu'on vous rende
 L["%s paid you %s, not %s."] = "%s vous a payé %s, pas %s."
 L["Not a tip? Hand back %s."] = "Pas un pourboire ? Rendez %s."
 L["%s left without paying %s. Undo the block on the Drive tab."] = "%s a quitté le groupe sans payer %s. Déblocage dans l'onglet Conduire."
-L["Fill the trade"] = "Mettre dans l'échange"
 L["you are dead"] = "vous êtes mort"
 L["puts %s in your queue"] = "met %s dans votre file"
 L["%s · declined"] = "%s · refusé"
@@ -4776,7 +4603,6 @@ L["The pop when you click something in Wuber."] = "Le « pop » quand tu cliques
 L["Off: buttons are silent. Every other sound still plays."] = "Désactivé : les boutons sont muets. Les autres sons restent."
 
 L["Click to see every driver here."] = "Cliquez pour voir tous les chauffeurs ici."
-L["Looking for Clickers? They're on the Drive tab now: press \"%s\" to click for a Warlock. Warlocks who need clickers: \"%s\" is under Crew."] = "Vous cherchez les cliqueurs ? Ils sont maintenant dans l'onglet Conduire : appuyez sur « %s » pour cliquer pour un démoniste. Démonistes qui ont besoin de cliqueurs : « %s » se trouve dans Équipe."
 L["Danger warnings"] = "Alertes de danger"
 L["A warning when enemy players were seen near the summon spot."] = "Une alerte quand des joueurs ennemis ont été vus près du lieu d'invocation."
 L["Off: no danger mark on drivers and none on your own Drive page. Wuber never stops a booking for it."] = "Non : aucune marque de danger sur les chauffeurs ni sur votre propre page Conduire. Wuber n'empêche jamais une réservation pour cela."
@@ -5182,7 +5008,6 @@ L["Give a lower price to a rider who has already had enough rides from you. Set 
 -- L["A tab of Warlocks who need people to click their portal."] = "Un onglet de démonistes qui cherchent des joueurs pour cliquer sur leur portail."
 -- L["Show the Clickers board"] = "Afficher le tableau des cliqueurs"
 -- L["Shows the Clickers tab: Warlocks who can't summon yet because they need people to click their portal. You can offer to click for one. They are not drivers you can book. Off: no tab, nothing is kept."] = "Affiche l'onglet Cliqueurs : des démonistes qui ne peuvent pas encore invoquer faute de joueurs pour cliquer sur leur portail. Vous pouvez proposer de cliquer pour l'un d'eux. Ce ne sont pas des chauffeurs que vous pouvez réserver. Désactivé : pas d'onglet, rien n'est conservé."
--- L["Wuber Eats: Mages can deliver conjured water and food to other Wuber players for a small fee."] = "Wuber Eats : les mages peuvent livrer de l’eau et de la nourriture invoquées aux autres joueurs de Wuber pour une petite somme."
 -- L["Waiting for %s to tap Yes"] = "En attente que %s touche Oui"
 -- L["Clickers wanted"] = "Cliqueurs recherchés"
 -- L["Warlocks who need people to click their summoning portal. Offer to click and they can invite you to their crew."] = "Des démonistes qui cherchent des joueurs pour cliquer sur leur portail d'invocation. Proposez-vous et ils pourront vous inviter dans leur équipe."

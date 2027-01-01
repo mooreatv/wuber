@@ -7,8 +7,7 @@
 --   buildMore, soften, placePortal, showWhere, followScroll, draw; host, stand
 -- Uses: UI.Kit, UI.Rider.HomeMap, UI.Rider.Cards, UI.Rider.ListBar, Theme.Flow
 -- Later: UI.Rider.Booking (the bell), UI.Rider.Confirm (the bounty, "Where to?", the raid's ask), UI.Rider.Trips (Scrolling: soft edges on
---   glass), UI.Rider.WorldMap (the world beside the list), UI.Fold (the wide window), UI.Share ("Tell a Warlock"), UI.Secure (UI.Picked),
---   UI.Eats.Handover (Live: an order on its way)
+--   glass), UI.Rider.WorldMap (the world beside the list), UI.Fold (the wide window), UI.Share ("Tell a Warlock"), UI.Secure (UI.Picked)
 -- Events: listens login, Listen SETTINGS, Listen GROUPFINDER; fires (none)
 -- Standalone: no
 -- Test: tests/v3_home/data_test.lua
@@ -17,7 +16,7 @@
 --
 -- One column on glass. At the top, always in sight: the page's name, how many drivers there are, the search and the place chips. Under
 -- them blocks (UI.Block), in the order Mod.Data gives (LISTED, NOBODY): while drivers are listed the rows come first, and nothing but
--- what is about this player now stands over them. Summons first, on every page: Wuber Eats and Explore (Stowaways, the flight map) stand
+-- what is about this player now stands over them. Summons first, on every page: Explore (Stowaways, the flight map) stands
 -- after all of that, at the bottom. At the foot one gold button, and only when there is one clear thing to do.
 -- There is no map over the list. The wide window has the map of here, or the world, beside it.
 -- ui.screens.home is s: frame, head, view, column (T.Column), clip and content (its scroll and its body), search, header, count, back, main,
@@ -233,8 +232,6 @@ end
 --                         place), more (what else a player can do) and recruit (Wuber looks for drivers)
 --   order                 the ids of the blocks from the top down
 --   nobody                true: there is no driver at all, and nothing is searched
---   eats                  true while Wuber Eats has a line here: an order on its way, or this Mage delivers (ordering is in the Eats tab)
---   running               an order is on its way
 --   fight                 true in a fight: the gold button of "Where to?" stays where it is
 local function offer(old, label, act, arg, tipTitle, tip)
 	local o = old or {}
@@ -497,30 +494,18 @@ local function emptyInto(out, own, mine)
 	end
 end
 
--- The blocks from the top down. Everything about a summon comes first, and Wuber Eats and Explore (Stowaways, the flight map) at the bottom.
+-- The blocks from the top down. Everything about a summon comes first, and Explore (Stowaways, the flight map) at the bottom.
 -- While drivers are listed theirs come first: only what is about this player now stands over them. Nobody listed: what can still get a ride.
--- eats_top and eats_mid are Wuber Eats too, where an order on its way says how it stands.
-local LISTED = { "way", "crewask", "restart", "note", "bounty", "ask", "own", "raid", "hop", "eats_top", "sort", "rows", "bell", "alert", "miss", "foot", "foryou", "eats_mid", "hop",
-	"cards", "group", "heard", "realm", "eats", "explore" }
-local NOBODY = { "way", "crewask", "restart", "note", "bounty", "raid", "empty", "seen", "bell", "alert", "ask", "realm", "more", "heard", "group", "foryou", "eats_mid", "hop",
-	"cards", "foot", "recruit", "eats", "explore" }
-local FEW = 4 -- (with so few drivers the line about an order can stand over them and each row is still in sight)
--- an order of Wuber Eats on its way: the player's own, or one that a Mage has to answer or to bring
-local LINE = {}
-local function orderRuns()
-	local live = W.Eats and W.Mod("UI.Eats.Handover").Live
-	return type(live) == "function" and call(live, false, LINE) ~= nil
-end
+local LISTED = { "way", "crewask", "restart", "note", "bounty", "ask", "own", "raid", "hop", "sort", "rows", "bell", "alert", "miss", "foot", "foryou", "hop",
+	"cards", "group", "heard", "realm", "explore" }
+local NOBODY = { "way", "crewask", "restart", "note", "bounty", "raid", "empty", "seen", "bell", "alert", "ask", "realm", "more", "heard", "group", "foryou", "hop",
+	"cards", "foot", "recruit", "explore" }
 local function orderInto(out)
 	local ids, n = out.order or {}, 0
 	out.order = ids
-	local kept = out.running
-	local top = not out.empty and #out.list <= FEW and not (out.searched or out.raid or out.bounty)
-	local place = W.Eats and W.Eats.HomeCard and (not kept and "eats" or top and "eats_top" or "eats_mid") or nil
 	local hop = type(W.scrollHop) == "table" and (W.scrollHop.state == "accepted" or W.scrollHop.state == "pending")
 	for _, id in ipairs(out.empty and NOBODY or LISTED) do
 		local here = true
-		if id == "eats" or id == "eats_top" or id == "eats_mid" then here, id = id == place, "eats" end
 		-- (the hop has two places while drivers are listed: the one this player asked for is about them now, an offer is not)
 		if id == "hop" and not out.empty then here = hop == (ids[n] == "raid") end
 		if here then
@@ -529,13 +514,6 @@ local function orderInto(out)
 		end
 	end
 	for i = #ids, n + 1, -1 do ids[i] = nil end
-end
-
--- does the block "eats" have a line for this page: an order, or this Mage delivers? (During a ride the ride's own pages say it)
-local function eatsHere()
-	local E, rv = W.Eats, rideView()
-	if not (type(E) == "table" and E.CardState and E.CardState() == "on") or rv and rideActive(rv) then return false end
-	return E.Delivering() == true or orderRuns() or E.MyOrder() ~= nil
 end
 
 -- (3.0.0) "Ride again" with a driver whom the purse can't pay: grey, and it says how much is needed
@@ -551,7 +529,6 @@ function Mod.Data(arg, out)
 	out.fight = KitMod.inCombat() == true
 	out.moreOpen, out.pinNext = type(arg) == "table" and arg.more == true, type(arg) == "table" and arg.pin == true
 	out.view, out.advanced = UI.HomeView(), W.Advanced() == true
-	out.running, out.eats = orderRuns(), eatsHere()
 	local f = ui.filter
 	out.searched, out.place, out.text = f ~= nil, f and S(f.place) or nil, f and S(f.text) or nil
 	out.also = f and S(f.also) or nil
@@ -1067,7 +1044,6 @@ local function showWhere(d, on)
 	setShown(s.head, not on)
 	setShown(s.view, not on)
 	if not on then
-		if s.shelf then s.shelf.first = nil end -- (what opened the card's order was no click on it here: the arrow leads back to stay)
 		return
 	end
 	ConfirmMod.updateWhere(s, d.all)
@@ -1079,9 +1055,9 @@ end
 -- "Where to?" is made by UI.Rider.Confirm, line under line from the top. Here its parts share the height of the page: the words stand in
 -- the middle of their tiles and of the gold button, a text of two lines gets two even ones, and the room that is left goes to the tiles
 -- first and then in equal parts between the tiles, the button with its words, what stands over "See all drivers" (s.shelf.over), that
--- button, and at the bottom the Explore row and Wuber Eats (s.shelf).
+-- button, and at the bottom the Explore row.
 -- gap, close: the room between two parts as it should be, and at least; tile: how much a row of tiles may grow; under: from
--- the button to its words; edge, foot: under "See all drivers" and under Explore and Eats, when they are the page's last; near: the least
+-- the button to its words; edge, foot: under "See all drivers" and under Explore, when they are the page's last; near: the least
 -- over and under "See all drivers" on a full page (the button is higher than its words, so it brings room of its own)
 local SHARE = { gap = 16, close = 6, tile = 40, under = 8, line = 4, words = 3, edge = 4, foot = 8, near = 3 }
 
@@ -1120,7 +1096,7 @@ local function stands(f, y)
 	f:SetPoint("TOP", s.where, "TOP", 0, -y)
 end
 
--- what stands over "See all drivers", while it shows, and how tall it is: the way back to a ride, an update that waits, an order on its way
+-- what stands over "See all drivers", while it shows, and how tall it is: the way back to a ride, an update that waits
 local function overPart()
 	local over = s.shelf and s.shelf.over
 	if over and over:IsShown() then return over, N(over:GetHeight()) or 0 end
@@ -1144,19 +1120,18 @@ local function measure(fight)
 	return from, top - bottom, go
 end
 
--- shelf: Wuber Eats, or nil. In a fight the safe button over the gold one can't move, so what is there stays where it is and what comes
+-- In a fight the safe button over the gold one can't move, so what is there stays where it is and what comes
 -- goes to the foot of the page; "See all drivers" makes room for it, right under the words.
-local function shareWhere(shelf, fight)
+local function shareWhere(fight)
 	local w = s.where
 	local from, high, go = measure(fight)
 	if not from then return end
-	local shelfHigh, over, overHigh = shelf and N(shelf:GetHeight()) or 0, overPart()
+	local over, overHigh = overPart()
 	local all = N(w.allBtn:GetHeight()) or 0
 	fight = fight and w.share ~= nil
-	if not (fight and w.share.shelfHigh == shelfHigh and w.share.overHigh == overHigh) then
+	if not (fight and w.share.overHigh == overHigh) then
 		-- (the row finds out by itself whether it has room; it asks from "See all drivers" to what stands under it)
-		if shelf then stands(shelf, high - SHARE.edge - shelfHigh) end
-		local row = UI.FlightMap and UI.FlightMap.WhereSlot(w, shelf, w.low, shelf and SHARE.close or SHARE.edge)
+		local row = UI.FlightMap and UI.FlightMap.WhereSlot(w, nil, w.low, SHARE.edge)
 		if row and (N(row:GetWidth()) or 0) > INNER then row:SetWidth(INNER) end -- (as wide as the tiles)
 		w.share = w.share or {}
 		local d, rowHigh = w.share, row and N(row:GetHeight()) or 0
@@ -1166,14 +1141,13 @@ local function shareWhere(shelf, fight)
 			local moved = d.overHigh ~= overHigh
 			if moved then d.over = y + SHARE.close end
 			if over then y = y + overHigh + SHARE.close end
-			d.shelf = high - SHARE.edge - shelfHigh
-			d.rowY = (shelf and d.shelf - SHARE.close or high - SHARE.edge) - rowHigh
-			local under = (row and d.rowY or shelf and d.shelf or high + SHARE.near) - SHARE.near - all -- (the lowest it can stand)
+			d.rowY = high - SHARE.edge - rowHigh
+			local under = (row and d.rowY or high + SHARE.near) - SHARE.near - all -- (the lowest it can stand)
 			if moved or d.all > under then d.all = math.max(y + SHARE.near, math.min(y + SHARE.close, under)) end
 		else
-			local parts = 2 + (over and 1 or 0) + (row and 1 or 0) + (shelf and 1 or 0)
-			local free = high - SHARE.edge - from - w.row1 - 8 - w.row2 - go - overHigh - all - rowHigh - shelfHigh
-			local foot = (row or shelf) and KitMod.clamp(free - (parts + 1) * SHARE.close, 0, SHARE.foot - SHARE.edge) or 0
+			local parts = 2 + (over and 1 or 0) + (row and 1 or 0)
+			local free = high - SHARE.edge - from - w.row1 - 8 - w.row2 - go - overHigh - all - rowHigh
+			local foot = row and KitMod.clamp(free - (parts + 1) * SHARE.close, 0, SHARE.foot - SHARE.edge) or 0
 			local near = math.max(SHARE.near, SHARE.close - math.max(0, (parts + 1) * SHARE.close - free) / 2)
 			free = free - foot
 			local grow = KitMod.clamp(math.floor((free - (parts + 1) * SHARE.gap) / 2), 0, SHARE.tile)
@@ -1185,10 +1159,9 @@ local function shareWhere(shelf, fight)
 			if near < SHARE.close then gap = near end
 			d.all = over and d.over + overHigh + gap or d.go + go + gap
 			d.rowY = d.all + all + gap
-			d.shelf = row and d.rowY + rowHigh + math.max(gap, SHARE.close) or d.rowY
-			if not (row or shelf) then d.all = last end
+			if not row then d.all = last end
 		end
-		d.row, d.shelfHigh, d.overHigh = row, shelfHigh, overHigh
+		d.row, d.overHigh = row, overHigh
 	end
 	local d = w.share
 	stands(w.grid, d.grid)
@@ -1213,13 +1186,11 @@ local function shareWhere(shelf, fight)
 	if over then stands(over, d.over) end
 	stands(w.allBtn, d.all)
 	if d.row and d.row:IsShown() then stands(d.row, d.rowY) end
-	if shelf then stands(shelf, d.shelf) end
 end
 
 -- What Home itself has to say on "Where to?" (the plain page every player starts on). Over "See all drivers" (p.over): a ride under way,
 -- the way back to it, and nothing else; an update that waits for a new start of the game, its row; the switch of an alert that is on
--- (UI.AlertOffer); an order of Wuber Eats on its way. Under
--- it, at the page's bottom (p): the line of a Mage who delivers. That page does not scroll, for its gold button is the one that asks for a summon.
+-- (UI.AlertOffer). That page does not scroll, for its gold button is the one that asks for a summon.
 local function placePart(where)
 	local p = CreateFrame("Frame", nil, where)
 	p:SetSize(INNER, 1)
@@ -1229,8 +1200,7 @@ local function placePart(where)
 	return p
 end
 local function buildPlace(where)
-	local p = placePart(where)
-	p.over = placePart(where)
+	local p = { over = placePart(where) }
 	local c = p.over.column
 	p.way = c:Add(OWN.way[2](c.body))
 	p.restart = c:Add(OWN.restart[2](c.body))
@@ -1242,28 +1212,18 @@ end
 local function fillPlace(d)
 	local w, p = s.where, s.shelf
 	UI.BlockArg("home", d)
-	local part = d.eats and UI.BlockPart("home", "eats", s.column.body)
-	part = part and part:IsShown() and part or nil
-	if not part and s.content.wuberEatsCard then s.content.wuberEatsCard:Hide() end
 	local bell = w.data.ask
 	local alert = not (bell and bell.act == "watch" and bell.on) and d.alert or nil
-	if not (part or d.ride or d.restart or d.crewask or alert) then
-		if p then
-			p:Hide()
-			p.over:Hide()
-		end
-		shareWhere(nil, d.fight)
+	if not (d.ride or d.restart or d.crewask or alert) then
+		if p then p.over:Hide() end
+		shareWhere(d.fight)
 		return
 	end
 	if not p then
 		p = buildPlace(w)
 		s.shelf = p
 	end
-	local running = part ~= nil and d.running
-	local c = running and p.over.column or p.column
-	if part and part.wuberIn ~= c then c:Add(part) end
-	setShown(p, part ~= nil and not running)
-	setShown(p.over, running or d.ride ~= nil or d.restart ~= nil or d.crewask ~= nil or alert ~= nil)
+	p.over:Show()
 	p.way:SetShown(d.ride ~= nil)
 	if d.ride then OWN.way[3](p.way, d.ride) end
 	p.restart:SetShown(d.restart ~= nil)
@@ -1273,9 +1233,7 @@ local function fillPlace(d)
 	p.alert:SetShown(alert ~= nil)
 	if alert then OWN.alert[3](p.alert, alert) end
 	p.over.column:Layout()
-	p.column:Layout()
-	s.content.wuberEatsCard = part or s.content.wuberEatsCard
-	shareWhere(p:IsShown() and p or nil, d.fight)
+	shareWhere(d.fight)
 end
 
 -- the scroll as other files know it: ui.scroll, ui.scrollMax, and ui.scrollTarget, which they may write
@@ -1320,9 +1278,6 @@ local function draw()
 	c:Blocks("home", d.order, { gap = "gap.usual" })
 	if #d.list == 0 and next(ui.cards) then -- (nobody is listed: the list was not asked, and none of its rows is on the page)
 		for key in pairs(ui.cards) do ui.cards[key] = nil end
-	end
-	if not s.content.wuberEatsCard then -- (where the tests look for it: the part itself, or what stands in it)
-		for _, f in ipairs({ s.content:GetChildren() }) do s.content.wuberEatsCard = f.wuberEatsCard or f.onHome and f or s.content.wuberEatsCard end
 	end
 	s.main:Offer(d.main and (d.main.mode == "tell" and bellSign(d.main, "primary") or d.main), Mod)
 	s.main.mode = d.main and d.main.mode
@@ -1618,10 +1573,6 @@ W.Listen("SETTINGS", function(key)
 	if key == "advanced" or key == "groupFinder" or key == "heardSellers" then UI.Refresh(true) end
 end)
 
--- An order begins or ends, or this Mage starts or stops: nobody else has the page drawn for it.
-W.Listen("EATS", function()
-	if s and s.data and UI.IsShown() and ui.screen == "home" and (eatsHere() ~= s.data.eats or orderRuns() ~= s.data.running) then UI.Refresh(true) end
-end)
 -- (Group Finder) a search began, ended or changed the listed drivers: the rows and the cards are drawn again
 W.Listen("GROUPFINDER", function()
 	if W.GroupFinder and W.GroupFinder.On() then UI.Refresh(true) end

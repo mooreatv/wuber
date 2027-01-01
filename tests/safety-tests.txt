@@ -136,9 +136,6 @@ review281/baller_tip_second_trade_test 6
 taxi260/a_overpay_test 3
 v24/run1_j_paying_leave_test 2
 winners/drive_trade_test 1
-eats/mage_listed_test 16
-eats/advert_only_delivering_300_test 2
-eats/open_trade_test 6
 ledger/* 9
 
 # Messages between players: what is sent, read and refused, old versions and reloads
@@ -170,7 +167,6 @@ net/names_news_test 5
 net/version_two_digit_test 5
 net/network_means_whisper_265_test 6
 beacon290/fields_test 7
-eats/listen_ask_283_test 12
 offers/* 5
 winners/net_requests_test 3
 winners/net_rides_test 15
@@ -234,8 +230,6 @@ v3_drivers/old_b5_ui_rider_confirm_cards_guards_test 6
 v3_earnings/old_b10_ui_driver_earnings_guards_test 3
 v3_earnings/old_mutants270_driver_earnings_test 1
 v3_earnings/old_ratings_test 3
-v3_eats/old_mutants270_eats_card_test 1
-v3_eats/old_mutants270_eats_tracker_test 1
 v3_home/old_b13_phone_homemap_wizard_guards_test 3
 v3_home/old_b5_ui_rider_home_guards_test 6
 v3_home/old_b6_maps_crew_screens_state_guards_test 2
@@ -287,9 +281,6 @@ v3_slots/old_b5_ui_rider_home_guards_test 1
 v3_slots/old_gaps_ui_rider_confirm_test 8
 v3_slots/old_google_b3_driver_build_guards_test 2
 v3_slots/old_google_b4_ui_driver_raid_guards_test 19
-v3_slots/old_mutants270_eats_console_test 1
-v3_slots/old_mutants270_eats_handover_test 1
-v3_slots/old_mutants270_eats_shop_test 1
 v3_slots/old_pay_status_under_tips_test 5
 v3_slots/old_r30_f_queuesafety_test 1
 v3_slots/skip_gift_test 16
@@ -305,17 +296,6 @@ v3_slots_console/reload_test 3
 v3_slots_console/scroll_test 19
 v3_slots_console/skip_test 7
 v3_slots_console/two_riders_test 2
-v3_slots_eats/beside_ride_test 9
-v3_slots_eats/data_test 8
-v3_slots_eats/fill_test 13
-v3_slots_eats/leaves_test 8
-v3_slots_eats/live_test 6
-v3_slots_eats/looks_test 9
-v3_slots_eats/mage_test 11
-v3_slots_eats/moved_test 3
-v3_slots_eats/order_test 10
-v3_slots_eats/target_test 5
-v3_slots_eats/trade_test 5
 v3_slots_request/appears_test 22
 v3_slots_request/ask_test 11
 v3_slots_request/data_test 6

@@ -11,7 +11,7 @@
 -- (design 2, C) The screen from the top: a 56-high header ZONE (UI.HEAD_H) that draws nothing: an invisible strip
 --   (ui.top) the window is dragged by, UNDER the pages, and at its right end the round buttons (fold, cog, x: 32
 --   high, 8 apart, 16 from the edge), over the pages. The tab bodies start at the top of the screen and are 360 x 544;
---   under them the tab bar (ui.tabbar, UI.TABBAR_H = 56: Ride, Trips, Drive, Eats, a glyph over the word, the chosen one
+--   under them the tab bar (ui.tabbar, UI.TABBAR_H = 56: Ride, Trips, Drive, a glyph over the word, the chosen one
 --   violet; in the wide window they stand in its middle). A page keeps its top row clear of the buttons:
 --     UI.HeadRoom()        the width the buttons take over the primary pane now, from the window's right edge to the
 --                          left edge of the leftmost button (0 while the window is wide: they are over the side pane)
@@ -487,18 +487,13 @@ end
 -- the drawn label of a tab id: each word is written out so the key is a literal; any other tab a file adds takes W.L[name]
 local function tabWord(name)
 	return name == "Ride" and W.L["Ride"] or name == "Trips" and W.L["Trips"] or name == "Drive" and W.L["Drive"]
-		or name == "Eats" and "Eats" or W.L[name] -- (of "Wuber Eats", a name: never translated)
+		or W.L[name]
 end
 
 local TAB_TIPS = W.LWords(function() return {
 	["Ride"] = W.L["Find a Warlock and book a summon."],
 	["Trips"] = W.L["Your rides, your rider level and the milestones you've earned."],
 	["Drive"] = W.L["Sell summons: your driver console, crew, messages and earnings (Warlocks and their crews)."],
-	-- (3.0.0) Wuber Eats (UI.Eats.Card adds the tab at login)
-	-- (3.0.2) the Clickers tab stood here until 2.9: players look for it on this spot
-	["Eats"] = W.L["A Mage can bring you food and water."] .. "\n\n"
-		.. W.Lf("Looking for Clickers? They're on the Drive tab now: press \"%s\" to click for a Warlock. Warlocks who need clickers: \"%s\" is under Crew.",
-			W.L["I can click"], W.L["Find clickers"]),
 } end)
 
 -- (design 2, C) The header zone and the tab bar: sizes in one table.
@@ -506,8 +501,7 @@ local HEAD = { h = 56, bar = 56, btn = 32, gap = 8, edge = 16, foldW = 48, hitGa
 UI.HEAD_H = HEAD.h
 UI.TABBAR_H = HEAD.bar
 UI.HEAD_ROW = HEAD.row
-local TAB_GLYPH = { ["Ride"] = "ride", ["Trips"] = "clock", ["Drive"] = "wheel", ["Eats"] = "eats_sign" }
-local TAB_PICTURE = { ["Eats"] = { 80, 40 } } -- (3.0.0) the painted sign, in its own colours: it says "Wuber Eats" itself, so no word is under it
+local TAB_GLYPH = { ["Ride"] = "ride", ["Trips"] = "clock", ["Drive"] = "wheel" }
 local pushed = {}
 
 -- the header buttons right to left: the x, the cog, the fold button (no table made per look)
@@ -759,11 +753,7 @@ local function paintTab(b)
 		end
 		c = (active or c == "white") and "white" or "quiet"
 	end
-	if b.picture then
-		b.glyph:SetAlpha(b.wuberPressed and 0.75 or 1)
-		return
-	end
-	if b.tabName ~= "Eats" then b.glyph:SetVertexColor(T.RGB(c)) end -- (the courier's head has colours of its own)
+	b.glyph:SetVertexColor(T.RGB(c))
 	b.label:SetTextColor(T.RGB(c))
 	local weight = active and "bold" or "medium"
 	if b.wuberTabWeight ~= weight and type(T.SetFont) == "function" then
@@ -776,10 +766,8 @@ local function paintTabs()
 	for _, tab in ipairs(ui.tabs) do paintTab(tab.button) end
 end
 
--- every tab is there for everybody, Drive too (3.0.0: for every class, in Simple as well); Eats while Wuber Eats is on
-local function tabShown(name)
-	return name ~= "Eats" or (type(W.Eats) == "table" and call(W.Eats.IsOn) == true)
-end
+-- every tab is there for everybody, Drive too (3.0.0: for every class, in Simple as well)
+local function tabShown(name) return name ~= nil end
 
 local function tabButton(name)
 	local b = CreateFrame("Button", nil, ui.tabbar)
@@ -790,19 +778,10 @@ local function tabButton(name)
 	if ui.phone and ui.phone.glass then
 		b.pick = T.NineSlice(b, "rounded", 14, 0.25, "BACKGROUND", 0, -5, nil, true) -- (its corner: paintTab)
 	end
-	local picture = T.HasArt() and TAB_PICTURE[name] or nil -- (until the restart after the update the sign is not there: the head and the word)
-	b.picture = picture ~= nil
-	b.glyph = T.Icon(b, name == "Eats" and not picture and "eats_head_flat" or TAB_GLYPH[name] or "circle", HEAD.glyph, "offText", "ARTWORK")
-	if name == "Eats" then b.glyph:SetVertexColor(1, 1, 1) end
-	if picture then
-		b.glyph:SetSize(picture[1], picture[2])
-		b.glyph:SetPoint("CENTER", b, "CENTER")
-	else
-		b.glyph:SetPoint("TOP", b, "TOP", 0, -8)
-	end
+	b.glyph = T.Icon(b, TAB_GLYPH[name] or "circle", HEAD.glyph, "offText", "ARTWORK")
+	b.glyph:SetPoint("TOP", b, "TOP", 0, -8)
 	b.label = T.Text(b, "caption", "offText", "CENTER", "medium")
 	b.label:SetPoint("BOTTOM", b, "BOTTOM", 0, 8)
-	setShown(b.label, not picture)
 	b.label:SetText(tabWord(name)) -- (the name stays the tab's English id; only the drawn label is in the client's language)
 	safeScript(b, "OnEnter", function(self) self.hover = true end)
 	safeScript(b, "OnLeave", function(self) self.hover = nil end)
@@ -829,7 +808,6 @@ local function layoutTabs()
 		setShown(tab.button, show)
 		if show then shown[#shown + 1] = tab end
 	end
-	ui.eatsTab = tabShown("Eats")
 	local w = WIN_W / math.max(1, #shown)
 	for i, tab in ipairs(shown) do
 		tab.button:ClearAllPoints()
@@ -2062,7 +2040,7 @@ local function openBesideDriver(d)
 end
 
 -- (2.8.3) UI.Opens() -> how many times the window has opened this session (a shut window opening counts; one already open
--- does not). UI.Eats.Card's "any Mages?" goes once per opening, however often Ride home is drawn while it stays open.
+-- does not).
 function UI.Opens() return ui.opens or 0 end
 -- (2.8.3) UI.Closing() -> true while the window zooms out (UI.IsShown is still true until the zoom ends)
 function UI.Closing() return ui.closing == true end
@@ -2158,7 +2136,7 @@ function UI.Show(screen, arg, passive)
 				break
 			end
 		end
-		-- a tab that is not there (Eats switched off): nothing opens, nothing changes
+		-- a tab that is not there: nothing opens, nothing changes
 		if hidden then return false end
 		if ui.settingsOpen and UI.CloseSettings then UI.CloseSettings(true) end
 		UI.Toggle(true)
@@ -2287,8 +2265,6 @@ W.Listen("RIDE", function()
 	W.Safe("ride toast", MomentsMod.onRide)
 	UI.Refresh(true)
 end)
--- (Wuber Eats went on or off: its switch, or an error)
-W.Listen("EATS", function() if ui.eatsTab ~= tabShown("Eats") then syncTabs() end end)
 W.Listen("SETTINGS", function(key)
 	if key == "advanced" then
 		syncTabs()

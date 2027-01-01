@@ -1429,7 +1429,6 @@ L["List players who offer a summon in public chat. They are not Wuber drivers."]
 L["Lists players who offer a summon in public chat you can already see, even if they don't use Wuber. They are not Wuber drivers and Wuber can't check them. Nothing about them is sent. On this PC Wuber only remembers who you already thanked. A row lasts 5 minutes. Off: nothing is listed."] = "이미 볼 수 있는 공개 대화에서 소환을 제안하는 플레이어를 Wuber를 쓰지 않아도 목록에 표시합니다. Wuber 기사가 아니며 Wuber가 확인할 수 없습니다. 이들에 대한 정보는 보내지 않습니다. 이 PC에서 Wuber는 이미 감사 인사를 한 플레이어만 기억합니다. 줄은 5분간 유지됩니다. 끔: 아무것도 표시하지 않습니다."
 L["Hidden messages ask your guild and group which Wuber drivers they know. Nothing shows in chat."] = "숨겨진 메시지로 길드와 파티에 아는 Wuber 기사가 누구인지 묻습니다. 채팅에는 아무것도 표시되지 않습니다."
 L["Wuber sends your guild, and your group when strangers are in it, one small hidden message about every 10 minutes: a question about which Wuber drivers they know, or the names of drivers you heard yourself. Drivers who hear the question answer you by whisper. Names you hear this way show only once each driver answers. Nothing shows in chat, and nothing is sent in combat or in an instance. Off: nothing is sent or answered this way."] = "Wuber는 길드에, 그리고 낯선 사람이 있는 파티에 약 10분마다 작은 숨겨진 메시지를 하나 보냅니다. 아는 Wuber 기사가 누구인지 묻는 질문이거나, 직접 들은 기사의 이름입니다. 질문을 들은 기사는 귓속말로 답합니다. 이렇게 들은 이름은 해당 기사가 답한 뒤에야 표시됩니다. 채팅에는 아무것도 표시되지 않으며, 전투 중이나 던전 안에서는 아무것도 보내지 않습니다. 끔: 이 방법으로는 아무것도 보내거나 답하지 않습니다."
-L["Wuber Eats: on/off"] = "Wuber Eats: 켬/끔"
 L["Wuber's own text in English instead of your game's language; a change takes effect after a /reload."] = "Wuber의 글을 게임 언어 대신 영어로 표시합니다. 변경 사항은 /reload 후에 적용됩니다."
 L["Some pages open out to two panes."] = "일부 페이지는 두 창으로 펼쳐집니다."
 L["Auto: pages that need room (the drivers, booking, trips, settings and the Drive screens) open wide when your game window has room. Always narrow: Wuber stays phone-sized. The button at the top of the window opens or closes a page too."] = "자동: 공간이 필요한 페이지(기사, 예약, 이동 기록, 설정, 운행 화면)는 게임 창에 여유가 있으면 넓게 열립니다. 항상 좁게: Wuber는 휴대폰 크기를 유지합니다. 창 위쪽의 버튼으로도 페이지를 열고 닫을 수 있습니다."
@@ -1528,8 +1527,8 @@ L["\"Block driver\" is on a driver's page and on the page after a ride, or right
 L["%d driver is back"] = "기사 %d명이 돌아왔습니다"
 L["%d drivers are back"] = "기사 %d명이 돌아왔습니다"
 L["No blocked drivers"] = "차단한 기사가 없습니다"
-L["Only the driver you booked, or the Mage bringing your Wuber Eats order; nobody else."] = "예약한 기사나 Wuber Eats 주문을 배달하는 마법사만, 다른 사람은 안 됩니다."
-L["When the driver you booked, or the Mage bringing your Wuber Eats order, invites you, Wuber joins their group for you. Invites from anyone else are left alone."] = "예약한 기사나 Wuber Eats 주문을 배달하는 마법사가 초대하면 Wuber가 대신 그 파티에 합류합니다. 다른 사람의 초대는 건드리지 않습니다."
+L["Only the driver you booked; nobody else."] = "예약한 기사만, 다른 사람은 안 됩니다."
+L["When the driver you booked invites you, Wuber joins their group for you. Invites from anyone else are left alone."] = "예약한 기사가 초대하면 Wuber가 대신 그 파티에 합류합니다. 다른 사람의 초대는 건드리지 않습니다."
 L["Leaves the driver's group by itself a few seconds after you've paid (never in combat)."] = "지불하고 몇 초 뒤에 기사의 파티에서 자동으로 나갑니다 (전투 중에는 나가지 않음)."
 L["Whispers and Wuber app requests."] = "귓속말과 Wuber 앱 요청."
 L["Invites whisperers and app requests, 1.5 s apart. A place you don't summon to waits in your list. Off: click a name to invite."] = "귓속말과 앱 요청을 보낸 사람을 1.5초 간격으로 초대합니다. 소환하지 않는 장소의 요청은 목록에서 대기합니다. 끔: 이름을 클릭해 초대합니다."
@@ -3315,141 +3314,18 @@ L["Bug"] = "버그"
 L["Show"] = "보기"
 L["BINDING_NAME_CLICK WuberDriveButton:LeftButton"] = "BINDING_NAME_CLICK WuberDriveButton:LeftButton"
 
--- Eats/Switch.lua
-L["Wuber Eats is off (Settings)"] = "Wuber Eats가 꺼져 있습니다 (설정)"
-L["Wuber Eats is unavailable on this client"] = "이 클라이언트에서는 Wuber Eats를 사용할 수 없습니다"
-L["Wuber Eats is unavailable on this client (it hit an error)"] = "이 클라이언트에서는 Wuber Eats를 사용할 수 없습니다 (오류 발생)"
-
--- Eats/Items.lua
-L["Conjured food"] = "창조된 음식"
-L["Conjured water"] = "창조된 물"
-L["Ready now"] = "지금 준비됨"
-
--- Eats/Order.lua
-L["No answer from this Mage"] = "이 마법사가 응답하지 않습니다"
-L["Orders aren't getting through on this client"] = "이 클라이언트에서는 주문이 전달되지 않습니다"
-L["Your Mage switched Eats off"] = "마법사가 Eats를 껐습니다"
-L["Order cancelled"] = "주문 취소됨"
-L["Your Mage cancelled the order"] = "마법사가 주문을 취소했습니다"
-L["Your Mage couldn't reach you. The order ended."] = "마법사가 닿지 못했습니다. 주문이 끝났습니다."
-L["Your Mage handed the order back. Choose another Mage."] = "마법사가 주문을 돌려보냈습니다. 다른 마법사를 고르십시오."
-L["The order ran out of time"] = "주문 시간이 다 되었습니다"
-L["Delivered"] = "배달 완료"
-L["The buyer cancelled the order"] = "구매자가 주문을 취소했습니다"
-L["Accepted. The buyer is waiting for you."] = "수락했습니다. 구매자가 기다리고 있습니다."
-L["Try again"] = "다시 시도"
-L["Hand over to another Mage"] = "다른 마법사에게 넘기기"
-L["%s ordered food or water. Open Wuber to answer."] = "%s님이 음식이나 물을 주문했습니다. 응답하려면 Wuber를 여십시오."
 L["Waiting for %s to answer"] = "%s님의 응답을 기다리는 중"
-L["%s accepted. Your Mage is on the way."] = "%s님이 수락했습니다. 마법사가 가는 중입니다."
-L["%s declined the order"] = "%s님이 주문을 거절했습니다"
-L["%s is busy right now"] = "%s님은 지금 바쁩니다"
-L["%s is out of stock"] = "%s님의 재고가 없습니다"
-L["%s in %s"] = "%s (%s)"
-L["Fee: %s"] = "요금: %s"
 
--- Eats/Handover.lua
-L["Right-click %s's portrait, then Trade."] = "%s의 초상화를 오른쪽 클릭한 뒤 거래를 누르십시오."
 L["Type %s"] = "%s 입력하십시오"
-L["Check the trade: %s needs level %d."] = "거래 확인: %s에는 %d레벨이 필요합니다."
-L["You ordered %s."] = "주문한 물품: %s."
 
--- Eats/Track.lua
-L["Position not shared by the game here"] = "이곳에서는 게임이 위치를 알려주지 않습니다"
-L["Your Mage's position stopped arriving."] = "마법사의 위치 정보가 더 이상 오지 않습니다."
-L["Your Mage is somewhere without a map. Probably a boat."] = "마법사가 지도가 없는 곳에 있습니다. 아마 배 위일 겁니다."
-L["This is really where your Mage is. We checked."] = "마법사는 정말 여기 있습니다. 확인했습니다."
-L["Your Mage has stopped. Probably drinking their own stock."] = "마법사가 멈췄습니다. 아마 자기 재고를 마시는 중일 겁니다."
-L["Your courier is exploring new business opportunities."] = "배달원이 새로운 사업 기회를 탐색하고 있습니다."
-L["Your Mage is nearby. Try to look like the one who ordered water."] = "마법사가 근처에 있습니다. 물을 주문한 사람처럼 보이십시오."
-L["About %d yards. About %d min (a guess)."] = "약 %d미터. 약 %d분 (추정)."
-L["Your Mage is in %s"] = "마법사 위치: %s"
-L["Last seen %s ago"] = "마지막 확인: %s 전"
-L["Your Mage: %s"] = "마법사: %s"
-L["Your Mage took a shortcut through %s."] = "마법사가 %s 쪽 지름길로 왔습니다."
-
--- Eats/Titles.lua
-L["Unpaid Intern"] = "무급 인턴"
-L["Water Boy"] = "물 배달 소년"
-L["Crumb Courier"] = "부스러기 배달원"
-L["Muffin Mule"] = "머핀 노새"
-L["Senior Water Boy"] = "수석 물 배달 소년"
-L["Assistant to the Regional Baker"] = "지역 제빵사 보좌관"
-L["Employee of the Month (Unpaid)"] = "이달의 직원 (무급)"
-L["Promoted to Water Boy. No raise."] = "물 배달 소년으로 승진. 월급은 그대로."
-L["Crumb Courier. Your bag smells of bread now."] = "부스러기 배달원. 이제 가방에서 빵 냄새가 납니다."
-L["Muffin Mule. Carry on."] = "머핀 노새. 계속 수고하십시오."
-L["Senior Water Boy. Same job, longer name."] = "수석 물 배달 소년. 같은 일, 더 긴 이름."
-L["Assistant to the Regional Baker. Not 'Assistant Regional Baker'."] = "지역 제빵사 보좌관. '지역 보좌 제빵사'가 아닙니다."
-L["Employee of the Month. The plaque is conjured; it vanishes in 15 minutes."] = "이달의 직원. 명판은 마법으로 만들어져 15분 뒤에 사라집니다."
-L["Counted by the Mage's own Wuber."] = "마법사 자신의 Wuber가 센 숫자입니다."
-
--- UI/Eats/Card.lua
-L["Details"] = "자세히"
-L["Thirsty? A Mage can bring it."] = "목마르십니까? 마법사가 가져다줄 수 있습니다."
-L["Deliver as a Mage"] = "마법사로 배달하기"
 L["The game didn't answer an addon message check."] = "게임이 애드온 메시지 확인에 응답하지 않았습니다."
 L["The game didn't answer an item check."] = "게임이 아이템 확인에 응답하지 않았습니다."
 L["The game didn't answer a class check."] = "게임이 직업 확인에 응답하지 않았습니다."
-L["%d Mage delivering"] = "배달 중인 마법사 %d명"
-L["%d Mages delivering"] = "배달 중인 마법사 %d명"
 
--- UI/Eats/Console.lua
-L["Start delivering"] = "배달 시작"
-L["Delivering: on"] = "배달: 켜짐"
-L["Delivering: off"] = "배달: 꺼짐"
-L["Water ready"] = "물 준비됨"
-L["Food ready"] = "음식 준비됨"
-L["Fee per order"] = "주문당 수수료"
-L["Advertise deliveries"] = "배달 광고하기"
-
--- UI/Eats/Shop.lua
-L["No Mages are delivering right now"] = "지금은 배달 중인 마법사가 없습니다"
-L["In your zone"] = "같은 지역"
-L["Your Mage comes to you. Your spot is shared with them until the order ends."] = "마법사가 이쪽으로 갑니다. 주문이 끝날 때까지 내 위치가 마법사와 공유됩니다."
-L["Up to 6 stacks (one trade)"] = "최대 6묶음 (거래 한 번)"
-L["Add a stack"] = "한 묶음 추가"
-L["Take a stack off"] = "한 묶음 빼기"
-L["Order"] = "주문"
 L["Decline"] = "거절"
-L["Can't reach them"] = "도달할 수 없음"
-L["You already have an order"] = "이미 주문이 있습니다"
-L["Wait %d s before ordering again"] = "다시 주문하려면 %d초 기다리십시오"
-L["Too many orders. Try again in a few minutes."] = "주문이 너무 많습니다. 몇 분 뒤에 다시 시도하십시오."
-L["The game didn't say which zone you're in"] = "게임이 현재 지역을 알려 주지 않았습니다"
-L["That Mage isn't delivering any more"] = "그 마법사는 더 이상 배달하지 않습니다"
-L["Rank %d"] = "등급 %d"
 
--- UI/Eats/Handover.lua
-L["Open trade"] = "거래 열기"
-L["Get close first"] = "먼저 가까이 가십시오"
-L["The game refused the trade"] = "게임이 거래를 거부했습니다"
-L["I got it"] = "받았습니다"
-L["Order again"] = "다시 주문"
-
--- Eats quick wins (2.6.1)
-L["%s ordered. Open Wuber to answer."] = "%s님이 주문했습니다. 응답하려면 Wuber를 여십시오."
-L["Wuber Eats is on."] = "Wuber Eats가 켜졌습니다."
-L["Mages deliver conjured water and food to you."] = "마법사가 창조한 물과 음식을 배달합니다."
-
--- UI/Eats/Shop.lua (2.6.1 rank picker)
-L["Water"] = "물"
-L["Food"] = "음식"
 L["%s · level %d+"] = "%s · 레벨 %d+"
-L["Best for your level"] = "내 레벨에 가장 적합"
-L["Made to order"] = "주문 제작"
-L["This Mage hasn't said what they can make."] = "이 마법사는 만들 수 있는 항목을 알리지 않았습니다."
-L["This Mage's best"] = "이 마법사의 최고 등급"
-L["Stronger"] = "더 강하게"
-L["Weaker"] = "더 약하게"
-L["You can make"] = "만들 수 있는 항목"
-L["Water: up to %s"] = "물: 최대 %s"
-L["Food: up to %s"] = "음식: 최대 %s"
-L["In your bags"] = "가방 안에"
 L["%s in %s · level %d"] = "%s (%s) · 레벨 %d"
-L["%d stack ready, conjure %d more"] = "%d묶음 준비됨, %d묶음 더 창조"
-L["%d stacks ready, conjure %d more"] = "%d묶음 준비됨, %d묶음 더 창조"
-L["conjure %d"] = "%d묶음 창조"
 
 -- Scroll of Liminal Passage (2.6.1)
 L["Scroll abuse blocked"] = "두루마리 악용 차단됨"
@@ -3565,8 +3441,6 @@ L["Paused · %s waiting"] = "일시 중지 · %s 대기 중"
 L["Open · waiting for riders"] = "영업 중 · 승객 대기"
 L["%s to %s · whisper word: %s"] = "%2$s행 %1$s · 귓속말 단어: %3$s"
 L["Note..."] = "메모..."
-
-
 
 -- 2.6.3 03a place page (TODO: 12t)
 L["%d open driver"] = "예약 가능한 기사 %d명"
@@ -3954,7 +3828,6 @@ L["Average tip: %s"] = "평균 팁: %s"
 L["Driver %d"] = "기사 %d"
 L["Rider %d"] = "승객 %d"
 L["Seller %d"] = "판매자 %d"
-L["Mage %d"] = "마법사 %d"
 L["Streaming: hide names"] = "스트리밍: 이름 숨기기"
 L["Other players show as Rider 1 or Driver 2 in Wuber."] = "다른 플레이어가 Wuber에서 승객 1 또는 기사 2로 표시됩니다."
 L["On: Wuber's own windows show other players as Rider 1, Driver 2 and so on instead of their names, so a stream of your screen does not show them there. A player keeps the same number until you log out. Whispers, invites and trades still use their real names, and the game's own windows and chat do not change. Nothing about it is sent to other players. Off: names show as usual."] = "켜짐: Wuber 창에서 다른 플레이어를 이름 대신 승객 1, 기사 2 등으로 표시하므로 방송 화면에 이름이 나오지 않습니다. 플레이어는 로그아웃할 때까지 같은 번호를 유지합니다. 귓속말, 초대, 거래에는 계속 실제 이름이 쓰이며, 게임 자체 창과 채팅은 바뀌지 않습니다. 다른 플레이어에게 전송되는 것은 없습니다. 꺼짐: 이름이 평소처럼 표시됩니다."
@@ -4083,20 +3956,6 @@ L["next stop quest guide arrow waypoint map pin card offer"] = "다음 목적지
 
 -- UI/Bird.lua (the offer card's x: where to switch the offers off)
 L["Closes this card. You can turn these off in Settings, Riding."] = "이 카드를 닫습니다. 설정 > 탑승에서 끌 수 있습니다."
-L["Deliver it with Wuber Eats: riders order from you, and you set your own fee."] = "Wuber Eats로 배달하세요: 승객이 주문하고, 수수료는 직접 정합니다."
-L["Riders order from you, and you set your own fee."] = "승객이 주문하고, 수수료는 직접 정합니다."
-
--- (2.7.7) the Wuber Eats offer cards and the minimap mark (UI.Eats.Offer)
-L["A Mage can bring you food and water."] = "마법사가 음식과 물을 가져다줄 수 있습니다."
-L["Show when Mages are delivering"] = "마법사가 배달 중일 때 표시"
-L["Wuber Eats: %d Mage delivering. Click to order."] = "Wuber Eats: 배달 중인 마법사 %d명. 클릭하여 주문하세요."
-L["Wuber Eats: %d Mages delivering. Click to order."] = "Wuber Eats: 배달 중인 마법사 %d명. 클릭하여 주문하세요."
-
--- (2.8.0) Wuber Eats, simpler: the gold Order buttons on the card and Change Mage on the order screen (UI.Eats.Card, UI.Eats.Shop)
-L["Order water"] = "물 주문"
-L["Order food"] = "음식 주문"
-L["Change Mage"] = "마법사 변경"
-L["Try the next Mage"] = "다음 마법사에게 주문하기"
 
 -- Wuber/UI/WhatsNew.lua, UI/Settings/Rows.lua (2.8.0: the small card after an update, time saved)
 L["%s minute"] = "%s분"
@@ -4247,10 +4106,6 @@ L["Other players here say %s. If that's right, change Server type in Settings."]
 L["Alerts in battlegrounds"] = "전장 알림"
 L["Off: Wuber keeps its news quiet inside every dungeon, raid, battleground and arena. On: inside a battleground only, news that still reaches you there rings and shows as in the open world, such as a favourite driver coming online. Trade chat isn't there, and while a match runs the game keeps most chat from addons, so possible buyers and riders' requests usually reach you only after you leave. Pop-ups wait until your fight ends. Arenas, dungeons and raids stay quiet, and Wuber never invites or whispers anyone for you in a battleground."] = "끄기: Wuber는 모든 던전, 공격대, 전장, 투기장 안에서 소식을 조용히 둡니다. 켜기: 전장 안에서만, 그곳에서도 도착하는 소식은 바깥 세상처럼 소리가 나고 표시됩니다(예: 즐겨찾는 기사가 접속함). 전장에는 거래 채널이 없고 경기 중에는 게임이 대부분의 채팅을 애드온에게 숨기므로, 구매 가능성이 있는 사람과 승객의 요청은 보통 전장을 떠난 뒤에야 도착합니다. 팝업은 전투가 끝날 때까지 기다립니다. 투기장, 던전, 공격대는 조용하며, Wuber는 전장에서 당신 대신 아무도 초대하거나 귓속말하지 않습니다."
 L["battleground bg pvp warsong arathi alterac alerts sounds pop-ups news instance"] = "전장 bg pvp 전쟁노래 아라시 알터랙 알림 소리 창 소식 인스턴스"
-L["Your Mage went offline. The order ended."] = "마법사가 접속을 종료했습니다. 주문이 끝났습니다."
-L["You missed %d orders in a row, so Delivering is off. Turn it on again when you're back."] = "주문 %d개를 연속으로 놓쳐서 배달이 꺼졌습니다. 돌아오면 다시 켜세요."
-L["Delivering is paused while you are Away."] = "자리 비움 상태인 동안 배달이 일시 중지됩니다."
-L["Learn Conjure Water or Conjure Food to deliver."] = "배달하려면 물 창조 또는 음식 창조를 배우세요."
 
 -- (2.8.2) Guild rides on the house (Settings, Driving; the rider's list, request, ride and pay cards; the driver's rows)
 L["Guild rides on the house"] = "길드원 탑승 요금 면제"
@@ -4353,21 +4208,6 @@ L["Not today"] = "오늘은 안 함"
 L["67s summons for an hour, and riders see you first."] = "한 시간 동안 67s 소환, 그리고 승객이 당신을 먼저 봅니다."
 L["Every day"] = "매일"
 
--- Eats/Track.lua, UI/Eats/Handover.lua, UI/Eats/Console.lua (2.9.2: finding the buyer)
-L["Invite %s"] = "%s 초대"
-L["Target %s"] = "%s 대상 지정"
-L["%s is in %s"] = "%s 위치: %s"
-L["%s is near %s in %s"] = "%s 위치: %s 근처 (%s)"
-L["About %d yards east. About %d min (a guess)."] = "동쪽 약 %d미터. 약 %d분 (추정)."
-L["About %d yards northeast. About %d min (a guess)."] = "북동쪽 약 %d미터. 약 %d분 (추정)."
-L["About %d yards north. About %d min (a guess)."] = "북쪽 약 %d미터. 약 %d분 (추정)."
-L["About %d yards northwest. About %d min (a guess)."] = "북서쪽 약 %d미터. 약 %d분 (추정)."
-L["About %d yards west. About %d min (a guess)."] = "서쪽 약 %d미터. 약 %d분 (추정)."
-L["About %d yards southwest. About %d min (a guess)."] = "남서쪽 약 %d미터. 약 %d분 (추정)."
-L["About %d yards south. About %d min (a guess)."] = "남쪽 약 %d미터. 약 %d분 (추정)."
-L["About %d yards southeast. About %d min (a guess)."] = "남동쪽 약 %d미터. 약 %d분 (추정)."
-L["Invite my buyers so we can find each other"] = "서로 찾을 수 있게 구매자 초대"
-
 -- (2.9.2) Reset my earnings
 L["Reset my earnings"] = "수입 초기화"
 L["reset earnings gold money copper tips zero clear stats log"] = "수입 초기화 골드 돈 코퍼 팁 0 기록 통계"
@@ -4405,16 +4245,6 @@ L["One open driver in %s asks %s now"] = "현재 %s의 영업 기사 1명이 %s�
 L["Open drivers in %s now (%d): lowest %s, middle %s, highest %s"] = "현재 %s 영업 기사 (%d명): 최저 %s, 중간 %s, 최고 %s"
 L["No other open drivers in %s. Across all places: one asks %s"] = "%s에 다른 영업 기사가 없습니다. 전체 지역: 1명 %s"
 L["No other open drivers in %s. Across all places: lowest %s, middle %s, highest %s"] = "%s에 다른 영업 기사가 없습니다. 전체 지역: 최저 %s, 중간 %s, 최고 %s"
-
-
-L["Faster delivery: wait at an Inn or in a city."] = "빠른 배달: 여관이나 대도시에서 기다려 주세요."
-L["You're at an Inn: your Mage can reach you fast."] = "여관에 있습니다: 마법사가 빠르게 올 수 있습니다."
-L["Your Mage is on a flight and can come to you by scroll when they land. Wait at an Inn to be ready."] = "마법사가 비행 중이며 착륙하면 두루마리로 올 수 있습니다. 준비하려면 여관에서 기다려 주세요."
-L["Buyer is at an Inn."] = "구매자가 여관에 있습니다."
-L["Buyer is not at an Inn."] = "구매자가 여관에 없습니다."
-L["Your buyer is at an Inn: Scroll of Liminal Passage gets you there fast."] = "구매자가 여관에 있습니다: 경계 이동의 두루마리로 빠르게 갈 수 있습니다."
-L["Ask to meet at an Inn"] = "여관에서 만나자고 요청"
-L["To get your order faster, wait at an Inn or in a city and I'll come to you."] = "주문을 더 빨리 받으려면 여관이나 대도시에서 기다려 주세요. 제가 가겠습니다."
 
 L["Summoning %s, please click the portal!"] = "%s 님 소환 중, 차원문을 클릭해 주세요!"
 L["Summoning the next rider, please click the portal!"] = "다음 탑승객을 소환 중입니다. 차원문을 클릭해 주세요!"
@@ -4487,12 +4317,10 @@ L["Nobody goes there yet. Drivers see what you'd like to pay."] = "아직 그곳
 L["Which town?"] = "어느 마을인가요?"
 L["%s goes there now."] = "%s님이 지금 그곳으로 갑니다."
 L["to pay now"] = "지금 지불할 금액"
-L["%s wants food or water"] = "%s님이 음식이나 물을 원합니다"
 L["%s is still in the group. Right-click their portrait to remove them."] = "%s님이 아직 파티에 있습니다. 초상화를 오른쪽 클릭해 내보내세요."
 L["Skip works again when this ride is done."] = "이 탑승이 끝나면 건너뛰기를 다시 쓸 수 있습니다."
 L["Pauses you when a rider has waited 4 minutes and you have done nothing."] = "승객이 4분을 기다리는 동안 아무것도 하지 않으면 일시 중지합니다."
 L["A group invite is on its way in about %d min."] = "약 %d분 뒤에 파티 초대가 옵니다."
-L["Your orders aren't getting through. Try again soon."] = "주문이 전달되지 않습니다. 잠시 후 다시 시도하십시오."
 L["Pause me when a rider has waited 4 minutes"] = "승객이 4분 기다리면 나를 일시 중지"
 L["%s chooses who summons"] = "%s님이 소환할 사람을 정합니다"
 L["%s's turn: %s"] = "%s님 차례: %s"
@@ -4742,7 +4570,6 @@ L["Not a tip? Ask for %s back."] = "팁이 아닌가요? %s 돌려 달라고 하
 L["%s paid you %s, not %s."] = "%s 님이 %s 지불했습니다. 요금은 %s였습니다."
 L["Not a tip? Hand back %s."] = "팁이 아닌가요? %s 돌려주세요."
 L["%s left without paying %s. Undo the block on the Drive tab."] = "%s 님이 %s 지불하지 않고 떠났습니다. 차단은 운행 탭에서 풀 수 있습니다."
-L["Fill the trade"] = "거래창에 넣기"
 L["you are dead"] = "죽은 상태입니다"
 L["puts %s in your queue"] = "%s님을 내 대기열에 넣습니다"
 L["%s · declined"] = "%s · 거절됨"
@@ -4776,7 +4603,6 @@ L["The pop when you click something in Wuber."] = "Wuber에서 무언가를 클�
 L["Off: buttons are silent. Every other sound still plays."] = "끄면 버튼 소리가 나지 않습니다. 다른 소리는 그대로 재생됩니다."
 
 L["Click to see every driver here."] = "클릭하여 이곳의 모든 기사를 보세요."
-L["Looking for Clickers? They're on the Drive tab now: press \"%s\" to click for a Warlock. Warlocks who need clickers: \"%s\" is under Crew."] = "클리커를 찾으세요? 이제 운행 탭에 있습니다. 흑마법사를 위해 클릭하려면 \"%s\"를 누르세요. 클리커가 필요한 흑마법사: \"%s\"는 크루에 있습니다."
 L["Danger warnings"] = "위험 경고"
 L["A warning when enemy players were seen near the summon spot."] = "소환 지점 근처에서 적 플레이어가 목격되면 경고합니다."
 L["Off: no danger mark on drivers and none on your own Drive page. Wuber never stops a booking for it."] = "끄면 기사와 내 운행 페이지에 위험 표시가 나오지 않습니다. Wuber는 이 때문에 예약을 막지 않습니다."
@@ -5182,7 +5008,6 @@ L["Give a lower price to a rider who has already had enough rides from you. Set 
 -- L["A tab of Warlocks who need people to click their portal."] = "자신의 차원문을 클릭해 줄 사람이 필요한 흑마법사 탭입니다."
 -- L["Show the Clickers board"] = "클릭 도우미 게시판 표시"
 -- L["Shows the Clickers tab: Warlocks who can't summon yet because they need people to click their portal. You can offer to click for one. They are not drivers you can book. Off: no tab, nothing is kept."] = "클릭 도우미 탭을 표시합니다. 차원문을 클릭해 줄 사람이 필요해 아직 소환할 수 없는 흑마법사 목록입니다. 한 명에게 클릭을 제안할 수 있습니다. 예약할 수 있는 기사가 아닙니다. 끄면 탭이 없어지고 아무것도 저장되지 않습니다."
--- L["Wuber Eats: Mages can deliver conjured water and food to other Wuber players for a small fee."] = "Wuber Eats: 마법사가 다른 Wuber 플레이어에게 창조된 물과 음식을 적은 수수료로 배달할 수 있습니다."
 -- L["Waiting for %s to tap Yes"] = "%s님이 예를 누르기를 기다리는 중"
 -- L["Clickers wanted"] = "클릭 도우미 모집"
 -- L["Warlocks who need people to click their summoning portal. Offer to click and they can invite you to their crew."] = "소환 차원문을 클릭해 줄 사람이 필요한 흑마법사입니다. 클릭을 제안하면 크루에 초대받을 수 있습니다."

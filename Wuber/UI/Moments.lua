@@ -1,6 +1,6 @@
 -- Module: UI.Moments
 -- Purpose: what the player earned, said in one small line at the top of the open window, one at a time: a milestone or level, the driver's
---   new title, first fare and Pioneer Driver claim, a Mage's new delivery title. (3.0.0) Nothing of it comes over the game: it waits, saved, until the player opens
+--   new title, first fare and Pioneer Driver claim. (3.0.0) Nothing of it comes over the game: it waits, saved, until the player opens
 --   Wuber. A click on a milestone's line opens the Trips page, one on the driver's news the card with "Tell the guild" (UI.RankCard), one
 --   on the Pioneer Driver claim the sheet of UI.Bug. Ride toasts and the minimap flash on RIDE (on arrival
 --   with a fare due it asks UI.OpenForPay, from UI.Rider.Pay, to open the app on the pay screen), favourite/watch online toasts, the
@@ -9,8 +9,8 @@
 -- Internals: Mod.Data, Mod.Acts, Mod.Held (why nothing may come now), Mod.GameAsks, moment, bring, tell, stepAside, onRide
 -- Uses: UI.Kit (UI.Float), UI.Rider.Ride
 -- Later: UI.Rider.Booking (bellTip, UI.AlertsOff), UI.Bug (OpenClaim), UI.Share, UI.Phone (dragFrom), UI.Rider.Cards (Shown, Acts.open), UI.Rider.Trips (Medal), FX.Effects (FX.Portal, FX.TitleEmblem), FX.Moments (FX.MomentHeld)
--- Events: listens login, RIDE, MILESTONE, FAV_ONLINE, WATCH_HIT, BOUNTY, DRIVE_NEWS, DRIVE, EATS, MAYOPEN_CLOSED, the window's OnShow and OnHide, On PLAYER_ENTERING_WORLD; fires (none)
--- Saved: W.db.milestoneNews = { { id =, ids = } or { mage = rank } }: the milestones and delivery titles not shown yet, oldest first;
+-- Events: listens login, RIDE, MILESTONE, FAV_ONLINE, WATCH_HIT, BOUNTY, DRIVE_NEWS, DRIVE, MAYOPEN_CLOSED, the window's OnShow and OnHide, On PLAYER_ENTERING_WORLD; fires (none)
+-- Saved: W.db.milestoneNews = { { id =, ids = } }: the milestones not shown yet, oldest first;
 --   W.db.firstOpen = the key of a new player's first character, until the window has opened for the first time
 -- Standalone: no
 -- Test: tests/v3_moments/data_test.lua, tests/v3_moments/cards_test.lua, tests/ui/moments_test.lua, tests/v3_first_open/first_open_test.lua
@@ -240,13 +240,6 @@ local function fareInto(out, x)
 	out.shareTip = W.L["Posts one line in guild chat, on this click: your first Wuber fare. Party or raid chat when you have no guild. Once per character."]
 end
 
--- A Mage's new delivery title (Eats.Titles).
-local function courierInto(out, rank)
-	local Eats = W.Eats
-	out.title, out.line, out.tip = Eats.TitleName(rank), Eats.TitleToast(rank), Eats.TitleTip()
-	out.tile, out.icon = "ms_tile_extra", "trophy"
-end
-
 -- A Pioneer Driver place can be claimed: only its line; the claim itself is the sheet of UI.Bug.
 local function claimInto(out)
 	out.line, out.tile, out.icon = W.L["You can claim a Pioneer Driver place."], "ms_tile_extra", "star"
@@ -254,14 +247,13 @@ end
 
 local VIEW = {
 	medal = function(out, arg) medalInto(out, arg.id, arg.ids) end,
-	courier = function(out, arg) courierInto(out, arg.rank) end,
 	title = function(out, arg) titleInto(out, arg.news) end,
 	firstFare = function(out, arg) fareInto(out, arg.news) end,
 	claim = claimInto,
 }
 -- Mod.Data(arg, out) -> out: kicker, title, sub (the words of every card, large to small) and what its kind has besides; for the line in
 --   the window: line, tile, icon, gold (its picture) and tip.
---   arg.view  "medal" { id, ids }; "courier" { rank }; "title", "firstFare", "claim" { news }. news: Drive.Rank's own
+--   arg.view  "medal" { id, ids }; "title", "firstFare", "claim" { news }. news: Drive.Rank's own
 function Mod.Data(arg, out)
 	out = out or {}
 	for k in pairs(out) do out[k] = nil end
@@ -291,12 +283,6 @@ end
 
 -- the switch on the note of an alert: this place's bell and the one for any driver go off
 function Mod.Acts.alertOff(place) return UI.AlertsOff({ place, W.WATCH_ANY }) end
-
--- the line of a delivery title was clicked: the Mage's own page of Wuber Eats
-function Mod.Acts.courier()
-	away.line(true)
-	return call(W.Eats.OpenMage) == true
-end
 
 -- the line with the driver's news was clicked: its card, beside the window
 function Mod.Acts.news()
@@ -466,7 +452,7 @@ local function hush(c)
 end
 
 -- The line at the top of the open window, over its status line: a small picture, a few words, an x. The whole line is one button.
-local CLICK = { medal = "trips", courier = "courier" } -- what a click on the line does (the driver's news: its card)
+local CLICK = { medal = "trips" } -- what a click on the line does (the driver's news: its card)
 local LINE = { wide = 344, side = 10, high = 32, pic = 22, x = 20, gap = 8, up = 4, secs = 8, read = 3 }
 -- (its place: the middle of the island. A look without a status line has less room above the page's buttons: there it stands right
 -- over the window, inside the screen)
@@ -827,9 +813,7 @@ local function nextLine()
 	while type(q) == "table" and q[1] ~= nil do
 		local e = q[1]
 		if type(e) == "table" and S(e.id) then return { view = "medal", id = S(e.id), ids = e.ids, entry = e } end
-		local E, rank = W.Eats, type(e) == "table" and N(e.mage)
-		if rank and type(E) == "table" and type(E.TitleToast) == "function" and E.TitleToast(rank) then return { view = "courier", rank = rank, entry = e } end
-		table.remove(q, 1)
+		table.remove(q, 1) -- (not one of ours: a delivery title that 5.0.0 and older kept here)
 	end
 	for _, n in ipairs(NEWS) do
 		local x = news(n[2])
@@ -879,13 +863,6 @@ function UI.Celebrate(mainId, ids)
 	mainId = S(mainId)
 	if mainId then keep({ id = mainId, ids = ids }) end
 end
-W.Listen("EATS", function(what, rank) if what == "title" and N(rank) then keep({ mage = N(rank) }) end end)
--- the buyer's food is here
-W.Listen("EATS", function(what, id)
-	if what ~= "delivered" then return end
-	local o = W.Eats.Order(id)
-	if o and o.role == "buyer" then W.Sound("served") end
-end)
 -- WUBER HOUR begins: one bell, whoever rings it first (the driver's own note about it comes in the same moment). News: the quiet rules hold.
 -- For somebody who is driving it is a driver's sound: "Driver sounds" on Fares only or Off keeps it silent, as it does that note.
 local belledAt

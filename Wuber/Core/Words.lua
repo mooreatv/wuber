@@ -102,8 +102,7 @@ local function names(low)
 		walk(db.rides, 1, false)
 		walk(db.favs, 0, true)
 		walk(db.hidden, 0, true)
-		-- (3.0.0) the Mages heard delivering, the player's private notes
-		walk(db.eatsMages, 1, true)
+		-- (3.0.0) the player's private notes
 		walk(type(db.notes) == "table" and db.notes.list or nil, 1, true)
 		if type(db.chars) == "table" then
 			for k in pairs(db.chars) do if type(k) == "string" then add(k:match("^(.-)%s+%-%s+") or k) end end

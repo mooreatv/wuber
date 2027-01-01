@@ -13,7 +13,7 @@
 -- Test: tests/stow/silent_test.lua
 -- From: new in Wuber 2.7.0
 --
--- Containment (as Eats.Core): every Stow event handler, timer and UI script runs through Stow.Safe(where, fn, ...). An
+-- Containment: every Stow event handler, timer and UI script runs through Stow.Safe(where, fn, ...). An
 -- error goes to Wuber's error log and counts; after TUNE.errorBudget errors in one session Stowaways is off for the session
 -- and STOW "off" is fired. That is never saved. Outside Stow it is looked up guarded (type(W.Stow) == "table").
 local _, W = ...

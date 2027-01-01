@@ -260,9 +260,8 @@ TOAST.words = TOAST.at + TOAST.medal + 11
 -- (4); sticky: a lesser toast does not push it off
 local TOAST_KIND = {
 	found = { colour = "glow", glyph = "check", sound = "found" },
-	-- (the same look: the driver said yes, whose sound UI.Moments plays, and the Mage did)
+	-- (the same look: the driver said yes, whose sound UI.Moments plays)
 	yes = { colour = "glow", glyph = "check" },
-	meal = { colour = "glow", glyph = "check", sound = "meal" },
 	summon = { colour = "magenta", glyph = "summon", portal = true, sound = "ready", stay = 4 },
 	request = { colour = "glow", glyph = "summon", sound = "request" },
 	ask = { colour = "glow", glyph = "summon" },
@@ -822,7 +821,7 @@ function UI.ToastFrames()
 	return out
 end
 
--- Toast(text, kind, onClick, direct): kind "found", "yes", "meal", "summon", "request", "info", "fav", "watch", "warn",
+-- Toast(text, kind, onClick, direct): kind "found", "yes", "summon", "request", "info", "fav", "watch", "warn",
 -- "error", or a driver alert kind (portal, shards, advert, nonpayer, blocked, paid, away, offer), or "update" (a newer Wuber is out); an unknown kind looks like "info". onClick (optional) runs when the toast is
 -- clicked (default: open the window). direct (optional, true): the answer to the player's own click (the bell): it asks like a ride toast,
 -- so no card of ours holds it.

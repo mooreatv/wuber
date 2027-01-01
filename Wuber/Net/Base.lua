@@ -160,6 +160,8 @@ W.NetKind("U", { channel = true, whisperToo = true }, function(...)
 	local m = W.Mod("Net.Rides")
 	if m and type(m.heardBaller) == "function" then return m.heardBaller(...) end
 end) -- 2.8.1: BALLER MODE notice & over-head shades (old drivers drop unknown kind U)
+-- E and O were Wuber Eats (2.6.0 to 5.0.0). Older copies still send them and are dropped here as an unknown kind: never give
+-- these two letters another meaning.
 -- S stages on the wire; "waiting" (an older word for portal) is sent as "portal"
 -- ("failed", 2.7.0, is no step of the ride: the summon did not go through; an older rider drops it)
 local STAGES = { invited = true, summoning = true, portal = true, arrived = true, paid = true, done = true, failed = true }

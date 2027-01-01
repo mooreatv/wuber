@@ -259,14 +259,13 @@ end
 
 -- Mod.Value(id) -> how a setting stands now. On until the player turns it off:
 local ON = {}
-for id in ("favOnline flightMapCard suggestions showDriverNotes thankSellers eatsMark ballerShades "
+for id in ("favOnline flightMapCard suggestions showDriverNotes thankSellers ballerShades "
 	.. "ballerOthers glowMine glowOthers groupShare autoAccept autoLeave mapPins myEmblem sound clickSound leadSound xmasHat"):gmatch("%S+") do ON[id] = true end
 -- off until the player turns it on:
 local OFF = { onlyWhenOpened = true, listButtons = true, heardSellers = true, acceptSeller = true, stowEasy = true, soundMaster = true, reduceMotion = true, dangerMarks = true }
 local VALUE = {
 	flightOffers = function() return db().birdTip ~= false and db().flightOffers ~= false end,
-	eatsOff = function() return db().eatsOff ~= true end, -- (these three are saved the other way round: the switch says On)
-	stowOff = function() return db().stowOff ~= true end,
+	stowOff = function() return db().stowOff ~= true end, -- (these two are saved the other way round: the switch says On)
 	minimap = function() return not db().minimapHidden end,
 	-- (3.0.0) an empty box is "off": it had a switch of its own until 2.9, and an off from then is an empty box
 	thankText = function()
@@ -343,7 +342,7 @@ end
 
 local PAGES = {}
 function PAGES.riding()
-	local Eats, Stow, hidden = W.Eats, W.Stow, hiddenCount()
+	local Stow, hidden = W.Stow, hiddenCount()
 	local groups = {
 		-- (2.9.5) one switch over what still comes up by itself (UI.MayOpen, UI.Toast): the card beside the open flight map, a favourite
 		-- online, a group that needs a clicker. Off by default
@@ -383,16 +382,6 @@ function PAGES.riding()
 				W.L["After you whisper a seller from \"Heard in chat\", Wuber accepts the group invite if it comes from that player. Wuber can't check sellers: they are not Wuber drivers. Off: you answer the invite yourself."]), -- the row's tip
 		} },
 	}
-	-- (2.6.0) Wuber Eats, only when it is built: its switch, then the mark at the minimap (a buyer) or the deliveries (a Mage)
-	if type(Eats) == "table" and type(Eats.SetOn) == "function" then
-		local rows = { switch("eatsOff", W.L["Wuber Eats: on/off"], W.L["Mages deliver conjured water and food to you."], "") }
-		if type(Eats.IsMage) == "function" and Eats.IsMage() then
-			rows[2] = { id = "eatsMage", kind = "button", title = W.L["Deliver as a Mage"], label = W.L["Show"], act = "eatsMage", tip = "" }
-		else
-			rows[2] = switch("eatsMark", W.L["Show when Mages are delivering"], "", "", { hidden = not Mod.OnlyChanged("eatsMark", db().eatsMark == false) })
-		end
-		groups[#groups + 1] = { id = "eats", title = "Wuber Eats", rows = rows } -- (its name, never translated)
-	end
 	local extras = {}
 	-- (2.7.0) Stowaways, only when it is built
 	if type(Stow) == "table" and type(Stow.SetOn) == "function" then
@@ -427,8 +416,8 @@ function PAGES.ridingAdv()
 	return {
 		{ id = "network", rows = network },
 		{ id = "driver", title = W.L["Your driver"], rows = {
-			switch("autoAccept", W.L["Auto-accept my driver's invite"], W.L["Only the driver you booked, or the Mage bringing your Wuber Eats order; nobody else."],
-				W.L["When the driver you booked, or the Mage bringing your Wuber Eats order, invites you, Wuber joins their group for you. Invites from anyone else are left alone."]),
+			switch("autoAccept", W.L["Auto-accept my driver's invite"], W.L["Only the driver you booked; nobody else."],
+				W.L["When the driver you booked invites you, Wuber joins their group for you. Invites from anyone else are left alone."]),
 			switch("autoLeave", W.L["Leave the driver's group after I pay"], W.L["A few seconds after your payment has gone through."],
 				W.L["Leaves the driver's group by itself a few seconds after you've paid (never in combat)."]),
 			{ id = "thankText", kind = "field", title = W.L["Whisper my driver a thank-you after I pay"], sub = W.L["In your own words (empty: sends nothing)."], value = Mod.Value("thankText"),
@@ -609,7 +598,6 @@ local SAVE = {
 		if not on and type(bar) == "table" and type(bar.SetFreeOnly) == "function" then bar.SetFreeOnly(false) end
 		UI.Refresh(true)
 	end,
-	eatsOff = function(on) call(W.Eats.SetOn, on) end,
 	stowOff = function(on) call(W.Stow.SetOn, on) end,
 	stowEasy = function(on) call(W.Stow.SetEasy, on) end,
 	thankText = function(text)
@@ -654,11 +642,6 @@ Mod.Acts = {
 			UI.Toast(W.L["No blocked drivers"], "info")
 		end
 		UI.UpdateSettings()
-	end,
-	eatsMage = function()
-		local Eats = W.Eats
-		if not Eats.IsOn() then return UI.Toast(W.L["Wuber Eats is off (Settings)"], "info") end
-		if type(Eats.OpenMage) == "function" then call(Eats.OpenMage) end
 	end,
 	openStow = function() W.Stow.Safe("open", W.Stow.OpenShelf) end,
 	thankReset = function()
@@ -1469,7 +1452,6 @@ function Mod.buildRidingPage(makePage)
 	st.secY = { riding = { st.riding, 0 } }
 	local p = Mod.Page(st.riding, Mod, "riding")
 	function p:onPlace()
-		st.eatsY = self:RowTop("eatsOff") -- (OpenSettings("eats"))
 		st.hiddenRow, st.hiddenRowFrame = st.controls.hidden, self.rows.hidden
 	end
 	p:onPlace()

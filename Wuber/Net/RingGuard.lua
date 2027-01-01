@@ -30,15 +30,14 @@
 -- stranger must not buy unlimited traffic, nor an uncapped A back for each R. Their discovery whispers stay limited.
 --
 -- The limits, each at least twice what an honest client can send to one receiver in a minute (figures from the code):
---   whisper  K.WHISPER_PER_MIN 56  honest 23: a driver's D pushes 12 (a changed beacon goes to a rider at most once per
+--   (An older Wuber's Eats messages E and O came on top: 4 whispers and 1 on the channel. This one reads neither.)
+--   whisper  K.WHISPER_PER_MIN 56  honest 19: a driver's D pushes 12 (a changed beacon goes to a rider at most once per
 --            NETK.BEACON_GAP 5 s), a Q 2 (NETK.Q_GAP 45 s per driver), a flight price F 1 (NETK.FLY_GAP 60 s), an X 1,
 --            a K 1 (NETK.GOSSIP_PEER_GAP 600 s), a bounty W 1 (Bounty SENDER_GAP 60 s), an offer
---            to click H 1 (Clickers OFFER_GAP 60 s), the Eats
---            position to the other party O or E 4 (EATS POSITION_EVERY 15 s)
---   channel  K.CHANNEL_PER_MIN 40  honest 20: a beacon D 12 (NETK.BEACON_GAP 5 s, the community copy goes by its own
+--            to click H 1 (Clickers OFFER_GAP 60 s)
+--   channel  K.CHANNEL_PER_MIN 40  honest 19: a beacon D 12 (NETK.BEACON_GAP 5 s, the community copy goes by its own
 --            channel), a Q 3 (NETK.PING_GAP 20 s), an X 1, a bounty W 1 (Bounty GAP 60 s), Clickers H 2
---            (GAP 60 s: an ask and a verb), the Eats
---            courier beacon E 1 (BEACON_EVERY 60 s)
+--            (GAP 60 s: an ask and a verb)
 -- These honest figures come from the constants in the code, added up as if one client did everything at its fastest
 -- at once; none of them was measured in the game.
 --   route    K.ROUTE_PER_MIN 6     honest 3: a Q and a K to the guild and to the group, each at most once per

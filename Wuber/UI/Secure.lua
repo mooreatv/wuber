@@ -1,10 +1,6 @@
 -- Module: UI.Secure
 -- Purpose: The secure Request/Cancel macro buttons, the advert/go overlays and the share overlay
---   (WuberShareButton): macros, overlay placement, UI.SyncSecure, combat lock handling. (2.6.0) A third advert overlay,
---   WuberEatsAdvertButton (which = "eats"), over the Mage's "Advertise deliveries" pill (W.Eats, guarded: made only when
---   Wuber Eats is built in, never shown in combat; the line is set only in the click itself from Eats.AdvertPlan).
---   (2.9.2) WuberEatsTargetButton (which = "eatsTarget") over the Mage's "Target <buyer>" pill: "/target <buyer>" from
---   Eats.TargetMacro, set only in the click, out of combat.
+--   (WuberShareButton): macros, overlay placement, UI.SyncSecure, combat lock handling.
 --   (3.0.0) Slots: a page says which button it drew for an act that asks, spends, casts or posts, and what that button shows
 --   (UI.Slot). Every way in then goes by what was shown (UI.StillTrue): the whisper made before the click, the request sent after
 --   it, an invisible button stuck in a fight, and the drawn button itself. UI.Cover says what lies over the page.
@@ -325,14 +321,14 @@ end
 -- drawn; shown nil turns it off, with why for the player (a key of BLOCK_TEXT or words). shown is copied. The drawn button gets
 -- its click here: a page never writes one. A slot lets go of a button that is not on the screen, and takes one that has no
 -- place yet. Slots: request { key, price, place, house } (a driver; (3.0.0) others: the place where, on the house as well, the
--- next one is asked after a no or no answer) or { place, max } (a place); cancel, go, advert, eats, scroll {}; eatsTarget { key, name };
+-- next one is asked after a no or no answer) or { place, max } (a place); cancel, go, advert, scroll {};
 -- heard { key, name, place, price }; kick { key, name }. share: UI.Share.Register.
 -- For half a second after the button of a slot that compares shows another offer or a worse one, nobody can have read it: a click
 -- asks nobody and says so. That holds for a button that showed no offer until now too: tell it off (shown nil) while its words are
 -- others. A page just opened counts from the first click, and so does what the player picked himself: the page says that (UI.Picked).
 -- One record for each button: { button, name, offer = what it shows now or nil, why, was, wasUntil = what the player still has in
 -- mind (BLANK: no offer) and until when that counts, cameAt, hidAt }.
-local SLOT_KEY = { request = "request", cancel = "cancel", go = "go", advert = "advert", eats = "eats", eatsTarget = "eatsTarget",
+local SLOT_KEY = { request = "request", cancel = "cancel", go = "go", advert = "advert",
 	heard = "heard", scroll = "scrollHop", kick = "scrollKick", share = "share" } -- slot name -> its invisible button in secure
 local NAME = { scrollHop = "scroll", scrollKick = "kick" } -- and back, where they differ
 local UNREAD = 0.5 -- seconds in which nobody can have read a new offer
@@ -468,13 +464,6 @@ local function kickName(key)
 	return nil
 end
 
-local function targetMacro()
-	local Ea = W.Eats
-	local macro = type(Ea) == "table" and S(call(Ea.TargetMacro)) or nil
-	if not macro or #macro > 255 or not macro:match("^/target %S") or macro:sub(9):find("[%c|;/\\%[%]]") then return nil end
-	return macro
-end
-
 -- Is what was shown still true? COMPARE[slot](shown) -> true, or false and why. No entry: that slot never compares.
 local COMPARE = {}
 
@@ -509,12 +498,6 @@ end
 
 function COMPARE.kick(o)
 	if kickName(o.key) then return true end
-	return false, "driver"
-end
-
-function COMPARE.eatsTarget(o)
-	local macro = targetMacro()
-	if macro and samePlayer(macro:sub(9), o.key) then return true end
 	return false, "driver"
 end
 
@@ -601,7 +584,7 @@ local function copyOffer(name, shown)
 	if name == "request" then
 		if o.key and not o.price then return nil, "a driver without her price" end
 		if not o.key and not o.place then return nil, "no driver and no place" end
-	elseif (name == "heard" or name == "kick" or name == "eatsTarget") and not o.key then
+	elseif (name == "heard" or name == "kick") and not o.key then
 		return nil, "no player"
 	end
 	return o
@@ -618,7 +601,7 @@ end
 -- costs more or goes elsewhere for the same one (a place's price: placePrice). mine: what he picked himself (UI.Picked).
 local function unread(name, old, new, mine)
 	if another(old, new) then return not mine end
-	if name == "kick" or name == "eatsTarget" or not new.key then return false end
+	if name == "kick" or not new.key then return false end
 	return (old.place ~= new.place and not samePlace(old.place, new.place)) or not new.house and (new.price or 0) > (old.price or 0)
 		or (old.house and not new.house)
 end
@@ -824,24 +807,6 @@ local function oldTarget(which)
 		end
 		local Sh = UI.Share
 		return Sh and call(Sh.Target) or nil
-	end
-	if which == "eats" then
-		-- (2.6.0) the Mage's "Advertise deliveries" pill (Wuber Eats' console), wherever it is drawn
-		if win and win:IsShown() and (ui.moving or ui.splashing or ui.settingsOpen or ui.closing or now() < ui.animUntil) then
-			return nil
-		end
-		local Ea = W.Eats
-		if type(Ea) ~= "table" or type(Ea.AdvertTarget) ~= "function" then return nil end
-		return call(Ea.AdvertTarget)
-	end
-	if which == "eatsTarget" then
-		-- (2.9.2) the Mage's "Target <buyer>" pill (Wuber Eats' hand-over), wherever it is drawn
-		if win and win:IsShown() and (ui.moving or ui.splashing or ui.settingsOpen or ui.closing or now() < ui.animUntil) then
-			return nil
-		end
-		local Ea = W.Eats
-		if type(Ea) ~= "table" or type(Ea.TargetPill) ~= "function" then return nil end
-		return call(Ea.TargetPill)
 	end
 	if not (win and win:IsShown()) or ui.moving or ui.splashing or ui.settingsOpen or ui.closing then return nil end
 	if animHolds(which) then return nil end
@@ -1149,14 +1114,10 @@ local function askQuietly(rec)
 	UI.Refresh(true)
 end
 
-local function planner(which)
-	if which == "eats" then return W.Eats end
-	return W.Driver
-end
--- the advert buttons' own words and acts (UI.Driver, W.Eats); plan nil: no line went out with this click
+-- the advert buttons' own words and acts (UI.Driver); plan nil: no line went out with this click
 local function advertClicked(which, plan)
 	did(which)
-	local P = planner(which)
+	local P = W.Driver
 	if type(P) == "table" and type(P.AdvertClicked) == "function" then call(P.AdvertClicked, which, plan) end
 end
 
@@ -1166,12 +1127,6 @@ local FIGHT = {
 	cancel = function() doCancel(false) end,
 	go = function() advertClicked("go") end,
 	advert = function() advertClicked("advert") end,
-	eats = function() UI.Toast(W.L["Not in combat."], "warn") end,
-	eatsTarget = function()
-		local Ea = W.Eats
-		if type(Ea) == "table" and type(Ea.TargetClicked) == "function" then return call(Ea.TargetClicked, false) end
-		UI.Toast(W.L["Not in combat."], "warn")
-	end,
 	share = function() UI.Toast(W.L["Share after combat"], "warn") end,
 }
 local function notNow() UI.Toast(W.L["Not in combat."], "warn") end
@@ -1191,7 +1146,7 @@ local CALM = {
 local function clickAgain(rec)
 	local ok, why = stillTrue(rec)
 	if not ok then return refuse(why) end
-	if rec.name == "advert" and not call(planner("advert").AdvertPlan, "advert") then return advertClicked("advert") end
+	if rec.name == "advert" and not call(W.Driver.AdvertPlan, "advert") then return advertClicked("advert") end
 	if coverOver(rec.button) then return UI.Toast(BLOCK_TEXT.under, "warn") end
 	heal()
 	UI.Toast(W.L["One moment - click again"], "info")
@@ -1336,7 +1291,7 @@ function justUncovered(b, seconds)
 	return false
 end
 
--- The same for the slots that a page may still arm the old way (go, advert, eats, eatsTarget, heard, kick, scroll): true or nil,
+-- The same for the slots that a page may still arm the old way (go, advert, heard, kick, scroll): true or nil,
 -- and why is kept for the click's end.
 local function mayGo(b)
 	if tooSoon(b.slot) then
@@ -1433,8 +1388,6 @@ local function runSync()
 	if secure.cancel then placeOverlay(secure.cancel, not sheetUp and overlayTarget("cancel", false) or nil) end
 	if secure.go then placeOverlay(secure.go, not sheetUp and overlayTarget("go", false) or nil) end
 	if secure.advert then placeOverlay(secure.advert, not sheetUp and overlayTarget("advert", false) or nil) end
-	if secure.eats then placeOverlay(secure.eats, not sheetUp and overlayTarget("eats", false) or nil) end
-	if secure.eatsTarget then placeOverlay(secure.eatsTarget, not sheetUp and overlayTarget("eatsTarget", false) or nil) end
 	if secure.share then placeOverlay(secure.share, not sheetUp and overlayTarget("share", false) or nil) end
 	if secure.heard then placeOverlay(secure.heard, not sheetUp and overlayTarget("heard", false) or nil) end
 	if secure.scrollKick then placeOverlay(secure.scrollKick, not sheetUp and overlayTarget("scrollKick", false) or nil) end
@@ -1610,14 +1563,13 @@ local function buildSecure()
 	end)
 	-- the Drive tab: GO ONLINE that also posts the advert, and the Advertise pill. The line is
 	-- only set here, in the click itself, when Driver.lua's plan allows it (out of combat,
-	-- not within 15 min of the last, a public channel joined). (2.6.0) which = "eats": the Mage's
-	-- advert, planned by Wuber Eats (W.Eats.AdvertPlan / AdvertClicked) the same way.
+	-- not within 15 min of the last, a public channel joined).
 	local function advertButton(name, which)
 		return makeSecure(name, which, function(self, _, down)
 			self.armed, self.why = nil, nil
 			if down or inCombat() then return end
 			self:SetAttribute("macrotext", "")
-			local Dr = planner(which)
+			local Dr = W.Driver
 			if type(Dr) ~= "table" or type(Dr.AdvertPlan) ~= "function" then return end
 			if not mayGo(self) then return end
 			local plan = call(Dr.AdvertPlan, which)
@@ -1638,31 +1590,6 @@ local function buildSecure()
 	end
 	secure.go = advertButton("WuberGoButton", "go")
 	secure.advert = advertButton("WuberAdvertButton", "advert")
-	-- (2.6.0) the Mage's Eats advert: only when Wuber Eats is built in (its code switch, Eats/Switch.lua)
-	if type(W.Eats) == "table" then secure.eats = advertButton("WuberEatsAdvertButton", "eats") end
-	-- (2.9.2) the Mage's "Target <buyer>": "/target <buyer>" (W.Eats.TargetMacro), set only in the click itself, emptied after;
-	-- never in combat. Targeting needs a secure button: Wuber never calls TargetUnit.
-	if type(W.Eats) == "table" then
-		secure.eatsTarget = makeSecure("WuberEatsTargetButton", "eatsTarget", function(self, _, down)
-			self.armed, self.why = nil, nil
-			if down or inCombat() then return end
-			self:SetAttribute("macrotext", "")
-			if not mayGo(self) then return end
-			local macro = targetMacro()
-			if not macro then return end
-			self:SetAttribute("type", "macro")
-			self:SetAttribute("macrotext", macro)
-			self.armed = true
-		end, function(self, armed)
-			if self.why then return refuse(self.why) end
-			local Ea = W.Eats
-			if type(Ea) == "table" and type(Ea.TargetClicked) == "function" then
-				call(Ea.TargetClicked, armed == true)
-			elseif type(Ea) == "table" and type(Ea.RefreshConsole) == "function" then
-				call(Ea.RefreshConsole)
-			end
-		end)
-	end
 	-- the share pills: "/p <line>", "/ra <line>", or "/g <line>" (guild pills),
 	-- set only in the click itself by UI.Share from the pill under it, emptied after; never in combat
 	secure.share = makeSecure("WuberShareButton", "share", function(self, _, down)

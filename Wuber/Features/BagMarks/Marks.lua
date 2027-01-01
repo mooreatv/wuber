@@ -1,10 +1,9 @@
 -- Module: Features.BagMarks.Marks
--- Purpose: Wuber's small mark on the bag items it works with, in Baganator's bags: the conjured food and water of Wuber Eats
---   and Soul Shards. Only through Baganator's public Baganator.API.RegisterCornerWidget; without Baganator nothing is made.
+-- Purpose: Wuber's small mark on Soul Shards, the bag item it works with, in Baganator's bags. Only through Baganator's public Baganator.API.RegisterCornerWidget; without Baganator nothing is made.
 -- API: (none)
 -- Internals: Marked (an item id -> true when it gets the mark), Start (at login)
 -- Uses: (none)
--- Later: Eats.Items (Eats.IsConjured), Drive.Core (DR.SHARD_ITEM)
+-- Later: Drive.Core (DR.SHARD_ITEM)
 -- Events: (none: W.Feature starts it at login)
 -- Standalone: no
 -- Test: Wuber/Features/BagMarks/tests/bagmarks_test.lua
@@ -22,10 +21,7 @@ function Mod.Marked(id)
 	id = W.Num(id)
 	if not id then return false end
 	local DR = W.Drive
-	if type(DR) == "table" and id == DR.SHARD_ITEM then return true end
-	local Eats = W.Eats
-	if type(Eats) == "table" and type(Eats.IsConjured) == "function" then return Eats.IsConjured(id) ~= nil end
-	return false
+	return type(DR) == "table" and id == DR.SHARD_ITEM
 end
 
 -- Baganator asks for the mark once per bag button, then for every item it draws there whether to show it
