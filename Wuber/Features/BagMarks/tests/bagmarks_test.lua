@@ -1,4 +1,4 @@
--- 2.9.5, its own folder since 3.0.0 (Features.BagMarks): Wuber's mark on conjured food, conjured water and Soul Shards in Baganator's bags, through its public
+-- 2.9.5, its own folder since 3.0.0 (Features.BagMarks): Wuber's mark on Soul Shards in Baganator's bags, through its public
 -- Baganator.API.RegisterCornerWidget(label, id, onUpdate, onInit, defaultPosition, isFast). Without Baganator: nothing.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
@@ -30,7 +30,7 @@ test("bag marks: contract, and nothing without Baganator or when its API changed
 	end
 end)
 
-test("bag marks: conjured food, water and Soul Shards get it, other items never", function()
+test("bag marks: Soul Shards get it, other items never", function()
 	local got = {}
 	local w, c = login(bags(got))
 	eq(got.n, 1, "one widget")
@@ -38,9 +38,7 @@ test("bag marks: conjured food, water and Soul Shards get it, other items never"
 	eq(m.label, "Wuber", "its name in Baganator's settings")
 	eq(m.pos.corner, "top_right", "the free corner")
 	eq(m.fast, true, "never put off")
-	for _, kind in ipairs({ "water", "food" }) do
-		for _, id in ipairs(c.W.Eats.ITEMS[kind]) do eq(m.onUpdate(nil, { itemID = id }), true, kind .. " " .. id) end
-	end
+	for _, id in ipairs({ 5350, 8079, 1113, 8076 }) do eq(m.onUpdate(nil, { itemID = id }), false, "conjured food or water: " .. id) end
 	eq(m.onUpdate(nil, { itemID = 6265 }), true, "a Soul Shard")
 	-- never nil: nil tells Baganator to ask again and again
 	eq(m.onUpdate(nil, { itemID = 6948 }), false, "a Hearthstone")

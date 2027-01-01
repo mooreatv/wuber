@@ -1018,21 +1018,6 @@ local CHECKS = {
 		run = function() return fnPresence("GetTradePlayerItemInfo", gfn("GetTradePlayerItemInfo")) end,
 	},
 	{
-		id = "trade_item: place item in trade slot and read GetTradePlayerItemLink",
-		title = "GetTradePlayerItemLink",
-		run = function() return fnPresence("GetTradePlayerItemLink", gfn("GetTradePlayerItemLink")) end,
-	},
-	{
-		id = "trade_item: trade partner places item in trade slot and read GetTradeTargetItemInfo",
-		title = "GetTradeTargetItemInfo",
-		run = function() return fnPresence("GetTradeTargetItemInfo", gfn("GetTradeTargetItemInfo")) end,
-	},
-	{
-		id = "trade_item: trade partner places item in trade slot and read GetTradeTargetItemLink",
-		title = "GetTradeTargetItemLink",
-		run = function() return fnPresence("GetTradeTargetItemLink", gfn("GetTradeTargetItemLink")) end,
-	},
-	{
 		id = "zone_text: check GetZoneText() across zones",
 		title = "GetZoneText",
 		run = function()

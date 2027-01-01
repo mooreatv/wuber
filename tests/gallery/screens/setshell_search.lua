@@ -24,6 +24,7 @@ return {
 		{ id = "none", title = "nothing", data = { words = "zzqx" }, shows = { "No settings match", "Clear" } },
 	},
 	allow = {
+		{ kind = "clipped", state = "many", locale = "zhCN,zhTW", words = { "Streaming: login cover marker", "Share drivers with my guild and group", "Map" }, reason = "the last match at the edge of a list that scrolls" },
 		-- (it scrolls: whatever stands at its edge is cut there, in one language or another)
 		{ kind = "clipped", state = "many", reason = "it crosses an edge of the page, which scrolls", words = {
 			"Riding",

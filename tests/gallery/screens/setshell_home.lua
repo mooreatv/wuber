@@ -39,6 +39,7 @@ return {
 		{ id = "off", title = "nearly everything off", views = { "folded" }, data = { off = true }, shows = { "Settings", "Sound and effects" } },
 	},
 	allow = {
+		{ kind = "clipped", state = "end", locale = "deDE", words = { "Map pins %s · minimap %s" }, reason = "the row at the upper edge of a page that is scrolled to its end" },
 		-- (it scrolls: whatever stands at its edge is cut there, in one language or another)
 		{ kind = "clipped", state = "first,off,end,driver,driver_end,wide_sound,wide_window,restart,wide_restart", reason = "it crosses an edge of the page, which scrolls", words = {
 			"Suggestions",

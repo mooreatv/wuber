@@ -201,8 +201,8 @@ test("v3 shell glass: until the new pictures are there the 2.9 handset is drawn,
 	c.W.Char().frontDoor = true
 	w:advance(10)
 	-- (at login W.MissingParts asks for the number of one new picture, on a texture that is never shown: so it knows a restart is due)
-	ok(c.unseen and c.unseen["media/fx/gift"], "control: the restart question was asked")
-	c.unseen["media/fx/gift"] = nil
+	ok(c.unseen and c.unseen["media/v3/corner"], "control: the restart question was asked")
+	c.unseen["media/v3/corner"] = nil
 	c.W.UI.Toggle(true)
 	w:advance(4)
 	local ui = c.W.UI.state

@@ -538,6 +538,7 @@ function Mod.build(p)
 	end
 	f.ver = T.Text(inner, "caption", "muted", "CENTER", "regular")
 	f.ver:SetWidth(INNER)
+	T.FitOrWrap(f.ver)
 	f.ver:SetText(d.version)
 	-- the matches: rows of one card, in a scroll with the shared soft edges; and the empty state
 	f.results = T.Scroll(p)
@@ -710,7 +711,7 @@ function Mod.place(view, wide, geo)
 		for _, g in ipairs(f.groups) do stand(g) end
 		T.PlaceOnce(f.ver, "TOP", f.home.content, "TOPLEFT", WIN_W / 2, -y)
 		f.home:SetHeight(KitMod.BodyH() - L.listY - geo.clipBottom)
-		f.home:SetContentHeight(y + 16 + 8)
+		f.home:SetContentHeight(y + math.max(16, math.ceil(N(f.ver:GetStringHeight()) or 0)) + 8)
 	end
 	-- the matches: under the box folded, in the right pane unfolded
 	local res, none = f.results, f.none

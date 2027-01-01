@@ -12,7 +12,7 @@ local VALID_EVIDENCE = {
 
 test("b4 api world: ledger schema, honest evidence, and fake-game conformance", function()
 	local rows = assert(dofile(LEDGER_PATH))
-	ok(type(rows) == "table" and #rows == 123, "ledger has 123 rows") -- (3.0.0: +C_FriendList.IsIgnored; +6 for the ordered goods into the trade: two of C_Container, the cursor's three, ClickTradeButton; +C_SummonInfo.CancelSummon, +GetInstanceInfo, +C_Map.GetAreaInfo; 3.0.0: SetMouseMotionEnabled is not called any more; 2.9.9: IsIndoors is)
+	ok(type(rows) == "table" and #rows == 111, "ledger has 111 rows") -- (3.0.0: +C_FriendList.IsIgnored; +6 for the ordered goods into the trade: two of C_Container, the cursor's three, ClickTradeButton; +C_SummonInfo.CancelSummon, +GetInstanceInfo, +C_Map.GetAreaInfo; 3.0.0: SetMouseMotionEnabled is not called any more; 2.9.9: IsIndoors is)
 
 	local seen = {}
 	for i, row in ipairs(rows) do
