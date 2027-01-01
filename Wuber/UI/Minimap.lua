@@ -447,7 +447,7 @@ local function newTheme(b)
 	turnFace(b)
 end
 
-local function showTip(on) T.TipShow(on, "Wuber", tipLines(), "ANCHOR_LEFT") end -- (design 4) Wuber's own tip card, beside the button
+local function showTip(on) T.TipShow(on, W.FULL_NAME, tipLines(), "ANCHOR_LEFT") end -- (design 4) Wuber's own tip card, beside the button
 
 -- (3.0.0) Leatrix Plus can hide the minimap buttons of other addons and put one of its own there for each, up to 16 s after login. Its
 -- tip on the one for Wuber says nothing about Wuber: Wuber's own stands there instead. A click on it reaches Wuber's button already.

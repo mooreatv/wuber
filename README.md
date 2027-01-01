@@ -1,4 +1,8 @@
-# Wuber
+# Wuber Reborn
+
+A cleaned-up fork of Anita Lift's Wuber 4.2.0: no character gets special treatment. It works with the original: same folder, settings and channel.
+
+Code: <https://github.com/mooreatv/wuber>. The links below are the original's.
 
 **[Get Wuber on CurseForge](https://www.curseforge.com/wow/addons/wuber)** · [Website](https://wuber.io/) · [Watch live](https://www.youtube.com/@WuberAddon/live) · [Support on Ko-fi](https://ko-fi.com/wuber)
 

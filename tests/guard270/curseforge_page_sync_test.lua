@@ -7,7 +7,7 @@ local test, ok = T.test, T.ok
 local REQUIRED_PILLS = {
 	"https://wuber.io/",
 	"https://www.youtube.com/@WuberAddon/live",
-	"https://github.com/WuberAddon/wuber",
+	"https://github.com/mooreatv/wuber",
 	"https://ko-fi.com/wuber",
 }
 

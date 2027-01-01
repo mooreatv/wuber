@@ -23,7 +23,7 @@ Warlock summon service and summoning portals, plus Mage conjured food and water 
 
 **Never type "WTB summon" again.**
 
-WoW Forever · Command: `/wuber` · Click-gated: every cast and trade is yours · [Open source on GitHub](https://github.com/WuberAddon/wuber) · [Website and guides](https://wuber.io/) · [Watch live](https://www.youtube.com/@WuberAddon/live) · [Support on Ko-fi](https://ko-fi.com/wuber)
+WoW Forever · Command: `/wuber` · Click-gated: every cast and trade is yours · [Open source on GitHub](https://github.com/mooreatv/wuber) · [Website and guides](https://wuber.io/) · [Watch live](https://www.youtube.com/@WuberAddon/live) · [Support on Ko-fi](https://ko-fi.com/wuber)
 
 Wuber is a summoning service for WoW Forever: book a Warlock's summon like a ride, earn gold by selling summons, or deliver food & water to other players as a Mage.
 
@@ -44,7 +44,7 @@ Wuber is a summoning service for WoW Forever: book a Warlock's summon like a rid
 
 ## Wuber Eats: a Mage brings you food and water
 
-[Open source on GitHub](https://github.com/WuberAddon/wuber) · [Website and guides](https://wuber.io/) · [Watch live](https://www.youtube.com/@WuberAddon/live) · [Support on Ko-fi](https://ko-fi.com/wuber)
+[Open source on GitHub](https://github.com/mooreatv/wuber) · [Website and guides](https://wuber.io/) · [Watch live](https://www.youtube.com/@WuberAddon/live) · [Support on Ko-fi](https://ko-fi.com/wuber)
 
 Hungry or thirsty, and no Mage nearby? Open Wuber, press **Order water** or **Order food**, and a Mage comes to you with it. Our gnome courier is the face of Wuber Eats.
 
@@ -330,7 +330,7 @@ If Wuber saves you time, tips keep it updated.
 
 ## Open source
 
-Wuber is open source under the GNU GPL-3.0 licence (releases before 2.4.4 were MIT). Read the code, report bugs or suggest ideas on GitHub: [github.com/WuberAddon/wuber](https://github.com/WuberAddon/wuber). It was built by AI coding agents, guided by one human pointing at things, and every change runs through a few thousand automated tests.
+Wuber is open source under the GNU GPL-3.0 licence (releases before 2.4.4 were MIT). Read the code, report bugs or suggest ideas on GitHub: [github.com/mooreatv/wuber](https://github.com/mooreatv/wuber). It was built by AI coding agents, guided by one human pointing at things, and every change runs through a few thousand automated tests.
 
 ## Good to know
 

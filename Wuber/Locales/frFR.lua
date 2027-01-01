@@ -1442,6 +1442,7 @@ L["Each page remembers whether you opened or closed it with the button at the to
 L["Driving: riders and notes"] = "Conduite : passagers et notes"
 L["Two words you and the rider both see."] = "Deux mots que vous et le passager voyez tous les deux."
 L["Typed commands: /wuber drive help"] = "Commandes à taper : /wuber drive help"
+L["A cleaned-up fork of Anita Lift's Wuber: no character gets special treatment."] = "Un fork épuré du Wuber d'Anita Lift : aucun personnage n'est favorisé."
 L["Wuber %s · summons on demand · wuber.io\n/wuber opens this app."] = "Wuber %s · invocations à la demande · wuber.io\n/wuber ouvre cette appli."
 L["Look of the Wuber window."] = "Apparence de la fenêtre Wuber."
 L["Changes the colours of the Wuber window at once."] = "Change tout de suite les couleurs de la fenêtre Wuber."

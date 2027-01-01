@@ -793,7 +793,7 @@ function UI.LayoutSettings()
 	end
 	if st.winFoot and Mod.creditsChanged() then
 		T.PlaceOnce(st.about, "TOP", st.winFoot, "TOP", 0, -8)
-		st.winFoot.baseH = Mod.layoutCredits() + 60
+		st.winFoot.baseH = Mod.layoutCredits() + 88
 	end
 
 	local top, paneW = 0, st.wide and WIDE.paneW or WIN_W
