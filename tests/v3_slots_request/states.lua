@@ -48,7 +48,7 @@ function World.setUp(g)
 	W.db.suggestions, W.db.groupFinder, W.db.heardSellers = false, false, false
 	W.db.eatsCard, W.db.eatsOff = false, true
 	W.db.dangerMarks = type(d.driver) == "table" and d.driver.danger ~= nil -- (3.0.2: "Danger warnings" are off until switched on)
-	W.db.flightMapCard, W.db.stowOff, W.db.openMapHint = false, true, true
+	W.db.flightMapCard, W.db.openMapHint = false, true
 	W.db.rides, W.db.seenDrivers = {}, {}
 	W.ForYou = function() return {} end
 	W.TIMEGOLD_ON, W.db.timeValue = d.gold == true, d.worth or 100000

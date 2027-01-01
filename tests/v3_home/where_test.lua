@@ -17,7 +17,7 @@ local function open(o)
 	w:advance(20)
 	local W = r.W
 	W.SetAdvanced(false)
-	W.db.flightMapCard, W.db.stowOff = false, true
+	W.db.flightMapCard = false
 	W.Booking.ON, W.db.bookMaxGold = true, 10
 	if not o.noDriver then
 		for i, name in ipairs({ T.ANA, T.BEA, T.CAL }) do

@@ -262,10 +262,9 @@ local ON = {}
 for id in ("favOnline flightMapCard suggestions showDriverNotes thankSellers ballerShades "
 	.. "ballerOthers glowMine glowOthers groupShare autoAccept autoLeave mapPins myEmblem sound clickSound leadSound xmasHat"):gmatch("%S+") do ON[id] = true end
 -- off until the player turns it on:
-local OFF = { onlyWhenOpened = true, listButtons = true, heardSellers = true, acceptSeller = true, stowEasy = true, soundMaster = true, reduceMotion = true, dangerMarks = true }
+local OFF = { onlyWhenOpened = true, listButtons = true, heardSellers = true, acceptSeller = true, soundMaster = true, reduceMotion = true, dangerMarks = true }
 local VALUE = {
 	flightOffers = function() return db().birdTip ~= false and db().flightOffers ~= false end,
-	stowOff = function() return db().stowOff ~= true end, -- (these two are saved the other way round: the switch says On)
 	minimap = function() return not db().minimapHidden end,
 	-- (3.0.0) an empty box is "off": it had a switch of its own until 2.9, and an off from then is an empty box
 	thankText = function()
@@ -324,7 +323,7 @@ end
 -- search finds them in Simple too and says where they are. Pages.lua marks Driving's. more[id]: true, or a function(row) that says whether it
 -- is changed: then it stands in Simple too (Mod.OnlyChanged), for what it does goes on there.
 local MORE = {}
-for id in ("flightMapCard suggestions showDriverNotes listButtons heardSellers thankSellers acceptSeller stowEasy ballerShades ballerOthers "
+for id in ("flightMapCard suggestions showDriverNotes listButtons heardSellers thankSellers acceptSeller ballerShades ballerOthers "
 	.. "glowMine glowOthers"):gmatch("%S+") do
 	MORE[id] = true
 end
@@ -342,7 +341,7 @@ end
 
 local PAGES = {}
 function PAGES.riding()
-	local Stow, hidden = W.Stow, hiddenCount()
+	local hidden = hiddenCount()
 	local groups = {
 		-- (2.9.5) one switch over what still comes up by itself (UI.MayOpen, UI.Toast): the card beside the open flight map, a favourite
 		-- online, a group that needs a clicker. Off by default
@@ -355,7 +354,7 @@ function PAGES.riding()
 				W.L["Shows a faster summon at a flight master's map. Never in combat or during a ride. Off: none."]),
 			switch("favOnline", W.L["Favourite drivers online"], W.L["A note with a Ride button when a favourite starts driving."],
 				W.L["Shows a small note with a Ride button when a driver you gave a heart starts driving. At most once per driver every 2 hours, never in combat or in an instance. Off: no note."]),
-			switch("flightMapCard", W.L["Explore"], W.L["Stowaways, and flight paths you still need."], ""),
+			switch("flightMapCard", W.L["Explore"], W.L["Flight paths you still need."], ""),
 			-- (3.0.0) the one switch over them (until 2.9 "Next stop rides" had its own; W.InitDB keeps an off)
 			switch("suggestions", W.L["Suggestions"], W.L["Offer a ride when your next quest step is near an open driver."],
 				W.L["Follows your quest arrow (Polestar, Shortest Path Forever, RestedXP, TomTom). It only shows when a summon saves you travel time."]),
@@ -383,14 +382,6 @@ function PAGES.riding()
 		} },
 	}
 	local extras = {}
-	-- (2.7.0) Stowaways, only when it is built
-	if type(Stow) == "table" and type(Stow.SetOn) == "function" then
-		extras[1] = switch("stowOff", W.L["Stowaways"], "",
-			W.L["Daily creatures to pick up at places around the world. Nothing is sent to anyone."], -- the row's tip
-			{ extra = { id = "stowOpen", label = W.L["Show"], tipTitle = W.L["Stowaways"], act = "openStow" } })
-		extras[2] = switch("stowEasy", W.L["Easy pickups"], "",
-			W.L["Easier games, always. You can still earn every creature."]) -- the row's tip
-	end
 	-- (2.8.2) BALLER MODE's Gold Aviator Shades: yours (and whether others hear of them), and other players'
 	extras[#extras + 1] = switch("ballerShades", W.L["Show my BALLER shades"], W.L["Over your head, for you and others."],
 		W.L["On: Gold Aviator Shades over your head for 3 days after a paid BALLER MODE ride. Off: no shades over your head, and nothing is sent about them."]) -- the row's tip
@@ -598,8 +589,6 @@ local SAVE = {
 		if not on and type(bar) == "table" and type(bar.SetFreeOnly) == "function" then bar.SetFreeOnly(false) end
 		UI.Refresh(true)
 	end,
-	stowOff = function(on) call(W.Stow.SetOn, on) end,
-	stowEasy = function(on) call(W.Stow.SetEasy, on) end,
 	thankText = function(text)
 		local fine, words = W.ValidateThankText(text)
 		if not fine then return false, "refused", words end
@@ -643,7 +632,6 @@ Mod.Acts = {
 		end
 		UI.UpdateSettings()
 	end,
-	openStow = function() W.Stow.Safe("open", W.Stow.OpenShelf) end,
 	thankReset = function()
 		if db().thankWhisper == false then set("thankWhisper", true) end
 		set("thankText", W.L["Thank you, {driver}! o/"])

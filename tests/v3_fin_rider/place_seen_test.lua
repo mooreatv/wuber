@@ -1,6 +1,6 @@
 -- A row or a card that says the fare to a place opens the place's page, and its Request asks any driver there up to what its button says.
 -- When the fare rose since the player read it on the row, that button asks nobody at the new one before the player was told: a town's
--- row on Explore, a Stowaway's row. (UI.Rider.Cards OpenPlace, UI.Secure UI.Picked; the price rule itself:
+-- row on Explore. (UI.Rider.Cards OpenPlace, UI.Secure UI.Picked; the price rule itself:
 -- tests/v3_slots_request/price_read_test.lua.) Loaded by tests/run.lua.
 local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
@@ -16,7 +16,6 @@ local function row(S, mine)
 end
 local WAYS = {
 	["a town's row on Explore"] = function(S)
-		M.spots(S.W, {})
 		M.flights(S.W, 0)
 		S.UI.Show("flightmap")
 		X.up(S)
@@ -25,14 +24,6 @@ local WAYS = {
 		s.column.scroll:ScrollTo(math.max(0, math.min(s.column.scroll.max, s.view:GetTop() - b:GetTop() - 100)), true)
 		S.w:advance(1)
 		return b
-	end,
-	["a Stowaway's row"] = function(S)
-		M.spots(S.W, { { creature = "s1", place = "Orgrimmar", here = M.HERE }, { creature = "s2", place = C.PLACE, here = M.away(3) } })
-		S.UI.Toggle(true)
-		X.up(S)
-		S.W.Stow.OpenShelf()
-		S.w:advance(1.5)
-		return row(S, function(it) return it.place == C.PLACE and it.price ~= nil and it.face ~= nil end)
 	end,
 }
 local function price(S, copper, key, who)

@@ -39,8 +39,7 @@ local function finish(w, L, limit)
 	ok(false, "the Auto check did not end")
 end
 
-local IDS = { "a270_stow_factions", "a270_stow_shelf", "a270_stow_lift", "a270_stow_address", "a270_stow_eyes", "a270_settings",
-	"a270_flightmap", "a270_oops", "a270_remember_tip", "a270_not_built" }
+local IDS = { "a270_places", "a270_settings", "a270_flightmap", "a270_oops", "a270_remember_tip", "a270_not_built" }
 
 local function look(c) return (c.env.WuberLabDB.look270 or {})["Anita Lift"] or {} end
 
@@ -57,7 +56,7 @@ end)
 test("lab look270: each check writes a named line with its value; nothing fails, nothing is sent, everything is put back", function()
 	local w, c, L = setup()
 	local db = c.W.db
-	local stowOff, easy, card, list, tipPct = db.stowOff, db.stowEasy, db.flightMapCard, db.stow, db.tipPct
+	local card, tipPct = db.flightMapCard, db.tipPct
 	local fly = c.W.Char().fly
 	local nothingSent = watchSends(w, c)
 	ok(L.AutoStart({ words = IDS, exact = true }), "started")
@@ -71,24 +70,17 @@ test("lab look270: each check writes a named line with its value; nothing fails,
 	table.sort(failed)
 	eq(table.concat(failed, "\n"), "", "no check fails on this Wuber")
 	ok(r.time_is_gold and r.languages and r.crew_offer_summary, "the parts with no check say so")
-	-- what this Wuber has must have been really checked
-	local has = c.W.Stow and {
-		"stow_faction_safe_H", "stow_faction_safe_A", "stow_shelf", "stow_lift_eases", "stow_lift_finishes", "stow_lift_in_list",
-		"stow_address_eases", "stow_address_hint", "stow_address_finishes", "stow_address_in_list", "stow_eyes",
-		"settings_stowaways", "settings_easy_pickups" } or {}
-	for _, name in ipairs(has) do eq(r[name] and r[name].status, "pass", name .. ": " .. tostring(r[name] and r[name].value)) end
+	for _, side in ipairs({ "H", "A" }) do
+		local name = "places_other_faction_hidden_" .. side
+		eq(r[name] and r[name].status, "pass", name .. ": " .. tostring(r[name] and r[name].value))
+	end
 	if c.W.UI.FlightMap then
 		eq(r.fm_page_list and r.fm_page_list.status, "pass", "flight map page")
 		eq(r.settings_flight_map_card and r.settings_flight_map_card.status, "pass", "flight map switch")
 	end
 	if c.W.Drive and c.W.Drive.OopsPortal then eq(r.oops_hold and r.oops_hold.status, "pass", "oops hold") end
 	eq(r.pay_remember_tip and r.pay_remember_tip.status, "pass", "pay remember tip: " .. tostring(r.pay_remember_tip and r.pay_remember_tip.value))
-	if not c.W.Stow then
-		eq(r.a270_stow_shelf and r.a270_stow_shelf.status, "skip", "no Stowaways: skip")
-		eq(r.a270_stow_lift and r.a270_stow_lift.status, "skip")
-	end
-	eq(db.stowOff, stowOff) eq(db.stowEasy, easy) eq(db.flightMapCard, card) eq(db.tipPct, tipPct, "tipPct restored")
-	eq(db.stow, list, "the Passenger list as it was")
+	eq(db.flightMapCard, card) eq(db.tipPct, tipPct, "tipPct restored")
 	eq(c.W.Char().fly == nil, fly == nil, "the flight paths as they were")
 	nothingSent()
 	clean(w)
@@ -108,11 +100,11 @@ end)
 
 test("lab look270: a run cut off by a /reload goes on with what is left and keeps the first part", function()
 	local w, c, L = setup()
-	local ids = { "a270_stow_factions", "a270_stow_shelf", "a270_settings", "a270_oops", "a270_not_built" }
+	local ids = { "a270_places", "a270_settings", "a270_oops", "a270_not_built" }
 	ok(L.AutoStart({ words = ids, exact = true }), "started")
 	for _ = 1, 200 do
 		w:advance(0.25)
-		if look(c).a270_stow_factions or look(c).stow_faction_safe_H then break end
+		if look(c).a270_places or look(c).places_other_faction_hidden_H then break end
 	end
 	ok(L.AutoRunning(), "still running")
 	L.TourStop("logout")
@@ -137,48 +129,4 @@ test("lab look270: /lab auto stop forgets a pending run, and words of its own st
 	eq(L.AutoStop(), true)
 	eq(L.db.autoResume, nil)
 	eq(L.AutoStop(), false, "nothing to stop")
-end)
-
-test("lab look270: the real pickup happens where you stand, and Stowaways is put back as it was", function()
-	local w, c, L = setup()
-	local S = c.W.Stow
-	if not (S and S.OpenShelf) then return clean(w) end
-	c.W.db.stow = { list = { s1 = { n = 3, first = 1, where = "Ratchet" } }, toast = true }
-	c.W.Char().stow = { got = { ["1:c1"] = true } }
-	local nothingSent = watchSends(w, c)
-	ok(L.AutoStart({ words = { "a270_stow_lift", "a270_stow_address" }, exact = true }), "started")
-	finish(w, L)
-	local r = look(c)
-	for _, game in ipairs({ "lift", "address" }) do
-		for _, part in ipairs({ "pickup", "eases", "finishes", "portal", "saved", "in_list" }) do
-			local name = "stow_" .. game .. "_" .. part
-			eq(r[name] and r[name].status, "pass", name .. ": " .. tostring(r[name] and r[name].value or (r["a270_stow_" .. game] or {}).value))
-		end
-	end
-	eq(S.LabSpotOverride, nil, "the pretend switch is off again")
-	local list = c.W.db.stow.list
-	eq(list.s1.n, 3, "the list as it was")
-	local n = 0
-	for _ in pairs(list) do n = n + 1 end
-	eq(n, 1, "nobody new on it")
-	eq(c.W.db.stow.toast, true)
-	eq(c.W.Char().stow.got["1:c1"], true, "today's marks as they were")
-	eq(L.db.stowSnap, nil, "no copy left")
-	nothingSent()
-	clean(w)
-end)
-
-test("lab look270: a pickup check cut off by a /reload is put back at the next login", function()
-	local w, c, L = setup()
-	if not c.W.Stow then return clean(w) end
-	c.W.db.stow = { list = { s2 = { n = 9 } } }
-	L.db.stowSnap = { who = L.me, account = { list = { s1 = { n = 1 } } }, char = nil }
-	c = w:reload(c)
-	settle(w)
-	w:advance(3)
-	eq(c.W.db.stow.list.s2, nil, "what the check saved is gone")
-	eq(c.W.db.stow.list.s1.n, 1, "what was there is back")
-	eq(c.W.Stow.LabSpotOverride, nil)
-	eq(c.ns.WuberLab.db.stowSnap, nil)
-	clean(w)
 end)

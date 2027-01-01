@@ -200,15 +200,6 @@ FX\Emblem.lua
 UI\BugText.lua
 UI\Bug.lua
 UI\Commands.lua
-Stow\Core.lua
-Stow\Data.lua
-Stow\Timetable.lua
-Stow\Here.lua
-Stow\List.lua
-Stow\Games.lua
-UI\Stow\Card.lua
-UI\Stow\Stage.lua
-UI\Stow\List.lua
 # BEGIN FEATURES (written by lua5.1 tools/features.lua --write, never by hand)
 Features\BagMarks\Feature.lua
 Features\BagMarks\Marks.lua

@@ -156,7 +156,7 @@ return {
 		edits = { swap(SECURE, '	said = said or which ~= "request" and which ~= "cancel"\n', "") } },
 	{ name = "a click at the place of a sheet that has just gone posts", file = "uncovered",
 		tests = { "v3 slots uncovered: the driver's Open", "v3 slots uncovered: Whisper beside a heard seller", "v3 slots uncovered: Kick & Block",
-			"v3 slots uncovered: Tell a Warlock", "v3 slots uncovered: Hop with Scroll", "v3 slots uncovered: Target <buyer>" }, says = "s after it began to go did what the button under it does",
+			"v3 slots uncovered: Tell a Warlock", "v3 slots uncovered: Hop with Scroll" }, says = "s after it began to go did what the button under it does",
 		edits = { swap(SECURE, "		if now() - g[1] < (seconds or UNREAD) and (not l or", "		if false and (not l or") } },
 	{ name = "Cancel takes the click that closed what lay over it", file = "uncovered",
 		tests = { "v3 slots uncovered: Cancel while a driver is looked for", "v3 slots uncovered: Cancel on the ride's page" }, says = "s after it began to go did what the button under it does",

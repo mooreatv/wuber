@@ -263,12 +263,4 @@ return {
 			ok((ctx.W.db.watch or {})[ctx.W.WATCH_ANY] ~= nil, "the alert for any driver is saved")
 		end,
 	},
-	{
-		id = "STOWAWAYS <Button> @FlightMap.lua", -- (2.8.1) the Stowaways row on Home
-		on = "home",
-		does = "Clicking the Stowaways row opens the Flight map / Stowaways screen.",
-		check = function(ctx)
-			eq(ctx.W.UI.state.screen, "flightmap", "opened the flightmap screen")
-		end,
-	},
 }

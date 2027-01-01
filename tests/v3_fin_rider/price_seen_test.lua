@@ -44,7 +44,6 @@ end
 -- Explore with her in Ratchet -> the scene, and the row that opens her own page
 local function explore(mine)
 	local S = X.scene({ price = 10000 })
-	M.spots(S.W, {})
 	M.flights(S.W, 0)
 	S.UI.Show("flightmap")
 	X.up(S)

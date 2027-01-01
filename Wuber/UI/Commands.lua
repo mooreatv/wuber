@@ -913,12 +913,8 @@ function W.MissingParts()
 	if not (W.modules["FX.Living.Particles"] and type(W.FX) == "table" and type(W.FX.Particles) == "table") then out[#out + 1] = "FX_Living_Particles" end
 	if not (W.modules["UI.QuickSetup"] and type(W.UI) == "table" and type(W.UI.QuickSetup) == "table") then out[#out + 1] = "UI_QuickSetup" end
 	if not (W.modules["UI.Settings.ThemePicker"] and type(W.UI) == "table" and type(W.UI.ThemePicker) == "table") then out[#out + 1] = "UI_Settings_ThemePicker" end
-	-- Stowaways (2.7.0): a /reload after the update keeps the old file list, so the new files are not there yet
 	-- (2.8.0) "You Drive, You Decide": without it the first Open opens at once, as before
 	if not W.modules["UI.Driver.Decide"] then out[#out + 1] = "UI_Driver_Decide" end
-	for _, n in ipairs({ "Stow.Core", "Stow.Data", "Stow.Timetable", "Stow.Here", "Stow.List", "Stow.Games", "UI.Stow.Card", "UI.Stow.Stage", "UI.Stow.List" }) do
-		if not W.modules[n] then out[#out + 1] = (n:gsub("%.", "_")) end
-	end
 	for _, p in ipairs(MOD_PARTS) do
 		local ok, mod = false, nil
 		if W.modules[p[1]] then ok, mod = pcall(W.Mod, p[1]) end -- (asking the registry for a module not loaded is a login error)

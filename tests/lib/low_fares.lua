@@ -235,7 +235,7 @@ h24 bk d: the phone's bezel counts as Wuber's window, not only the screen inside
 h24 bk g5: Skip the bird goes at once when the flight map closes, not a second later
 h24 bk g6: Skip the bird shows at a 90 s flight and not at 89 s (the summon takes 30 s, at least a minute back)
 hide names: on, the rider's Home list and the driver page draw Rider and Driver numbers, never the names
-hide names: on, the rider's gifted-ride toasts and the Stowaways card draw Driver numbers, never the names
+hide names: on, the rider's gifted-ride toasts draw Driver numbers, never the names
 hotfix 03 (2): whisper listing lasts 660s while PriceOk stays 360s
 hotfix 03 (3): whisper listing survives channel D; channel-only 150s; state changes keep table
 hotfix 03 (6): opening round skips driver heard on channel 30s ago, asks one heard 100s ago
@@ -626,7 +626,6 @@ spec B6 v2: a closed driver whose channel X was lost stops being bookable at the
 spec B6 v2: a liar's 'closed' about an open channel driver costs her one question and under 60 s unbookable, never the row
 speed feel R: with no channel for anybody, no figure is worse than the guard
 speed: a driver's new price and place still reach Home's card on the next redraw
-stow row: a nearly full page keeps its list where it was: the row goes to the end of the page
 swarm liars: a share of the drivers answer list questions with lies; with rings and lists the clients take them for fakes and the metrics say how many
 swarm places: a light client says through UI.RiderPlaces what its "Where to?" would show
 taxi A best: a usual time and a count of summons decide nothing: the lower price, then the player's own steady order
@@ -739,7 +738,7 @@ v3 maps tip: from one pin to the next the card is there at once; after a pause i
 v3 maps tip: the card by the cursor goes with the mouse at every picture, and never stands beside a pin's card
 v3 maps tip: the mouse at a pin's edge, or between two that overlap, does not go in and out by itself
 v3 maps: the map's data keeps a driver's table from redraw to redraw, whatever the order
-v3 names: Cyrillic, Korean and Chinese names on the screens, 6 of 7: every letter is drawn
+v3 names: Cyrillic, Korean and Chinese names on the screens, 6 of 6: every letter is drawn
 v3 request words: Where to?: a 50s driver beside one at 1g 1s does not lead the place's card, and the button keeps its price
 v3 request words: a place's page: the range beside the drivers does not start at a very low fare
 v3 request words: a very low fare that is the only one at its place is shown as usual, and books

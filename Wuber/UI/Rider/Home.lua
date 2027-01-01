@@ -16,7 +16,7 @@
 --
 -- One column on glass. At the top, always in sight: the page's name, how many drivers there are, the search and the place chips. Under
 -- them blocks (UI.Block), in the order Mod.Data gives (LISTED, NOBODY): while drivers are listed the rows come first, and nothing but
--- what is about this player now stands over them. Summons first, on every page: Explore (Stowaways, the flight map) stands
+-- what is about this player now stands over them. Summons first, on every page: Explore (the flight map) stands
 -- after all of that, at the bottom. At the foot one gold button, and only when there is one clear thing to do.
 -- There is no map over the list. The wide window has the map of here, or the world, beside it.
 -- ui.screens.home is s: frame, head, view, column (T.Column), clip and content (its scroll and its body), search, header, count, back, main,
@@ -494,7 +494,7 @@ local function emptyInto(out, own, mine)
 	end
 end
 
--- The blocks from the top down. Everything about a summon comes first, and Explore (Stowaways, the flight map) at the bottom.
+-- The blocks from the top down. Everything about a summon comes first, and Explore (the flight map) at the bottom.
 -- While drivers are listed theirs come first: only what is about this player now stands over them. Nobody listed: what can still get a ride.
 local LISTED = { "way", "crewask", "restart", "note", "bounty", "ask", "own", "raid", "hop", "sort", "rows", "bell", "alert", "miss", "foot", "foryou", "hop",
 	"cards", "group", "heard", "realm", "explore" }

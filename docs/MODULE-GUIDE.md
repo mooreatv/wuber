@@ -222,7 +222,7 @@ Rider-facing screens: Home, Confirm/Booking, Ride progress, Payment/Tips, Done/S
 - `Wuber/UI/Rider/Cards.lua` (`UI.Rider.Cards`): driver row/card builder, avatar/badge, heart/favourite/hide menu, and search filtering.
 - `Wuber/UI/Rider/HeardRows.lua` (`UI.Rider.HeardRows`): the "Heard in chat" block on Home (`UI.HeardBlock`): rows for heard sellers with a Whisper button; never a driver card.
 - `Wuber/UI/Rider/ScrollHop.lua` (`UI.Rider.ScrollHop`): the Wuber-to-Wuber Scroll of Liminal Passage ("Scroll Hop") booking card on Home (`Mod.HomeSlot`); shown only behind `W.SCROLL_HOP_ON` for Mages.
-- `Wuber/UI/Rider/FlightMap.lua` (`UI.Rider.FlightMap`): Explore: its page (today's Stowaways, then the flight paths this character lacks and who can summon the player there), its row at the bottom of the Ride page and of "Where to?". Reads only, nothing is sent.
+- `Wuber/UI/Rider/FlightMap.lua` (`UI.Rider.FlightMap`): Explore: its page (the flight paths this character lacks and who can summon the player there), its row at the bottom of the Ride page and of "Where to?". Reads only, nothing is sent.
 - `Wuber/UI/Rider/Home.lua` (`UI.Rider.Home`): Home screen: the page and its scroll, "Your usual", raid card, empty state. The driver list is `UI.Rider.ListBar`'s, "Where to?" and the bounty are `UI.Rider.Confirm`'s.
 - `Wuber/UI/Rider/Booking.lua` (`UI.Rider.Booking`): shared booking widgets: Fly-vs-Summon dial (`Booking.Dial`, `Score`, `Verdict`) and route header (`Booking.RouteHeader`), "Leave group", the rider's level chip (`UI.TierChip`) and the bell that watches a place (`UI.IsWatching`, `UI.ToggleWatch`).
 - `Wuber/UI/Rider/Confirm.lua` (`UI.Rider.Confirm`): everything that asks for a summon: the Confirm booking screen, "Where to?", the bounty (`UI.PinBounty`, `UI.CancelBounty`), the raid request and the wish pinned after a ride (`Mod.Acts`).
@@ -248,20 +248,6 @@ Settings panel, search, page navigation, and option rows/toggles/sliders. Read `
 ## `Wuber/Features/`
 
 One folder for each feature, each declaring itself once; nothing about a feature is written here. `lua5.1 tools/features.lua` lists what each one is, its switch, settings, cards and tests; how to make one: `docs/FEATURES.md`. The part that reads the declarations is in `Wuber/Core/Registry.lua`.
-
-## `Wuber/Stow/`
-
-Stowaways (2.7.0, creatures to pick up at places): the timetable, the being-there check, the Passenger list and the two games as pure logic; nothing is sent. Read `Wuber/Stow/Core.lua` and `Wuber/Stow/Data.lua` first. Covered by `tests/stow/`. Easy to get wrong: the pool and the generator are frozen (`tests/stow/timetable_test.lua` holds three days), so a change to them needs a pool version that starts on a later day.
-
-- `Wuber/Stow/Core.lua` (`Stow.Core`): Stowaways (2.7.0, little portal creatures to pick up at places around the world), the fail-safe core: the code switch (Stow.ENABLED, the first code line), the Stow table (published as W.Stow only when the switch is on), the error budget (Stow.Safe), the saved switches (WuberDB.stowOff, WuberDB.stowEasy), the server clock and the player's side. Nothing is ever sent: there is no net kind, no chat line and no message of any sort.
-- `Wuber/Stow/Data.lua` (`Stow.Data`): Stowaways' data: the eight creatures, the zone colour table, the frozen place pool (v1) with each place's side and the reason for it, and the numbers of the daily timetable.
-- `Wuber/Stow/Timetable.lua` (`Stow.Timetable`): the daily timetable, a pure function of the date and the side. Its own Park-Miller generator (never math.random, never the effects' one), so nothing else in Wuber or the game can move a spot.
-- `Wuber/Stow/Here.lua` (`Stow.Here`): "am I at this spot?", the signal bars on the way, and why it cannot tell. Reads the client only; sends nothing and keeps nothing running unless a screen is watching.
-- `Wuber/Stow/List.lua` (`Stow.List`): the Passenger list (account-wide) and the "picked up here today" marks (per character). Saved data only.
-- `Wuber/Stow/Games.lua` (`Stow.Games`): the two pickup games as pure state machines (no frames, no clock of their own): "lift" (Give it a lift) and "address" (Repeat the address). The screen draws what they say and feeds them the player's mouse.
-- `Wuber/UI/Stow/Card.lua` (`UI.Stow.Card`): Stowaways: today's spots, the portal with the one that matters now, and the way to the Passenger list; also the drawing of a creature every Stowaway screen shares. `UI.Rider.FlightMap` shows it on the Explore page.
-- `Wuber/UI/Stow/Stage.lua` (`UI.Stow.Stage`): Stowaways: the game page: draws what `Stow.Games` says, the creature with its eyes on the cursor, and the payoff.
-- `Wuber/UI/Stow/List.lua` (`UI.Stow.List`): Stowaways: the Passenger list page: the chosen creature in the portal, and the album of all eight places.
 
 ## `Wuber/Media/`
 

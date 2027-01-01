@@ -34,17 +34,7 @@ local function setUp(g)
 	local W, d, today = g.W, g.data or {}, g.env.GetServerTime()
 	W.SetAdvanced(d.simple ~= true)
 	W.db.suggestions, W.db.groupFinder, W.db.heardSellers = d.foryou == true, d.finder == true, d.heard ~= nil
-	W.db.flightMapCard, W.db.stowOff = false, d.stow == nil
-	if d.stow then -- (today's Stowaways: d.stow places, "here": one is where the player stands)
-		W.Stow.IsOn = function() return true end
-		W.Stow.Spots = function(day, side)
-			local out = {}
-			for i, place in ipairs(d.stow) do out[i] = { id = "g" .. i, creature = "s2", rarity = "common", place = place, kind = "zone", from = day * 86400, to = (day + 1) * 86400 } end
-			return { day = day, side = side, slots = out }
-		end
-		W.Stow.Got = function() return d.stowGot == true end
-		W.Stow.Here = function(spot) return { here = d.stowHere and spot.id == "g1", bars = 5 } end
-	end
+	W.db.flightMapCard = false
 	W.db.rides, W.db.seenDrivers, W.db.watch = {}, {}, {}
 	if d.tell then W.ToggleWatch(W.WATCH_ANY) end -- (the big button of a page with nobody on it, pressed)
 	drivers(g)
@@ -153,7 +143,7 @@ return {
 		{ id = "refused", title = "every chat channel refused the player", data = { note = REFUSED }, after = look, shows = { REFUSED } },
 		{ id = "restart", title = "an update waits for a new start of the game", data = { drivers = 3, restart = true }, after = look, shows = { ONLINE, "Restart the game to finish updating Wuber." } },
 		{ id = "restartempty", title = "nobody online, and an update waits", data = { restart = true }, after = look, shows = { NOBODY, "Restart the game to finish updating Wuber." } },
-		{ id = "whereto_restart", views = { "folded" }, title = "Where to? while an update waits, with a Mage and Stowaways", data = { drivers = 4, simple = true, restart = true, stow = { "Feralas", "Durotar", "Mulgore" } },
+		{ id = "whereto_restart", views = { "folded" }, title = "Where to? while an update waits", data = { drivers = 4, simple = true, restart = true },
 			after = look, shows = { "Where to?", "Restart the game to finish updating Wuber." } },
 		{ id = "riding", title = "a ride is under way, the player looks at the list", data = { drivers = 4, ride = true }, after = look, shows = { { "Undercity", part = true, anywhere = true } } },
 		{ id = "guests", title = "drivers, a Mage somewhere, the Group Finder and names heard in chat", data = { drivers = 3, finder = true, heard = 3 }, after = look, shows = { ONLINE } },
@@ -175,26 +165,13 @@ return {
 		{ id = "alert", title = "drivers, and an alert is on: its switch", data = { drivers = 6, tell = true }, after = look, shows = { ONLINE, "Turn alert off" } },
 		{ id = "whereto_told", views = { "folded" }, title = "Where to? with no driver, and the button pressed", data = { drivers = 0, simple = true, tell = true }, after = look,
 			shows = { "Where to?", "We'll tell you when one's online" } },
-		{ id = "whereto_stow", views = { "folded" }, title = "Where to? with three Stowaways out", data = { drivers = 4, simple = true, stow = { "Feralas", "Durotar", "Mulgore" } },
-			after = look, shows = { "Where to?", "STOWAWAYS" } },
-		{ id = "whereto_stowhere", views = { "folded" }, title = "Where to? with a Stowaway where the player stands", data = { drivers = 4, simple = true, stow = { "Feralas" }, stowHere = true },
-			after = look, shows = { "Where to?", "A Stowaway is here!" } },
-		{ id = "whereto_stowgot", views = { "folded" }, title = "Where to? with all of today's Stowaways picked up", data = { drivers = 4, simple = true, stow = { "Feralas" }, stowGot = true },
-			after = look, shows = { "Where to?", "All of today's Stowaways picked up." } },
-		{ id = "stowhere", title = "a Stowaway where the player stands: under four drivers, all still in sight", data = { drivers = 4, stow = { "Feralas" }, stowHere = true }, after = look, shows = { ONLINE, "A Stowaway is here!" } },
-		{ id = "stow", title = "a few drivers and three Stowaways out", data = { drivers = 3, stow = { "Feralas", "Durotar", "Mulgore" } }, after = look, shows = { ONLINE, "STOWAWAYS" } },
-		-- (everything about a summon first, then Stowaways and the flight map, at the bottom; Wuber Eats has its own tab)
-		{ id = "allfew", title = "three drivers and everything else there is", data = { drivers = 3, finder = true, heard = 3, stow = { "Feralas" }, stowHere = true }, after = look, shows = { ONLINE, "Undercity" } },
-		{ id = "allfew_end", title = "the same, scrolled to the end", data = { drivers = 3, finder = true, heard = 3, stow = { "Feralas" }, stowHere = true, toEnd = true }, after = look,
-			shows = { "A Stowaway is here!" } },
-		{ id = "allnone", title = "nobody online, and everything else there is", data = { seen = SEEN, finder = true, heard = 3, stow = { "Feralas" }, stowHere = true }, after = look, shows = { "No driver is open right now." } },
-		{ id = "allnone_end", title = "the same, scrolled to the end", data = { seen = SEEN, finder = true, heard = 3, stow = { "Feralas" }, stowHere = true, toEnd = true }, after = look,
-			shows = { "A Stowaway is here!" } },
-		{ id = "placeopen", title = "a searched place with one open driver: no offer to tell when one opens", data = { drivers = 4, to = { "Undercity", "Ratchet", "Ratchet" }, find = "Undercity", stow = { "Feralas" }, stowHere = true },
+		{ id = "allfew", title = "three drivers and everything else there is", data = { drivers = 3, finder = true, heard = 3 }, after = look, shows = { ONLINE, "Undercity" } },
+		{ id = "allnone", title = "nobody online, and everything else there is", data = { seen = SEEN, finder = true, heard = 3 }, after = look, shows = { "No driver is open right now." } },
+		{ id = "placeopen", title = "a searched place with one open driver: no offer to tell when one opens", data = { drivers = 4, to = { "Undercity", "Ratchet", "Ratchet" }, find = "Undercity" },
 			after = look, shows = { { "Drivers to %s", part = true } } },
-		{ id = "placebusy", title = "a searched place with one busy driver", data = { drivers = 4, find = "Thunder Bluff", stow = { "Feralas" }, stowHere = true },
+		{ id = "placebusy", title = "a searched place with one busy driver", data = { drivers = 4, find = "Thunder Bluff" },
 			after = look, shows = { { "Drivers to %s", part = true }, "Tell me when one opens" } },
-		{ id = "placenone", title = "a searched place nobody serves, with a Mage and a Stowaway", data = { drivers = 2, find = "Gadgetzan", stow = { "Feralas" }, stowHere = true },
+		{ id = "placenone", title = "a searched place nobody serves", data = { drivers = 2, find = "Gadgetzan" },
 			after = look, shows = { { "Ask for a summon", part = true } } },
 	},
 }

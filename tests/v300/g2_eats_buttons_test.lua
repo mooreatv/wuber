@@ -117,22 +117,3 @@ test("v300 g2 price: a place seen dear before and picked at a lower price now: t
 	eq(P.Read("Orgrimmar"), 100000, "a lower price counts at once")
 	T.clean(w)
 end)
-
-test("v300 g2 stowaways: a guild ride on the house says so, in the line, its tooltip and on the way to the page", function()
-	local L = dofile(T.dir .. "/ui/stow/lib.lua")(T)
-	local w, c, S = L.load()
-	L.spots(S, { { id = "c1", place = "Gadgetzan", kind = "town" } })
-	local d = T.driver(w, T.ANA, { spot = "Gadgetzan" })
-	T.goOnline(d, { price = 50000 })
-	w:advance(10)
-	local M = c.W.Mod("UI.Stow.Card")
-	local it = M.Data().spots[1]
-	eq(it.fare, 50000, "control: the usual fare")
-	ok(it.tip:find(c.W.Money(50000), 1, true), "control: in the tooltip")
-	c.W.GuildRideWith = function(x) return x ~= nil and c.W.Key(x.key or x.name) == c.W.Key(T.ANA) end
-	it = M.Data().spots[1]
-	eq(it.price, "On the house")
-	eq(it.fare, 0)
-	ok(it.tip:find("On the house", 1, true) and not it.tip:find(c.W.Money(50000), 1, true), "the tooltip: " .. it.tip)
-	T.clean(w)
-end)

@@ -16,7 +16,7 @@ local function open(o)
 	w:advance(20)
 	local W = r.W
 	W.SetAdvanced(o.simple ~= true)
-	W.db.flightMapCard, W.db.stowOff = false, true
+	W.db.flightMapCard = false
 	W.Usual = function() return o.usual and { dest = "Undercity", driverKey = "driver1", count = 3 } or nil end
 	local function drivers(n)
 		W.drivers = {}

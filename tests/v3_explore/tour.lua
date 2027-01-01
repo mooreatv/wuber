@@ -4,7 +4,4 @@ local TOUR = {}
 
 TOUR[#TOUR + 1] = { at = 820, file = "flightmap_screens.lua" }
 
--- (2.7.0) Stowaways
-TOUR[#TOUR + 1] = { at = 860, file = "stow_screens.lua" }
-
 return TOUR

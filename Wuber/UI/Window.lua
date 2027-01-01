@@ -2106,7 +2106,7 @@ end
 
 -- Show(screen, arg, passive): opens the window on a screen: "home", "confirm" (arg = driver key),
 -- or the ride's own screens ("finding", "found", "done", "sorry"), which follow W.ride.
--- passive: opened by Wuber itself (login tip, Stowaways off), never puts a finished result away.
+-- passive: opened by Wuber itself (login tip), never puts a finished result away.
 function UI.Show(screen, arg, passive)
 	if UI.NeedsRestart(true) then return false end
 	screen = S(screen) or "home"

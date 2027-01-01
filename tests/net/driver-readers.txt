@@ -53,5 +53,4 @@ UI/Rider/ScrollHop.lua	5	read it before 3.0
 UI/Rider/WorldMap.lua	1	a driver's pin in the World view: asks only whether a fare is very low, so that it leads no place; a told row is only shown
 UI/Secure.lua	5	read it before 3.0; the fare against the rider's own purse: it only stops a request; the cheapest open fare to a place, as the most its button may come to: DL.OpenFor leaves a told row out
 UI/Settings/Pages.lua	2	the driver's own note, moved here from UI/Settings/Rows.lua: takes CleanNote (when it is saved), how long a note may be and whether it was left out of the last beacon; no row
-UI/Stow/Card.lua	1	read it before 3.0
 UI/Window.lua	1	read it before 3.0

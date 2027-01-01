@@ -73,45 +73,6 @@ test("v300 g2 glow: a rise that a fight cut off is finished after it", function(
 	T.clean(w)
 end)
 
-test("v300 g2 stowaways: another theme paints the signal bars on the open page again", function()
-	local L = dofile(T.dir .. "/ui/stow/lib.lua")(T)
-	local w, c, S = L.load()
-	L.spots(S, { { id = "c1", place = "Orgrimmar", kind = "town" }, { id = "c2", creature = "s2", place = "Crossroads", kind = "town" } })
-	local Th = c.W.Theme
-	Th.SetTheme("night")
-	S.OpenShelf()
-	w:advance(1.5)
-	local seg
-	for _, f in ipairs(c.widgets) do if f.signal and f.signal.seg and f.signal:IsVisible() then seg = f.signal.seg[1] end end
-	ok(seg, "control: a signal on the page")
-	local function colour(what)
-		local q = T.H.state[seg].color
-		for i, v in ipairs({ Th.RGB("accent") }) do if i <= 3 then ok(math.abs(q[i] - v) < 0.01, what .. ": part " .. i .. " is " .. q[i] .. ", not " .. v) end end
-	end
-	colour("control")
-	Th.SetTheme("daylight")
-	colour("daylight")
-	-- a bar that is not lit is as faint as those at the top of the phone, and the lines between the rows are whole pixels
-	local faint, lines = 0, 0
-	for _, f in ipairs(c.widgets) do
-		if f.signal and f.signal.seg and f.signal:IsVisible() then
-			for i, t in ipairs(f.signal.seg) do
-				if i > (f.lit or 0) then
-					faint = faint + 1
-					ok((T.H.state[t].color[4] or 1) <= 0.3, "bar " .. i .. " is not lit, and faint")
-				end
-			end
-			if f.line:IsVisible() then
-				lines = lines + 1
-				local tall = f.line:GetHeight() * Th.PixelScale(f)
-				ok(math.abs(tall - math.floor(tall + 0.5)) < 0.01, "a line of " .. tall .. " pixels")
-			end
-		end
-	end
-	ok(faint > 0 and lines > 0, "control: bars that are not lit, and a line")
-	T.clean(w)
-end)
-
 test("v300 g2 helper sign: its green can be seen on paper as well as at night", function()
 	local w = T.newWorld()
 	local c = T.rider(w, T.TESTCHAR)

@@ -48,8 +48,6 @@ F.NEW = {
 
 -- files the restructure (and later rounds) add that hold no old file's code
 F.ADDED = { "Core/Registry.lua",
-	-- 2.7.0: Stowaways
-	"Stow/Core.lua", "Stow/Data.lua", "Stow/Timetable.lua", "Stow/Here.lua", "Stow/List.lua", "Stow/Games.lua", "UI/Stow/Card.lua", "UI/Stow/Stage.lua", "UI/Stow/List.lua",
 	-- 2.5.0: localisation (Polestar's approach): the language files and the lookup
 	"Locales/deDE.lua", "Locales/esES.lua", "Locales/esMX.lua", "Locales/frFR.lua", "Locales/koKR.lua", "Locales/ptBR.lua", "Locales/ruRU.lua", "Locales/zhCN.lua", "Locales/zhTW.lua",
 	"Core/Locale.lua",

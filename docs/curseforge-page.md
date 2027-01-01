@@ -17,7 +17,7 @@ Fares are in-game gold, paid by normal trade between players. Type `/wuber` to o
 
 ## What's different from the original
 
-- Warlock summons only: the food and water deliveries (Wuber Eats) are gone.
+- Warlock summons only: the food and water deliveries (Wuber Eats) and the creature collecting game (Stowaways) are gone.
 - No built-in list of favoured characters: nobody is listed first, highlighted or trusted more because of who they are.
 - The hidden "founder" and "VIG" code is gone, along with the signature check behind it.
 - You can edit the default advert without the spam check refusing "selling", and its warning names the word it refuses.

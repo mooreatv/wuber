@@ -6,7 +6,7 @@ local function data(g)
 	W.db.onlyWhenOpened = d.quiet
 	if d.off then
 		for _, id in ipairs({ "flightMapCard", "suggestions", "favOnline", "showDriverNotes", "ballerShades", "glowMine" }) do W.db[id] = false end
-		W.db.birdTip, W.db.flightOffers, W.db.stowOff = false, false, true
+		W.db.birdTip, W.db.flightOffers = false, false
 	end
 end
 local function to(id) -- the row at the top of the view
@@ -34,13 +34,11 @@ return {
 		{ id = "drivers", title = "Advanced: drivers, two of them hidden", data = { adv = true, hidden = { "Bob", "Ann" } }, after = to("showDriverNotes"),
 			shows = { "Drivers", "Blocked drivers", "Unblock all" } },
 		{ id = "heard", title = "Advanced: sellers in chat", data = { adv = true }, after = to("heardSellers"), shows = { "Heard in chat", "Show sellers heard in chat" } },
-		{ id = "simple_end", title = "the rest of the page, a driver hidden", data = { hidden = { "Bob", "Ann" } }, after = to("stowOff"), shows = { "Blocked drivers", "Extras", "Stowaways" } },
-		{ id = "extras", title = "Advanced: the rest", data = { adv = true }, after = to("stowOff"), shows = { "Extras", "Stowaways", "Show my GLOW UP" } },
-		{ id = "extras_off", title = "the rest, Stowaways off", data = { off = true }, after = to("stowOff"), shows = { "Extras", "Stowaways" } },
+		{ id = "simple_end", title = "the rest of the page, a driver hidden", data = { hidden = { "Bob", "Ann" } }, after = to("ballerShades"), shows = { "Blocked drivers", "Extras" } },
+		{ id = "extras", title = "Advanced: the rest", data = { adv = true }, after = to("glowMine"), shows = { "Extras", "Show my GLOW UP" } },
 	},
 	allow = {
 		{ kind = "clipped", state = "extras", words = { "Auto-accept my driver's invite", "Only the driver you booked; nobody else." }, reason = "it crosses an edge of the page, which scrolls" },
-		{ kind = "clipped", state = "extras_off", words = { "Only your rides, payments, invites, watched places and warnings still come up." }, reason = "it crosses an edge of the page, which scrolls" },
 		{ kind = "clipped", state = "changed,first", words = { "Show" }, reason = "it crosses an edge of the page, which scrolls" },
 		-- (one long page that scrolls: what stands at an edge of the view is cut there, in one language or another)
 		{ kind = "clipped", state = "drivers", words = { "Only the player you just whispered from \"Heard in chat\", once, for 5 minutes.", "A card after a summon from a seller you found in \"Heard in chat\".", "Accept the invite of a seller I whispered", "Wuber Eats", "You found %s in \"Heard in chat\"" }, reason = "it crosses an edge of the page, which scrolls" },

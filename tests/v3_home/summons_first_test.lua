@@ -1,5 +1,4 @@
--- Version 3, summons first: on every page a rider sees, all that is about getting a summon stands above Explore (Stowaways,
--- the flight map), which ends the page. Read from what is drawn, by its words, not from the order in the code. And the bell of a searched
+-- Version 3, summons first: on every page a rider sees, all that is about getting a summon stands above Explore (the flight map), which ends the page. Read from what is drawn, by its words, not from the order in the code. And the bell of a searched
 -- place, which is offered only while nobody there is open. Loaded by tests/run.lua.
 local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
@@ -8,7 +7,7 @@ local Made = dofile(T.dir .. "/v3_explore/made_up.lua")
 local WHO = { { "Mia", "Undercity", "open" }, { "Bob", "Ratchet", "busy" }, { "Nia", "Undercity", "open" }, { "Vex", "Booty Bay", "open" }, { "Ola", "Gadgetzan", "open" },
 	{ "Una", "Everlook", "open" }, { "Tal", "Thunder Bluff", "open" }, { "Kit", "Camp Mojache", "open" }, { "Ada", "Stonard", "open" }, { "Rex", "Kargath", "open" } }
 
--- a rider in Orgrimmar with the window open; Mages deliver, a Stowaway stands there, the flight map is counted. S.state(o) puts the page in a
+-- a rider in Orgrimmar with the window open; the flight map is counted. S.state(o) puts the page in a
 -- state: n (drivers listed) or who; find; simple; view "where"; order; seen, heard, finder, raid, own, bounty, restart, ride; mages
 local function open(wide)
 	local w = T.newWorld()
@@ -19,10 +18,9 @@ local function open(wide)
 	w:advance(20)
 	local W = r.W
 	local UI, S = W.UI, { w = w, r = r, W = W }
-	W.db.stowOff, W.db.flightMapCard = false, true
+	W.db.flightMapCard = true
 	W.Booking.ON, W.db.bookMaxGold = true, 10
 	Made.flights(W, 3)
-	Made.spots(W, { { creature = "s2", place = "Orgrimmar", kind = "city", here = Made.HERE } })
 	local o = {}
 	W.Usual = function() return nil end
 	local SEEN = { { place = "Undercity", count = 3, ago = 1500 }, { place = "Ratchet", count = 1, ago = 9000 }, { place = "Booty Bay", count = 2, ago = 12000 } }
@@ -80,7 +78,7 @@ local function words(f, out)
 end
 -- what a text belongs to: "Explore", or nil: the rest, which is the summon's
 local function kind(text)
-	if text:find("Stowaway", 1, true) or text:find("STOWAWAYS", 1, true) or text:find("FLIGHT MAP", 1, true) or text:find("[Ff]light paths?") then return "Explore" end
+	if text:find("FLIGHT MAP", 1, true) or text:find("[Ff]light paths?") then return "Explore" end
 end
 -- the page's parts, each with its first words, kind and place: every frame that stands on the page itself, and its own lines
 local function parts(page)

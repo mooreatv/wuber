@@ -1086,8 +1086,8 @@ function W.InitDB()
 	end
 	-- what 4.2.0 and older kept for marked characters and a few clients' list of drivers: nothing reads it any more
 	for _, k in ipairs({ "vig", "vigAsked", "vigProofs", "vigKept", "directory" }) do db[k] = nil end
-	-- (5.1.0) Wuber Eats is gone, and what it kept with it
-	for _, k in ipairs({ "eats", "eatsCard", "eatsInvite", "eatsLastStacks", "eatsMages", "eatsMark", "eatsOff", "eatsOffers", "mageTip" }) do db[k] = nil end
+	-- (5.1.0) Wuber Eats and Stowaways are gone, and what they kept with them
+	for _, k in ipairs({ "eats", "eatsCard", "eatsInvite", "eatsLastStacks", "eatsMages", "eatsMark", "eatsOff", "eatsOffers", "mageTip", "stow", "stowOff", "stowEasy" }) do db[k] = nil end
 	if type(db.advertOnline) ~= "boolean" then db.advertOnline = true end
 	if not FX_LEVELS[db.fx] then db.fx = "full" end
 	if not THEME_IDS[db.theme] then db.theme = "classic" end

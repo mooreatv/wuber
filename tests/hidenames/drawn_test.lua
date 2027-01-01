@@ -107,7 +107,7 @@ test("hide names: on, the driver's console and its rows draw Rider numbers, neve
 end)
 
 -- (2.7.0 places) the Skip / Gift ride tips and toasts, the gift and crew toasts a rider gets, a row being summoned by
--- someone else, and the Stowaways card's driver line
+-- someone else
 test("hide names: on, the Skip and Gift ride tips, their toast and a 'summoning' row never draw a name", function()
 	local w = T.newWorld()
 	local a = T.driver(w, T.ANITA, { spot = "Undercity" })
@@ -166,7 +166,7 @@ test("hide names: on, the Skip and Gift ride tips, their toast and a 'summoning'
 	T.clean(w)
 end)
 
-test("hide names: on, the rider's gifted-ride toasts and the Stowaways card draw Driver numbers, never the names", function()
+test("hide names: on, the rider's gifted-ride toasts draw Driver numbers, never the names", function()
 	local w, r, W = riderWorld()
 	W.db.streamHide = true
 	local said = {}
@@ -181,33 +181,6 @@ test("hide names: on, the rider's gifted-ride toasts and the Stowaways card draw
 	local words = table.concat(said, " | ")
 	eq(leaks(words), "", "the gift toasts leak: " .. words)
 	ok(words:find("Driver ", 1, true), "the driver is numbered: " .. words)
-	local S = W.Stow
-	-- stub: today's timetable is this one spot, at the listed drivers' destination, so the card does not depend on the clock
-	S.Spots = function(day, side)
-		return { day = day, side = side, slots = { { id = "c1", creature = "s2", rarity = "common", place = "Undercity",
-			kind = "city", from = day * 86400, to = (day + 1) * 86400 } } }
-	end
-	-- stub: not picked up yet (the real answer reads the saved list)
-	S.Got = function() return false end
-	W.UI.Toggle(true)
-	w:advance(3)
-	W.UI.Show("stow")
-	if W.UI.state.splashing then W.UI.EndSplash() end
-	W.UI.RefreshNow()
-	w:advance(3)
-	-- the driver of a spot is named in its row's tooltip
-	local tips = {}
-	for _, f in ipairs(r.widgets) do
-		local tip = f.wuberTip
-		if tip and f.IsVisible and f:IsVisible() then
-			local text = tip.text
-			if type(text) == "function" then text = text(f) end
-			tips[#tips + 1] = plain(tostring(text))
-		end
-	end
-	local card = all(r) .. " | " .. table.concat(tips, " | ")
-	eq(leaks(card), "", "the Stowaways card leaks: " .. card)
-	ok(card:find("Driver ", 1, true), "the card's driver line is numbered: " .. card)
 	eq(#w.errors, 0, table.concat(w.errors, "; "))
 	T.clean(w)
 end)

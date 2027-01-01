@@ -25,7 +25,7 @@ test("setrows data: a new player's settings stand as they always did", function(
 	local want = {
 		onlyWhenOpened = false, flightOffers = true, favOnline = true, flightMapCard = true,
 		suggestions = true, showDriverNotes = true, listButtons = false, dangerMarks = false, thankSellers = true, acceptSeller = false,
-		stowOff = true, stowEasy = false, ballerShades = true, ballerOthers = true, glowMine = true,
+		ballerShades = true, ballerOthers = true, glowMine = true,
 		glowOthers = true, groupShare = true, autoAccept = true, autoLeave = true, mapPins = true, minimap = true, sound = true,
 		clickSound = true, soundMaster = false, leadSound = true, reduceMotion = false, plates = true, xmasHat = true,
 	}
@@ -81,9 +81,6 @@ test("setrows data: the other ways of saving", function()
 	put("thankText", "") eq(db.thankWhisper, false, "left empty it stays off")
 	put("thankText", "Cheers!") eq(db.thankWhisper, true) eq(db.thankText, "Cheers!")
 	db.thankWhisper = false UI.Act(Rows, "thankReset") eq(db.thankWhisper, true, "Reset puts Wuber's own words back, and sends them")
-	-- Stowaways have their own switches
-	UI.Act(Rows, "set", { id = "stowOff", on = false }) eq(Rows.Value("stowOff"), false) UI.Act(Rows, "set", { id = "stowOff", on = true }) eq(Rows.Value("stowOff"), true)
-	UI.Act(Rows, "set", { id = "stowEasy", on = true }) eq(Rows.Value("stowEasy"), true)
 	T.clean(w)
 end)
 
@@ -105,12 +102,6 @@ test("setrows data: which rows a page has: the switches of what is there, for th
 	ok(adv.autoAccept and adv.autoLeave and adv.thankText and adv.sending, "Advanced has the rest")
 	ok(not adv.timeValue and not adv.thankWhisper, "(3.0.0) no price for the player's time, no second row for the thank-you")
 	eq(adv.sending.sub, Rows.SENDING.text, "all of what Wuber sends")
-	-- a part of Wuber that is not built has no row
-	local stow = c.W.Stow
-	c.W.Stow = nil
-	rows = rowsOf(Rows.Data("riding"))
-	ok(not rows.stowOff and not rows.stowEasy, "no Stowaways")
-	c.W.Stow = stow
 	T.clean(w)
 end)
 
