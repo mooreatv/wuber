@@ -80,10 +80,10 @@ not the folder.
 | `Wuber/UI/Rider/` | 17 | 15584 |
 | `Wuber/UI/Settings/` | 5 | 6861 |
 | `Wuber/UI/Map/` | 4 | 2979 |
-| `Wuber/Drive/` | 30 | 33137 |
+| `Wuber/Drive/` | 30 | 33175 |
 | `Wuber/UI/Driver/` | 19 | 21989 |
 | `Wuber/Features/BagMarks/` | 2 | 74 |
-| total | 191 | 217310 |
+| total | 191 | 217348 |
 
 ### Features
 
@@ -1192,7 +1192,7 @@ event, `login` = `W.OnLogin`, `fires X` = `W.Fire`, `sets A.b` = fills a hook sl
 - Test: `tests/v24/autoreply_test.lua`; standalone: no
 
 #### 138. Drive.Team
-`Wuber/Drive/Team.lua`, 2155 lines. Crew windows on the WUBERT prefix (was Drive_Team.lua).
+`Wuber/Drive/Team.lua`, 2193 lines. Crew windows on the WUBERT prefix (was Drive_Team.lua).
 
 - API: W.Drive, DR.TPREFIX, DR.TPROTO, DR.comm, DR.offers, DR.pendingOffers, DR.FlushComm, DR.WantedBy (3.0.0: the driver in my group whose clicker I am, though I have not said Yes yet), DR.CommBacklog, DR.Send, DR.Whisper, DR.Do, DR.Hello, DR.SyncStates, DR.StationsWire, DR.SendConfig, DR.SendService, DR.SendBlocklist, DR.SendCrew, DR.CrewList, DR.SyncAnswerer, DR.SyncOut, DR.SyncNow, DR.OfferCrew, DR.AnswerOffer, DR.RemoveCrew, DR.LeaveCrew, DR.OnTeamAddon, DR.GroupChannel, DR.OfferTick, DR.OFFERS, DR.KnownOffline, DR.KnownFriend (3.0.0), DR.Bounced (3.0.0), DR.CrewWhisper, DR.StartTeam, DR.SendState, DR.SendBulk, DR.CaptainToo, DR.KeepOwnConfig, DR.RestoreOwnConfig (a crew member's own price, typed place, largest group, kick and whisper mode: kept aside in W.Char().crewOwn while the captain's CFG rules, put back once on every way out of the crew)
 - Uses: (none); Later: Drive.AutoReply (DR.ReplyHeard for RPL: an asker a crew window whispered), Drive.Leads (DR.Heard for HRD: a chat line a clicker on my own window heard), Drive.Danger (DR.DangerWire for HI field 11, DR.DangerHeard), Drive.Raid (DR.RaidSync: the raid rows to a window that joins or reloads, and back to an order keeper that reloads)

@@ -541,7 +541,7 @@ function DR.HelpersToTake()
 	return list, #here - #list
 end
 
--- The crew list keeps everybody who ever helped, eight of them. A full one must not stop tonight's helper: whoever has been on it longest
+-- The crew list keeps everybody who ever helped, DR.CREW_MAX of them. A full one must not stop tonight's helper: whoever has been on it longest
 -- and is not here makes room, those without Wuber first, and never one of the driver's own characters.
 local function makeRoom()
 	local crew = DR.char().crew

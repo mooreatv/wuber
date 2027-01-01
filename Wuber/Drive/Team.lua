@@ -43,7 +43,8 @@
 --   HI also: place, map, mode, danger "level:seconds:zone" (2.3.0), ritual: a Warlock's "1" knows the summoning spell, "0" does not
 --       ("": no Warlock, or not sure yet; an older Wuber sends none: DR.CantSummon goes by the level)
 --   CRW name:L,name:H,name:P,...  (the captain's crew list; P = an "Add anyway" helper
---       without Wuber: never a rider, never trusted, never asked)
+--       without Wuber: never a rider, never trusted, never asked). With more names than fit: a number after it, and
+--   CRX name:H,..., that number  (the next names of that list; an older Wuber skips it and knows the first ones, who are here)
 -- Whispers: TO service (crew offer), TY, TN, TL (left / removed); BH, BE belong to Drive_Bell.
 --
 -- Who is believed: who is speaking is always the event's sender, resolved against the group
@@ -549,25 +550,52 @@ function DR.SendBlocklist()
 	sendBlockBatch(keys, 1, 0, blockRun)
 end
 
--- The captain's crew list: the captain first, then up to 8 name:role pairs. Plain helpers ("Add
--- anyway", no Wuber) go as P, so no member window takes them for riders.
-function DR.SendCrew()
-	if not DR.IsCaptain() then return end
-	local list = DR.CrewList()
-	DR.Send("CRW", list)
-	return list
-end
-
-function DR.CrewList()
-	local pairsOut = { W.Clean((W.myName or W.Me()):gsub("[,:]", ""), 48) .. ":" .. ((DR.IsWarlock and DR.IsWarlock()) and "L" or "H") }
-	for _, m in ipairs(DR.char().crew) do
-		if #pairsOut < 9 then
-			-- P: a helper without Wuber; S: a summoner without Wuber (2.1)
-			local role = (m.app == false and (m.role == "lock" and "S" or "P")) or (m.role == "lock" and "L") or "H"
-			pairsOut[#pairsOut + 1] = W.Clean(tostring(m.name):gsub("[,:]", ""), 48) .. ":" .. role
+-- The captain's crew list, as texts that each fit a message: the captain first, then name:role pairs. When they need more than one: who is
+-- in the group before who is not (first: a key that comes before them all). Plain helpers ("Add anyway", no Wuber) go as P, so no member window takes them for riders.
+local LIST_BYTES = 230 -- (DR.OFFERS.LIST names in each: an older Wuber reads that many beside the captain's, and no second text)
+local function crewTexts(passes, first)
+	local texts, text, n = {}, W.Clean((W.myName or W.Me()):gsub("[,:]", ""), 48) .. ":" .. ((DR.IsWarlock and DR.IsWarlock()) and "L" or "H"), 0
+	for pass = 1, passes do
+		for _, m in ipairs(DR.char().crew) do
+			local k = W.Key(m.name)
+			if passes == 1 or pass == (k == first and 1 or DR.units[k or "?"] and 2 or 3) then
+				-- P: a helper without Wuber; S: a summoner without Wuber (2.1)
+				local role = (m.app == false and (m.role == "lock" and "S" or "P")) or (m.role == "lock" and "L") or "H"
+				local pair = W.Clean(tostring(m.name):gsub("[,:]", ""), 48) .. ":" .. role
+				if n >= DR.OFFERS.LIST or #text + #pair + 1 > LIST_BYTES then
+					texts[#texts + 1] = text
+					text, n = pair, 1
+				else
+					text, n = text .. "," .. pair, n + 1
+				end
+			end
 		end
 	end
-	return table.concat(pairsOut, ",")
+	texts[#texts + 1] = text
+	return texts
+end
+local function crewParts(first)
+	local texts = crewTexts(1)
+	return #texts == 1 and texts or crewTexts(3, first)
+end
+-- The first of them: what one whisper says. to: who it is for
+function DR.CrewList(to) return crewParts(to)[1] end
+
+local listNo = 0 -- ties the further texts to their list: one of an older list, still on its way, is not taken
+local function sendList()
+	local texts = crewParts()
+	for i = #outbox, 1, -1 do -- (what still waits of an older list: nobody would take it any more)
+		if outbox[i].ch ~= "WHISPER" and outbox[i].text:find("^CRX~") then table.remove(outbox, i) end
+	end
+	if #texts == 1 then DR.Send("CRW", texts[1]) return texts[1] end
+	listNo = listNo % 99 + 1
+	DR.Send("CRW", texts[1], listNo)
+	for i = 2, #texts do DR.Send("CRX", texts[i], listNo) end
+	return texts[1]
+end
+function DR.SendCrew()
+	if not DR.IsCaptain() then return end
+	return sendList()
 end
 
 -- Which window answers a crew window's "I need a sync": the captain when it is in my group,
@@ -711,9 +739,11 @@ end
 
 -- (3.0.0) The captains in this group whose crew list names me: W.Char().listedBy[key] = the last settings heard from them ("": none yet), or
 -- false: this player said No to them, or left them. Saved, because a window whose game sends nothing can't ask for it again after a /reload.
-local function listNamesMe(cap, list)
+-- more: these are further names of the list heard last (CRX)
+local function listNamesMe(cap, list, more)
 	local ch, me = DR.char(), false
 	for name in tostring(list or ""):gmatch("([^,:]+):%u") do me = me or W.Key(name) == W.myKey end
+	if more and not me then return end
 	local by = type(ch.listedBy) == "table" and ch.listedBy or {}
 	local was = by[cap]
 	if not me then by[cap] = nil elseif was == nil then by[cap] = "" end
@@ -1001,7 +1031,7 @@ end
 -- A crew of many characters is mostly offline (several game accounts, a few logged in). Crew offers leave at the polite
 -- pace (docs/POLITE-SENDING.md), nobody Wuber already knows is offline is whispered, the game's "No player named" line
 -- is hidden for these whispers only, and the offers of one click that reached nobody are told in one line.
-DR.OFFERS = { BURST = 4, EVERY = 1 } -- offers at once, then one each EVERY seconds
+DR.OFFERS = { BURST = 4, EVERY = 1, LIST = 8 } -- offers at once, then one each EVERY seconds; names of the crew list in one message
 local SETTLE = 4   -- s after the last offer left or was refused: the click's answer is in
 local QUIET = 5    -- s after a crew whisper left: the game's line about that name is ours
 
@@ -1302,9 +1332,9 @@ end)
 -- Another captain's crew list. When it has me as a helper without Wuber, my window says hello once, so that captain's
 -- window can ask me (a window in no crew says nothing in the group by itself).
 local saidHere = {} -- [captain's key] = true
-local function heardOtherCrew(cap, list)
-	listNamesMe(cap, list)
-	local set, n, plainMe = {}, 0, false
+local function heardOtherCrew(cap, list, more)
+	listNamesMe(cap, list, more)
+	local set, n, plainMe = more and otherCrews[cap] or {}, more and 1 or 0, false
 	for pair in tostring(list or ""):gmatch("[^,]+") do
 		local name, role = pair:match("^%s*(.-)%s*:%s*([LHPS])%s*$")
 		local k = name and W.Key(name)
@@ -1518,15 +1548,19 @@ function DR.LeaveCrew()
 	return true
 end
 
--- The captain's CRW: my crew is the list (without me).
-local function applyCrew(list)
+-- The captain's CRW: my crew is the list (without me). more: its further names (CRX)
+local function applyCrew(list, more)
 	local ch = DR.char()
 	local crew = {}
 	local seen = {}
+	for _, m in ipairs(more and ch.crew or {}) do
+		crew[#crew + 1] = m
+		seen[W.Key(m.name) or "?"] = true
+	end
 	for pair in tostring(list or ""):gmatch("[^,]+") do
 		local name, role = pair:match("^%s*(.-)%s*:%s*([LHPS])%s*$")
 		local k = name and W.Key(name)
-		if k and k ~= W.myKey and not seen[k] and #crew < 8 then
+		if k and k ~= W.myKey and not seen[k] and #crew < DR.CREW_MAX then
 			seen[k] = true
 			crew[#crew + 1] = { name = W.Clean(name, 48), role = (role == "L" or role == "S") and "lock" or "helper",
 				app = role ~= "P" and role ~= "S" }
@@ -1625,7 +1659,7 @@ local function joined(key, sender, says, o)
 	if DR.NoWarlock(key) then role = "helper" end -- (2.9.6) the class the game gives counts
 	local fresh = DR.CrewEntry(key) == nil
 	if not DR.SetCrewMember(o.name or sender, role, true) then
-		-- the crew is full (8 beside the captain): she is not in the list, so tell her, and the captain
+		-- the crew is full (DR.CREW_MAX beside the captain): she is not in the list, so tell her, and the captain
 		o.state = "no"
 		W.Log("offer.answer", "crew-full", key)
 		DR.Whisper(sender, "TL")
@@ -1649,11 +1683,12 @@ local function joined(key, sender, says, o)
 		DR.AddSummoner(o.name or sender)
 	end
 	if o.kind ~= "raid" then runsNow() end
-	local list = DR.CrewList()
-	DR.Send("CRW", list)
+	sendList()
+	local told = 0 -- (so many whispers at most: who is further down the list hears it in the group)
 	for _, m in ipairs(DR.char().crew) do
-		if m.app ~= false and not (DR.units[W.Key(m.name) or "?"]) and not DR.KnownOffline(m.name) then
-			DR.CrewWhisper(m.name, "CRW", list)
+		if told < DR.OFFERS.LIST and m.app ~= false and not (DR.units[W.Key(m.name) or "?"]) and not DR.KnownOffline(m.name) then
+			told = told + 1
+			DR.CrewWhisper(m.name, "CRW", DR.CrewList(W.Key(m.name)))
 		end
 	end
 	W.Fire("DRIVE_CREW")
@@ -1817,11 +1852,12 @@ local function bothSaidYes(key, name, says)
 end
 
 -- My captain's list. (3.0.0) Who sends one is a captain and follows nobody, whatever I heard before
-local function heardList(key, list)
-	listNamesMe(key, list)
+local function heardList(key, list, more)
+	listNamesMe(key, list, more)
 	if DR.follows[key] == W.myKey then DR.follows[key], bothSaid[key] = nil, nil end
-	applyCrew(list)
+	applyCrew(list, more)
 end
+local listHeard = {} -- [captain's key] = the number of the list heard last from them
 
 local function heardWhisper(kind, key, sender, p)
 	-- round 9: the customer book (BKH, BKQ, BKR: Drive.Book checks it is my own crew)
@@ -1916,7 +1952,7 @@ local GROUP_KINDS = { CFG = true, PAU = true, SVC = true, TPL = true, ASK = true
 	-- two Warlocks: "my portal is up for <name>", every few seconds while it is (an older Wuber skips it)
 	CU = true }
 local LEAD_KINDS = { CFG = true, PAU = true, SVC = true, TPL = true }
-local CREW_WORDS = { TO = true, TY = true, TN = true, TL = true, CRW = true, STAY = true, BKH = true, BKQ = true, BKR = true } -- (for the log)
+local CREW_WORDS = { TO = true, TY = true, TN = true, TL = true, CRW = true, CRX = true, STAY = true, BKH = true, BKQ = true, BKR = true } -- (for the log)
 
 -- (2.9.6) Settings that do not count here (a leading crew window that is not marked as my own): only the open sign of a CFG
 -- does (DR.LeadOpen). The player hears why when something would have changed: a leader's window says the crew's settings again
@@ -1968,9 +2004,11 @@ local function onAddon(prefix, text, ch, sender)
 		heardHello(key, name, p)
 		return
 	end
-	if kind == "CRW" then
-		local chr = DR.char()
-		if chr.captain ~= "" and W.Key(chr.captain) == key then heardList(key, p[3]) else heardOtherCrew(key, p[3]) end
+	if kind == "CRW" or kind == "CRX" then
+		local chr, more = DR.char(), kind == "CRX"
+		if more and (p[4] == nil or p[4] ~= listHeard[key]) then return end -- (not of the list I have)
+		if not more then listHeard[key] = p[4] end
+		if chr.captain ~= "" and W.Key(chr.captain) == key then heardList(key, p[3], more) else heardOtherCrew(key, p[3], more) end
 		return
 	end
 	if kind == "CFG" then keepSettings(key, text) end

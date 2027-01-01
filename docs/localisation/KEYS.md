@@ -2339,12 +2339,12 @@ word comes from the client instead.
 | water walking | Drive/AutoReply.lua:1188 | pending, label |  |  |  |
 | water shield | Drive/AutoReply.lua:1189 | pending, label |  |  |  |
 | water totem | Drive/AutoReply.lua:1189 | pending, label |  |  |  |
-| %s runs Wuber %s, this window %s - update the older one. | Drive/Team.lua:862 | format | s s s |  |  |
-| Nobody called %s is online, so that crew offer is gone. | Drive/Team.lua:1057 (+1) | format | s |  | glossary: crew |
-| %d of your crew got the offer; %d are not online | Drive/Team.lua:1059 | format | d d |  | glossary: crew |
-| Couldn't send the offer to %s | Drive/Team.lua:1189 (+2) | format | s |  |  |
-| Crew is full (%d players) | Drive/Team.lua:1632 (+3) | format | d |  | glossary: crew |
-| you are no longer in %s's crew. | Drive/Team.lua:1874 | format | s |  | glossary: crew |
+| %s runs Wuber %s, this window %s - update the older one. | Drive/Team.lua:892 | format | s s s |  |  |
+| Nobody called %s is online, so that crew offer is gone. | Drive/Team.lua:1087 (+1) | format | s |  | glossary: crew |
+| %d of your crew got the offer; %d are not online | Drive/Team.lua:1089 | format | d d |  | glossary: crew |
+| Couldn't send the offer to %s | Drive/Team.lua:1219 (+2) | format | s |  |  |
+| Crew is full (%d players) | Drive/Team.lua:1666 (+3) | format | d |  | glossary: crew |
+| you are no longer in %s's crew. | Drive/Team.lua:1910 | format | s |  | glossary: crew |
 | left the group before the summon | Drive/Queue.lua:402 | sentence |  |  | glossary: group, summon |
 | paid | Drive/Queue.lua:402 (+3) | label |  |  |  |
 | %s offers %s | Drive/Queue.lua:937 (+2) | format | s s |  |  |

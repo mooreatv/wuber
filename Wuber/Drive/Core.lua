@@ -443,7 +443,7 @@ function DR.char()
 		if type(c[k]) ~= type(def) then c[k] = def end
 	end
 	if type(c.crew) ~= "table" then c.crew = {} end
-	local bad = #c.crew > 8
+	local bad = #c.crew > DR.CREW_MAX
 	for _, m in ipairs(c.crew) do
 		if type(m) ~= "table" or type(m.name) ~= "string" or (m.role ~= "lock" and m.role ~= "helper") or type(m.app) ~= "boolean" then
 			bad = true
@@ -453,7 +453,7 @@ function DR.char()
 	if bad then
 		local clean = {}
 		for _, m in ipairs(c.crew) do
-			if type(m) == "table" and W.Key(m.name) and #clean < 8 then
+			if type(m) == "table" and W.Key(m.name) and #clean < DR.CREW_MAX then
 				if m.role ~= "lock" and m.role ~= "helper" then m.role = "helper" end
 				m.app = m.app ~= false
 				clean[#clean + 1] = m
@@ -732,8 +732,8 @@ function DR.Crew()
 	return crewBuf
 end
 
--- The most crew members beside the captain.
-DR.CREW_MAX = 8
+-- The most crew members beside the captain: clickers for several places. (One message holds fewer: Drive.Team, crewParts.)
+DR.CREW_MAX = 24
 
 -- Adds or updates a member (captain side and CRW). Returns the entry.
 function DR.SetCrewMember(name, role, app)

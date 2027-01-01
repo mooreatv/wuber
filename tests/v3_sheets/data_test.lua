@@ -238,7 +238,7 @@ test("v3 sheets acts: a refused tick answers false (the switch goes back) and a 
 	eq(g.act("summoner", { key = "vex shade", app = true, on = true }), false)
 	ok(g.said[#g.said]:find("Couldn't ask Vex Shade", 1, true))
 	eq(g.act("summoner", { key = "nyla dusk", app = false, on = true }), false)
-	ok(g.said[#g.said]:find("Crew is full (8 players)", 1, true), g.said[#g.said])
+	ok(g.said[#g.said]:find("Crew is full (24 players)", 1, true), g.said[#g.said])
 	T.clean(g.w)
 end)
 

@@ -66,7 +66,7 @@ test("Drive.Core: contract (registered, deps, header, public names)", function()
 	})
 	local DR = W.Drive
 	eq(DR.Captain, DR.CaptainKey, "DR.Captain is DR.CaptainKey") -- Core.lua:498
-	eq(DR.CREW_MAX, 8)
+	eq(DR.CREW_MAX, 24)
 	eq(DR.SHARD_ITEM, 6265, "Soul Shard") eq(DR.RITUAL_ID, 698) eq(DR.RITUAL_NAME, "Ritual of Summoning")
 	T.clean(w)
 end)
@@ -223,11 +223,11 @@ test("drive.core: a character's saved crew, price and mode are made sane (DR.cha
 	eq(#ch.crew, 2, "the entries without a name are dropped")
 	eq(ch.crew[1].name, BEA) eq(ch.crew[1].role, "helper", "an unknown role: helper") eq(ch.crew[1].app, true, "app: anything but false")
 	eq(ch.crew[2].name, CAL) eq(ch.crew[2].role, "lock") eq(ch.crew[2].app, false, "a plain helper stays one")
-	-- more than 8: the first 8 are kept
+	-- more than 24: the first 24 are kept
 	local crew = {}
-	for i = 1, 10 do crew[i] = { name = "Crew " .. string.char(64 + i) .. "x", role = "lock", app = true } end
+	for i = 1, 26 do crew[i] = { name = "Crew " .. string.char(64 + i) .. "x", role = "lock", app = true } end
 	c.crew = crew
-	eq(#DR.char().crew, 8, "at most 8 beside the captain") -- Core.lua:362, 372
+	eq(#DR.char().crew, 24, "at most 24 beside the captain")
 	eq(DR.char().crew[1].name, "Crew Ax", "in their order")
 	c.crew = {}
 	eq(DR.Role(), nil, "a Mage with no crew runs nothing")
@@ -331,6 +331,7 @@ test("drive.core: a queued rider who joins the crew leaves the queue; the crew h
 	ok(rem[#rem].args[1] == cust, "about Dan's row")
 	eq(rem[#rem].args[2], "crew", "the reason")
 	-- 7 more fill the crew to 8
+	DR.CREW_MAX = 8 -- (a small crew is full sooner: the rule is the same)
 	for i = 1, 7 do ok(DR.SetCrewMember(EXTRA[i], "lock", true), EXTRA[i] .. " added") end
 	eq(#DR.char().crew, 8)
 	eq(DR.SetCrewMember(EXTRA[8], "lock", true), nil, "a ninth is refused") -- Core.lua:613

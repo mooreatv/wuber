@@ -67,6 +67,7 @@ test("v3 crew acts: Add into a full crew: whoever is not here makes room; with o
 	for _, n in ipairs({ "Ben", "Cal", "Dan", "Eve", "Fay", "Gus", "Hal", "Ida" }) do crew[#crew + 1] = { n .. " Oak" } end
 	local w, a, W, DR = C.driver({ crew = crew, group = { "Moe Hill" } })
 	local Mod, seen = C.crewMod(a), C.toasts(a)
+	DR.CREW_MAX = 8 -- (a small crew is full sooner: the rule is the same)
 	DR.offers["moe hill"] = { name = "Moe Hill", at = 0, state = "noapp" }
 	for _, m in ipairs(DR.char().crew) do DR.SetBookOwn(C.key(m.name), true) end
 	local yes, why = C.click(Mod, data(Mod).others[1].offer)

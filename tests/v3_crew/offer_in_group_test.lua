@@ -160,6 +160,7 @@ test("crew offer in my group: Add anyway into a full crew makes room, as Add doe
 	local crew = {}
 	for _, n in ipairs({ "Ben", "Cal", "Dan", "Eve", "Fay", "Gus", "Hal", "Ida" }) do crew[#crew + 1] = n .. " Oak" end
 	local w, ana, D = world({ group = { BOB, CAM }, crew = crew })
+	D.CREW_MAX = 8 -- (a small crew is full sooner: the rule is the same)
 	eq(#D.char().crew, D.CREW_MAX, "setup: full")
 	w.lost[ana.W.Key(BOB)] = true
 	typeName(w, ana, BOB)

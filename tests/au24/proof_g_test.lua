@@ -102,8 +102,8 @@ proof("AU24-21", "a full crew (8 beside the captain) never toasts that a ninth p
 	local said = false
 	for _, t in ipairs(seen) do if t:find("added as a clicker", 1, true) then said = t end end
 	ok(inCrew or not said, "toast said '" .. tostring(said) .. "' but the crew (" .. #DR.char().crew .. ") does not hold " .. extra)
-	eq(inCrew, not own, "taken when one of the eight may go")
-	eq(#DR.char().crew, DR.CREW_MAX, "never more than eight")
+	eq(inCrew, not own, "taken when one of them may go")
+	eq(#DR.char().crew, DR.CREW_MAX, "never more than the limit")
 	T.clean(w)
 end)
 end
@@ -132,7 +132,7 @@ proof("AU24-21", "the setup's button never says that a ninth person was added wh
 	a:clickOn(wz.main)
 	w:advance(1)
 	eq(DR.CrewEntry(key), nil, "nobody was added")
-	ok(#a:findText("Crew is full (8 players)", false, true) > 0, "and it says why")
+	ok(#a:findText("Crew is full (24 players)", false, true) > 0, "and it says why")
 	eq(#a:findText("added as a clicker", false, true), 0)
 	eq(DR.IsOpen(), open) eq(W.UI.state.tab, tab, "and goes nowhere")
 	T.clean(w)
