@@ -149,7 +149,7 @@ test("ui.bug: /wuber bug opens it, the box holds the report, it says where to pa
 	local f = UI.Bug.frame
 	ok(f and H.visible(f), "the window shows")
 	ok(#r:findText("2. Paste it at " .. UI.Bug.PAGE, true, true) > 0, "it says where to paste it")
-	eq(UI.Bug.PAGE, "wuber.io/bug", "the one place")
+	eq(UI.Bug.PAGE, "github.com/mooreatv/wuber/issues", "the one place")
 	ok(#r:findText("iscord", true, true) == 0, "and no other")
 	ok(has(f.copy:Text(), "Wuber " .. W.VERSION), "the copy box holds the report")
 	ok(f.copy.edit:HasFocus(), "the copy box has the focus (Ctrl+C)")
@@ -290,5 +290,26 @@ test("ui.bug: the window folds while the sheet slides in, and the boxes are as w
 		w:advance(1)
 	end
 	eq(#w.errors, 0, "Lua errors (" .. table.concat(w.errors, "; ") .. ")")
+	T.clean(w)
+end)
+
+test("ui.bug: the first error says how to report it, once, and a click on the command opens the report", function()
+	local w = T.newWorld()
+	local r = T.rider(w)
+	T.settle(w)
+	local W, UI = r.W, r.W.UI
+	local said, print = {}, W.Print
+	W.Print = function(text) said[#said + 1] = text end
+	W.Error("test", "first")
+	W.Error("test", "second")
+	W.Print = print
+	eq(#said, 3, "two errors and one hint")
+	ok(has(said[2], "/wuber bug"), "the hint follows the first error: " .. tostring(said[2]))
+	local link = said[2]:match("|H(.-)|h")
+	eq(link, "addon:wuber:bug", "the command is a link")
+	ok(not UI.Bug.Shown(), "nothing opens by itself")
+	r.env.EventRegistry:TriggerEvent("SetItemRef", link, said[2], "LeftButton")
+	ok(UI.Bug.Shown(), "a click opens the report")
+	W.lastError = nil
 	T.clean(w)
 end)

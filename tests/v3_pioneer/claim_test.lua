@@ -114,7 +114,7 @@ test("v3 pioneer claim: the three sheets never stand over each other, and on a M
 	UI.Bug.Open()
 	w:advance(1)
 	ok(UI.Bug.Shown() and not UI.Bug.ClaimShown(), "the bug report")
-	eq(UI.Bug.frame.step2:GetText(), "2. Paste it at wuber.io/bug")
+	eq(UI.Bug.frame.step2:GetText(), "2. Paste it at github.com/mooreatv/wuber/issues")
 	UI.Bug.OpenClaim()
 	w:advance(1)
 	ok(UI.Bug.ClaimShown() and not UI.Bug.Shown(), "the claim")

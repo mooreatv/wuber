@@ -29,7 +29,7 @@ local Bug = {}
 UI.Bug = Bug
 
 -- Where a report goes, each in one place: another address needs no new translation.
-Bug.PAGE = "wuber.io/bug"
+Bug.PAGE = "github.com/mooreatv/wuber/issues"
 Bug.CLAIM_PAGE = "wuber.io/pioneer"
 
 -- Names leave a text by the engine's rule (W.NameScrubber, Core.Words); these two names of it stay for whoever uses them.
@@ -462,7 +462,7 @@ local function reportSheet(claim)
 	Bug[at] = f
 	if claim then f.main = f:MainButton("") end
 	local body = f.column.body
-	f.step1, f.step2 = T.Text(body, "title", "white", "LEFT", "bold"), T.Text(body, "title", "white", "LEFT", "bold")
+	f.step1, f.step2 = T.Text(body, "heading", "white", "LEFT", "bold"), T.Text(body, "heading", "white", "LEFT", "bold") -- (the address is one long word: at a larger size it is wider than the sheet)
 	f.tick = T.Icon(body, "check", 20, "glow")
 	-- (its height is the page's, never the text's: a long log is not measured line by line)
 	f.copy = T.Field(body, 200, REPORT_LEAST, { multi = true, colour = "raised", size = "caption", max = 0,

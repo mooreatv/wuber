@@ -396,7 +396,7 @@ test("bug text: the row and the sheet in all nine languages: the row first and w
 		local f = UI.Bug.frame
 		ok(UI.Bug.Shown(), loc .. ": it opens")
 		ok(f.step1:GetText():find("^1%.") and f.step1:GetText():find("C", 1, true), loc .. ": " .. f.step1:GetText())
-		ok(f.step2:GetText():find("^2%.") and f.step2:GetText():find("wuber.io/bug", 1, true), loc .. ": " .. f.step2:GetText())
+		ok(f.step2:GetText():find("^2%.") and f.step2:GetText():find("github.com/mooreatv/wuber/issues", 1, true), loc .. ": " .. f.step2:GetText())
 		for _, k in ipairs({ "title", "step1", "step2" }) do ok(H.truncation(f[k], true) == nil, loc .. ": " .. k .. " is whole") end
 		headIs(W, f.copy:Text(), loc .. " (fixed English)")
 		T.clean(w)

@@ -115,6 +115,7 @@ L["50 Clicks"] = "50회 클릭"
 L["Take %s rides."] = "%s회 탑승하세요."
 
 -- Core/Runtime.lua
+L["Type %s to report it."] = "%s 입력으로 신고하세요."
 L["just now"] = "방금"
 L["%d min ago"] = "%d분 전"
 L["%d h ago"] = "%d시간 전"
