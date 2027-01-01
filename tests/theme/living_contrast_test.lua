@@ -67,7 +67,7 @@ test("living contrast: with the look picked before the window first opens, Ride 
 		eq(#w.errors, 0, id .. ": Lua errors (" .. table.concat(w.errors, "; ") .. ")")
 		T.clean(w)
 	end
-	ok(counted.n > #LOOKS * 17, "texts measured (" .. counted.n .. ")") -- (the tab of Wuber Eats is a painted sign: one text less a look; 3.0.0: Home has no OpenMap line and no "looking for drivers" line: two less)
+	ok(counted.n > #LOOKS * 15, "texts measured (" .. counted.n .. ")") -- (3.0.0: Home has no OpenMap line and no "looking for drivers" line: two less)
 	eq(#bad, 0, #bad .. " texts under " .. MIN .. ":1 -- " .. table.concat(bad, "; ", 1, math.min(#bad, 40)))
 end)
 

@@ -10,7 +10,7 @@ if not H.exists(LAB_DIR .. "/Checklist.lua") then
 end
 H.ADDONS.WuberLab = LAB_DIR
 
-test("lab checklist 260: rider, driver, team start with the 8-step 2.6.0 check section", function()
+test("lab checklist 260: rider, driver, team start with the 7-step 2.6.0 check section", function()
 	local w = newWorld()
 	local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Wuber", "WuberLab" },
 		allowMissing = not T.HAVE_UI, screenW = 1920, screenH = 1080 })
@@ -18,11 +18,11 @@ test("lab checklist 260: rider, driver, team start with the 8-step 2.6.0 check s
 	local L = c.ns.WuberLab
 	local expectedIds = {
 		"v260_restart", "v260_chat1", "v260_shard", "v260_rows",
-		"v260_wrap", "v260_art", "v260_eats", "v260_trophy",
+		"v260_wrap", "v260_art", "v260_trophy",
 	}
 	for _, role in ipairs({ "rider", "driver", "team" }) do
 		local steps = L.Steps(role)
-		ok(#steps >= #expectedIds, role .. " has at least 8 steps")
+		ok(#steps >= #expectedIds, role .. " has at least 7 steps")
 		for i, id in ipairs(expectedIds) do
 			eq(steps[i].sec, "2.6.0 check", role .. " step " .. i .. " section")
 			eq(steps[i].id, id, role .. " step " .. i .. " id")

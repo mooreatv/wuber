@@ -2,24 +2,23 @@
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 
-test("v300 names: Mages, private notes and the customer book are taken out of a report", function()
+test("v300 names: private notes and the customer book are taken out of a report", function()
 	local w = T.newWorld()
 	local d = T.driver(w, T.ANITA)
 	T.settle(w)
 	local W = d.W
 	local text = "whisper from %s: hi"
-	local list = { "Mira Frost", "Nora Quill", "Bodo Reed" }
+	local list = { "Nora Quill", "Bodo Reed" }
 	for _, name in ipairs(list) do eq(W.ScrubNames(text:format(name)), text:format(name), "setup: not held yet: " .. name) end
-	W.db.eatsMages = { ["mira frost"] = { name = "Mira Frost", addr = "Mira Frost", at = 1 } }
 	W.db.notes = { v = 1, list = { ["nora quill"] = { name = "Nora Quill" } } }
 	W.Drive.db.book = { v = 1, seq = 1, list = { ["bodo reed"] = { name = "Bodo Reed" } } }
 	for _, name in ipairs(list) do
 		eq(W.ScrubNames(text:format(name)), "whisper from <name>: hi", name)
 		eq(W.NameScrubber(nil, nil, true)(text:format(name:lower())), "whisper from player 1: hi", name .. ", small letters")
 	end
-	W.db.eatsMages, W.db.notes, W.Drive.db.book = 1, { list = 2 }, { list = "x" }
-	eq(W.ScrubNames("whisper from Mira Frost"), "whisper from Mira Frost", "damaged tables hold no names and make no error")
-	W.db.eatsMages, W.db.notes, W.Drive.db.book = nil, nil, nil
+	W.db.notes, W.Drive.db.book = { list = 2 }, { list = "x" }
+	eq(W.ScrubNames("whisper from Nora Quill"), "whisper from Nora Quill", "damaged tables hold no names and make no error")
+	W.db.notes, W.Drive.db.book = nil, nil
 	T.clean(w)
 end)
 

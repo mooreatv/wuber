@@ -28,7 +28,6 @@ local NEVER_FIRED = {
 	CHAT_SERVER_RECONNECTED = "the fake's chat server never goes away; tests/v300/name_record_test.lua fires it",
 	PLAYER_ALIVE = "the fake's players never die, so none comes back to life",
 	PLAYER_UNGHOST = "the fake's players are never ghosts",
-	PLAYER_UPDATE_RESTING = "the fake has no resting state; a test sets IsResting and fires it",
 	CLUB_REMOVED = "World:addClub adds a community; nothing removes one",
 	CLUB_STREAMS_LOADED = "the fake's communities have their streams at once",
 	CLUB_STREAM_ADDED = "the fake's communities never gain a stream",

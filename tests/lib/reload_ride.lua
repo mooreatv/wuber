@@ -287,6 +287,8 @@ local function raised(k, v, n, path) return k == "price" and path:find("%.chars%
 local function moreInvites(k, v, n) return k == "inviteCap" and v == 8 and n == 12 end
 -- (3.0.0) "Remove riders after the thanks": the old default, "When full", is "At once" from the first login on; only once, and "Off" stays
 -- (3.0.2) the shift timer is gone: the minutes chosen on its button are cleared at login
+-- (5.1.0: Wuber Eats and Stowaways are gone, and what they saved with them)
+local function noEats(k, n, path) return n == nil and (k:find("^eats") ~= nil or k == "mageTip" or k:find("^stow") ~= nil) end
 local function noTimer(k, n, path) return k == "shiftMinutes" and n == nil and path:find("%.chars%.[^%.]+$") ~= nil end
 local firstTime -- (what was saved comes from a Wuber that had not done that yet)
 local function atOnce(k, v, n, opts) return firstTime and k == "kickNow" and v == false and n == true and opts.kickAfter ~= false end
@@ -299,7 +301,7 @@ local function lostValues(was, now, path, out, gap)
 			local at = path .. "." .. tostring(k)
 			local n = type(now) == "table" and now[k] or nil
 			if type(v) == "table" then lostValues(v, n, at, out, gap)
-			elseif n ~= v and not (type(now) == "table" and now[k] == v) and not raised(k, v, n, path) and not moreInvites(k, v, n) and not noTimer(k, n, path) and not atOnce(k, v, n, was) then out[#out + 1] = ("%s was %s and is %s"):format(at, tostring(v), tostring(n)) end
+			elseif n ~= v and not (type(now) == "table" and now[k] == v) and not raised(k, v, n, path) and not moreInvites(k, v, n) and not noTimer(k, n, path) and not noEats(k, n, path) and not atOnce(k, v, n, was) then out[#out + 1] = ("%s was %s and is %s"):format(at, tostring(v), tostring(n)) end
 		end
 	end
 	return out
@@ -310,7 +312,7 @@ function R:who() if self.o.who == "nobody" then return {} end return self.o.who 
 -- the invisible buttons and the big button are made again (they are made at login only: a missing one stays missing)
 function R:hasButtons(name, had)
 	local has = secureButtons(self.w:clientOf(name))
-	for b in pairs(had) do if not has[b] then self:fail(name .. " has no " .. b .. " after the /reload") end end
+	for b in pairs(had) do if not has[b] and not b:find("^WuberEats") then self:fail(name .. " has no " .. b .. " after the /reload") end end
 end
 
 function R:update()

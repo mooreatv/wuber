@@ -1138,6 +1138,8 @@ finish = function(reason)
 		-- the Fold as the player's own choices say (at once), then the window's own place
 		if not lockdown() then pcall(applyFold, W, true) end
 		putBack(W, t.pos)
+		-- (the window put back is drawn now, while nothing of the tour can be sent, not on a later frame)
+		if fn(UI, "RefreshNow") and fn(UI, "IsShown") and UI.IsShown() then pcall(UI.RefreshNow) end
 	end
 	if W then
 		local DR, D = W.Drive, W.Driver

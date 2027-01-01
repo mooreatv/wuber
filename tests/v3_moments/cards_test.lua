@@ -269,13 +269,19 @@ test("v3 moments cards: a line of two lines of words is inside the window's edge
 		UI.Toggle(false)
 		w:advance(1)
 		local one
-		for _, news in ipairs({ { id = "loyal", ids = { "loyal" } }, { mage = 6 } }) do
+		local Moments, data = W.Mod("UI.Moments"), W.Mod("UI.Moments").Data
+		for _, news in ipairs({ { id = "loyal", ids = { "loyal" } }, { id = "loyal", ids = { "loyal" }, long = true } }) do
+			Moments.Data = function(arg, out) -- stub: words too long for one line
+				out = data(arg, out)
+				if news.long and out.line then out.line = out.line .. ". It says so much more than any of the others that it takes a second line" end
+				return out
+			end
 			W.db.milestoneNews = { news }
 			open(w, c)
 			local l = line(c)
 			ok(l, look .. ": control: the line is there")
 			local r = H.rect(l)
-			if news.mage then
+			if news.long then
 				ok(r.h > one.h + 1, look .. (": control: two lines of words: %s, %.1f, %.1f"):format(l.words:GetText(), r.h, one.h))
 				ok(math.abs(r.b + r.h - one.b - one.h) < 0.1, look .. ": the same top edge as with one line")
 				for _, b in ipairs({ UI.state.gear, UI.state.close }) do

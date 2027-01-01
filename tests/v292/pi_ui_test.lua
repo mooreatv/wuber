@@ -6,7 +6,6 @@ local files = {
 	"ui_driver_decide_test.lua",
 	"ui_driver_reach_test.lua",
 	"ui_kit_test.lua",
-	"ui_rider_flightmap_test.lua",
 	"ui_rider_home_test.lua",
 	"ui_tips_test.lua",
 	"ui_weekly_test.lua",

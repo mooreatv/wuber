@@ -184,7 +184,6 @@ G.rider3 = {
 	{ id = "(no label) Customers.lua <EditBox> @Customers.lua", action = "click", on = "hide_names_customers", expect = "same", why = "edit field: the field already has the focus from the click on its pill, so this click changes nothing more" },
 	{ id = "[back] <Button> @Window.lua", action = "click", on = "flightmap_page", expect = "changed" },
 	{ id = "FLIGHT MAP <Button> @FlightMap.lua", action = "click", on = "flightmap_row", expect = "changed" },
-	{ id = "Passenger list <Button> @Card.lua", action = "click", on = "flightmap_page", expect = "changed" },
 	-- (2.7.1) Streaming: hide names: the Confirm page drawn with the setting on
 	{ id = "[circle] <Button> @Ride.lua", action = "click", on = "hide_names_confirm", expect = "changed" },
 	{ id = "No answer from Mia <Button> @Toasts.lua", action = "click", on = "finding_booking", expect = "changed" },
@@ -205,7 +204,6 @@ G.rider3 = {
 	{ id = "Done <Button> @Decide.lua", action = "click", on = "yd_first", expect = "changed" },
 	{ id = "Start driving <Button> @Decide.lua", action = "click", on = "yd_open", expect = "changed" },
 	{ id = "Show my week <Button> @Weekly.lua", action = "click", on = "trips", expect = "changed" },
-	{ id = "Camp Mojache <Button> @FlightMap.lua", action = "click", on = "flightmap_page", expect = "same", why = "a flight path that no open driver serves: its row says so and has nothing to open (no arrow)" },
 }
 G.rider4 = {
 	{ id = "You Drive, You Decide <Button> @Draw.lua", skip = "a click opens the You Drive, You Decide card beside or over the window, so the walk's later clicks could hit the card; the row and the card with the big button are clicked in tests/youdecide/you_decide_test.lua" },

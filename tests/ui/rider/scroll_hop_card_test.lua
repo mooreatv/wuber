@@ -144,7 +144,7 @@ test("ui.rider.scroll_hop_card: Home scroll re-syncs WuberScrollHopButton and hi
 	m.env.GetItemCount = function(id) return id == 213548 and 1 or 0 end
 	m.env.GetItemCooldown = function() return 0, 0 end
 
-	for i = 1, 15 do
+	for i = 1, 25 do
 		m.W.drivers["drv" .. i] = { key = "drv" .. i, name = "Drv" .. i, dest = "Orgrimmar", price = 5000, state = "open", heard = w.now }
 	end
 	m.W.scrollHop = { driver = "Bob", driverKey = "bob", fee = 5000, state = "accepted", rideId = "hopAAA" }

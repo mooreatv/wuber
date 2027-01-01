@@ -48,9 +48,7 @@ local function look(ids, each)
 					local why = path and LF.problem(path, text)
 					if why then bad[#bad + 1] = ('"%s" in %s'):format(text, tostring(path):match("[^\\/]+$")) end
 				end
-				print("N " .. id .. " " .. #fonts)
 				for _, f in ipairs(fonts) do
-					print("T " .. id .. " " .. tostring(f.text):sub(1, 80))
 					local text = tostring(f.text or "")
 					local name = Names.inside(text, "cyrillic")
 					if name then named[#named + 1] = { f.obj, text, name } end
@@ -75,7 +73,7 @@ local function look(ids, each)
 	if not good then error(err, 0) end
 end
 
-for i, ids in ipairs({ { "bird.faster" } }) do
+for i, ids in ipairs(SCREENS) do
 	test(("v3 names: Cyrillic, Korean and Chinese names on the screens, %d of %d: every letter is drawn"):format(i, #SCREENS), function()
 		local bad = {}
 		look(ids, function(id, script, named, boxes)
@@ -264,8 +262,5 @@ test("v3 names: a ride between two players with such names: asked, invited, paid
 	local whole = {}
 	for _, ride in ipairs(r.W.db.rides) do whole[#whole + 1] = tostring(ride.driver) end
 	eq(table.concat(whole, ","), DRIVER, "saved with the driver's true name")
-	T.clean(w)
-end)
-)
 	T.clean(w)
 end)

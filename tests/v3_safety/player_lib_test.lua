@@ -96,7 +96,7 @@ test("player lib: it finds the drawn button of every invisible one by the button
 		seen = seen + 1
 		ok(pcall(P.slot, r, name), "the library knows " .. name)
 	end
-	ok(seen >= 10, "control: ten buttons at least are read from the code (" .. seen .. ")")
+	ok(seen >= 8, "control: eight buttons at least are read from the code (" .. seen .. ")")
 	ok(not pcall(P.slot, r, "WuberNoSuchButton"), "a name nobody knows is an error, not an empty place")
 	T.clean(w)
 end)

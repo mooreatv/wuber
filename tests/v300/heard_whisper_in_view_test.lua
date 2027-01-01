@@ -5,7 +5,7 @@ local test, eq, ok, H = T.test, T.eq, T.ok, T.H
 local C = assert(loadfile(T.dir .. "/lib/click_scenes.lua"))(T)
 
 test("v300 heard whisper: the first seller scrolled away: the first one in view has the button", function()
-	local w, c, s = C.heard({ sellers = C.SIX_SELLERS })
+	local w, c, s = C.heard({ sellers = { "Dan Seller", "Bea Seller", "Cal Seller", "Eve Seller", "Fox Seller", "Gus Seller", "Hal Seller", "Ida Seller" } })
 	local target = c.W.UI.HeardBlock.Target
 	c:moveMouse(1, 1)
 	for _ = 1, 12 do

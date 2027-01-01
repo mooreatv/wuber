@@ -19,6 +19,10 @@ local function emptyHome(opts)
 	w:advance(3)
 	local s = W.UI.state.screens.home
 	-- (3.0.0: the portal stands where the disc and its rings were, as large as the page's words leave it room, or not at all)
+	local scroll = s.column.scroll
+	local height = scroll.GetHeight
+	scroll.GetHeight = function(self) return height(self) - 60 end -- stub: a page 60 lower, so that More takes the portal's room
+	W.UI.RefreshNow()
 	local portal = s.parts.empty.portal
 	local n = { starts = 0, was = portal.turningAt ~= nil }
 	function n.wait(seconds) -- time goes on, and every start of its motion is counted

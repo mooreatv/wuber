@@ -85,12 +85,12 @@ test("e3b-a: Report a bug on the live ride page rests on the phone's foot, not 5
 	T.clean(w)
 end)
 
--- (3.0.0) with drivers online the list under the sheet is full down to its last row, the Stowaways: their words lie behind the sheet's
+-- (3.0.0) with drivers online the list under the sheet is full down to its last row: the rows' words lie behind the sheet's
 -- buttons, and none of them may take a click there
 test("e3b-a: over a list of drivers every click on the feedback sheet and its dim meets the sheet, never a row behind it", function()
 	local w, r, ui = open()
-	-- (3.0.0: the rows are lower, so it takes nine to reach down behind the sheet's buttons)
-	for i, name in ipairs({ "Mia Runner", "Bob Stone", "Ivy Moss", "Nia Walker", "Ada Finch", "Una Fell", "Sam Oak", "Vex Hollow", "Zoe Reed" }) do
+	-- (3.0.0: the rows are lower, so it takes twelve to reach down behind the sheet's buttons)
+	for i, name in ipairs({ "Mia Runner", "Bob Stone", "Ivy Moss", "Nia Walker", "Ada Finch", "Una Fell", "Sam Oak", "Vex Hollow", "Zoe Reed", "Kai Marsh", "Lea Frost", "Ned Brook" }) do
 		r.W.drivers[name:lower()] = { name = name, key = name:lower(), dest = "Undercity", price = 10000 + i * 1000, state = "open", team = 3, heard = r.env.GetTime(), ver = r.W.VERSION }
 	end
 	r.W.Fire("DRIVERS")

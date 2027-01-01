@@ -29,7 +29,7 @@ test("r47 k: a short driver list has no scroll bar at all", function()
 end)
 
 test("r47 k: a long driver list draws ONE scroll bar on its right edge, not two", function()
-	local w, r, W, s = home(9)
+	local w, r, W, s = home(14)
 	local fd = s.clip.edgeFade
 	ok(W.UI.state and true, "ui")
 	local legacy = s.barFrame and H.visible(s.barFrame)
