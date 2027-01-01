@@ -110,7 +110,6 @@ end)
 
 test("pi282: a portal request with misspelt, joined or bread supply words is held as a Mage's supply request", function()
 	local w, a = setup("Undercity")
-	a.W.Eats = nil
 	local Mod = a.W.Mod("Drive.AutoReply")
 	for _, line in ipairs({
 		"wtb port to uc and magewater",
@@ -127,7 +126,6 @@ end)
 
 test("pi282: water that is no Mage's and look-alike words are no supply request", function()
 	local w, a = setup("Undercity")
-	a.W.Eats = nil
 	local Mod = a.W.Mod("Drive.AutoReply")
 	for _, line in ipairs({
 		"wtb port to uc, have water breathing",

@@ -39,8 +39,8 @@ local out = {
 		says = "the whisper went to", edits = { NO_LIST, NO_LOOK } },
 	{ name = "an invisible button is as big as its drawn one, also where a list cuts that off", file = "scroll_strands", tests = { "scroll: English: a Whisper pill half outside", "scroll: German: a Whisper pill half outside" },
 		says = "a click outside the list whispered", edits = { NOT_CUT, NO_LOOK } }, -- (the Mage's advert stood in a list until 3.0.0)
-	{ name = "a card over the Mage's advert button does not put the invisible one away", file = "sheets_over", tests = { "sheets: a login tip on the Mage's page that grew over" },
-		says = "what the player sees there: WuberEatsAdvertButton", edits = { NO_COVER } },
+	{ name = "a card over a heard seller's button does not put the invisible one away", file = "sheets_over", tests = { "sheets: a login tip that grew over" },
+		says = "what the player sees there: WuberHeardButton", edits = { NO_COVER } },
 	{ name = "a button left up in a fight does not ask what lies over the one under the mouse", file = "sheets_fight",
 		tests = { "sheets: the lock of a fight came first: a click on a sheet over Request", "sheets: the lock of a fight came first: a click on a sheet over Cancel" },
 		says = "a click on it did something", edits = { swap(SECURE, "	local over = coverOver(button, x, y)\n", "	local over = nil\n") } },
@@ -63,8 +63,8 @@ local out = {
 }
 
 -- a sheet that does not put one of the invisible buttons away
-for which, over in pairs({ request = "Request", cancel = "Cancel", go = "Open", advert = "Advertise on", heard = "Whisper", share = "Tell a Warlock", eats = "Advertise deliveries",
-	eatsTarget = "Target <buyer>", scrollKick = "Kick & Block", scrollHop = "Hop with Scroll" }) do
+for which, over in pairs({ request = "Request", cancel = "Cancel", go = "Open", advert = "Advertise on", heard = "Whisper", share = "Tell a Warlock",
+	 scrollKick = "Kick & Block", scrollHop = "Hop with Scroll" }) do
 	out[#out + 1] = { name = "an open sheet leaves the invisible button \"" .. which .. "\" where it is", file = "sheets_every_button", tests = { "sheets: every sheet over " .. over },
 		says = "Report a bug open", edits = { swap(SECURE, 'not sheetUp and overlayTarget("' .. which .. '", false) or nil', 'overlayTarget("' .. which .. '", false)'), NO_COVER, NO_COVER_SHARE } }
 end

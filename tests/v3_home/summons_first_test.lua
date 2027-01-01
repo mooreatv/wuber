@@ -1,5 +1,5 @@
--- Version 3, summons first: on every page a rider sees, all that is about getting a summon stands above Wuber Eats and Explore (Stowaways,
--- the flight map), which end the page. Read from what is drawn, by its words, not from the order in the code. And the bell of a searched
+-- Version 3, summons first: on every page a rider sees, all that is about getting a summon stands above Explore (Stowaways,
+-- the flight map), which ends the page. Read from what is drawn, by its words, not from the order in the code. And the bell of a searched
 -- place, which is offered only while nobody there is open. Loaded by tests/run.lua.
 local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
@@ -19,18 +19,12 @@ local function open(wide)
 	w:advance(20)
 	local W = r.W
 	local UI, S = W.UI, { w = w, r = r, W = W }
-	W.db.eatsOff, W.db.stowOff, W.db.flightMapCard = false, false, true
+	W.db.stowOff, W.db.flightMapCard = false, true
 	W.Booking.ON, W.db.bookMaxGold = true, 10
 	Made.flights(W, 3)
 	Made.spots(W, { { creature = "s2", place = "Orgrimmar", kind = "city", here = Made.HERE } })
-	local o, order = {}, nil
+	local o = {}
 	W.Usual = function() return nil end
-	W.Eats.Couriers = function()
-		local list = {}
-		for i = 1, o.mages or 1 do list[i] = { key = "mage" .. i, name = ({ "Ida", "Tal", "Bram" })[i], map = 1454, sameZone = true, water = 20, food = 20, fee = 1500, rank = i, age = 2 } end
-		return list
-	end
-	W.Eats.MyOrder = function() return order end
 	local SEEN = { { place = "Undercity", count = 3, ago = 1500 }, { place = "Ratchet", count = 1, ago = 9000 }, { place = "Booty Bay", count = 2, ago = 12000 } }
 	W.DriverList.SeenToday = function() return o.seen and { unpack(SEEN, 1, o.seen == true and 1 or o.seen) } or nil end
 	W.Heard.List = function()
@@ -47,7 +41,6 @@ local function open(wide)
 	function S.row(name) return UI.state.cards[name:lower()] end -- (a driver's row in the list)
 	function S.state(new)
 		o = new
-		order = o.order and { id = "o", role = "buyer", state = "accepted", mage = "mage1", mageName = "Ida", rows = {}, fee = 1500, at = 0, acceptedAt = 0 } or nil
 		W.db.heardSellers = o.heard == true
 		W.SetAdvanced(o.simple ~= true)
 		W.drivers = {}
@@ -85,9 +78,8 @@ local function words(f, out)
 	for _, kid in ipairs({ f:GetChildren() }) do if kid:IsShown() then words(kid, out) end end
 	return out
 end
--- what a text belongs to: "Eats", "Explore", or nil: the rest, which is the summon's
+-- what a text belongs to: "Explore", or nil: the rest, which is the summon's
 local function kind(text)
-	if text:find("Wuber Eats", 1, true) or text:find("Mages? ") or text:find("Ida", 1, true) then return "Eats" end
 	if text:find("Stowaway", 1, true) or text:find("STOWAWAYS", 1, true) or text:find("FLIGHT MAP", 1, true) or text:find("[Ff]light paths?") then return "Explore" end
 end
 -- the page's parts, each with its first words, kind and place: every frame that stands on the page itself, and its own lines
@@ -114,7 +106,7 @@ local function said(list)
 end
 -- wanted: how many of each there have to be: { Eats = 1, Explore = 1 }; least: how many parts of a summon at least
 local function summonsFirst(name, page, wanted, least)
-	local list, n, summons, low = parts(page), { Eats = 0, Explore = 0 }, 0, nil
+	local list, n, summons, low = parts(page), { Explore = 0 }, 0, nil
 	for _, p in ipairs(list) do
 		if p.kind then
 			n[p.kind] = n[p.kind] + 1
@@ -130,14 +122,13 @@ local function summonsFirst(name, page, wanted, least)
 	return list
 end
 
-local BOTH = { Eats = 0, Explore = 1 } -- (24 Dec: Wuber Eats has its own tab; here it has a row for an order on its way, and nothing else)
+local BOTH = { Explore = 1 }
 local RAID = { runner = "Rae Holt", place = "Molten Core" }
 local QUEUED = { runner = "Rae Holt", place = "Molten Core", queued = true, position = 2, pos = 2 }
 -- every state of the list page: its name, the state, and how many parts of a summon it has at least
 local LIST = {
 	{ "one driver", { n = 1 }, 1 },
 	{ "a few drivers", { n = 3 }, 1 },
-	{ "a few drivers, three Mages", { n = 4, mages = 3 }, 1 },
 	{ "many drivers", { n = 10 }, 1 },
 	{ "drivers, the Group Finder, a bounty", { n = 3, finder = true, bounty = true }, 3 },
 	{ "drivers, the player drives too", { n = 3, own = true }, 2 },
@@ -157,7 +148,7 @@ local LIST = {
 }
 
 for _, wide in ipairs({ false, true }) do
-	test("v3 summons first: Ride home's list, " .. (wide and "wide" or "narrow") .. ": every state ends with Explore, and no Wuber Eats without an order", function()
+	test("v3 summons first: Ride home's list, " .. (wide and "wide" or "narrow") .. ": every state ends with Explore", function()
 		local S = open(wide)
 		for _, simple in ipairs({ false, true }) do
 			for _, it in ipairs(LIST) do
@@ -176,8 +167,7 @@ end
 test("v3 summons first: Where to? has the places, the gold button and See all drivers above Explore, in every state", function()
 	local S = open()
 	for _, it in ipairs({
-		{ "drivers", { n = 4 } }, { "three Mages", { n = 4, mages = 3 } }, { "nobody", {} }, { "an update waits", { n = 4, restart = true } },
-		{ "no Mage", { n = 4, mages = 0 } },
+		{ "drivers", { n = 4 } }, { "nobody", {} }, { "an update waits", { n = 4, restart = true } },
 	}) do
 		it[2].simple, it[2].view = true, "where"
 		local s = S.state(it[2])
@@ -188,14 +178,14 @@ test("v3 summons first: Where to? has the places, the gold button and See all dr
 		eq(all, #list - 1, it[1] .. ": See all drivers is the last of a summon's parts: " .. said(list))
 		eq(parts(s.where)[1].words, "Where to?", "nothing beside the page's name or over it")
 	end
-	-- a ride under way: the way back to it, no Eats
+	-- a ride under way: the way back to it
 	local s = S.state({ n = 4, simple = true, view = "where", ride = true })
-	summonsFirst("Where to?, a ride under way", s.where, { Eats = 0, Explore = 1 }, 5)
+	summonsFirst("Where to?, a ride under way", s.where, { Explore = 1 }, 5)
 	ok(H.visible(s.shelf.way), "with the way back to the ride")
 	done(S)
 end)
 
-test("v3 summons first: a ride's own pages, a driver's, a place's and Trips have neither Wuber Eats nor Explore", function()
+test("v3 summons first: a ride's own pages, a driver's, a place's and Trips have no Explore", function()
 	local R = dofile(T.dir .. "/v3_slots_riding/setup.lua")(T)
 	local S = open()
 	local UI, w = S.W.UI, S.w
@@ -222,32 +212,6 @@ test("v3 summons first: a ride's own pages, a driver's, a place's and Trips have
 		none("the ride, " .. id)
 	end
 	UI.state.peek = nil
-	done(S)
-end)
-
-test("v3 summons first: an order on its way keeps its line where it was, also over a few drivers; when it is over the line goes", function()
-	local S = open()
-	local function at(o)
-		local order = S.state(o).data.order
-		local eats, rows, foryou
-		for i, id in ipairs(order) do if id == "eats" then eats = i elseif id == "rows" then rows = i elseif id == "foryou" then foryou = i end end
-		return eats, rows, foryou, #order
-	end
-	local eats, rows = at({ n = 3, order = true })
-	ok(eats < rows, "a few drivers: over them")
-	local s = S.home
-	ok(s.content.wuberEatsCard.live:IsVisible() and s.content.wuberEatsCard:GetBottom() >= S.row("Mia"):GetTop(), "and so it is drawn")
-	local _, foryou, last
-	for name, o in pairs({ ["many drivers"] = { n = 10, order = true }, ["a search"] = { n = 3, find = "Undercity", order = true }, nobody = { order = true } }) do
-		eats, _, foryou, last = at(o)
-		eq(eats, foryou + 1, name .. ": after what Wuber proposes")
-		ok(eats < last - 1, name .. ": not at the bottom")
-	end
-	s = S.state({ n = 4, simple = true, view = "where", order = true })
-	ok(s.content.wuberEatsCard:IsVisible() and s.content.wuberEatsCard:GetBottom() >= s.where.allBtn:GetTop(), "Where to?: over See all drivers")
-	s = S.state({ n = 4, simple = true, view = "where" })
-	ok(not s.content.wuberEatsCard:IsVisible(), "no order: no line")
-	summonsFirst("the order is over", S.state({ n = 3 }).content, BOTH, 1)
 	done(S)
 end)
 

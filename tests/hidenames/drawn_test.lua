@@ -212,15 +212,10 @@ test("hide names: on, the rider's gifted-ride toasts and the Stowaways card draw
 	T.clean(w)
 end)
 
--- (2.7.2) Eats buyer status text, FirstFareCard via DRIVE_PAID, Bell W.Print lines, and Wrapped Favourite driver slide/summary
-test("hide names: on, Eats.StatusText, FirstFareCard, Bell prints, and Wrapped slides never draw a name", function()
+-- (2.7.2) FirstFareCard via DRIVE_PAID, Bell W.Print lines, and Wrapped Favourite driver slide/summary
+test("hide names: on, FirstFareCard, Bell prints, and Wrapped slides never draw a name", function()
 	local w, r, W = riderWorld()
 	W.db.streamHide = true
-
-	-- 1) Eats.StatusText
-	local st = plain(W.Eats.StatusText({ mageName = "Zebulon Quillon", state = "waiting" }))
-	eq(leaks(st), "", "Eats.StatusText leaks: " .. st)
-	ok(st:find("Mage ", 1, true), "Eats.StatusText numbers the mage: " .. st)
 
 	-- 2) Wrapped Slides (Favourite driver slide + summary slide)
 	local slides = W.Mod("UI.Rider.Wrapped").Slides({ rides = 5, places = 2, saved = 300, topDriver = "Zebulon", topDriverN = 3 })

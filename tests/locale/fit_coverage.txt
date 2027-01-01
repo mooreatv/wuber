@@ -410,7 +410,6 @@ drawn	Daylight
 drawn	Daylight Deluxe
 drawn	Decline
 drawn	Deliver as a Mage
-drawn	Deliver it with Wuber Eats: riders order from you, and you set your own fee.
 drawn	Delivering is paused while you are Away.
 drawn	Delivering: off
 drawn	Delivering: on
@@ -822,7 +821,7 @@ drawn	One summon at no charge, up to %s.
 drawn	One summon later at no charge from your crew, instead of a refund
 drawn	Only casting with a Soul Shard
 drawn	Only in Wuber
-drawn	Only the driver you booked, or the Mage bringing your Wuber Eats order; nobody else.
+drawn	Only the driver you booked; nobody else.
 drawn	Only the player you just whispered from "Heard in chat", once, for 5 minutes.
 drawn	Only when I open it
 drawn	Only when a scroll cast is seen during a summon.
@@ -1351,7 +1350,6 @@ drawn	World
 drawn	World Walker
 drawn	World map: best with the free OpenMap addon.
 drawn	Wuber %s · summons on demand · wuber.io /wuber opens this app.
-drawn	Wuber Eats: on/off
 drawn	Wuber Helper is a free Windows app that keeps the driver list fresh on every layer.
 drawn	Wuber Helper is installed, but no character is ticked in it.
 drawn	Wuber Helper is running, but its list is for %s, and Wuber doesn't know this character's server type yet.

@@ -1,9 +1,8 @@
--- 2.9.6, summon counts: which of them are judged at all (Net/Beacons.lua, Eats/Mage.lua) and the most a driver's own saved count
+-- 2.9.6, summon counts: which of them are judged at all (Net/Beacons.lua) and the most a driver's own saved count
 -- can be (Drive/Rank.lua). The fake game's date is before the count existed: world() moves the server's clock to 22 December.
 -- Loaded by tests/run.lua with its helper table T; lua tests/run.lua "296 count"
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
-local E = dofile(T.dir .. "/eats/lib.lua")(T)
 local V = dofile(T.dir .. "/lib/heard.lua")
 local DAY = 86400
 
@@ -41,23 +40,6 @@ test("296 count: one heard over the community's channel, which crosses worlds, i
 	far(99999)
 	V.hear(w, r, "Bob Stone", { count = 5010 })
 	eq(rank(), 5010, "which is judged by what was heard here")
-	T.clean(w)
-end)
-
-test("296 count: a courier's rank over the community's channel is neither judged nor saved", function()
-	local w = world()
-	local b = T.rider(w, T.TESTCHAR, { class = "WARRIOR" })
-	T.settle(w)
-	local W = b.W
-	local heard = W.Mod("Eats.Net").heardE
-	local function hear(rank, viaComm)
-		heard("Ana Smith", "Ana Smith", "ana smith", { W.Eats.PROTO, "1", W.Faction(), "20", "20", "500", "1454", tostring(rank) }, "CHANNEL", viaComm)
-		for _, c in ipairs(W.Eats.Couriers()) do if c.key == "ana smith" then return c.rank end end
-	end
-	eq(hear(3, true), 0, "no title from there")
-	eq(next(W.db.countsHeard or {}), nil, "none remembered")
-	eq(hear(5, false), 5, "a first one of my own world: as heard")
-	eq(hear(0, true), 5, "and it stays")
 	T.clean(w)
 end)
 

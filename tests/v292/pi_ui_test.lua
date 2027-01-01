@@ -11,7 +11,6 @@ local files = {
 	"ui_tips_test.lua",
 	"ui_weekly_test.lua",
 	"ui_driver_screens_test.lua",
-	"ui_eats_offer_test.lua",
 	"ui_flightpins_test.lua",
 	"ui_map_route_test.lua",
 	"ui_minimap_test.lua",

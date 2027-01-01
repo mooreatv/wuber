@@ -3,7 +3,6 @@
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 local L = dofile(T.dir .. "/ui/stow/lib.lua")(T)
-local E = dofile(T.dir .. "/eats/lib.lua")(T)
 
 test("v300 later: a Stowaway is picked up only while the player still stands with it", function()
 	local w, c, S = L.load()
@@ -77,31 +76,5 @@ test("v300 later: a thin frame keeps how strong it is, and its own colour, with 
 	o:SetColor({ 0.1, 0.2, 0.3 })
 	change()
 	for _, t in ipairs(o.parts) do eq(seen[t][1], 0.1, "its own colour") end
-	T.clean(w)
-end)
-
-test("v300 later: a trade refused with the second buyer is not put down to the first one", function()
-	local spot = { mapID = 1454, x = 0.2, y = 0.8, zone = "Orgrimmar", sub = "" }
-	local w = T.newWorld()
-	local m = E.mage(w, T.ANA, { spot = spot })
-	local b = T.rider(w, T.BEA, { class = "WARRIOR", spot = "Orgrimmar" })
-	local s = T.rider(w, "Sela Stranger", { class = "WARRIOR", spot = "Orgrimmar" })
-	T.settle(w)
-	m:setBag(5350, 60)
-	m.W.Eats.SignUp() m.W.Eats.SetDelivering(true) w:advance(3)
-	local function order(c)
-		local id = c.W.Eats.PlaceOrder(c.W.Key(T.ANA), { { item = "w", stacks = 1 } })
-		w:advance(1)
-		ok(id and m.W.Eats.AcceptOrder(id), "control: accepted") w:advance(1)
-		return id
-	end
-	local one, two = order(b), order(s)
-	m.env.ERR_TRADE_TARGET_BAG_FULL = "Trade failed, target doesn't have enough inventory space."
-	w:openTrade(m, b) w:advance(0.2)
-	w:tradeCancel(m) w:advance(1)
-	m.player.target = s.player
-	m:fire("UI_ERROR_MESSAGE", 0, m.env.ERR_TRADE_TARGET_BAG_FULL) w:advance(0.1)
-	eq(m.W.Eats.Refused(one), false, "the first buyer's order")
-	eq(m.W.Eats.Refused(two), true, "the second's")
 	T.clean(w)
 end)

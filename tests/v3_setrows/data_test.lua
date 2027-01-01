@@ -2,7 +2,6 @@
 -- saves what it always saved (Mod.Data, Mod.Value, Mod.Acts).
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
-local E = dofile(T.dir .. "/eats/lib.lua")(T)
 
 local function player()
 	local w = T.newWorld()
@@ -26,7 +25,7 @@ test("setrows data: a new player's settings stand as they always did", function(
 	local want = {
 		onlyWhenOpened = false, flightOffers = true, favOnline = true, flightMapCard = true,
 		suggestions = true, showDriverNotes = true, listButtons = false, dangerMarks = false, thankSellers = true, acceptSeller = false,
-		eatsOff = true, eatsMark = true, stowOff = true, stowEasy = false, ballerShades = true, ballerOthers = true, glowMine = true,
+		stowOff = true, stowEasy = false, ballerShades = true, ballerOthers = true, glowMine = true,
 		glowOthers = true, groupShare = true, autoAccept = true, autoLeave = true, mapPins = true, minimap = true, sound = true,
 		clickSound = true, soundMaster = false, leadSound = true, reduceMotion = false, plates = true, xmasHat = true,
 	}
@@ -42,7 +41,7 @@ local SAVED = {
 	{ "thankSellers", true, false }, { "acceptSeller", true, false }, { "ballerShades", true, false }, { "ballerOthers", true, false }, { "glowMine", true, false },
 	{ "glowOthers", true, false }, { "groupShare", true, false }, { "autoAccept", true, false }, { "autoLeave", true, false },
 	{ "mapPins", true, false }, { "minimap", false, true, "minimapHidden" }, { "sound", true, false }, { "soundMaster", true, false },
-	{ "clickSound", true, false }, { "leadSound", true, false }, { "reduceMotion", true, false }, { "xmasHat", true, false }, { "eatsMark", true, false },
+	{ "clickSound", true, false }, { "leadSound", true, false }, { "reduceMotion", true, false }, { "xmasHat", true, false },
 	{ "flightOffers", true, false }, { "flightOffers", true, false, "birdTip" }, { "plates", true, false }, { "plates", true, false, "emblems" },
 }
 test("setrows data: a click saves the setting, says so once, and the page reads it back", function()
@@ -82,8 +81,7 @@ test("setrows data: the other ways of saving", function()
 	put("thankText", "") eq(db.thankWhisper, false, "left empty it stays off")
 	put("thankText", "Cheers!") eq(db.thankWhisper, true) eq(db.thankText, "Cheers!")
 	db.thankWhisper = false UI.Act(Rows, "thankReset") eq(db.thankWhisper, true, "Reset puts Wuber's own words back, and sends them")
-	-- Eats and Stowaways have their own switches
-	UI.Act(Rows, "set", { id = "eatsOff", on = false }) eq(c.W.Eats.IsOn(), false) UI.Act(Rows, "set", { id = "eatsOff", on = true }) eq(c.W.Eats.IsOn(), true)
+	-- Stowaways have their own switches
 	UI.Act(Rows, "set", { id = "stowOff", on = false }) eq(Rows.Value("stowOff"), false) UI.Act(Rows, "set", { id = "stowOff", on = true }) eq(Rows.Value("stowOff"), true)
 	UI.Act(Rows, "set", { id = "stowEasy", on = true }) eq(Rows.Value("stowEasy"), true)
 	T.clean(w)
@@ -100,7 +98,6 @@ test("setrows data: which rows a page has: the switches of what is there, for th
 	eq(rows.hidden.hidden, false) eq(rows.hidden.sub, "2 drivers are blocked.")
 	c.W.UI.Act(Rows, "showHidden")
 	eq(Rows.hiddenCount(), 0, "everybody is back")
-	ok(rows.eatsMark and not rows.eatsMage, "a buyer's Eats rows")
 	ok(not rows.groupShare and not rows.autoAccept, "nothing of Advanced")
 	local adv
 	adv, list = rowsOf(Rows.Data("ridingAdv"))
@@ -109,25 +106,19 @@ test("setrows data: which rows a page has: the switches of what is there, for th
 	ok(not adv.timeValue and not adv.thankWhisper, "(3.0.0) no price for the player's time, no second row for the thank-you")
 	eq(adv.sending.sub, Rows.SENDING.text, "all of what Wuber sends")
 	-- a part of Wuber that is not built has no row
-	local eats, stow = c.W.Eats, c.W.Stow
-	c.W.Eats, c.W.Stow = nil, nil
+	local stow = c.W.Stow
+	c.W.Stow = nil
 	rows = rowsOf(Rows.Data("riding"))
-	ok(not rows.eatsOff and not rows.stowOff and not rows.stowEasy, "no Eats, no Stowaways")
-	c.W.Eats, c.W.Stow = eats, stow
+	ok(not rows.stowOff and not rows.stowEasy, "no Stowaways")
+	c.W.Stow = stow
 	T.clean(w)
-	local w2 = T.newWorld()
-	local m = E.mage(w2, T.TESTCHAR)
-	T.settle(w2)
-	rows = rowsOf(m.W.Mod("UI.Settings.Rows").Data("riding"))
-	ok(rows.eatsMage and not rows.mageTip and not rows.eatsOffers, "a Mage delivers")
-	T.clean(w2)
 end)
 
 test("setrows data: a row that only says what Wuber does anyway stands for whoever changed it", function()
 	local w, c, Rows = player()
 	local db, st = c.W.db, c.W.UI.settings
 	local function hidden(page, id) return rowsOf(Rows.Data(page))[id].hidden and true or false end
-	for id, page in pairs({ eatsMark = "riding", ballerOthers = "riding", glowOthers = "riding" }) do
+	for id, page in pairs({ ballerOthers = "riding", glowOthers = "riding" }) do
 		eq(hidden(page, id), true, id .. ": as Wuber does it")
 		db[id] = false
 		eq(hidden(page, id), false, id .. ": switched off in an older version, so it can be switched on")

@@ -23,11 +23,7 @@ return {
 		edits = { swap(SECURE, "		placePrice.Forget()\n", "") } },
 	{ name = "the tile's own price is not looked at when it is tapped", file = "price_read", tests = { "slots-request price read: where: a price that rose" }, says = "after the tap: asked",
 		edits = { swap(CONFIRM, "where.high[place] and where.said[place].Read(place) or nil)", "nil)") } },
-	-- (a Mage's fee: the same rule in UI/Eats/Shop.lua)
-	{ name = "a Mage's fee counts as soon as it is drawn", file = "../v3_slots_eats/order", tests = { "v3 slots eats order: a dearer fee drawn just before" }, says = "0 s: nothing is ordered",
-		edits = { swap("UI/Eats/Shop.lua", "fee and fee.Read(arg.key) or arg.fee)", "arg.fee)") } },
-	{ name = "the fee on the Mage's name is not looked at when it is pressed", file = "../v3_slots_eats/order", tests = { "v3 slots eats order: a Mage's fee that rose" }, says = "nothing is ordered",
-		edits = { swap("UI/Eats/Shop.lua", "sh.fees.order.Pick(sh.said[c.key] and sh.said[c.key].Read(c.key))", "sh.fees.order.Pick()") } },
+
 
 	-- a ride on the house before any that costs something (tests/v3_guild_rides/rider_test.lua)
 	{ name = "a ride on the house goes by its driver's fare like the others", file = "../v3_guild_rides/rider", tests = { "v3 guild rides: a ride on the house is asked for before" }, says = "Ana is first",

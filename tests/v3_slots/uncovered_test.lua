@@ -48,27 +48,6 @@ local function nothing(w, c, pill, name, open, close, count, late)
 	return over
 end
 
-test("v3 slots uncovered: the Mage's advert: no sheet that has just gone lets a click post in the public channel; a second later one click posts", function()
-	local w, m = C.mage({})
-	local function count() return posts(w) end
-	local pill
-	local lay = 0
-	for _, s in ipairs(C.anywhere(m)) do
-		if s[1] ~= "Settings" then
-			pill = m.W.Eats.AdvertTarget()
-			ok(pill, s[1] .. ": the advert is drawn")
-			if nothing(w, m, pill, s[1], s[2], s[3], count) then lay = lay + 1 end
-		end
-	end
-	ok(lay >= 4, "control: the sheets lay over the button: " .. lay)
-	ok(H.visible(m.env.WuberEatsAdvertButton), "the invisible button is back")
-	eq(count(), 0, "nothing was posted yet")
-	m:clickAt(middle(pill))
-	w:advance(0.5)
-	eq(count(), 1, "one click posts it")
-	T.clean(w)
-end)
-
 for _, open in ipairs({ true, false }) do
 	local what = open and "Advertise" or "Open, which posts the advert too"
 	test("v3 slots uncovered: the driver's " .. what .. ": no sheet of the Drive tab that has just gone lets a click post; a second later one click posts", function()
@@ -96,7 +75,7 @@ end
 -- The same for every other invisible button, out of a fight. Cancel ends the ride and whispers the driver: it waits for a fifth of a second
 -- after the sheet is gone (as Request does: tests/v3_slots_request/uncovered_test.lua), the others for half a second.
 local O = dofile(T.dir .. "/lib/overlays.lua")
-local OWN = { WuberRequestButton = true, WuberEatsAdvertButton = true, WuberGoButton = true, WuberAdvertButton = true } -- (their own tests)
+local OWN = { WuberRequestButton = true, WuberGoButton = true, WuberAdvertButton = true } -- (their own tests)
 local SOON = { 0.02, 0.1, 0.16, 0.22, 0.3 }
 local function through(scene, name, fight)
 	local lay, clicked = 0, nil

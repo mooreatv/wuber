@@ -72,7 +72,7 @@ local function says(r) return r and (tostring(r.status) .. ": " .. tostring(r.de
 test("lab 2.6.5 leftovers: the 2.6.4 local checks pass on the current Wuber (Realm type row, Driving Trophy shelf)", function()
 	local w, c = world()
 	local last = auto(w, c, { "a_264_checks" })
-	for _, kind in ipairs({ "2.6.4 Realm type", "2.6.4 Pioneer wiring", "3.0.0 Eats tab", "2.6.4 Driving Trophy shelf" }) do
+	for _, kind in ipairs({ "2.6.4 Realm type", "2.6.4 Pioneer wiring", "2.6.4 Driving Trophy shelf" }) do
 		local r = row(last, kind)
 		eq(r and r.status, "pass", kind .. ": " .. says(r))
 	end

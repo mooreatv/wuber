@@ -105,7 +105,7 @@ v2913/* 37
 v2914/* 22
 v2915/* 77
 cancelfare/* 39
-v3_last_ride/* 14
+v3_last_ride/* 8
 skipprice/* 37
 bugsnext/booking_price_cap_test 22
 bugsnext/rt_b_late_payer_ledger_test 1
@@ -182,19 +182,19 @@ mutation/* 834
 
 # The safety net of version 3: attacks on the clicks, a reload at every step, old and new versions together, clicks through scrolled lists
 attacks/* 156
-clicks/* 114
-oldnew/* 102
+clicks/* 105
+oldnew/* 101
 reload/* 184
 
 # What attackers broke without a test going red
-gaps300/* 17
+gaps300/* 16
 
 # The choice of the tests itself (tools/affected)
 affected/* 17
 
 # Version 3's own: presses that ask, pay, refuse or send, by the words a player sees; and the tools those tests stand on
 v3_safety/empty_home_presses_test 4
-v3_safety/page_presses_test 11
+v3_safety/page_presses_test 9
 v3_safety/player_lib_test 4
 v3_safety/run_files_test 2
 v3_safety/swarm_places_test 1

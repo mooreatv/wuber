@@ -14,7 +14,7 @@ A release is a version tag. Push one only after the maintainer's yes.
 
 To try the packaging without publishing, run the packager's `release.sh` in a clone: `bash release.sh -d -z -m pkgmeta.yaml` (the result is in `.release/`).
 
-The CurseForge page text is not uploaded: edit it on the site.
+The CurseForge page text (`docs/curseforge-page.md`) is not uploaded: paste it on the site when it changes.
 
 ## Commit and branch text
 `git config core.hooksPath tools/hooks` turns on two hooks that run the same public-text check: `commit-msg` (the message) and `pre-push` (the branch name, which must look like `claude/<words>`, `author/<words>` or `google/<words>`, and every commit being pushed). Set `WUBER_TEXT_PATTERNS` to the private word list file to check that list too.

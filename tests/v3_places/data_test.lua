@@ -354,10 +354,9 @@ test("v3 places: helpers, raid summons, Mages and other classes see none of the 
 		return n + (d.count > 0 and 1 or 0)
 	end
 	eq(seen(), 4, "a Warlock driver sees all four")
-	local role, mode, mage, lock = D.Role, DR.Mode, W.Eats.IsMage, W.IsWarlock
+	local role, mode, lock = D.Role, DR.Mode, W.IsWarlock
 	D.Role = function() return "helper" end eq(seen(), 0, "a helper") D.Role = role
 	DR.Mode = function() return "raid" end eq(seen(), 0, "raid summons") DR.Mode = mode
-	W.Eats.IsMage = function() return true end eq(seen(), 0, "a Mage") W.Eats.IsMage = mage
 	W.IsWarlock = function() return false end eq(seen(), 0, "another class") W.IsWarlock = lock
 	eq(seen(), 4, "back")
 	T.clean(w)

@@ -46,7 +46,7 @@ Peer-to-peer addon messaging, discovery beacons, ride state protocol, community 
 - `Wuber/Net/ChannelSpread.lua` (`Net.ChannelSpread`): the stops (2.9.9), 1,600 more channel names a day in three rings beside the walk, for clients the first names do not work for or bring nobody to: an open driver waits on three (six when the first names fail her too), a rider looks at one after another, asks once and leaves; one driver met there brings the list by whisper. Keeps four of the game's channel places free and does nothing in a fight, an instance or after a loading screen.
 - `Wuber/Net/FindLog.lua` (`Net.FindLog`): local ring of the last 500 driver-discovery events (`W.FindLog`, saved in `W.db.findLog`, never sent anywhere) and `/wuber findlog` summary. (3.0.0) Also the record of each channel name of the walk, two lines a name in `/wuber netreport` (`W.FindLog.NameLines`): whether our own messages came back since the last join, how many people were heard there, the game's notices, and the last five silences (`W.db.silences`). Numbers only, never a player's name.
 - `Wuber/Net/Update.lua` (`Net.Update`): learns newer addon versions from incoming traffic and says so in one line in the player's own chat window, once a session and at most once a day per account. Also the one Christmas line a year in the player's own chat window.
-- `Wuber/Net/Counts.lua` (`Net.Counts`): how much of another player's summon count or Eats title rank is shown (`W.CountBelieved`): never more than an honest player can have reached since this client last heard them; saved in `W.db.countsHeard`, 300 players at most.
+- `Wuber/Net/Counts.lua` (`Net.Counts`): how much of another player's summon count is shown (`W.CountBelieved`): never more than an honest player can have reached since this client last heard them; saved in `W.db.countsHeard`, 300 players at most.
 - `Wuber/Net/Community.lua` (`Net.Community`): WoW Community second-transport discovery (`W.CommunityAvailable`, `W.CommunityCheck`); it shows and says nothing.
 - `Wuber/Net/Transport.lua` (`Net.Transport`): single outgoing message queue with token bucket/priorities (`W.SendChannel`, `W.SendTo`, `W.FlushQueue`) and group/invite/summon actions.
 - `Wuber/Net/Beacons.lua` (`Net.Beacons`): driver beacons (`D`/`X`/`Q`) both ways: rider-side driver list (`W.DriversSorted`, `W.Ping`) and driver-side broadcasting (`W.SendBeacon`, `W.SetDriving`).
@@ -249,22 +249,6 @@ Settings panel, search, page navigation, and option rows/toggles/sliders. Read `
 
 One folder for each feature, each declaring itself once; nothing about a feature is written here. `lua5.1 tools/features.lua` lists what each one is, its switch, settings, cards and tests; how to make one: `docs/FEATURES.md`. The part that reads the declarations is in `Wuber/Core/Registry.lua`.
 
-## `Wuber/Eats/`
-
-Wuber Eats (2.6.0, Mages deliver conjured food and water): the fail-safe core with its two off switches and the login probe, the messages, the orders, the hand-over and the Mage's titles. Read `Wuber/Eats/Core.lua` and `Wuber/Eats/Switch.lua` first. Covered by `tests/eats/`. Easy to get wrong: with the code switch (`Eats.ENABLED`) off Eats registers nothing at all, and every Eats handler runs under `Eats.Safe` (the error budget).
-
-- `Wuber/Eats/Core.lua` (`Eats.Core`): Wuber Eats (2.6.0, Mages deliver conjured food and water), the fail-safe core: the Eats table (published as W.Eats only when the code switch in Eats/Switch.lua is on), the error budget (Eats.Safe), the state for this session (Eats.State, Eats.IsOn, Eats.CardState), the tunables in one table and the protocol letter.
-- `Wuber/Eats/Switch.lua` (`Eats.Switch`): The two off switches of Wuber Eats. The code switch: Eats.ENABLED, the first code line below; false and Eats registers nothing (no event, no net kind, no card, no secure overlay, no saved key): one changed line and a small release turn Eats off. The saved switch: WuberDB.eatsOff (Settings "Wuber Eats: on/off", /wuber eats off | on), at once with no reload; EATS "off" / "on" tells the other Eats modules (cancel orders politely, stop beacons and positions, hide the advert overlay).
-- `Wuber/Eats/Probe.lua` (`Eats.Probe`): The Wuber Eats login probe (the Eats design, "Answer 1" B): at PLAYER_LOGIN + Eats.TUNE.probeDelay seconds it checks type() of each call Eats needs and pcalls the read-only ones once, every answer through W.Plain (a secret or missing value counts as missing). A core call failing (addon messages, GetItemCount, UnitClass) makes Eats unavailable on this client; a non-core one sets its fallback flag false for the later Eats modules. Kept for the session only (Eats.probe), never saved. No protected call, nothing sent.
-- `Wuber/Eats/Items.lua` (`Eats.Items`): the Mage's conjured food and water: item ids, names (with the GET_ITEM_INFO_RECEIVED retry), the stock counted from the bags, and Water ready / Food ready set by hand when no conjured item is ever found. Nothing about stock is saved.
-- `Wuber/Eats/Net.lua` (`Eats.Net`): the whole Eats wire protocol: the encoder and decoder of every message, the handlers other modules register (`Eats.On`) and every Eats limit in one table (`Eats.EATS`). All sending goes through the one throttled outbox.
-- `Wuber/Eats/Mage.lua` (`Eats.Mage`): the Mage's side and the beacon both ways: signing up, Delivering on/off (off after every login), the fee, and on the buyer's side the Mages heard (`Eats.Couriers`). A Mage is never a driver.
-- `Wuber/Eats/Order.lua` (`Eats.Order`): one order on both sides as a state machine: order, accept, decline, cancel, no answer, the limits, and the Mage's choices when the buyer can't be reached.
-- `Wuber/Eats/Handover.lua` (`Eats.Handover`): the hand-over of an accepted order by trade: the ordered stacks go from the Mage's bags into the open trade with exactly that buyer (`Eats.FillTrade` does it at a click), the rows of the open trade ticked off, what proves a delivery, the buyer's "I got it", and the warning when the trade is with somebody else. Wuber never touches the money box and never presses Trade.
-- `Wuber/Eats/Track.lua` (`Eats.Track`): the positions of an accepted order, both ways, to the order's other party only; the Mage's pin, the estimate line and the jokes. Never saved.
-- `Wuber/Eats/Titles.lua` (`Eats.Titles`): the Mage's lowly delivery titles, from verified deliveries only; a promotion is said once, in a line at the top of the window (`UI.Moments`).
-- `Wuber/Eats/Advert.lua` (`Eats.Advert`): the Mage's chat advert: only on the Mage's own click on the secure advert overlay; one 15-minute wait shared with the driver advert.
-
 ## `Wuber/Stow/`
 
 Stowaways (2.7.0, creatures to pick up at places): the timetable, the being-there check, the Passenger list and the two games as pure logic; nothing is sent. Read `Wuber/Stow/Core.lua` and `Wuber/Stow/Data.lua` first. Covered by `tests/stow/`. Easy to get wrong: the pool and the generator are frozen (`tests/stow/timetable_test.lua` holds three days), so a change to them needs a pool version that starts on a later day.
@@ -278,17 +262,6 @@ Stowaways (2.7.0, creatures to pick up at places): the timetable, the being-ther
 - `Wuber/UI/Stow/Card.lua` (`UI.Stow.Card`): Stowaways: today's spots, the portal with the one that matters now, and the way to the Passenger list; also the drawing of a creature every Stowaway screen shares. `UI.Rider.FlightMap` shows it on the Explore page.
 - `Wuber/UI/Stow/Stage.lua` (`UI.Stow.Stage`): Stowaways: the game page: draws what `Stow.Games` says, the creature with its eyes on the cursor, and the payoff.
 - `Wuber/UI/Stow/List.lua` (`UI.Stow.List`): Stowaways: the Passenger list page: the chosen creature in the portal, and the album of all eight places.
-
-## `Wuber/UI/Eats/`
-
-The Wuber Eats screens, in the window's Eats tab. Covered by `tests/eats/card_states_test.lua`.
-
-- `Wuber/UI/Eats/Card.lua` (`UI.Eats.Card`): The Eats tab: one page with what there is for this player (the list of Mages, the order screen, an order on its way, the Mage's console, or that Eats waits during a ride), the row on Ride home for an order on its way or a Mage who delivers, and when the tab asks the channel for Mages.
-- `Wuber/UI/Eats/Console.lua` (`UI.Eats.Console`): the Mage's console: Delivering on/off, the orders to answer, the bags and the fee (`Eats.Console`, `Mod.Data`, `Mod.Acts`).
-- `Wuber/UI/Eats/Shop.lua` (`UI.Eats.Shop`): the buyer's screens: the list of Mages, the order sheet and the order's status (`Eats.ShopDraw`).
-- `Wuber/UI/Eats/Handover.lua` (`UI.Eats.Handover`): the hand-over on both sides: whose portrait to right-click, the ticks for the rows in the open trade, what the buyer types, "I got it", and the line that says how a live order stands.
-- `Wuber/UI/Eats/Tracker.lua` (`UI.Eats.Tracker`): the map of an order on its way, for the buyer and for the Mage: the last reported position, the distance and an honest estimate.
-- `Wuber/UI/Eats/Offer.lua` (`UI.Eats.Offer`): the Wuber Eats mark beside the minimap button while a Mage is delivering (how many; a click opens the order screen). (3.0.0) The cards that came by themselves are gone. Nothing is sent.
 
 ## `Wuber/Media/`
 

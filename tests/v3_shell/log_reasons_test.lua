@@ -663,46 +663,6 @@ test("log reason: a message overtaken by a newer one of the same driver", functi
 	w:inject(ANA, beacon(8), "CHANNEL") has(r, "msg.dropped older-than-what-i-heard-from-them")
 end)
 
-local E = dofile(T.dir .. "/eats/lib.lua")(T)
-test("log reason: food: an order that can't be taken, comes too late, or a Mage who is paused", function()
-	local w = T.newWorld()
-	local m = E.mage(w, ANA, { level = 60 })
-	local b = T.rider(w, DAN, { spot = "Orgrimmar", money = 1000000, class = "WARRIOR" })
-	T.settle(w)
-	m:setBag(5350, 60) m:setBag(5349, 40)
-	local Em, Eb = m.W.Eats, b.W.Eats
-	eq(Em.AcceptOrder("nosuch"), false) has(m, "eats.not-accepted no-such-order")
-	w:enterCombat(m) eq(Em.AcceptOrder("nosuch"), false) w:leaveCombat(m) has(m, "eats.not-accepted in-a-fight")
-	Em.SignUp() Em.SetDelivering(true) w:advance(3)
-	-- the answer finds no way out; then it does, but the buyer had given up meanwhile
-	local rows = { { item = "w", stacks = 1 } }
-	local id = Eb.PlaceOrder(key(ANA), rows) w:advance(2)
-	ok(type(id) == "string", "the order went out")
-	local send = Em.Send
-	Em.Send = function(to, sub, ...) if sub == "a" then return false end return send(to, sub, ...) end -- stub: the line is down
-	eq(Em.AcceptOrder(id), false) has(m, "eats.not-accepted the-answer-could-not-be-sent")
-	Em.Send = send
-	Eb.CancelOrder(id) -- (its x is still under way as she accepts)
-	send(DAN, "a", { id = id }) w:advance(2) has(b, "eats.order-accepted too-late-it-was-cancelled")
-	-- asked again: her row goes at once, to come back with her answer
-	ok(Eb.ForgetCourier(key(ANA), 0)) has(b, "eats.mage-off asked-again")
-	-- the buyer is in somebody else's group as the invite comes
-	w:advance(90)
-	id = Eb.PlaceOrder(key(ANA), rows)
-	w:addBot(EVE, { spot = "Orgrimmar" }) w:group({ EVE, DAN }) w:advance(2)
-	if id then Em.AcceptOrder(id) w:advance(1) end
-	b:fire("PARTY_INVITE_REQUEST", ANA) has(b, "eats.invite-not-taken i-am-in-a-group")
-	-- paused: asked by somebody new
-	Em.PauseReason = function() return "combat" end -- stub: she is busy
-	w:inject(DAN, b.W.Encode("E", b.W.Eats.PROTO, "a", "H"), "WHISPER", m) w:advance(1)
-	has(m, "eats.asked-me but-i-am-paused")
-	-- a trade window that is closed again
-	w, m, b, id = E.accepted({ world = {}, rows = rows })
-	ok(id ~= nil)
-	w:openTrade(m, b) w:advance(0.5) w:tradeAccept(m) w:advance(0.1) w:tradeCancel(m) w:advance(8)
-	has(m, "eats.trade-not-proven cancelled")
-end)
-
 test("log reason: a guild ride on the house: no guild list yet, known only after they left, and a yes that names a fare", function()
 	local G = dofile(T.dir .. "/v3_guild_rides/lib.lua")(T)
 	-- the driver's game has no guild list: "for 0g" waits, and the report's verdict says for what

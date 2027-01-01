@@ -82,7 +82,7 @@ The tests take the first answer, `unsure` and `lost_*` the other one, except whe
 | Is the file list read again when the player logs out to the character list and comes back? | whether "restart the game" is more than is needed | no |
 | Is a `/reload` in combat any different? Secure buttons cannot be made in combat | the invisible buttons | yes, as the interface code has it: nothing secure is made before the fight ends |
 
-And what the tests leave out: Eats orders, raid summons, a second Warlock and the Mage's scroll in a ride with a `/reload`; about 115 of
+And what the tests leave out: raid summons, a second Warlock and the Mage's scroll in a ride with a `/reload`; about 115 of
 Wuber's 297 inline click handlers, which neither a ride nor the walk clicks in the half-new Wuber (counted on 22 Dec 2026; `needs` reads
 them all); a name an old file puts together while it runs.
 

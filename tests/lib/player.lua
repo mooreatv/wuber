@@ -41,7 +41,7 @@ return function(T)
 	-- the invisible button's name in the game -> its slot's name, the key of UI.SlotButtons()
 	local SLOT = {
 		WuberRequestButton = "request", WuberCancelButton = "cancel", WuberGoButton = "go", WuberAdvertButton = "advert",
-		WuberEatsAdvertButton = "eats", WuberEatsTargetButton = "eatsTarget", WuberShareButton = "share", WuberHeardButton = "heard",
+		WuberShareButton = "share", WuberHeardButton = "heard",
 		WuberScrollHopButton = "scroll", WuberScrollKickButton = "kick",
 	}
 

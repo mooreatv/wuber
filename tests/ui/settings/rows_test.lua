@@ -338,7 +338,7 @@ local function findSettingMatch(W, query, label)
 	return nil
 end
 
-test("11c simple settings riding: Simple hides groupShare and heardSellers while keeping flightOffers and eatsOff; Advanced shows all in order", function()
+test("11c simple settings riding: Simple hides groupShare and heardSellers while keeping flightOffers; Advanced shows all in order", function()
 	local w = T.newWorld()
 	local r = T.rider(w)
 	T.settle(w)
@@ -346,7 +346,6 @@ test("11c simple settings riding: Simple hides groupShare and heardSellers while
 	local st = openRidingMode(r, w, false)
 	ok(not H.visible(st.controls.groupShare), "Simple: Share drivers is hidden")
 	ok(not H.visible(st.controls.heardSellers), "Simple: Show sellers heard in chat is hidden (3.0.0)")
-	ok(H.visible(st.controls.eatsOff), "Simple: Wuber Eats: on/off stays visible")
 	ok(H.visible(st.controls.flightOffers), "Simple: Flight offers stays visible")
 	eq(st.controls.bookMaxGold, nil, "3.0.0: no limit to set: every place says its price")
 
@@ -354,7 +353,6 @@ test("11c simple settings riding: Simple hides groupShare and heardSellers while
 	ok(H.visible(st.controls.groupShare), "Advanced: Share drivers is shown")
 	eq(st.controls.clickersBoard, nil, "no switch for a board of clickers (24 Dec)")
 	ok(H.visible(st.controls.heardSellers), "Advanced: Show sellers heard in chat is shown")
-	ok(H.visible(st.controls.eatsOff), "Advanced: Wuber Eats: on/off is shown")
 
 	local gsRow = st.controls.groupShare.row or st.controls.groupShare:GetParent()
 	local aaRow = st.controls.autoAccept.row or st.controls.autoAccept:GetParent()
@@ -484,10 +482,8 @@ test("11c simple settings riding: Settings search flags moved rows as Advanced i
 	local mShareS = findSettingMatch(r.W, "Share drivers", "Share drivers with my guild and group")
 	eq(findSettingMatch(r.W, "Clickers board", "Show the Clickers tab"), nil, "the board of 2.9 is not found")
 	local mHeardS = findSettingMatch(r.W, "sellers heard", "Show sellers heard in chat")
-	local mEatsS = findSettingMatch(r.W, "Wuber Eats", "Wuber Eats: on/off")
 	ok(mShareS and mShareS.key == "riding" and mShareS.adv == true, "Simple search: Share drivers found under riding with adv=true")
 	ok(mHeardS and mHeardS.key == "riding" and mHeardS.adv == true, "Simple search: heardSellers found under riding with adv=true (3.0.0)")
-	ok(mEatsS and mEatsS.key == "riding" and mEatsS.adv == false, "Simple search: Wuber Eats stays adv=false")
 
 	openRidingMode(r, w, true)
 	local mShareA = findSettingMatch(r.W, "Share drivers", "Share drivers with my guild and group")

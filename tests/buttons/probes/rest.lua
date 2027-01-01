@@ -170,18 +170,6 @@ return {
 		end,
 	},
 	{
-		id = "Eats <Button> @Window.lua",
-		on = "home",
-		does = "Eats tab (3.0.0) switches the active tab to Wuber Eats.",
-		before = function(ctx)
-			return { tab = ctx.W.UI.state and ctx.W.UI.state.tab }
-		end,
-		check = function(ctx, before)
-			assert(before.tab == "Ride", "tab should be Ride before clicking Eats")
-			assert(ctx.W.UI.state and ctx.W.UI.state.tab == "Eats", "Eats tab did not switch tab to Eats")
-		end,
-	},
-	{
 		id = "[circle] <Button> @Minimap.lua",
 		on = "home",
 		does = "Minimap button toggles the Wuber window closed when open.",

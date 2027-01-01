@@ -114,10 +114,9 @@ end)
 -- What one honest client can send to one receiver in a minute, from the code (the same figures as in Net/RingGuard.lua):
 local HONEST = {
 	-- (worked out from the constants in the code, not measured in the game)
-	WHISPER_PER_MIN = 22, -- D pushes 12 (BEACON_GAP 5 s), Q 2 (Q_GAP 45 s), F 1 (FLY_GAP 60 s), X 1, K 1, a bounty W 1
-	                      -- (Bounty SENDER_GAP 60 s), Eats position O/E 4 (POSITION_EVERY 15 s)
-	CHANNEL_PER_MIN = 18, -- D 12 (BEACON_GAP 5 s), Q 3 (PING_GAP 20 s), X 1, bounty W 1 (Bounty GAP 60 s),
-	                      -- Eats courier beacon E 1 (BEACON_EVERY 60 s)
+	WHISPER_PER_MIN = 18, -- D pushes 12 (BEACON_GAP 5 s), Q 2 (Q_GAP 45 s), F 1 (FLY_GAP 60 s), X 1, K 1, a bounty W 1
+	                      -- (Bounty SENDER_GAP 60 s)
+	CHANNEL_PER_MIN = 17, -- D 12 (BEACON_GAP 5 s), Q 3 (PING_GAP 20 s), X 1, bounty W 1 (Bounty GAP 60 s)
 	ROUTE_PER_MIN = 3,    -- Q and K to a guild and a group, each at most once per GROUP_SOON_GAP 120 s
 	RIDE_PER_MIN = 15,    -- R with its resends (RESEND_AFTER 8 s) and C, a driver's A, S stages and P
 	LIST_PER_MIN = 25,    -- one lighthouse to one rider: first answer 2, 9 more owed rows of 63 (rings of 64 since 2.6.5), a second answer 2, a push per 5 s 12

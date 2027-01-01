@@ -29,6 +29,6 @@ return {
 		{ kind = "clipped", state = "driver", words = { "What Wuber sends", "Hidden messages: at most 12 at once, then 2 a second. One whisper back to a public request (once an hour for each person, never in combat), and one thank-you whisper to your driver after you pay (change or switch off in Settings). Every other line waits for your click, unless you switched it on in Messages.", "For time saved" }, reason = "it crosses an edge of the page, which scrolls" },
 		{ kind = "clipped", state = "network", words = { "In your own words (empty: sends nothing).", "Reset", "Whisper my driver a thank-you after I pay",
 			{ "{driver}", part = true } }, reason = "it crosses an edge of the page, which scrolls" },
-		{ kind = "clipped", state = "refused,sending", words = { "A few seconds after your payment has gone through.", "Only the driver you booked, or the Mage bringing your Wuber Eats order; nobody else." }, reason = "it crosses an edge of the page, which scrolls" },
+		{ kind = "clipped", state = "refused,sending", words = { "A few seconds after your payment has gone through.", "Only the driver you booked; nobody else." }, reason = "it crosses an edge of the page, which scrolls" },
 	},
 }

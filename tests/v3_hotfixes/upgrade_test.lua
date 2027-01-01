@@ -18,7 +18,7 @@ local FROM = { { "2.9.5" }, { "2.9.18", "v2.9.18" }, { "2.9.30", "v2.9.30", "707
 local MEANT = {
 	{ "^drive%.opts%.oneAtATime$", "group size: One at a time is Auto" }, { "^drive%.opts%.maxGroup$", "the same" },
 	{ "^drive%.iou", "no rainchecks" }, { "^drive%.floorAt$", "no rainchecks" }, { "^rainchecks", "no rainchecks" }, { "^rcFailed", "no rainchecks" },
-	{ "^coupons", "no coupons" }, { "^eatsCard$", "the card is no more" }, { "^nextStop$", "one switch for the suggestions" },
+	{ "^coupons", "no coupons" }, { "^eats", "5.1.0: no Wuber Eats" }, { "^mageTip$", "the same" }, { "^nextStop$", "one switch for the suggestions" },
 	{ "^simpleNote$", "nothing opens by itself" },
 	{ "^chars%.[^.]+%.shiftMinutes$", "3.0.2: the shift timer is gone" },
 	-- (the third value: only when the old file said just that)

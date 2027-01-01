@@ -187,63 +187,6 @@ test("page presses: Serve it tells a driver who stands elsewhere to go there, an
 	T.clean(w)
 end)
 
-test("page presses: a Mage starts delivering with one press, and never in a fight", function()
-	local w, m = home(nil, T.ANA, "MAGE")
-	m:setBag(5350, 40)
-	m.W.UI.SelectTab("Eats")
-	w:advance(1)
-	w:enterCombat(m)
-	press(m, "Start delivering")
-	eq(m.W.Eats.SignedUp(), false, "not in a fight")
-	w:leaveCombat(m)
-	w:advance(1)
-	press(m, "Start delivering")
-	eq(m.W.Eats.SignedUp(), true, "signed up")
-	eq(m.W.Eats.Delivering(), true, "and delivering")
-	T.clean(w)
-end)
-
-test("page presses: Order sends one order for what she chose, none in a fight, and a refusal is told", function()
-	local E = dofile(T.dir .. "/eats/lib.lua")(T)
-	local w, b = home(nil, T.BEA, "WARRIOR")
-	local m = E.mage(w, T.ANA, { spot = "Orgrimmar", spells = { 5504 } })
-	T.settle(w)
-	m:setBag(5350, 40)
-	m.W.Eats.SignUp()
-	m.W.Eats.SetDelivering(true)
-	w:advance(3)
-	local real, asked, answer = b.W.Eats.PlaceOrder, {}, nil
-	b.W.Eats.PlaceOrder = function(who, items, ...)
-		asked[#asked + 1] = { who = who, items = items }
-		if answer then return nil, answer end
-		return real(who, items, ...)
-	end
-	b.W.UI.SelectTab("Eats")
-	w:advance(1)
-	press(b, "Ana")
-	eq(#asked, 0, "opening the order orders nothing")
-	w:enterCombat(b)
-	press(b, "Order")
-	eq(b.W.Eats.MyOrder(), nil, "no order in a fight")
-	w:leaveCombat(b)
-	w:advance(1)
-	for why, words in pairs({ live = "already have an order", mage = "delivering" }) do
-		answer = why
-		press(b, "Order ")
-		local said = P.words(b, E.home(b)) -- (3.0.0: the page of Wuber Eats)
-		ok(said:find(words, 1, true), why .. ": she is told: " .. said)
-	end
-	answer, asked = nil, {}
-	press(b, "Order ")
-	w:advance(1)
-	eq(#asked, 1, "one press, one order")
-	eq(asked[1].who, b.W.Key(T.ANA), "to the Mage on the page")
-	eq(#asked[1].items, 1, "one kind")
-	eq(asked[1].items[1].stacks, 1, "one stack of it, as the page said")
-	ok(b.W.Eats.MyOrder(), "and it is under way")
-	T.clean(w)
-end)
-
 test("page presses: Start takes exactly who is on the page, nobody by itself, never a rider, and says when somebody could not be taken", function()
 	local w = T.newWorld()
 	local d = T.driver(w, T.ANITA, { spot = "Orgrimmar" })

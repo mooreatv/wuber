@@ -46,25 +46,6 @@ test("v300 middle: a card that springs in and a number that counts up are whole 
 	T.clean(w)
 end)
 
-test("v300 middle: a Mage who has answered twenty old orders this evening still answers the next one later on", function()
-	local w, c, W = rider()
-	local Mod = W.Mod("Eats.Order")
-	local sent = 0
-	W.Eats.Send = function(_, what) if what == "x" then sent = sent + 1 end return true end
-	local from = { name = "Bea Jones", key = "bea jones" }
-	for i = 1, 25 do -- (three to one Mage at most, so they come from several)
-		local who = "Mage" .. string.char(96 + math.ceil(i / 3)) .. " Jones"
-		Mod.heardA({ id = "old" .. i }, { name = who, key = who:lower() })
-	end
-	eq(sent, 20, "control: no more than twenty at once")
-	w:advance(W.Eats.TUNE.forget + 5)
-	Mod.heardA({ id = "late" }, from)
-	eq(sent, 21, "answered")
-	Mod.heardA({ id = "late" }, from)
-	eq(sent, 21, "once")
-	T.clean(w)
-end)
-
 test("v300 middle: \"all flight paths\" without room for it is not taken for said", function()
 	local w, c, W = rider()
 	local FM = W.Mod("UI.Rider.FlightMap")

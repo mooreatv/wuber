@@ -187,20 +187,17 @@ test("slots: StillTrue for a seller heard in chat: the same one, the same place,
 	T.clean(S.w)
 end)
 
-test("slots: StillTrue for Remove from group and Target: the player the button names", function()
+test("slots: StillTrue for Remove from group: the player the button names", function()
 	local S = X.scene()
 	local who = "Castmage"
 	S.W.Driver.ScrollKickTarget = function() return nil, who end
-	S.W.Eats.TargetMacro = function() return "/target " .. who end
-	for _, name in ipairs({ "kick", "eatsTarget" }) do
+	for _, name in ipairs({ "kick" }) do
 		eq((S.UI.StillTrue(name, { key = "castmage", name = "Castmage" })), true, name .. ": the same one")
 		local yes, why = S.UI.StillTrue(name, { key = "bystander", name = "Bystander" })
 		eq(yes, false, name .. ": another") eq(why, "driver", name .. ": why")
 	end
 	who = nil
-	S.W.Eats.TargetMacro = function() return "/target Two\n/say hi" end
 	eq((S.UI.StillTrue("kick", { key = "castmage", name = "Castmage" })), false, "nobody to remove")
-	eq((S.UI.StillTrue("eatsTarget", { key = "two", name = "Two" })), false, "never a macro of two lines")
 	T.clean(S.w)
 end)
 
@@ -387,14 +384,12 @@ test("slots: a pick is good for one redraw, for another driver, and for nothing 
 	eq(#S.errors, 1, "and that is a page's mistake")
 end)
 
-test("slots: under Remove from group and Target another player counts as worse: nothing is done by a click meant for the first", function()
-	for _, name in ipairs({ "kick", "eatsTarget" }) do
+test("slots: under Remove from group another player counts as worse: nothing is done by a click meant for the first", function()
+	for _, name in ipairs({ "kick" }) do
 		local S = X.scene()
 		local who, done = "Castmage", {}
 		S.W.Driver.ScrollKickTarget = function() return nil, who end
 		S.W.Driver.OnScrollKicked = function(x) done[#done + 1] = x end
-		S.W.Eats.TargetMacro = function() return "/target " .. who end
-		S.W.Eats.TargetClicked = function(yes) if yes then done[#done + 1] = who end end
 		local b = X.button(S)
 		S.UI.Slot(name, b, { key = "castmage", name = "Castmage" })
 		X.settle(S)

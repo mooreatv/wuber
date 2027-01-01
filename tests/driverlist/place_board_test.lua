@@ -162,22 +162,19 @@ test("place board: DL.PlaceSummary ranks busy underserved places above crowded z
 	T.clean(w)
 end)
 
-test("place board: excludes Mage/Eats beacons completely and memoizes with 0 idle allocations", function()
+test("place board: excludes Mage beacons completely and memoizes with 0 idle allocations", function()
 	local w, d, W = driverWorld()
 	local DL = W.DriverList
 	beacon(w, "Lock One", { dest = "Kargath", price = 20000 })
-	-- Inject synthetic Mage / Eats / raid entries directly into W.drivers to prove strict exclusion
+	-- Inject synthetic Mage / raid entries directly into W.drivers to prove strict exclusion
 	W.drivers["mage eater"] = { key = "mage eater", name = "Mage Eater", dest = "Orgrimmar", state = "open", price = 10000, class = "MAGE", queue = 4 }
-	W.drivers["eats chef"] = { key = "eats chef", name = "Eats Chef", dest = "Stormwind City", state = "open", price = 5000, eats = true, queue = 3 }
-	W.drivers["eats svc"] = { key = "eats svc", name = "Eats Svc", dest = "Darnassus", state = "open", price = 5000, service = "eats", queue = 5 }
 	W.drivers["raid lead"] = { key = "raid lead", name = "Raid Lead", dest = "Ironforge", state = "open", price = 5000, mode = "raid", queue = 6 }
 	W.Fire("DRIVERS")
 
 	local list = DL.PlaceSummary()
 	eq(#list, 1, "only Warlock summon driver place included")
-	eq(list[1].place, "Kargath", "Mage/Eats/raid places excluded")
+	eq(list[1].place, "Kargath", "Mage/raid places excluded")
 	eq(DL.PriceRange("Orgrimmar"), nil, "Mage excluded from PriceRange")
-	eq(DL.PriceRange("Darnassus"), nil, "service=eats excluded from PriceRange")
 	eq(DL.PriceRange("Ironforge"), nil, "mode=raid excluded from PriceRange")
 
 	-- Memoization: repeat call within TTL returns exact same cached table with 0 allocations

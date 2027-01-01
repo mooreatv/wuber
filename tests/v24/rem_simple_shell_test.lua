@@ -23,7 +23,6 @@ test("v24 simple shell: a Mage has Ride, Trips and Drive in Simple as in Advance
 	T.settle(w)
 	local W = r.W
 	W.db.coach = true
-	W.Eats.SetOn(false) -- (the Eats tab goes with it: this checks the Drive rule on a bar of three)
 	W.UI.Toggle(true)
 	w:advance(3)
 	local ui = W.UI.state

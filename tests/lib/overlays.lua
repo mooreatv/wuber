@@ -9,7 +9,7 @@ local S = H.state
 
 local O = {}
 O.NAMES = { "WuberRequestButton", "WuberCancelButton", "WuberGoButton", "WuberAdvertButton", "WuberHeardButton", "WuberShareButton",
-	"WuberScrollKickButton", "WuberScrollHopButton", "WuberEatsAdvertButton", "WuberEatsTargetButton" }
+	"WuberScrollKickButton", "WuberScrollHopButton" }
 
 function O.name(f)
 	local out, p = {}, f

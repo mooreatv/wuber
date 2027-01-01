@@ -16,7 +16,7 @@ local function open(o)
 	w:advance(20)
 	local W = r.W
 	W.SetAdvanced(o.simple ~= true)
-	W.db.flightMapCard, W.db.stowOff, W.db.eatsOff = false, true, true
+	W.db.flightMapCard, W.db.stowOff = false, true
 	W.Usual = function() return o.usual and { dest = "Undercity", driverKey = "driver1", count = 3 } or nil end
 	local function drivers(n)
 		W.drivers = {}
@@ -261,65 +261,6 @@ test("v3 home: a page left with More open is closed again the next time", functi
 	done(w)
 end)
 
--- (24 Dec) Wuber Eats has its own tab: Ride home has one row of it, for an order on its way or for a Mage who delivers, and nothing else
-local function mages(W, n, order)
-	local E, names, list = W.Eats, { "Ida", "Tal", "Bram" }, {}
-	for i = 1, n do list[i] = { key = names[i]:lower(), name = names[i], map = 1454, sameZone = true, water = 20, food = 20, fee = 1500, rank = i, age = 2 } end
-	E.Couriers = function() return list end
-	E.OpenCourierCount = function() return #list end
-	E.MyOrder = function() return order end
-	W.Fire("EATS", "couriers")
-end
-
-test("v3 home: Mages who deliver are no matter of Ride home: no words, no button, and it is not drawn again for them", function()
-	for _, simple in ipairs({ true, false }) do
-		local w, r, W, s, drivers = open({ simple = simple })
-		W.db.eatsOff = false
-		drivers(6)
-		w:advance(1)
-		local draws, real = 0, W.UI.Refresh
-		W.UI.Refresh = function(...) draws = draws + 1 return real(...) end
-		for _, n in ipairs({ 1, 3, 0 }) do
-			mages(W, n)
-			eq(draws, 0, n .. " Mages: nothing is drawn")
-			w:advance(1)
-			eq(#r:findText("Mage", false, true) + #r:findText("Order water", false, true) + #r:findText("Searching", false, true), 0, n .. " Mages: not a word")
-		end
-		W.UI.Refresh = real
-		done(w)
-	end
-end)
-
-test("v3 home: an order on its way is one row on Where to?, which leads to the Eats tab and is gone with the order", function()
-	local w, r, W, s, drivers = open({ simple = true })
-	W.db.eatsOff = false
-	drivers(6)
-	eq(W.UI.HomeView(), "where", "Simple mode opens on Where to?")
-	mages(W, 1)
-	w:advance(1)
-	local card = s.content.wuberEatsCard
-	ok(not (card and H.visible(card)), "a Mage and no order: nothing")
-	mages(W, 1, { id = "o", role = "buyer", state = "accepted", mage = "ida", mageName = "Ida", rows = {}, fee = 1500, at = 0, acceptedAt = 0 })
-	w:advance(1)
-	card = s.content.wuberEatsCard
-	ok(card and card.live:IsVisible() and card.live.title:GetText():find("Ida", 1, true), "an order on its way: one row says so")
-	ok(not H.visible(card.orderWater), "and no other button of Wuber Eats")
-	r:clickOn(s.where.tiles[1]) -- (3.0.0: the player picks the town)
-	w:advance(1)
-	ok(H.visible(s.where.go) and s.where.go.place ~= nil, "the way to a summon is as it was")
-	r:clickOn(card.live)
-	w:advance(1)
-	eq(W.UI.state.tab, "Eats", "the row leads to the Eats tab")
-	r:clickOn(W.UI.state.tabs[1].button)
-	w:advance(1)
-	eq(W.UI.HomeView(), "where", "the Ride tab: back on Where to?")
-	ok(H.visible(card.live), "with the row as it was")
-	mages(W, 1)
-	w:advance(1)
-	ok(not H.visible(card), "the order is over: the row has gone")
-	done(w)
-end)
-
 test("v3 home: a look at Home during a ride has the way back to it, on Where to? as on the list", function()
 	for _, simple in ipairs({ true, false }) do
 		local w, r, W, s = open({ simple = simple, drivers = 3 })
@@ -333,23 +274,6 @@ test("v3 home: a look at Home during a ride has the way back to it, on Where to?
 		r:clickOn(way)
 		w:advance(1)
 		eq(W.UI.state.screen, "found", "and leads to the ride")
-		done(w)
-	end
-end)
-
-test("v3 home: opening Home asks for no Mages (24 Dec: only the Eats tab does)", function()
-	for _, simple in ipairs({ true, false }) do
-		local w, r, W, s = open({ simple = simple, drivers = 2 })
-		W.UI.Toggle(false)
-		w:advance(2)
-		local asked = 0
-		W.db.eatsOff = false
-		W.Eats.AskMages = function() asked = asked + 1 return true end
-		W.UI.Toggle(true)
-		w:advance(3)
-		eq(W.UI.HomeView(), simple and "where" or "list")
-		for _ = 1, 40 do W.UI.Refresh(true) w:advance(1) end
-		eq(asked, 0, simple and "Simple" or "Advanced")
 		done(w)
 	end
 end)

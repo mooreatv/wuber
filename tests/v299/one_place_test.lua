@@ -455,22 +455,6 @@ test("299 one place: a table that says the driver is gone makes it a told row wi
 	T.clean(w)
 end)
 
-test("299 one place: Wuber Eats is not in it", function()
-	local E = dofile(T.dir .. "/eats/lib.lua")(T)
-	local w = T.newWorld({ seed = 15 })
-	local m = E.mage(w, ANA)
-	local b = T.rider(w, BEA, { class = "WARRIOR" })
-	T.settle(w)
-	L.use(b)
-	for _, spot in ipairs({ "Orgrimmar", "Ironforge", "Undercity", "Thunder Bluff", "Orgrimmar", "Undercity", "Ironforge", "Orgrimmar" }) do
-		w:move(ANA, H.SPOTS[spot])
-		w:advance(60)
-	end
-	eq(T.count(b.W.Mod("Net.Base").fb.stands), 0, "a Mage's places")
-	ok(m.W, "setup")
-	T.clean(w)
-end)
-
 ---------------------------------------------------------------------------
 -- Real drivers, with their own windows
 ---------------------------------------------------------------------------

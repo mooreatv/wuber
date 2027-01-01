@@ -93,14 +93,3 @@ test("v302 danger: nothing is said until the switch is on", function()
 	eq((UI.DangerOf(d)), 2)
 	T.clean(w)
 end)
-
-test("v302 tabs: the Eats tab says where Clickers went", function()
-	local w, r = world()
-	r.W.UI.Toggle(true) w:advance(1)
-	local b
-	for _, f in ipairs(r.widgets) do if f.tabName == "Eats" then b = f end end
-	ok(b, "the tab is there")
-	r:hoverOn(b) w:advance(1)
-	ok(card(r):find("Looking for Clickers?", 1, true) and card(r):find("I can click", 1, true), card(r))
-	T.clean(w)
-end)

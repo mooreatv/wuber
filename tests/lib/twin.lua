@@ -99,7 +99,7 @@ return function(T)
 
 	-- A window really runs the Wuber it is meant to: every file of its own list loaded, from its own folder
 	local PROBES = { { "RequestRide" }, { "CancelRide" }, { "Booking", "Start" }, { "Bounty", "Pin" }, { "Drive", "Plan" }, { "Drive", "Send" },
-		{ "UI", "SyncSecure" }, { "Eats", "PlaceOrder" } }
+		{ "UI", "SyncSecure" } }
 	local function proveSide(c, side, oldDir)
 		local who = c.player.name .. " (" .. side .. ")"
 		if not c.W then error(who .. ": no Wuber loaded", 0) end

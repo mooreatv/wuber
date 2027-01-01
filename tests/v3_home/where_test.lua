@@ -3,21 +3,10 @@
 local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
 
--- a Simple player in Orgrimmar on "Where to?" with three drivers, who tapped the first town. o.mages: how many deliver nearby; o.locale; o.noDriver
+-- a Simple player in Orgrimmar on "Where to?" with three drivers, who tapped the first town. o.waits: an update waits; o.locale; o.noDriver
 local METRICS = dofile("tools/preview/textlayout.lua") -- (the shipped fonts' own widths: words wrap as in the game; done puts it back)
-local MAGE = { name = "Ida Frost", map = 1454, sameZone = true, water = 20, food = 20, fee = 1500, rank = 12, maxWater = 7, maxFood = 7, readyWater = 64, readyFood = 20, age = 2 }
--- (24 Dec: Ride home has a row of Wuber Eats only for an order on its way, so n Mages come with an order from the first)
-local function mages(W, n)
-	local list = {}
-	local order = n > 0 and { id = "o", role = "buyer", state = "accepted", mage = "mage1", mageName = "Ida Frost", rows = {}, fee = 1500, at = 0, acceptedAt = 0 } or nil
-	for i = 1, n do
-		list[i] = {}
-		for k, v in pairs(MAGE) do list[i][k] = v end
-		list[i].key = "mage" .. i
-	end
-	local says = { CardState = "on", IsOn = true, Couriers = list, IsMage = false, AskMages = false, MyOrder = order }
-	for _, name in ipairs({ "CardState", "IsOn", "Couriers", "IsMage", "AskMages", "MyOrder" }) do W.Eats[name] = function() return says[name] end end
-end
+-- an update that waits for a new start of the game: its row stands over "See all drivers", or goes
+local function waits(W, on) W.RestartWords = function() return on and "Restart the game to finish updating Wuber." or nil end end
 local function open(o)
 	o = o or {}
 	H.textMetrics = METRICS
@@ -29,7 +18,6 @@ local function open(o)
 	local W = r.W
 	W.SetAdvanced(false)
 	W.db.flightMapCard, W.db.stowOff = false, true
-	mages(W, o.mages or 0)
 	W.Booking.ON, W.db.bookMaxGold = true, 10
 	if not o.noDriver then
 		for i, name in ipairs({ T.ANA, T.BEA, T.CAL }) do
@@ -37,6 +25,7 @@ local function open(o)
 		end
 		T.settle(w)
 	end
+	waits(W, o.waits == true)
 	W.UI.Toggle(true)
 	w:advance(2)
 	W.UI.Show("home")
@@ -86,7 +75,7 @@ test("v3 home where: the words stand in the middle of the tiles and of the gold 
 end)
 
 test("v3 home where: the parts share the page: the same room between them with few cards and with many, and none on another", function()
-	for _, o in ipairs({ {}, { mages = 1 }, { noDriver = true }, { locale = "deDE", mages = 1 } }) do
+	for _, o in ipairs({ {}, { waits = true }, { noDriver = true }, { locale = "deDE", waits = true } }) do
 		local w, _, _, s = open(o)
 		local list, gaps = parts(s), {}
 		for i = 2, #list do
@@ -117,7 +106,7 @@ test("v3 home where: the words about the price end in two even lines, no word al
 end)
 
 test("v3 home where: the safe button lies on the gold one, and in a fight both stay where they are while the page changes", function()
-	local w, r, W, s = open({ mages = 1 })
+	local w, r, W, s = open({ waits = true })
 	local go, safe = s.where.go, r.env.WuberRequestButton
 	local function same(why)
 		ok(safe and safe:IsShown(), why .. ": the safe button is there")
@@ -127,15 +116,15 @@ test("v3 home where: the safe button lies on the gold one, and in a fight both s
 	end
 	w:advance(1)
 	local before = same("at rest")
-	-- the page changes: the card goes, the button takes its new place, and the safe one with it
-	mages(W, 0)
+	-- the page changes: the row goes, the button takes its new place, and the safe one with it
+	waits(W, false)
 	W.UI.Refresh(true)
 	w:advance(1)
-	local after = same("the card gone")
+	local after = same("the row gone")
 	ok(math.abs(after.b - before.b) > 5, "the button moved: the check means something")
 	w:enterCombat(r)
 	w:advance(0.5)
-	mages(W, 1)
+	waits(W, true)
 	W.UI.Refresh(true)
 	w:advance(1)
 	local a = H.rect(go)
@@ -143,7 +132,7 @@ test("v3 home where: the safe button lies on the gold one, and in a fight both s
 	near(H.rect(safe).b, after.b, 1, "and the safe one is still on it")
 	local list = parts(s)
 	for i = 2, #list do ok(list[i - 1].bottom - list[i].top >= 2.9, ("in a fight %s does not lie on %s: %.1f"):format(list[i].name, list[i - 1].name, list[i - 1].bottom - list[i].top)) end
-	eq(#list, 5, "and the order that came in the fight is on the page")
+	eq(#list, 5, "and the row that came in the fight is on the page")
 	w:leaveCombat(r)
 	W.UI.Refresh(true)
 	w:advance(1.5)

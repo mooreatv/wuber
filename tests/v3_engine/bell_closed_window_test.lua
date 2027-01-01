@@ -147,9 +147,6 @@ local function dead(r)
 end
 local LISTEN = {
 	bell = { on = ON.bell, still = function(r) return r.W.AnyWatch() end },
-	-- (low on health with nothing to eat: Eats.Mage listens for a Mage's beacon)
-	["Wuber Eats listening"] = { opts = { class = "WARRIOR" }, on = function(r) r.player.health, r.player.healthMax = 30, 100 end,
-		still = function(r) return r.W.Eats.Listening() end },
 }
 for how, x in pairs(LISTEN) do
 	test(how .. " with the window never opened, and the first names do not let her in: one name is tried, none held, nothing sent; with the window open she goes on as a rider", function()

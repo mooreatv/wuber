@@ -9,8 +9,6 @@ local META = {
 		{ key = "thankSellers", label = "Say thanks to drivers without Wuber", sec = "riding", adv = true }, -- on by default
 		{ key = "acceptSeller", label = "Accept the invite of a seller I whispered", sec = "riding", adv = true }, -- off by default
 		{ key = "clickersBoard", label = "Show the Clickers tab", sec = "riding", adv = true }, -- (2.5.0; 2.6.3 11c: moved to Advanced) on by default
-		{ key = "eatsOff", label = "Wuber Eats: on/off", sec = "riding", adv = false }, -- (2.6.0) on by default
-		{ key = "eatsMark", label = "Show when Mages are delivering", sec = "riding", adv = false }, -- (2.7.7) on by default
 		{ key = "favOnline", label = "Favourite drivers online", sec = "riding", adv = false }, -- (2.6.0) on by default
 		{ key = "suggestions", label = "Suggestions", sec = "riding", adv = true }, -- (2.6.3 05a) on by default
 		{ key = "onlyWhenOpened", label = "No pop-ups", sec = "riding", adv = false }, -- (2.9.5) off by default

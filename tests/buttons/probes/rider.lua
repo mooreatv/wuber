@@ -119,14 +119,6 @@ return {
 		end,
 	},
 	{
-		id = "Eats <Button> @Window.lua",
-		on = "home",
-		does = "Clicking the Eats tab (3.0.0) switches to Wuber Eats.",
-		check = function(ctx)
-			eq(ctx.W.UI.state.tab, "Eats", "switched to Eats tab")
-		end,
-	},
-	{
 		id = "[circle] <Button> @Minimap.lua",
 		on = "home",
 		does = "Clicking the minimap button toggles the Wuber window closed.",

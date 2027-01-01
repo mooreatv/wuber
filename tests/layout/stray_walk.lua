@@ -48,7 +48,6 @@ local function rider(narrow)
 			{ "opened", function() UI.Toggle(true) end },
 			{ "trips", tab("Trips"), tab("Ride") },
 			{ "drive", tab("Drive"), tab("Ride") },
-			{ "eats", tab("Eats"), tab("Ride") },
 			{ "settings", function() UI.OpenSettings() end, function() drivers(c) UI.CloseSettings() end },
 			{ "one driver", function() UI.Show("confirm", "mia runner") end, function() drivers(c) UI.Show("home") end },
 			{ narrow and "made wide" or "made narrow", function() UI.Fold.Toggle() end, function() UI.Fold.Toggle() end },

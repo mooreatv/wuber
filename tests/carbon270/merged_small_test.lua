@@ -12,7 +12,6 @@ local function setup()
 	o.watchPublic, o.autoPublic, o.answerPortals, o.autoInvite = true, true, true, false
 	ok(DR.SetOpen(true), "open")
 	w:advance(3)
-	a.W.Eats = nil
 	return w, a, DR
 end
 

@@ -214,45 +214,6 @@ A second set of channel names, for clients the first ones do not work for, or br
 - `K.FREE` 4 of the game's 20 channel places always stay free, nothing is joined while number 1 or 2 is free, and nothing is joined, asked or left in a fight, in an instance or for `K.LOAD_QUIET` 30 s after a loading screen.
 - A rider who met drivers on a stop passes their names on to a new rider who asks on the channel: one K, inside the limits of the gossip above.
 
-## Wuber Eats (what a Mage and a buyer send each other)
-
-| Limit | Constant | Value | Where |
-|---|---|---|---|
-| While Delivering is on, a Mage's courier beacon goes out every this many seconds (and on a fee change; never while it is off; nothing is posted to public chat when it goes on). | `EATS.BEACON_EVERY` | 60 | `Wuber/Eats/Net.lua` |
-| A Mage has this many seconds to answer an order; no answer counts as busy and nothing is resent. | `EATS.ANSWER_WAIT` | 45 | `Wuber/Eats/Net.lua` |
-| After a cancel, a buyer waits this many seconds before the next order. (An order the Mage had not answered yet: only before the next one to the same Mage.) | `EATS.CANCEL_WAIT` | 30 | `Wuber/Eats/Net.lua` |
-| A buyer sends at most this many orders in any 10 minutes (3.0.0: not counting one that reached nobody, "No player named"). | `EATS.ORDERS_PER_10MIN` | 4 | `Wuber/Eats/Net.lua` |
-| (3.0.0) An order that reached nobody goes on to the next Mage with the same goods, for no more than the fee the buyer has read, at most this many times for one press (never in combat, never after an accept). | `EATS.PASS_ON` | 5 | `Wuber/Eats/Net.lua` |
-| At most this many orders wait on one Mage. | `EATS.WAITING_PER_MAGE` | 3 | `Wuber/Eats/Net.lua` |
-| A buyer has at most this many live orders. | `EATS.LIVE_ORDERS_PER_BUYER` | 1 | `Wuber/Eats/Net.lua` |
-| Only after the accept, and only to the order's other party, a position goes at most once per this many seconds (never saved; it stops at once on cancel, delivery or timeout). | `EATS.POSITION_EVERY` | 15 | `Wuber/Eats/Net.lua` |
-| At most this many positions per order, each way. | `EATS.POSITIONS_PER_ORDER` | 40 | `Wuber/Eats/Net.lua` |
-| The Mage pin fades after this many seconds without a position ... | `EATS.PIN_FADE` | 45 | `Wuber/Eats/Net.lua` |
-| ... and is hidden after this many. | `EATS.PIN_HIDE` | 180 | `Wuber/Eats/Net.lua` |
-| After orders to this many different Mages with no answer, a buyer is told orders are not getting through (nothing is resent in a loop). | `EATS.SILENT_MAGES` | 3 | `Wuber/Eats/Net.lua` |
-| (2.8.3) A buyer who comes to the Eats tab or presses something of Wuber Eats, or whose window opens on that tab with no Mage listed, sends one "any Mages?" ask on the channel at most once in this many seconds (never for a Mage, never in an instance or with an order on the go). | `EATS.ASK_EVERY` | 60 | `Wuber/Eats/Net.lua` |
-| (2.8.3) ... it is tried this long after the first try while the channel name is still being joined, then given up until the next opening. | `EATS.ASK_TRY` | 20 | `Wuber/Eats/Net.lua` |
-| An ask on the channel is answered by at most this many Delivering Mages, however many there are: those who have been silent on the channel longest (2.9.14 and older: by all of them) ... | `EATS.ASK_TOP` | 3 | `Wuber/Eats/Net.lua` |
-| ... the first of them answers with her normal beacon over the channel, at most once in this many seconds ... | `EATS.ASK_ANSWER_GAP` | 15 | `Wuber/Eats/Net.lua` |
-| ... the others only when their last beacon there is this many seconds old. Whoever has spoken too lately for that whispers it to the asker alone, by addon whisper. | `EATS.ASK_CALM` | 45 | `Wuber/Eats/Net.lua` |
-| ... so does everybody while another Mage's beacon went over the channel less than this many seconds ago. | `EATS.ASK_HUSH` | 3 | `Wuber/Eats/Net.lua` |
-| (Beacons this many seconds apart or less count as one moment: then the name decides who comes first.) | `EATS.ASK_TIE` | 2 | `Wuber/Eats/Net.lua` |
-| The direct ask, beside the channel: a buyer whose window stays open asks the Mages she knows and does not hear on the channel, by addon whisper, and her guild and group, from this many seconds after the first ask of this opening of the window, a press or the Ride page's own (never in combat; the channel ask's other rules hold). | `EATS.DIRECT_AFTER` | 8 | `Wuber/Eats/Net.lua` |
-| ... whispers go in one round in this many seconds at most. | `EATS.DIRECT_EVERY` | 60 | `Wuber/Eats/Net.lua` |
-| ... to at most this many known Mages a round (a name that bounced is left alone, as for a driver). | `EATS.DIRECT_MAX` | 5 | `Wuber/Eats/Net.lua` |
-| ... among them a listed Mage who has not been heard for this many seconds, or who did not answer the last ask on the channel (3.0.0: so that the list does not go on showing somebody who left; on a healthy channel nobody is asked). | `EATS.MISSED_AFTER` | 75 | `Wuber/Eats/Net.lua` |
-| ... the guild gets one such message, the group one, and a known Mage who did not answer one whisper, in this many seconds (guild and group only with that setting on; one answer each by whisper, from Delivering Mages only). | `EATS.MATES_EVERY` | 300 | `Wuber/Eats/Net.lua` |
-| A client keeps at most this many known Mages. | `EATS.MAGES_KEPT` | 10 | `Wuber/Eats/Net.lua` |
-| A Mage who was asked directly tells that player when she starts, pauses and stops, for this many seconds. | `EATS.ASKER_KEEP` | 330 | `Wuber/Eats/Net.lua` |
-| ... at most this many players. | `EATS.ASKERS_MAX` | 10 | `Wuber/Eats/Net.lua` |
-| ... and whispers at most this many "I deliver" beacons in any 60 seconds (one player at most one in `ASK_ANSWER_GAP` seconds; the whispered answers to asks on the channel count too). | `EATS.ANSWERS_PER_MIN` | 20 | `Wuber/Eats/Net.lua` |
-
-Every Eats message is under 80 bytes and goes through the shared send budget below; order messages go by addon whisper only, to one player.
-
-(3.0.0) Ride home, Trips and Drive never ask. A window that opens on the Eats tab asks by itself, once, at a random moment within a second, and not when a Mage is already listed nor during a ride or a booking. That ask goes only when nothing of the player's waits in the outbox or left it in the last second and at most 3 of the channel's 6 messages a minute are used, so it never delays a ride or a bounty; without such a moment within 30 seconds it goes as soon as the channel has room, and after a minute not at all. Somebody else's ask does not replace it: the Mages may have answered that player by whisper. A player who comes to the tab or presses something of Wuber Eats asks at once (Wuber/UI/Eats/Card.lua).
-
-Two more limits of the order flow (Wuber/Eats/Order.lua, in Eats.TUNE): a client answers a message about an order it no longer knows (a /reload forgets orders) with one cancel per order id, at most 20 such answers in a session (answeredMax); and an accepted order ends by itself after 30 minutes (orderMax), with one cancel to the other side.
-
 ## Guild and group (the hidden question to your guild and group; one message per route, in the shared send budget)
 
 | Limit | Constant | Value | Where |

@@ -94,8 +94,8 @@ test("setrows screen: a page left and opened again, and a value changed elsewher
 end)
 
 test("setrows screen: links into the page land on their row, in view", function()
-	local w, c, st = open("eats")
-	ok(H.visible(st.controls.eatsOff), "Wuber Eats")
+	local w, c, st = open("riding")
+	ok(H.visible(st.controls.flightOffers), "Riding")
 	T.clean(w)
 end)
 
