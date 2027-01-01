@@ -2197,11 +2197,11 @@ word comes from the client instead.
 | Wuber reads public chat channels (Trade, LookingForGroup, Services, World, General) and invites players who seem to want your place. It can misread messages, so set your place and stations correctly first, and expect the odd wrong invite. Turn it on? | Drive/Core.lua:280 | sentence |  |  | glossary: station |
 | Yes | Drive/Core.lua:419 (+5) | label |  |  |  |
 | %s can't change your settings. If it is yours, open Crew and switch on "This is my own character". | Drive/Core.lua:652 | format | s |  | glossary: crew |
-| Your old summoning addon's team had %d first name only: left out. Add them in Drive > Crew. | Drive/Core.lua:1354 | plural | d |  | glossary: crew |
-| Your old summoning addon's team had %d first names only: left out. Add them in Drive > Crew. | Drive/Core.lua:1354 | plural | d |  | glossary: crew |
+| Your old summoning addon's team had %d first name only: left out. Add them in Drive > Crew. | Drive/Core.lua:1364 | plural | d |  | glossary: crew |
+| Your old summoning addon's team had %d first names only: left out. Add them in Drive > Crew. | Drive/Core.lua:1364 | plural | d |  | glossary: crew |
 | services, trade, lookingforgroup, world, general | Drive/Core.lua:82 | pending, sentence |  |  |  |
 | services, trade, lookingforgroup | Drive/Core.lua:86 | pending, sentence |  |  |  |
-| our spot | Drive/Core.lua:1072 (+2) | pending, label |  |  |  |
+| our spot | Drive/Core.lua:1082 (+2) | pending, label |  |  |  |
 | The lowest fare on Wuber is %s. A driver's time is worth it. | Drive/Careful.lua:1123 (+1) | format | s |  | glossary: driver, fare |
 | how much | Drive/Careful.lua:27 (+2) | pending, label |  |  |  |
 | also carry | Drive/Careful.lua:31 (+2) | pending, label |  |  |  |

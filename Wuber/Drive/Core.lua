@@ -20,7 +20,7 @@
 -- Later: UI.Kit (StrataRank), Drive.Service (DR.SetOpt, DR.WhoShown, DR.RecentPaidSave/Load with the queue snapshot), Drive.Book (DR.BookOwn)
 -- Saves: W.Char().queue = { at, list, paid, with }; list holds joined+ riders and (AU24-36) riders still "queued",
 --   restored as queued, as old as their request is (askAge; old data has none: from the logout on).
--- Events: listens On PLAYER_LOGOUT, SPELLS_CHANGED, login; fires DRIVE, DRIVE_ALERT, DRIVE_CREW, DRIVE_REMOVED
+-- Events: listens On PLAYER_LOGOUT, PLAYER_LEAVING_WORLD, PLAYER_ENTERING_WORLD, SPELLS_CHANGED, login; fires DRIVE, DRIVE_ALERT, DRIVE_CREW, DRIVE_REMOVED
 -- Standalone: no
 -- Test: tests/drive/core_test.lua
 -- From: Drive_Core.lua 1-1043 (Wuber 2.2.1)
@@ -940,6 +940,13 @@ end
 -- Soul Shards and the ritual
 ---------------------------------------------------------------------------
 
+-- A loading screen (a boat, a summon): the game may count too few until the bags are there again. Until BAGS_LATE s after it, a count
+-- below the one from before is not believed: the one from before stands.
+local BAGS_LATE = 10
+local shardsSeen, zoning, zonedAt
+W.On("PLAYER_LEAVING_WORLD", function() zoning = true end)
+W.On("PLAYER_ENTERING_WORLD", function() if zoning then zoning, zonedAt = false, GetTime() end end) -- (not a login or a /reload)
+
 function DR.Shards(forName)
 	local sim = DR.SimHooks
 	if sim and sim.shards then
@@ -949,7 +956,10 @@ function DR.Shards(forName)
 	local count = (C_Item and C_Item.GetItemCount) or rawget(_G, "GetItemCount")
 	if type(count) ~= "function" then return nil end
 	local ok, n = pcall(count, DR.SHARD_ITEM)
-	return ok and num(n) or nil
+	n = ok and num(n) or nil
+	if n and shardsSeen and n < shardsSeen and (zoning or zonedAt and GetTime() - zonedAt < BAGS_LATE) then return shardsSeen end
+	shardsSeen = n or shardsSeen
+	return n
 end
 
 local function knownSpell(name)
