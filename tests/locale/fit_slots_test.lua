@@ -811,7 +811,7 @@ local function selfSizing(files)
 	-- the line that names the key does not say so. A key also used outside these files keeps the rule above.
 	local para, other = {}, {}
 	for _, f in ipairs(files) do
-		local into = f.rel:find("^UI/Stow/") and para or other
+		local into = other
 		local src = f.src
 		if into == other then -- outside Stowaways only a use that is not self-sizing counts (a settings row is)
 			local kept = {}

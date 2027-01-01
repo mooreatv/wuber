@@ -866,7 +866,7 @@ end
 
 -- What a queued channel message of a kind is replaced by: a newer one of the same group
 -- (a beacon by a beacon, a Q is not doubled, a bounty by the rider's newer bounty).
-local COALESCE = { Q = "ping", W = "bounty", H = "clickers", E = "eats", U = "baller" } -- (2.5.0) H: clickers wanted, never the beacon's key; (2.6.0) E: Wuber Eats courier beacon, never a driver's D; (2.8.2) U: BALLER shades, the newest state wins
+local COALESCE = { Q = "ping", W = "bounty", H = "clickers", U = "baller" } -- (2.5.0) H: clickers wanted, never the beacon's key; (2.8.2) U: BALLER shades, the newest state wins
 local lastBeaconState -- the state of the last channel beacon handed to the queue (#19)
 
 -- Sends a message to everyone on the channel: W.SendChannel("D", dest, mapID, ...).
@@ -899,11 +899,11 @@ function W.SendChannelOn(name, kind, ...)
 	return enqueue("CHANNEL", nil, kind, W.Encode(kind, ...), "test:" .. name:lower(), nil, nil, nil, name)
 end
 
--- The guild and group route's one send (Net.GroupRoute; E: Wuber Eats' ask, Eats.Mage): a Q, K or E on GUILD, PARTY or RAID, at the channel's priority and
+-- The guild and group route's one send (Net.GroupRoute): a Q or K on GUILD, PARTY or RAID, at the channel's priority and
 -- in the same queue and budget; a waiting one of the same route and kind is replaced by the newer. Not while this account
 -- can't send (it never uses the probe). Returns whether it was queued.
 function Mod.sendRoute(chan, kind, ...)
-	if not ROUTE[chan] or (kind ~= "Q" and kind ~= "K" and kind ~= "E") or W.net.cantSend then return false end
+	if not ROUTE[chan] or (kind ~= "Q" and kind ~= "K") or W.net.cantSend then return false end
 	local text = W.Encode(kind, ...)
 	if not text or #text > 250 then return false end
 	return enqueue(chan, nil, kind, text, "route:" .. chan .. ":" .. kind, nil, nil, true)
@@ -1071,10 +1071,10 @@ end
 
 -- The kinds that are not whispered to a player whose name has just bounced, for as long as Net.Rides' back-off for her
 -- runs (Net.Base Mod.away; any whisper from her ends it): the questions, answers, names and lists of finding each other, and
--- the two that go to every driver asked lately (B "booked", W a bounty), and Wuber Eats' ask and whispered beacon (E). A ride's own messages always go, and so does a
+-- the two that go to every driver asked lately (B "booked", W a bounty). A ride's own messages always go, and so does a
 -- whisper Leylines hands over (its own rules decide who is asked again: asking a name once more is how it tells a real
 -- driver from an invented one).
-local HELD_BACK = { Q = true, K = true, D = true, X = true, M = true, Z = true, B = true, W = true, E = true }
+local HELD_BACK = { Q = true, K = true, D = true, X = true, M = true, Z = true, B = true, W = true }
 
 -- Sends a message by addon whisper to one player: W.SendTo("Anita Lift", "R", id, ...).
 -- A queued S (or P, or G, or A) for the same ride and player is replaced by the newer one. Returns

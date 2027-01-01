@@ -15,7 +15,7 @@ local Mod = W.Module("Features.BagMarks.Feature", {})
 W.Feature({
 	id = "bagmarks",
 	folder = "BagMarks",
-	about = "Wuber's small mark on conjured food, conjured water and Soul Shards in Baganator's bags, through Baganator's public corner"
+	about = "Wuber's small mark on Soul Shards in Baganator's bags, through Baganator's public corner"
 		.. " widget API (none of its code is here); nothing without Baganator. The player moves it or takes it off in Baganator's own"
 		.. " icon settings, so Wuber's Settings has no row for it.",
 	on = true,

@@ -22,7 +22,6 @@ local SCREENS = {
 	{ "consolebody.end", "consolebody_cards.left", "consolebody_provider.many", "slots_console.last", "slots_console_runner.open", "slots_console_scroll.casting", "slots_raid.queue" },
 	{ "crew.others", "crew_wizard.asked", "customers.many", "customers_note.asks", "earnings.split_long", "messages_blocked.many", "sheets.pick_several" },
 	{ "queue.friend", "queue_mini.friend", "queue_raid.list", "mini.more", "mini_offer.week", "bird.faster" },
-	{ "eats.buyer", "eats.many", "slots_eats_order.eight", "slots_eats_handover.invite", "slots_eats_mage.five" },
 }
 
 -- each(shot id, script, texts with a name, texts with a box in them). A screen is opened once, with Cyrillic names; then the same labels get

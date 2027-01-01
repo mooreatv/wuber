@@ -2,9 +2,7 @@
 -- own functions and reads Wuber's own frames; nothing is sent, nothing secure or protected is touched, and nothing outside
 -- the game sends input. Each check writes one named result line to WuberLabDB.look270[character] (tools\labreport prints
 -- "== 2.7.0 look"), with the value it saw; a failed one is also a "look" in the Auto check.
---   Auto check screens (a270_*): today's Stowaway places for both factions and every pool spot's position, the shelf, a real
---   pickup of one creature per game where the character stands (the Lab pretends the spot is here; three misses first, the
---   portal, the Passenger list, then all put back), the eyes, the new Settings switches,
+--   Auto check screens (a270_*): no town of the other faction offered, the new Settings switch,
 --   the flight map page and row, Oops' hold, and a line for what is not built yet.
 --   Passive, at every flight map the player opens: the game's own list against Wuber's "still needed" list, and the card.
 -- A part of Wuber that is missing is "skip", never an error. New file: restart the game once.
@@ -72,12 +70,6 @@ local function restore()
 	undos = {}
 end
 local function undo(f) undos[#undos + 1] = f end
-
-local function patch(t, k, v)
-	local old = rawget(t, k)
-	rawset(t, k, v)
-	undo(function() rawset(t, k, old) end)
-end
 
 local function deep(v)
 	if type(v) ~= "table" then return v end
@@ -161,78 +153,13 @@ local function onScreen(S, text)
 end
 
 ---------------------------------------------------------------------------
--- Stowaways: the pool's places, for both factions, from data alone
+-- The places: no town of the other faction is offered, from data alone
 ---------------------------------------------------------------------------
 
-local DAYS = 30
-
-local function poolSpot(S, place, side)
-	local fallback
-	for _, p in ipairs(type(S.POOL) == "table" and S.POOL or {}) do
-		if p.name == place then
-			if p.side == side or p.side == "B" then return p end
-			fallback = p
-		end
-	end
-	return fallback
-end
-
-check({ id = "a270_stow_factions",
-	title = "Stowaways: today's and the next 30 days' places are safe for Horde and Alliance (data only)",
-	run = function(W, st)
-		local S = mod(W, "Stow")
-		if not (S and has(S, "Spots") and has(S, "Day") and has(S, "Now")) then return "Stowaways is not in this Wuber" end
-		st.S, st.day = S, S.Day(S.Now())
-		return st.day and true or "no server time"
-	end,
-	judge = function(W, st, out)
-		local S = st.S
-		for _, side in ipairs({ "H", "A" }) do
-			local slots, bad = 0, {}
-			for day = st.day, st.day + DAYS do
-				local spots = S.Spots(day, side)
-				for _, s in ipairs(spots and spots.slots or {}) do
-					slots = slots + 1
-					local p = poolSpot(S, s.place, side)
-					local why
-					if not p then why = "not in the pool"
-					elseif p.side ~= "B" and p.side ~= side then why = "a " .. p.side .. " place"
-					elseif has(W, "PlaceUsable") and has(W, "ExactPlace") then
-						local place = W.ExactPlace(s.place)
-						if place and not W.PlaceUsable(place, side) then why = "the other faction's town" end
-					end
-					if why and #bad < 5 then bad[#bad + 1] = ("day %d %s: %s"):format(day - st.day, s.place, why) end
-				end
-			end
-			local ok = slots > 0 and #bad == 0
-			verdict(out, "stow_faction_safe_" .. side, ok and "pass" or "fail",
-				("%d spots over %d days, %s"):format(slots, DAYS + 1, ok and "none unsafe" or (#bad > 0 and table.concat(bad, "; ") or "no spots at all")))
-		end
-		-- every spot of the pool a side can ever be given: it has a position to walk to, and is not the other side's town
-		if type(S.POOL) == "table" and has(W, "ExactPlace") and has(W, "PlaceWorld") then
-			for _, side in ipairs({ "H", "A" }) do
-				local total, bad, unread = 0, {}, {}
-				for _, p in ipairs(S.POOL) do
-					if p.side == side or p.side == "B" then
-						total = total + 1
-						local place = W.ExactPlace(p.name)
-						local pin = type(S.PINS) == "table" and S.PINS[p.name] or nil
-						local why
-						-- reachable from data: a zone by its map, a town or door by its spot on a map or its own position
-						local spot = place and num(place.mapID) and (place.kind == "zone" or (num(place.x) and num(place.y)))
-						if not (spot or pin) then why = "no position"
-						elseif place and has(W, "PlaceUsable") and not W.PlaceUsable(place, side) then why = "the other faction's town" end
-						if why then bad[#bad + 1] = p.name .. ": " .. why
-						elseif place and not pin and place.kind ~= "zone" and not W.PlaceWorld(place) then unread[#unread + 1] = p.name end
-					end
-				end
-				verdict(out, "stow_pool_reachable_" .. side, total > 0 and #bad == 0 and "pass" or "fail",
-					("%d spots in the pool, %s%s"):format(total, #bad == 0 and "each with a position, none the other faction's"
-						or table.concat(bad, "; ", 1, math.min(#bad, 5)),
-						#unread == 0 and "" or ("; the game gives no distance for " .. #unread .. " (their name still counts): "
-							.. table.concat(unread, ", ", 1, math.min(#unread, 5)))))
-			end
-		end
+check({ id = "a270_places",
+	title = "Places: no town of the other faction is offered (data only)",
+	run = function() return true end,
+	judge = function(W, _, out)
 		if has(W, "PlaceUsable") and type(W.PLACES) == "table" then
 			for _, side in ipairs({ "H", "A" }) do
 				local towns, bad = 0, {}
@@ -251,346 +178,17 @@ check({ id = "a270_stow_factions",
 	end })
 
 ---------------------------------------------------------------------------
--- Stowaways: the shelf
----------------------------------------------------------------------------
-
-local function stow(W)
-	local S = mod(W, "Stow")
-	if not (S and has(S, "OpenShelf") and has(S, "ShowDemo")) then return nil, "Stowaways' screens are not in this Wuber" end
-	if has(S, "IsOn") and not S.IsOn() then return nil, "Stowaways is switched off in Settings" end
-	return S
-end
-
-check({ id = "a270_stow_shelf",
-	title = "Stowaways: the shelf lists today's open spots",
-	run = function(W, st)
-		local S, why = stow(W)
-		if not S then return why end
-		st.S = S
-		return S.OpenShelf() and true or "the shelf did not open"
-	end,
-	judge = function(W, st, out)
-		local S = st.S
-		local spots, day, now = S.Today()
-		if not spots then return verdict(out, "stow_shelf", "skip", "no timetable yet (side or time unknown)") end
-		local list = S.Visible(spots, now)
-		local S0 = X.scan(W)
-		local missing = {}
-		for _, s in ipairs(list) do
-			local label = has(W, "PlaceLabel") and W.PlaceLabel(s.place) or s.place
-			if not onScreen(S0, label) then missing[#missing + 1] = label end
-		end
-		verdict(out, "stow_shelf", #missing == 0 and "pass" or "fail",
-			("%d spots out now (day %s); %s"):format(#list, tostring(day), #missing == 0 and "each one's place is on the shelf"
-				or "not on the shelf: " .. table.concat(missing, ", ")))
-	end })
-
----------------------------------------------------------------------------
--- Stowaways: the two games, played through the stage's own mouse and update scripts
----------------------------------------------------------------------------
-
-local STEP, CHUNK, LIMIT = 0.05, 300, 12000
-
-local function script(f, name)
-	if type(f) ~= "table" or type(f.GetScript) ~= "function" then return nil end
-	return f:GetScript(name)
-end
-
-local function fire(f, name, ...)
-	local fn = script(f, name)
-	if fn then fn(f, ...) end
-	return fn ~= nil
-end
-
----------------------------------------------------------------------------
--- The real pickup, where the character stands: the Lab pretends one of today's spots is here (Stow.LabSpotOverride, which
--- Stowaways reads only while this Lab is loaded), presses the shelf's own button, plays the game and reads the list.
--- Everything saved by it is put back; a copy is kept in WuberLabDB first, so a /reload in the middle puts it back too.
----------------------------------------------------------------------------
-
-local function putBack()
-	local snap = type(L.db) == "table" and L.db.stowSnap or nil
-	local W = W_()
-	if type(snap) ~= "table" or not (W and type(W.db) == "table") then return end
-	W.db.stow = snap.account
-	if snap.who == L.me then
-		local char = has(W, "Char") and W.Char() or nil
-		if type(char) ~= "table" then return end
-		char.stow = snap.char
-	end
-	L.db.stowSnap = nil
-end
-
-L.OnLogin(function() L.After(1, function() L.Safe("2.7.0 put Stowaways back", putBack) end) end)
-
-local function openSpot(S, W, st, game)
-	local spots, day, now = S.Today()
-	if not spots then return "no timetable yet (side or time unknown)" end
-	for _, s in ipairs(S.Open(spots, now)) do
-		local c = S.BY_ID[s.creature]
-		if c and c.game == game and not s.surprise then
-			st.spot, st.day, st.creature = s, day, s.creature
-			return true
-		end
-	end
-	return "no creature with this game is out just now"
-end
-
--- the shelf's "Pick it up" button for the spot, as the player would press it
-local function pickButton(shelf, id)
-	for _, row in ipairs(type(shelf) == "table" and shelf.rows or {}) do
-		if type(row.spot) == "table" and row.spot.id == id and row:IsShown() then
-			return row.pick:IsShown() and row.pick or nil
-		end
-	end
-	return nil
-end
-
-local function openStage(W, st, game)
-	local S = st.S
-	local char = has(W, "Char") and W.Char() or nil
-	if type(W.db) ~= "table" or type(char) ~= "table" then return "Wuber's saved data is not loaded" end
-	local why = openSpot(S, W, st, game)
-	if why ~= true then return why end
-	putBack() -- (a copy left over from a run that was cut off)
-	L.db.stowSnap = { who = L.me, account = deep(W.db.stow), char = deep(char.stow) }
-	undo(function()
-		rawset(S, "LabSpotOverride", nil)
-		pcall(putBack)
-		if has(S, "RefreshShelf") then pcall(S.RefreshShelf) end
-		if has(W.UI, "Show") then pcall(W.UI.Show, "home") end
-	end)
-	char.stow = nil -- (nothing counts as picked up today while the check runs)
-	if has(W, "Sound") then patch(W, "Sound", function() end) end -- (a fast game would be a burst of notes)
-	if type(W.FX) == "table" and has(W.FX, "Play") then patch(W.FX, "Play", function() end) end
-	rawset(S, "LabSpotOverride", st.spot.place)
-	local here = S.Here(st.spot)
-	if not here.here then return "Wuber does not take the pretend spot here (" .. tostring(here.reason or "no switch in this Wuber") .. ")" end
-	local open = S.OpenStage
-	local frame
-	patch(S, "OpenStage", function(...)
-		frame = open(...)
-		return frame
-	end)
-	local draw, shelf = S.ExploreShelf, nil
-	patch(S, "ExploreShelf", function(...)
-		local room, made = draw(...)
-		shelf = made or shelf
-		return room, made
-	end)
-	if has(W.UI, "Show") then W.UI.Show("home") end -- (a shelf already open would not be drawn again)
-	if not S.OpenShelf() then return "the shelf did not open" end
-	local button = pickButton(shelf, st.spot.id)
-	st.pressed = button ~= nil and (X.press(button))
-	local s = frame and frame.wuberStage
-	if not s or not s.game then
-		st.noStage = button and "the button opened no game" or "no Pick it up button on the shelf for this spot"
-		return true
-	end
-	st.s, st.steps, st.errors = s, 0, num(S.errors) or 0
-	st.had = has(S, "Entry") and S.Entry(st.creature) and (num(S.Entry(st.creature).n) or 0) or 0
-	return true
-end
-
-local function noteEased(st)
-	local g = st.s.game
-	if g and g.eased and not st.eased then
-		st.eased = { at = g.misses, said = st.s.statusText }
-	end
-end
-
--- Give it a lift: lose the ring three times (pad kept away from the creature), then keep the pad under it
-local function liftStep(W, st)
-	local s = st.s
-	local g = s.game
-	for _ = 1, CHUNK do
-		g = s.game
-		if not g or (g.done and not s.pay) then return true end
-		local update = script(s.frame, "OnUpdate")
-		if not update then return true end
-		if not g.done then
-			local follow = g.misses >= 3 or g.progress <= 0.3 and not st.drop
-			if g.progress > 0.3 and g.misses < 3 then st.drop = true end
-			if g.progress <= 0 then st.drop = false end
-			local hold
-			if follow then hold = g.h < g.y - 44 else hold = g.y < 196 end
-			if hold ~= st.held then
-				st.held = hold
-				fire(s.area, hold and "OnMouseDown" or "OnMouseUp", "LeftButton")
-			end
-		end
-		update(s.frame, STEP)
-		if s.portal and s.portal:IsShown() then st.portal = true end
-		noteEased(st)
-		st.steps = st.steps + 1
-		if st.steps >= LIMIT then return true end
-	end
-	return false
-end
-
--- Repeat the address: a wrong rune three times, then the right ones
-local function addressStep(W, st)
-	local s = st.s
-	for _ = 1, CHUNK do
-		local g = s.game
-		if not g or (g.done and not s.pay) then return true end
-		if not g.done and g.phase == "listen" then
-			local right = g.sequence[g.pos + 1]
-			local rune = right
-			if g.misses < 3 then rune = right % 4 + 1
-			elseif g.eased and g:hint() then
-				st.hint = g:hint() == right
-			end
-			fire(s.runes[rune], "OnClick", "LeftButton")
-			noteEased(st)
-		end
-		-- (fetched after the click: the last rune swaps the game's script for the payoff's)
-		local update = script(s.frame, "OnUpdate")
-		if not update then return true end
-		update(s.frame, STEP)
-		if s.portal and s.portal:IsShown() then st.portal = true end
-		noteEased(st)
-		st.steps = st.steps + 1
-		if st.steps >= LIMIT then return true end
-	end
-	return false
-end
-
-local function judgeGame(W, st, out, game)
-	local S, s = st.S, st.s
-	verdict(out, "stow_" .. game .. "_pickup", st.pressed and s and "pass" or "fail",
-		("%s pretended here: %s"):format(tostring(st.spot.place), st.pressed and s and "Pick it up pressed on the shelf, the game opened"
-			or st.noStage or "the button did not press"))
-	if not s then return end
-	local g = s.game
-	local e = st.eased
-	verdict(out, "stow_" .. game .. "_eases", e and e.at >= 3 and e.said and e.said ~= "" and "pass" or "fail",
-		e and ("eased after %d misses, said \"%s\""):format(e.at, tostring(e.said):sub(1, 80)) or ("never eased (%d misses)"):format(g and g.misses or -1))
-	if game == "address" then
-		verdict(out, "stow_address_hint", st.hint and "pass" or "fail", st.hint and "the next rune glows as a hint" or "no hint after easing")
-	end
-	local card = s.card
-	local shown = card and card:IsShown() and card.sticker and card.sticker:IsShown()
-	verdict(out, "stow_" .. game .. "_finishes", g and g.done and shown and "pass" or "fail",
-		("game %s after %d steps; payoff card %s"):format(g and g.done and "finished" or "not finished", st.steps, shown and "with its sticker" or "not shown"))
-	verdict(out, "stow_" .. game .. "_portal", st.portal and "pass" or "fail",
-		st.portal and "the portal opened for it" or "no portal during the payoff")
-	verdict(out, "stow_" .. game .. "_saved", S.Got(st.day, st.spot.id) and "pass" or "fail",
-		S.Got(st.day, st.spot.id) and "marked as picked up here today" or "not marked as picked up")
-	local c = S.BY_ID and S.BY_ID[st.creature]
-	local entry = has(S, "Entry") and S.Entry(st.creature)
-	local listed = false
-	local listButton = card and card.list
-	if entry and listButton and X.press(listButton) then -- (the card's own "Passenger list" button)
-		listed = onScreen(X.scan(W), c and c.name or st.creature)
-	end
-	verdict(out, "stow_" .. game .. "_in_list", entry and (num(entry.n) or 0) == st.had + 1 and listed and "pass" or "fail",
-		("%s: list count %d to %d, %s on the Passenger list page"):format(c and c.name or st.creature, st.had,
-			entry and (num(entry.n) or 0) or 0, listed and "shown" or "not shown"))
-	local errors = (num(S.errors) or 0) - st.errors
-	if errors > 0 then verdict(out, "stow_" .. game .. "_errors", "fail", errors .. " Lua errors inside Stowaways while playing") end
-end
-
-for _, v in ipairs({
-	{ "lift", "Give it a lift", liftStep },
-	{ "address", "Repeat the address", addressStep },
-}) do
-	check({ id = "a270_stow_" .. v[1], maxWait = 30,
-		title = "Stowaways: a real pickup where you stand, " .. v[2] .. " with three misses, then the Passenger list (put back after)",
-		run = function(W, st)
-			local S, why = stow(W)
-			if not S then return why end
-			if not has(S, "OpenStage") then return "no game page (Stow.OpenStage)" end
-			if L.InCombat() then return "not in combat" end
-			if not (has(S, "Here") and has(S, "OpenShelf") and has(S, "ExploreShelf")) then return "Stowaways' screens are not in this Wuber" end
-			if has(S, "Blocked") and S.Blocked() then return "cannot look for a Stowaway just now (" .. S.Blocked() .. ")" end
-			st.S = S
-			return openStage(W, st, v[1])
-		end,
-		step = function(W, st)
-			if not st.s then return true end
-			return v[3](W, st)
-		end,
-		judge = function(W, st, out) judgeGame(W, st, out, v[1]) end })
-end
-
----------------------------------------------------------------------------
--- The eyes: the window is moved round the resting cursor, the stage's own update looks
----------------------------------------------------------------------------
-
-local PLACES = { { -220, 0 }, { 220, 0 }, { 0, -220 }, { 0, 220 } }
-
-local function sign(v) return v > 0 and 1 or (v < 0 and -1 or 0) end
-
-check({ id = "a270_stow_eyes",
-	title = "Stowaways: the creature's eyes follow the cursor (the window moves round a resting mouse)",
-	run = function(W, st)
-		local S, why = stow(W)
-		if not S then return why end
-		local get = rawget(_G, "GetCursorPosition")
-		local ok, mx, my = pcall(type(get) == "function" and get or error)
-		if not ok or not num(mx) or not num(my) then return "the game gives no cursor position" end
-		local frame = S.ShowDemo("lift")
-		local s = frame and frame.wuberStage
-		local win = W.UI.state and W.UI.state.win
-		if not (s and win and s.creature and has(s.creature, "Eyes")) then return "the stage or the window is missing" end
-		undo(function() pcall(S.HideDemo) end)
-		local points = {}
-		for i = 1, win:GetNumPoints() do points[i] = { win:GetPoint(i) } end
-		undo(function()
-			if #points == 0 then return end
-			win:ClearAllPoints()
-			for _, p in ipairs(points) do win:SetPoint(unpack(p)) end
-		end)
-		patch(win, "IsMouseOver", function() return true end)
-		if has(W, "Sound") then patch(W, "Sound", function() end) end
-		st.s, st.win, st.mx, st.my = s, win, mx, my
-		return true
-	end,
-	judge = function(W, st, out)
-		local s, win = st.s, st.win
-		local c = s.creature
-		local up = num(rawget(_G, "UIParent"):GetEffectiveScale()) or 1
-		local ws = num(win:GetEffectiveScale()) or up
-		local tried, right, said = 0, 0, {}
-		for _, d in ipairs(PLACES) do
-			win:ClearAllPoints()
-			win:SetPoint("CENTER", UIParent, "BOTTOMLEFT", (st.mx / up + d[1]) * up / ws, (st.my / up + d[2]) * up / ws)
-			fire(s.frame, "OnUpdate", 0.04)
-			local scale = num(c:GetEffectiveScale())
-			local cx, cy = c:GetCenter()
-			if scale and scale > 0 and num(cx) and num(cy) then
-				local ex, ey = c:Eyes()
-				local dx, dy = st.mx / scale - cx - ex, st.my / scale - cy - ey
-				local axis, look = dx, num(c.ox)
-				if math.abs(dy) > math.abs(dx) then axis, look = dy, num(c.oy) end
-				if math.abs(axis) > 20 and look then
-					tried = tried + 1
-					if sign(look) == sign(axis) then right = right + 1 end
-					said[#said + 1] = ("cursor %+.0f, eyes %+.1f"):format(axis, look)
-				end
-			end
-		end
-		local status = tried < 2 and "skip" or (right == tried and "pass" or "fail")
-		verdict(out, "stow_eyes", status, ("%d of %d looks toward the cursor (%s)"):format(right, tried, table.concat(said, "; ")))
-	end })
-
----------------------------------------------------------------------------
 -- The new Settings rows: each switch pressed, then pressed back
 ---------------------------------------------------------------------------
 
 local ROWS = {
-	{ key = "stowOff", name = "settings_stowaways", what = "Stowaways", part = "Stow" },
-	{ key = "stowEasy", name = "settings_easy_pickups", what = "Easy pickups", part = "Stow" },
 	{ key = "flightMapCard", name = "settings_flight_map_card", what = "Explore", part = "FlightMap" },
 }
 
 check({ id = "a270_settings",
-	title = "Settings: the new switches (Stowaways, Easy pickups, Explore) flip and come back",
+	title = "Settings: the Explore switch flips and comes back",
 	run = function(W, st)
 		if not has(W.UI, "OpenSettings") then return "no Settings" end
-		keep(W.db, "stowOff")
-		keep(W.db, "stowEasy")
 		keep(W.db, "flightMapCard")
 		return W.UI.OpenSettings() and true or "Settings did not open"
 	end,
@@ -598,7 +196,7 @@ check({ id = "a270_settings",
 		local controls = W.UI.settings and W.UI.settings.controls or {}
 		for _, row in ipairs(ROWS) do
 			local t = controls[row.key]
-			local built = row.part == "Stow" and mod(W, "Stow") or row.part == "FlightMap" and mod(W.UI, "FlightMap")
+			local built = row.part == "FlightMap" and mod(W.UI, "FlightMap")
 			if not built then
 				verdict(out, row.name, "skip", row.what .. " is not in this Wuber")
 			elseif not (type(t) == "table" and has(t, "get")) then
@@ -607,16 +205,10 @@ check({ id = "a270_settings",
 				local before = t.get()
 				local ok, why = X.press(t)
 				local after = t.get()
-				local easy = ""
-				if row.key == "stowEasy" and has(W.Stow, "NewGame") then
-					local g = W.Stow.NewGame("lift", "common", 1, { easy = W.Stow.Easy() })
-					easy = ("; a new game starts %s"):format(g and g.eased and "eased" or "normal")
-					if g and (g.eased and true or false) ~= (after and true or false) then ok, why = false, "a new game ignores it" end
-				end
 				X.press(t)
 				local back = t.get()
 				verdict(out, row.name, ok and after ~= before and back == before and "pass" or "fail",
-					("%s %s, pressed %s, pressed back %s%s%s"):format(row.what, tostring(before), tostring(after), tostring(back), easy,
+					("%s %s, pressed %s, pressed back %s%s"):format(row.what, tostring(before), tostring(after), tostring(back),
 						ok and "" or (" (" .. tostring(why) .. ")")))
 			end
 		end
@@ -1328,8 +920,7 @@ check({ id = "a270_not_built",
 
 -- the 2.7.0 screens with translated words join the language round
 if type(L.LANG_RUN) == "table" then
-	for _, id in ipairs({ "stow_shelf", "stow_stage_lift", "stow_stage_address", "stow_payoff", "stow_list",
-		"flightmap_page", "flightmap_one", "flightmap_row" }) do
+	for _, id in ipairs({ "flightmap_page", "flightmap_one", "flightmap_row" }) do
 		L.LANG_RUN[#L.LANG_RUN + 1] = id
 	end
 end

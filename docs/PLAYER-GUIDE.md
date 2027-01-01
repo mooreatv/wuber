@@ -24,7 +24,7 @@ After an update:
 
 **How to open Wuber.** Type `/wuber` (or `/ride`), click the minimap button, or use the key set in the game's Key Bindings list, "Wuber" section, "Open or close Wuber" (**full restart**). The minimap button is on by default. Left-click it to open or close Wuber, and drag it to move it. `/wuber minimap` shows or hides it, and the "Ask or search" box in Settings finds it too.
 
-Ride, Trips, Drive and Eats are tabs at the bottom; Eats is where you order food and water from Mages. The Settings cog and the close button are at the top right. Gold is for prices and for the one main button on a screen, violet is for what you picked, and red is the only warning colour.
+Ride, Trips and Drive are tabs at the bottom. The Settings cog and the close button are at the top right. Gold is for prices and for the one main button on a screen, violet is for what you picked, and red is the only warning colour.
 
 1. **Choose an open driver on Ride.** In Simple mode, Ride shows the open drivers and one main button. Each driver has a row with their picture, name, price, a "Ride" button and a heart, which shows when you point at the row. Type a driver's whole name to find that driver. If nobody is open, the ride search page has "Tell me when one opens".
 

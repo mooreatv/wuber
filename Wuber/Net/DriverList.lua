@@ -220,10 +220,10 @@ local function bestBefore(a, b)
 	return tieBefore(a, b)
 end
 
--- Warlock summon drivers only (excludes any Mage / Wuber Eats / raid beacon if ever present).
+-- Warlock summon drivers only (excludes any Mage / raid beacon if ever present).
 local function isSummonDriver(d)
 	if type(d) ~= "table" then return false end
-	if d.eats == true or d.isEats == true or d.kind == "eats" or d.service == "eats" or d.mode == "raid" then return false end
+	if d.mode == "raid" then return false end
 	if type(d.class) == "string" and d.class:upper() == "MAGE" then return false end
 	return true
 end

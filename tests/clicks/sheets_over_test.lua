@@ -40,13 +40,11 @@ end)
 for _, u in ipairs({
 	{ "a login tip", "heard", {}, function(c) c.W.Mod("UI.Tips").ShowNow() return c.W.Mod("UI.Tips").Card() end },
 	{ "the guide", "heard", {}, function(c, w) guide(w, c) return c.W.UI.state.coach end },
-	-- the Mage's advert goes into a public channel: the worst of these to send by mistake
-	{ "a login tip on the Mage's page", "mage", {}, function(c) c.W.Mod("UI.Tips").ShowNow() return c.W.Mod("UI.Tips").Card() end },
 }) do
 	local name = u[1]
 	test("clicks sheets: " .. name .. " that grew over a button with the mouse on it: the button under it does nothing", function()
 		local w, c, s = C[u[2]](u[3])
-		local pill = u[2] == "mage" and c.W.Eats.AdvertTarget() or s.heardPool[1].button
+		local pill = s.heardPool[1].button
 		local card = u[4](c, w)
 		ok(card and H.visible(card), "the card is up")
 		card:ClearAllPoints()

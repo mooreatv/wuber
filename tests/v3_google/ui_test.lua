@@ -1,7 +1,6 @@
 -- 3.0.0: the window, the minimap and the places beside other addons and in the real game's own ways.
 local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
-local E = dofile(T.dir .. "/eats/lib.lua")(T)
 
 test("google ui: the two keys stand in a section named Wuber of the game's key list, with no empty line", function()
 	local w = T.newWorld()
@@ -121,22 +120,4 @@ test("google ui: on a square minimap the icon stands on the edge, not on the map
 		end
 		T.clean(w)
 	end
-end)
-
-test("google ui: the Wuber Eats mark is no button of its own on the minimap for an addon that gathers those", function()
-	local w = T.newWorld()
-	local m = E.mage(w, T.ANA)
-	local b = T.rider(w, T.BEA, { class = "WARRIOR" })
-	T.settle(w)
-	m:setBag(5350, 40)
-	m:setBag(5349, 20)
-	m.W.Eats.SignUp()
-	m.W.Eats.SetDelivering(true)
-	w:advance(8)
-	local mark = b.env.WuberEatsMinimapMark
-	ok(mark and H.visible(mark), "control: the mark shows")
-	for _, kid in ipairs({ b.env.Minimap:GetChildren() }) do
-		ok(kid ~= mark, "the mark is found among the minimap's buttons")
-	end
-	T.clean(w)
 end)

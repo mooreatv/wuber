@@ -176,25 +176,3 @@ test("v300 trade: summoned, here, and paid before this window noted the landing:
 	eq(c.prepaid, true)
 	T.clean(w)
 end)
-
-test("v300 trade: the price of a Mage's food is no fare handed back", function()
-	local w, d, DR, b = scene({ DAN })
-	local c = P.row(d, DAN)
-	c.paid = 5000
-	local real = d.W.Eats.IsOrderMage
-	d.W.Eats.IsOrderMage = function(k) return k == P.key(DAN) end
-	local function pay()
-		ok(w:openTrade(d, b[1]))
-		w:typeTradeMoney(d.player, 0, 20, 0)
-		w:tradeAccept(b[1])
-		w:tradeAccept(d)
-		w:advance(4)
-	end
-	d.player.money = 100000
-	pay()
-	eq(c.paid, 5000, "food")
-	d.W.Eats.IsOrderMage = real
-	pay()
-	eq(c.paid, 3000, "control: gold handed back")
-	T.clean(w)
-end)

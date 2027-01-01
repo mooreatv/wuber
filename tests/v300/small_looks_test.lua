@@ -61,23 +61,3 @@ test("v300 small looks: a drifting light that left at the top comes back from no
 	ok(worst < 0.1, "the brightest of them at its first moment: " .. worst)
 	T.clean(w)
 end)
-
-test("v300 small looks: a Stowaway goes in: how it is played is gone, and the portal has its picture of full size", function()
-	local L = dofile(T.dir .. "/ui/stow/lib.lua")(T)
-	local w, c, S = L.load()
-	local s = L.stage(w, c, S, "s1")
-	ok(s.hint:IsVisible(), "control: the words are there while it is played")
-	local px
-	s.portal:HookScript("OnShow", function(self) px = px or self:GetEffectiveScale() end)
-	local x, y = L.centre(s.area)
-	for _ = 1, 3000 do -- (the button is held while the pad is under the creature's place)
-		local g = s.game
-		if s.pay then break end
-		if g.h + g.speed * 0.15 < g.creature * 388 - 44 then c:hold(x, y, 0.06) else w:advance(0.06) end
-	end
-	ok(s.pay, "control: it goes in")
-	ok(not s.hint:IsVisible(), "the words are gone")
-	ok(s.portal:IsVisible() and s.portal:GetScale() < 0.5, "control: the portal opens from small")
-	ok(px and px > s.area:GetEffectiveScale() * 0.9, "it was first seen at " .. tostring(px))
-	T.clean(w)
-end)

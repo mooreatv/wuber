@@ -4,7 +4,7 @@
 local function setUp(g)
 	local W, d = g.W, g.data
 	W.SetAdvanced(true)
-	W.db.suggestions, W.db.groupFinder, W.db.heardSellers, W.db.eatsOff = false, false, false, true
+	W.db.suggestions, W.db.groupFinder, W.db.heardSellers = false, false, false
 	W.HelperStatus = function() return "none" end
 	W.Ruleset = function() return d.mine end
 	W.RulesetDoubt = function() return d.doubt end

@@ -193,7 +193,7 @@ for _, class in ipairs({ "WARRIOR", "WARLOCK" }) do
 			w:advance(4)
 			local ui, names = c.W.UI.state, {}
 			for _, tab in ipairs(ui.tabs) do if H.visible(tab.button) then names[#names + 1] = tab.name end end
-			eq(#names, 4, when .. ": " .. table.concat(names, " "))
+			eq(#names, 3, when .. ": " .. table.concat(names, " "))
 			eq(c.W.Char().driveTab, nil, "no mark is needed for it")
 			for _, tab in ipairs(ui.tabs) do if tab.name == "Drive" then c:clickOn(tab.button) end end
 			w:advance(1)

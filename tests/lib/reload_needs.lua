@@ -44,7 +44,6 @@ Needs.KNOWN = {
 	["Net/Inbox.lua"] = { ["Net.Fit"] = FIT, ["Net.ChannelSpread"] = SPREAD, ["Net.Call"] = CALL },
 	["Net/ChannelSlots.lua"] = { ["Net.Call"] = CALL },
 	["Drive/Rank.lua"] = { ["Net.Counts"] = "the player's own count goes on as it did, without the check of its pace, until the restart" },
-	["Eats/Mage.lua"] = { CountBelieved = COUNT },
 	["FX/Moments.lua"] = { ["UI.Gift"] = GIFT },
 	["UI/Moments.lua"] = { ["UI.Gift"] = GIFT },
 	["UI/Rider/Done.lua"] = { ["UI.Gift"] = GIFT },

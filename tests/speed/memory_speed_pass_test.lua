@@ -142,31 +142,3 @@ test("speed: nil is never handed to the client's secret check; a value still is"
 	eq(s.n - asked, 2, "a string and a number are still asked about")
 	T.clean(w)
 end)
-
-test("speed: today's Stowaways timetable is worked out once and kept", function()
-	local w, c = Scenes.world(H, { drivers = 0, trips = 0 })
-	local Stow = c.W.Stow
-	ok(type(Stow) == "table" and type(Stow.Spots) == "function", "Stowaways is built in")
-	local day = 20440
-	local a = Stow.Spots(day, "H")
-	ok(a and #a.slots > 0, "a timetable")
-	ok(Stow.Spots(day, "H") == a, "the same day and side again: the kept one, not a new one")
-	local other = Stow.Spots(day, "A")
-	ok(other ~= a and other.side == "A", "the other side has its own")
-	ok(Stow.Spots(day, "H") == a, "and the first side's is still kept")
-	local nextDay = Stow.Spots(day + 1, "H")
-	ok(nextDay ~= a and nextDay.day == day + 1, "a new day is worked out")
-	local again = Stow.Spots(day, "H")
-	eq(#again.slots, #a.slots, "the old day worked out again has the same slots")
-	for i, s in ipairs(a.slots) do
-		eq(again.slots[i].id .. "@" .. again.slots[i].place .. "@" .. again.slots[i].from, s.id .. "@" .. s.place .. "@" .. s.from, "slot " .. i)
-	end
-	collectgarbage("collect")
-	collectgarbage("stop")
-	local k0 = collectgarbage("count")
-	for _ = 1, 200 do Stow.Spots(day, "H") end
-	local kb = collectgarbage("count") - k0
-	collectgarbage("restart")
-	ok(kb < 20, "200 looks at today's timetable allocate under 20 KB (was about 1 MB): " .. math.floor(kb))
-	T.clean(w)
-end)

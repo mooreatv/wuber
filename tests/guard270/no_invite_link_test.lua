@@ -23,7 +23,7 @@ end
 test("no invite link: none in the addon, the website, the README, the streamer kit, the release texts and the CurseForge page", function()
 	local seen = {}
 	for _, path in ipairs(filesWith("wuber.io")) do seen[path:match("^[^/]+")] = true end
-	for _, place in ipairs({ "Wuber", "site", "README.md", "streamer-kit", "release", "docs" }) do ok(seen[place], "control: the search reads " .. place) end
+	for _, place in ipairs({ "Wuber", "site", "streamer-kit", "release" }) do ok(seen[place], "control: the search reads " .. place) end
 	local bad = {}
 	for _, path in ipairs(filesWith("discord.gg", "discord.com/invite", "discordapp.com/invite")) do
 		if path ~= EXAMPLE then bad[#bad + 1] = path end

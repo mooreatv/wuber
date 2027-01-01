@@ -2213,7 +2213,6 @@ do
 				r.riding11c = {
 					simpleHideShare = not hasText(simpleTexts, "Share drivers with my guild and group"),
 					simpleHideHeard = not hasText(simpleTexts, "Show sellers heard in chat"),
-					simpleKeepEats = hasText(simpleTexts, "Wuber Eats"),
 					advShowShare = hasText(advTexts, "Share drivers with my guild and group"),
 					keptValues = gsKept,
 				}
@@ -2302,11 +2301,11 @@ do
 				out[#out + 1] = result("11c Riding Simple vs Advanced", "skip", "Riding settings check did not run", "263-11c")
 			elseif rd.broke then
 				out[#out + 1] = result("11c Riding Simple vs Advanced", "look", "check broke: " .. rd.broke, "263-11c")
-			elseif rd.simpleHideShare and rd.simpleHideHeard and rd.simpleKeepEats and rd.advShowShare and rd.keptValues then
-				out[#out + 1] = result("11c Riding Simple vs Advanced", "pass", "proved Simple mode hides Share drivers and Show sellers while keeping Wuber Eats, and Advanced restores them with saved values", "263-11c")
+			elseif rd.simpleHideShare and rd.simpleHideHeard and rd.advShowShare and rd.keptValues then
+				out[#out + 1] = result("11c Riding Simple vs Advanced", "pass", "proved Simple mode hides Share drivers and Show sellers, and Advanced restores them with saved values", "263-11c")
 			else
-				out[#out + 1] = result("11c Riding Simple vs Advanced", "look", ("hideShare=%s hideHeard=%s keepEats=%s advShare=%s kept=%s"):format(
-					tostring(rd.simpleHideShare), tostring(rd.simpleHideHeard), tostring(rd.simpleKeepEats),
+				out[#out + 1] = result("11c Riding Simple vs Advanced", "look", ("hideShare=%s hideHeard=%s advShare=%s kept=%s"):format(
+					tostring(rd.simpleHideShare), tostring(rd.simpleHideHeard),
 					tostring(rd.advShowShare), tostring(rd.keptValues)), "263-11c")
 			end
 			local d15 = r.drive15vig
@@ -2343,9 +2342,9 @@ do
 			return out
 		end })
 
-	-- a_264_checks: local-only 2.6.4 checks (04 pioneer wiring, the Eats tab of 3.0.0, 06a driving trophy shelf, 07 realm type)
+	-- a_264_checks: local-only 2.6.4 checks (04 pioneer wiring, the tab bar of 3.0.0, 06a driving trophy shelf, 07 realm type)
 	screen({ id = "a_264_checks", side = "settings",
-		title = "2.6.4 local checks: Realm type, Pioneer wiring, Eats tab, Driving Trophy shelf",
+		title = "2.6.4 local checks: Realm type, Pioneer wiring, tab bar, Driving Trophy shelf",
 		run = function(W)
 			return P.settings(W, function() return true end)
 		end,
@@ -2393,23 +2392,20 @@ do
 					ok = type(ri) == "table" and type(W.PIONEERS) == "table" and type(W.PIONEER_LEFT) == "number",
 				}
 			end)
-			-- (3.0.0) the bottom row is Ride, Trips, Drive, Eats; "Find clickers" has no tab, and asks nobody by itself
-			guarded(r, "eatsTab", function()
+			-- (3.0.0) the bottom row is Ride, Trips, Drive; "Find clickers" has no tab, and asks nobody by itself
+			guarded(r, "tabRow", function()
 				if fn(UI, "CloseSettings") then UI.CloseSettings(true) end
-				local opened = fn(UI, "Show") and UI.Show("eats")
+				if fn(UI, "Show") then UI.Show("home") end
 				local names, ui = {}, uiState(W)
 				for _, tab in ipairs(ui and ui.tabs or {}) do if tab.button and shown(tab.button) then names[#names + 1] = tostring(tab.name) end end
 				local row, why = table.concat(names, " "), nil
-				local on = type(W.Eats) == "table" and fn(W.Eats, "IsOn") and W.Eats.IsOn() == true
 				if type(W.Clickers) == "table" and W.Clickers.Asking() then
 					why = "Wuber asks for clickers though nobody pressed the button"
-				elseif row ~= (on and "Ride Trips Drive Eats" or "Ride Trips Drive") then
+				elseif row ~= "Ride Trips Drive" then
 					why = "the bottom row is " .. row
-				elseif on and opened ~= true then
-					why = "the Eats tab did not open"
 				end
 				if fn(UI, "Show") then UI.Show("settings") end
-				r.eatsTab = { ok = why == nil, why = why, note = "the bottom row is " .. row }
+				r.tabRow = { ok = why == nil, why = why, note = "the bottom row is " .. row }
 			end)
 			-- (12 Dec 2026) the Trophy shelf is UI.OpenShelf (module UI.Rider.Shelf) over the Trips tab; 2.6.4 gave it the Driving
 			-- group. Before, this asked for a module "UI.Shelf", a name Wuber never had, so the row could only say false.
@@ -2468,7 +2464,7 @@ do
 			end
 			checkRow("realm07", "2.6.4 Realm type", "264-07")
 			checkRow("pioneer04", "2.6.4 Pioneer wiring", "264-04")
-			checkRow("eatsTab", "3.0.0 Eats tab", "300-eats")
+			checkRow("tabRow", "3.0.0 tab bar", "300-tabs")
 			checkRow("shelf06a", "2.6.4 Driving Trophy shelf", "264-06a")
 			return out
 		end })
@@ -2683,128 +2679,6 @@ do
 			checkRow("surname762", "2.6.5 Early leaver surname", "265-762")
 			checkRow("tall09h", "2.6.5 Tall window", "265-09h")
 			return out
-		end })
-
-	-- a_eats_inn_fast: Wuber Eats faster delivery at an Inn (buyer card + Mage accepted offer console, local stubs restored)
-	screen({ id = "a_eats_inn_fast", side = "rider",
-		title = "Wuber Eats Inn fast: buyer and Mage accepted cards show resting hints, Scroll line and Ask button",
-		run = function(W)
-			return runOf("home")(W)
-		end,
-		post = function(W)
-			local d = data()
-			d.eatsInn = {}
-			local r = d.eatsInn
-			guarded(r, "check", function()
-				local Eats = type(W.Eats) == "table" and W.Eats or nil
-				if not (Eats and fn(Eats, "HomeCard") and fn(Eats, "Console") and fn(Eats, "IsResting")
-					and fn(Eats, "BuyerInGroup") and fn(Eats, "SetBuyerResting") and fn(Eats, "HasScrollReady")) then
-					r.check = { skip = "Eats Inn fast helpers not available" } return
-				end
-				local upf = rawget(_G, "UIParent")
-				local cf = rawget(_G, "CreateFrame")
-				if not (upf and type(cf) == "function") then
-					r.check = { skip = "no UIParent/CreateFrame" } return
-				end
-				local savedEats, savedDb = {}, {}
-				local keys = { "IsOn", "CardState", "IsMage", "SignedUp", "Delivering", "Couriers", "SilentText",
-					"MyOrder", "Offers", "Stock", "IsResting", "BuyerInGroup", "HasScrollReady", "ActiveOrder", "InviteBlock",
-					"FindLines", "PinView" }
-				for _, k in ipairs(keys) do savedEats[k] = Eats[k] end
-				if type(W.db) == "table" then
-					savedDb.eatsCard = W.db.eatsCard
-					savedDb.eatsOff = W.db.eatsOff
-				end
-				local holder = cf("Frame", nil, upf)
-				holder:SetSize(360, 900)
-				holder:SetPoint("CENTER")
-				local okRun, errRun = pcall(function()
-					if type(W.db) == "table" then W.db.eatsCard, W.db.eatsOff = true, false end
-					local resting = false
-					local inGroup = false
-					local scrollReady = true
-					local buyerOrder = { id = "labinn1", role = "buyer", mage = "mia-lab", mageName = "Miarosalind",
-						state = "accepted", mageScroll = true, fee = 5000, at = 1, rows = { { item = "w", stacks = 1 } } }
-					local mageOrder = { id = "labinn2", role = "mage", buyer = "bea-lab", buyerName = "Bea",
-						map = 1411, level = 37, state = "accepted", fee = 5000, at = 1, acceptedAt = 0,
-						buyerResting = false, rows = { { item = 8077, stacks = 1 } } }
-					Eats.IsOn = function() return true end
-					Eats.CardState = function() return "on" end
-					Eats.SilentText = function() return nil end
-					Eats.Couriers = function() return {} end
-					Eats.IsResting = function() return resting end
-					Eats.BuyerInGroup = function() return inGroup end
-					Eats.HasScrollReady = function() return scrollReady end
-					-- Buyer card: non-resting vs resting (with scroll) and hidden (no scroll)
-					Eats.IsMage = function() return false end
-					Eats.MyOrder = function() return buyerOrder end
-					local card = Eats.HomeCard(holder, 320)
-					local btWait = visibleTexts(card)
-					local waitKey = own(W, "Faster delivery: wait at an Inn or in a city.")
-					local atKey = own(W, "You're at an Inn: your Mage can reach you fast.")
-					r.buyerWait = hasText(btWait, waitKey) and not hasText(btWait, atKey)
-					resting = true
-					Eats.RefreshCard()
-					local btAt = visibleTexts(card)
-					r.buyerAt = hasText(btAt, atKey) and not hasText(btAt, waitKey)
-					buyerOrder.mageScroll = false
-					Eats.RefreshCard()
-					local btNoScroll = visibleTexts(card)
-					r.buyerNoScroll = not hasText(btNoScroll, waitKey) and not hasText(btNoScroll, atKey)
-					callm(card, "Hide")
-					-- Mage console: buyer not resting vs resting + in group, with scrollReady true and false
-					Eats.IsMage = function() return true end
-					Eats.SignedUp = function() return true end
-					Eats.Delivering = function() return true end
-					Eats.MyOrder = function() return nil end
-					Eats.Stock = function() return { water = 20, food = 0, byHand = false, rows = { { id = 8077, kind = "water", count = 20 } } } end
-					Eats.Offers = function() return { mageOrder } end
-					Eats.ActiveOrder = function() return mageOrder end
-					Eats.InviteBlock = function() return inGroup and "grouped" or nil end
-					local mNot = own(W, "Buyer is not at an Inn.")
-					local mAt = own(W, "Buyer is at an Inn.")
-					local mScroll = own(W, "Your buyer is at an Inn: Scroll of Liminal Passage gets you there fast.")
-					local mAsk = own(W, "Ask to meet at an Inn")
-					local con = Eats.Console(holder, 320)
-					local mtWait = visibleTexts(con)
-					r.mageWait = hasText(mtWait, mNot) and hasText(mtWait, mAsk) and not hasText(mtWait, mAt) and not hasText(mtWait, mScroll)
-					scrollReady = false
-					Eats.RefreshConsole()
-					local mtWaitNoScroll = visibleTexts(con)
-					r.mageWaitNoScroll = hasText(mtWaitNoScroll, mNot) and not hasText(mtWaitNoScroll, mAsk) and not hasText(mtWaitNoScroll, mAt) and not hasText(mtWaitNoScroll, mScroll)
-					scrollReady = true
-					mageOrder.buyerResting = true
-					inGroup = true
-					Eats.RefreshConsole()
-					local mtAt = visibleTexts(con)
-					r.mageAt = hasText(mtAt, mAt) and hasText(mtAt, mScroll) and not hasText(mtAt, mNot) and not hasText(mtAt, mAsk)
-					scrollReady = false
-					Eats.RefreshConsole()
-					local mtAtNoScroll = visibleTexts(con)
-					r.mageAtNoScroll = hasText(mtAtNoScroll, mAt) and not hasText(mtAtNoScroll, mScroll) and not hasText(mtAtNoScroll, mNot) and not hasText(mtAtNoScroll, mAsk)
-					r.check = { ok = r.buyerWait and r.buyerAt and r.buyerNoScroll and r.mageWait and r.mageWaitNoScroll and r.mageAt and r.mageAtNoScroll }
-				end)
-				for _, k in ipairs(keys) do Eats[k] = savedEats[k] end
-				if type(W.db) == "table" then
-					W.db.eatsCard = savedDb.eatsCard
-					W.db.eatsOff = savedDb.eatsOff
-				end
-				callm(holder, "Hide")
-				if not okRun then error(errRun, 0) end
-			end)
-			return true
-		end,
-		verify = function()
-			local r = data().eatsInn
-			if not r or type(r.check) ~= "table" then return "skip", "a_eats_inn_fast did not run" end
-			if r.check.skip then return "skip", r.check.skip end
-			if r.check.broke then return "look", "check broke: " .. r.check.broke end
-			if r.check.ok then
-				return "pass", "buyer card and Mage console switched cleanly between resting and non-resting states (stubs restored)"
-			end
-			return "look", ("buyerWait=%s buyerAt=%s buyerNoScroll=%s mageWait=%s mageWaitNoScroll=%s mageAt=%s mageAtNoScroll=%s"):format(
-				tostring(r.buyerWait), tostring(r.buyerAt), tostring(r.buyerNoScroll),
-				tostring(r.mageWait), tostring(r.mageWaitNoScroll), tostring(r.mageAt), tostring(r.mageAtNoScroll))
 		end })
 
 	-- Auto check: Summon callout setting default (OFF), Settings toggle row, and read-only helper gating.

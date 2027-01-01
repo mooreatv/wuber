@@ -3,10 +3,9 @@
 -- plays when the game will not play the file.
 local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
-local E = dofile(T.dir .. "/eats/lib.lua")(T)
 local OWN = "Interface\\AddOns\\Wuber\\Media\\sound\\"
 
-local FILES = { "ride_request", "driver_yes", "summon_ready", "paid", "tap", "error", "food_on_way", "food_arrived", "baller_mode", "glow_up_bronze",
+local FILES = { "ride_request", "driver_yes", "summon_ready", "paid", "tap", "error", "baller_mode", "glow_up_bronze",
 	"glow_up_silver", "glow_up_gold", "wuber_hour", "chat_lead", "payment_ready", "milestone" }
 
 -- how often c heard this file since n
@@ -26,7 +25,7 @@ local function rider(name, spot)
 	return w, c, c.W
 end
 
-test("own sounds: sixteen files in the package, each an Ogg Vorbis file, and no other", function()
+test("own sounds: fourteen files in the package, each an Ogg Vorbis file, and no other", function()
 	local there = {}
 	for _, name in ipairs(FILES) do
 		there[name .. ".ogg"] = true
@@ -124,33 +123,6 @@ test("own sounds: a tap, and what did not work: the driver's own alert sounds on
 	W.db.driverSounds = "off"
 	W.Fire("DRIVE_ALERT", "Crew is full again", "warn")
 	eq(#c.sounds, n + 1, "Driver sounds off: silent")
-	done(w)
-end)
-
-test("own sounds: food: the buyer hears that it is on its way and that it is here, the Mage neither", function()
-	local w = T.newWorld()
-	local m = E.mage(w, T.ANA)
-	local b = T.rider(w, T.BEA, { class = "WARRIOR" })
-	T.settle(w)
-	m:setBag(5350, 40)
-	m:setBag(5349, 20)
-	m.W.Eats.SignUp()
-	m.W.Eats.SetDelivering(true)
-	w:advance(20)
-	local nb, nm = #b.sounds, #m.sounds
-	local id = b.W.Eats.PlaceOrder(b.W.Key(T.ANA), { { item = "w", stacks = 2 } })
-	ok(id, "ordered")
-	w:advance(1)
-	eq(heard(b, "food_on_way", nb), 0, "not before the yes")
-	m.W.Eats.AcceptOrder(id)
-	w:advance(1)
-	eq(heard(b, "food_on_way", nb), 1, "on its way")
-	eq(heard(b, "food_arrived", nb), 0, "not here yet")
-	b.W.Eats.MarkDelivered(id, "test")
-	b.W.Eats.MarkDelivered(id, "test")
-	w:advance(1)
-	eq(heard(b, "food_arrived", nb), 1, "it is here, once")
-	eq(heard(m, "food_on_way", nm) + heard(m, "food_arrived", nm), 0, "the Mage hears neither")
 	done(w)
 end)
 

@@ -13,8 +13,6 @@ drawn	"Zap! Going up!"
 drawn	%d (%s)
 drawn	%d Mage delivering
 drawn	%d Mages delivering
-drawn	%d Stowaway out today
-drawn	%d Stowaways out today
 drawn	%d Warlock
 drawn	%d Wuber player checked for drivers
 drawn	%d Wuber players checked for drivers
@@ -193,7 +191,6 @@ drawn	50 Rides
 drawn	67s summons for an hour, and riders see you first.
 drawn	7 days
 drawn	A Mage can bring you food and water.
-drawn	A Stowaway is here!
 drawn	A Warlock friend
 drawn	A Warlock friend or your own Warlock summons
 drawn	A Warlock of level 20+ who knows the summoning spell
@@ -410,7 +407,6 @@ drawn	Daylight
 drawn	Daylight Deluxe
 drawn	Decline
 drawn	Deliver as a Mage
-drawn	Deliver it with Wuber Eats: riders order from you, and you set your own fee.
 drawn	Delivering is paused while you are Away.
 drawn	Delivering: off
 drawn	Delivering: on
@@ -822,7 +818,7 @@ drawn	One summon at no charge, up to %s.
 drawn	One summon later at no charge from your crew, instead of a refund
 drawn	Only casting with a Soul Shard
 drawn	Only in Wuber
-drawn	Only the driver you booked, or the Mage bringing your Wuber Eats order; nobody else.
+drawn	Only the driver you booked; nobody else.
 drawn	Only the player you just whispered from "Heard in chat", once, for 5 minutes.
 drawn	Only when I open it
 drawn	Only when a scroll cast is seen during a summon.
@@ -1000,7 +996,6 @@ drawn	Round corners
 drawn	Run a summoning service
 drawn	Run the setup again
 drawn	Running
-drawn	STOWAWAYS
 drawn	Said no
 drawn	Save
 drawn	Save two crew members in Crew first.
@@ -1108,7 +1103,6 @@ drawn	Stay open
 drawn	Stay put
 drawn	Stop
 drawn	Stop driving
-drawn	Stowaways
 drawn	Streaming: hide names
 drawn	Streaming: login cover marker
 drawn	Stronger
@@ -1351,7 +1345,6 @@ drawn	World
 drawn	World Walker
 drawn	World map: best with the free OpenMap addon.
 drawn	Wuber %s · summons on demand · wuber.io /wuber opens this app.
-drawn	Wuber Eats: on/off
 drawn	Wuber Helper is a free Windows app that keeps the driver list fresh on every layer.
 drawn	Wuber Helper is installed, but no character is ticked in it.
 drawn	Wuber Helper is running, but its list is for %s, and Wuber doesn't know this character's server type yet.

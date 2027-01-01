@@ -4,7 +4,7 @@ local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 local M = assert(loadfile(T.dir .. "/v3_explore/made_up.lua"))()
 
--- a rider with Wuber open. o: known (which flight paths), seen (continents), spots, drivers, stowOff, shut (Wuber is not open yet)
+-- a rider with Wuber open. o: known (which flight paths), seen (continents), drivers, shut (Wuber is not open yet)
 local function rider(o)
 	o = o or {}
 	local w = T.newWorld()
@@ -13,8 +13,6 @@ local function rider(o)
 	local W = r.W
 	W.db.coach = true
 	W.db.fold = { v = 1, pages = {}, narrow = true }
-	if o.stowOff then W.db.stowOff = true end
-	M.spots(W, o.spots or {})
 	M.flights(W, o.known or 3, o.seen)
 	M.drivers(W, o.drivers or {})
 	if o.shut then return w, r, W end
@@ -39,20 +37,19 @@ local function done(w)
 	T.clean(w)
 end
 
-test("v3 explore data: every lacked flight path is on the page once, with a driver, with a creature, or as a name", function()
-	local w, _, W, Mod = rider({ drivers = M.PRICES, spots = M.day() })
+test("v3 explore data: every lacked flight path is on the page once, with a driver, or as a name", function()
+	local w, _, W, Mod = rider({ drivers = M.PRICES })
 	local d = Mod.Data()
 	local lacked, seen = 0, {}
 	for _, c in pairs(W.FlightKnown.Gaps().perContinent) do lacked = lacked + #c.missing end
 	ok(lacked > 10)
-	for _, list in ipairs({ d.open, d.none, d.names }) do
+	for _, list in ipairs({ d.open, d.names }) do
 		for i, it in ipairs(list) do
 			ok(not seen[it.id], "once: " .. it.title)
 			seen[it.id] = true
 			if list ~= d.names then eq(it.first, i == 1) end
 			if list == d.open then ok(it.price and (it.place or it.key), it.title .. " has a fare and a click") end
-			if list == d.none then ok(it.both and it.creature and not (it.place or it.key), it.title .. " is worth two") end
-			if list == d.names then ok(not it.both and not (it.place or it.key)) end
+			if list == d.names then ok(not (it.place or it.key)) end
 		end
 	end
 	local n = 0
@@ -67,7 +64,7 @@ end)
 test("v3 explore data: nothing counted, one continent, all learned", function()
 	local w, _, W, Mod = rider({ seen = {} })
 	local d = Mod.Data()
-	eq(#d.goals + #d.open + #d.none + #d.names, 0)
+	eq(#d.goals + #d.open + #d.names, 0)
 	eq(d.big, "Open any flight map once.")
 	M.flights(W, 3, { [1] = 1 })
 	d = Mod.Data()
@@ -82,11 +79,11 @@ test("v3 explore data: nothing counted, one continent, all learned", function()
 end)
 
 test("v3 explore data: reading it saves nothing and sends nothing", function()
-	local w, r, W, Mod = rider({ drivers = M.PRICES, spots = M.day() })
+	local w, r, W, Mod = rider({ drivers = M.PRICES })
 	local function sent() return #(w.addonLog or {}) + #(w.whispers or {}) + #(w.chatPosts or {}) end
 	W.db.explore, W.db.hints = nil, nil
 	local before = sent()
-	for _, arg in ipairs({ "page", "row", "chip", { card = true } }) do Mod.Data(arg ~= "page" and arg or nil) end
+	for _, arg in ipairs({ "page", "row", { card = true } }) do Mod.Data(arg ~= "page" and arg or nil) end
 	eq(W.db.explore, nil)
 	eq(W.db.hints, nil)
 	eq(sent(), before)
@@ -111,13 +108,9 @@ test("v3 explore: a click on a path with a driver says so before the page is dra
 end)
 
 test("v3 explore: a path nobody drives to does nothing when it is clicked", function()
-	local w, r, W = rider({ spots = M.day() })
+	local w, r, W = rider()
 	local s = page(w, W)
 	eq(#s.open.rows, 0)
-	ok(#s.none.rows > 0)
-	s.column:Reveal(s.none.rows[1])
-	w:advance(1)
-	r:clickOn(s.none.rows[1])
 	s.column:Reveal(s.names.cells[1])
 	w:advance(1)
 	r:clickOn(s.names.cells[1])
@@ -127,7 +120,7 @@ test("v3 explore: a path nobody drives to does nothing when it is clicked", func
 end)
 
 test("v3 explore: rows are all as tall as the tallest, and no word leaves its room", function()
-	local w, _, W = rider({ drivers = M.PRICES, spots = M.day() })
+	local w, _, W = rider({ drivers = M.PRICES })
 	local s = page(w, W)
 	local rows = s.open.rows
 	ok(#rows >= 3, #rows .. " rows")
@@ -140,7 +133,7 @@ test("v3 explore: rows are all as tall as the tallest, and no word leaves its ro
 end)
 
 test("v3 explore: the page scrolls to its last word, and the portal rests while it is out of view", function()
-	local w, r, W = rider({ drivers = M.PRICES, spots = M.day() })
+	local w, r, W = rider({ drivers = M.PRICES })
 	local s = page(w, W)
 	local c = s.column
 	ok(c.scroll.max > 0, "there is more below")
@@ -159,23 +152,8 @@ test("v3 explore: the page scrolls to its last word, and the portal rests while 
 	done(w)
 end)
 
-test("v3 explore: with Stowaways off the flight map stands alone, the portal its own", function()
-	local w, r, W = rider({ stowOff = true })
-	local s = page(w, W)
-	ok(s.top:IsShown() and s.top.portal:IsVisible())
-	eq(s.shelf, nil)
-	eq(words(s.head), "")
-	for _, t in ipairs(r:visibleTexts()) do ok(not t:find("Stowaway"), t) end
-	W.db.stowOff = nil
-	M.spots(W, M.day())
-	W.UI.Show("home")
-	s = page(w, W)
-	ok(s.shelf and s.shelf:IsVisible() and not s.top:IsShown(), "switched on: they are there")
-	done(w)
-end)
-
 test("v3 explore: a name nobody drives to tells the rest in its tooltip", function()
-	local w, r, W = rider({ spots = {} })
+	local w, r, W = rider()
 	local s = page(w, W)
 	local cell = s.names.cells[1]
 	s.column:Reveal(cell)
@@ -206,7 +184,7 @@ test("v3 explore: no card of it is left, and the page opens from the row alone",
 end)
 
 test("v3 explore blocks: the row stands in one place of Ride, whatever it says", function()
-	local w, _, W = rider({ spots = M.day({ [1] = { from = 3, to = 4 } }) })
+	local w, _, W = rider()
 	W.db.explore = { opened = true }
 	local UI = W.UI
 	local host = W.UI.state.win or UI.GetTab("Ride")
@@ -215,16 +193,9 @@ test("v3 explore blocks: the row stands in one place of Ride, whatever it says",
 		local part = UI.BlockPart("home", "explore", host)
 		return part and part:IsShown() and part.label:GetText() .. ": " .. part.line:GetText() or nil
 	end
-	ok(row():find("^FLIGHT MAP: Flight map %d+ of %d+ "), "a flight map counted: " .. tostring(row()))
+	ok(row():find("^FLIGHT MAP: %d+ of %d+ flight paths$"), "a flight map counted: " .. tostring(row()))
 	W.Char().fly = nil
-	ok(row():find("^STOWAWAYS: %d+ Stowaways? out today$"), "Stowaways alone: " .. tostring(row()))
-	M.spots(W, M.day({ [2] = { here = M.HERE } }))
-	eq(row(), "STOWAWAYS: A Stowaway is here!", "one is here")
-	W.db.stowOff = true
 	eq(row(), nil, "nothing to say")
-	W.db.stowOff = nil
-	local chip = UI.BlockPart("where", "explore_chip", host)
-	ok(chip:IsShown() and chip.kind == "here")
 	done(w)
 end)
 
@@ -238,7 +209,7 @@ local function light(row)
 end
 for _, view in ipairs({ "list", "where" }) do
 	test("v3 explore row: Wuber opens on Home: no solid light over the row's words, a soft one under the mouse (" .. view .. ")", function()
-		local w, r, W = rider({ spots = M.day() })
+		local w, r, W = rider()
 		W.UI.Toggle(false)
 		w:advance(1)
 		W.SetAdvanced(view == "list")
@@ -273,7 +244,7 @@ end
 -- (the same light was as good as solid: white under white words at night, dark under dark words in Daylight)
 for _, theme in ipairs({ "classic", "daylight" }) do
 	test("v3 explore row: Wuber opens on Home in " .. theme .. ": the row's words read at 4.5 to 1, over night and over snow", function()
-		local w, r, W = rider({ spots = M.day(), shut = true })
+		local w, r, W = rider({ shut = true })
 		local Drawn = assert(loadfile(T.dir .. "/lib/drawn_contrast.lua"))(T)
 		local Wear = dofile(T.dir .. "/gallery/wear.lua")
 		local seen, bad = 0, {}

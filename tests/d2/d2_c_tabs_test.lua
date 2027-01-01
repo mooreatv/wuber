@@ -10,7 +10,6 @@ local function openWindow(wide, old)
 	if old then r.W.Theme.PICTURES = nil end -- (the 2.9 handset: a /reload straight after the update)
 	T.settle(w)
 	r.W.db.coach = true
-	r.W.Eats.SetOn(false) -- (3.0.0: the Eats tab goes with it: this is the three-tab bar; tests/v3_eats_tab/tabs_test.lua has all four)
 	r.W.UI.Toggle(true)
 	w:advance(3)
 	return w, r, r.W.UI.state, r.W.UI
@@ -107,8 +106,7 @@ test("d2 c: the chosen tab has a violet glyph and a violet word, the others are 
 			local lr, lg, lb = b.label:GetTextColor()
 			ok(b.picture and not b.label:IsShown() or colourIs(Th, lr, lg, lb, c), when .. ": " .. tab.name .. "'s word is " .. c)
 			local gr, gg, gb, ga = b.glyph:GetVertexColor()
-			-- (3.0.0: Eats has the courier's head, a picture in its own colours: its word says which tab is open)
-			ok(tab.name == "Eats" and gr == 1 and gg == 1 and gb == 1 or colourIs(Th, gr, gg, gb, c), when .. ": " .. tab.name .. "'s glyph is " .. c)
+			ok(colourIs(Th, gr, gg, gb, c), when .. ": " .. tab.name .. "'s glyph is " .. c)
 			ok((ga or 1) > 0.99, when .. ": drawn solid")
 			local fills = 0
 			for _, t in ipairs({ b:GetRegions() }) do

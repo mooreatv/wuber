@@ -171,14 +171,11 @@ W.On("CHAT_MSG_ADDON", function(prefix, text, chan, sender, _, _, localID, chanN
 	if chan == "WHISPER" then BeaconsMod.reached(key) end -- (2.9.14: whispers go both ways between us)
 	if chan == "GUILD" or chan == "PARTY" or chan == "RAID" then
 		-- the guild and group route (Net.GroupRoute): only a Q (answered by whisper, the asker never pushed to), a K
-		-- (names to ask, never shown) and Wuber Eats' ask (E, Eats.Mage). Everything else here is dropped: no D or X counted, no contact, no K back, no
+		-- (names to ask, never shown). Everything else here is dropped: no D or X counted, no contact, no K back, no
 		-- channel mark, nothing printed. Old Wuber drops both, as it drops anything over these chats.
-		if (kind == "Q" or kind == "K" or kind == "E") and db().groupShare ~= false then
+		if (kind == "Q" or kind == "K") and db().groupShare ~= false then
 			if W.RINGS_ON and W.Mod("Net.RingGuard").drop(key, kind, chan) then return end -- rings
-			if kind == "E" then -- (Wuber Eats' "any Mages?": a Delivering Mage answers it by whisper)
-				local h = netHandler(kind)
-				if h then h(addr, name, key, f, chan, viaComm, proto) end
-			elseif kind == "Q" then
+			if kind == "Q" then
 				heardWhisperPing(addr, key, true)
 			else
 				heardGossip(key, f, true, chan == "GUILD" and "guild" or "group")

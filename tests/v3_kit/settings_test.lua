@@ -153,6 +153,7 @@ for _, ver in ipairs({ "2.8.2", "2.9.0", "2.9.9" }) do
 		end
 		local w3 = world()
 		local n = login(w3, disk(saved))
+		saved.mageTip = nil -- (5.1.0: a switch of Wuber Eats, cleared with the rest of it)
 		eq(T.list(differ(saved, n.W.db, "", {}), "\n"), "", "every saved value is the same")
 		holds(w3, n, "now")
 		n.W.UI.Toggle(true) w3:advance(3)

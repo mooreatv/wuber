@@ -22,7 +22,6 @@
 -- "/wuber updates [on|off]" turns the newer-version note on or off (WuberDB.updateNotes); alone, says which it is.
 -- "/wuber fx [off|light|on]" sets the effects level (WuberDB.fx: "off", "light", or "full"); alone, says which it is.
 -- "/wuber theme [id|list|test|setup|cb on|off|particles off|low|medium|high]" switches Living Themes and effects.
--- "/wuber eats off" / "/wuber eats on" switches Wuber Eats off or on at once (WuberDB.eatsOff; also Settings > Riding).
 -- "/wuber why" lists what is hidden right now (Skip the bird, an invite, ...) and the first rule that hides each, one line each.
 --
 -- Older words still work, quietly, and are not advertised anywhere:
@@ -825,8 +824,6 @@ local function run(msg)
 		W.Safe("emblem", W.Emblem.Command, rest)
 	elseif cmd == "language" and type(W.Locale) == "table" and type(W.Locale.Command) == "function" then
 		W.Safe("language", W.Locale.Command, rest)
-	elseif cmd == "eats" and type(W.Eats) == "table" and type(W.Eats.Command) == "function" then
-		W.Safe("eats", W.Eats.Command, rest) -- (2.6.0) /wuber eats on | off: Wuber Eats' saved switch (Eats/Switch.lua)
 	elseif cmd == "feature" and type(W.FeatureCommand) == "function" and W.FeatureCommand(rest) then
 		return -- (a word that names no feature goes on as a place, below)
 	elseif cmd == "xmas" then
@@ -857,7 +854,7 @@ local MOD_PARTS = { { "UI.Bird", "Show" }, { "UI.Tips", "ShowNow" }, { "UI.Rider
 -- such a file has no file number, one with a file the game knows has (seen in game 27 Dec 2026, docs/RELOAD-PROOF.md; SetTexture answers
 -- true for both). NEWEST_PICTURE: the picture that came last, one name is enough. A release with a new picture names it here. Only a clear
 -- nil counts, and only from a game that has a number for a picture every Wuber brings: a player with all files is never asked to restart.
-local NEWEST_PICTURE, OLD_PICTURE = "eats_sign", "icon"
+local NEWEST_PICTURE, OLD_PICTURE = "fx\\gift", "icon"
 local function fileNumber(name)
 	testTexture:SetTexture("Interface\\AddOns\\Wuber\\Media\\" .. name)
 	local id = testTexture:GetTextureFileID()
@@ -906,7 +903,7 @@ function W.MissingParts()
 	-- (3.0.0) the new pictures (Media/v3): the game finds them only when it starts, and Theme/Pictures.lua with them. Until then
 	-- T.HasArt() says no and everything is drawn with the older ones
 	if type(W.Theme) ~= "table" or type(W.Theme.HasArt) ~= "function" or not W.Theme.HasArt() then out[#out + 1] = "Theme_Pictures" end
-	if pictureMissing() then out[#out + 1] = "Media_" .. NEWEST_PICTURE end
+	if pictureMissing() then out[#out + 1] = "Media_" .. NEWEST_PICTURE:gsub("\\", "_") end
 	-- Living Themes (skins, motion, particles, picker, quick setup): nil-safe on /reload with old file list
 	if type(W.Theme) ~= "table" or type(W.Theme.Skins) ~= "table" then out[#out + 1] = "Theme_Skins_Registry" end
 	for _, n in ipairs({ "ArcanePlasma", "FelFire", "LiquidGold", "Molten", "Frost", "Shadow", "DaylightDeluxe", "MidnightNeon", "ColorblindSafe" }) do
@@ -916,14 +913,8 @@ function W.MissingParts()
 	if not (W.modules["FX.Living.Particles"] and type(W.FX) == "table" and type(W.FX.Particles) == "table") then out[#out + 1] = "FX_Living_Particles" end
 	if not (W.modules["UI.QuickSetup"] and type(W.UI) == "table" and type(W.UI.QuickSetup) == "table") then out[#out + 1] = "UI_QuickSetup" end
 	if not (W.modules["UI.Settings.ThemePicker"] and type(W.UI) == "table" and type(W.UI.ThemePicker) == "table") then out[#out + 1] = "UI_Settings_ThemePicker" end
-	-- Stowaways (2.7.0): a /reload after the update keeps the old file list, so the new files are not there yet
-	-- (2.7.7) the Wuber Eats offer cards and minimap mark: nothing calls into it; without it there are no offers
-	if type(W.Eats) == "table" and not W.modules["UI.Eats.Offer"] then out[#out + 1] = "UI_Eats_Offer" end
 	-- (2.8.0) "You Drive, You Decide": without it the first Open opens at once, as before
 	if not W.modules["UI.Driver.Decide"] then out[#out + 1] = "UI_Driver_Decide" end
-	for _, n in ipairs({ "Stow.Core", "Stow.Data", "Stow.Timetable", "Stow.Here", "Stow.List", "Stow.Games", "UI.Stow.Card", "UI.Stow.Stage", "UI.Stow.List" }) do
-		if not W.modules[n] then out[#out + 1] = (n:gsub("%.", "_")) end
-	end
 	for _, p in ipairs(MOD_PARTS) do
 		local ok, mod = false, nil
 		if W.modules[p[1]] then ok, mod = pcall(W.Mod, p[1]) end -- (asking the registry for a module not loaded is a login error)

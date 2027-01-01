@@ -5,12 +5,12 @@
 --   UI.OpenForPay, UI.TradeToCome (3.0.0), UI.OVERPAY_TIMES, UI.OverpayLine,
 --   (2.9.0 GLOW UP) UI.GlowWould, UI.GlowSignState, UI.GlowName, UI.GlowLine, UI.GlowBadgeTier, UI.GlowBadgeLine,
 --   UI.GLOW_SIGN, UI.GlowSignFrame, UI.GlowBadgeFrame
--- Internals: tradePayWanted, Mod.FoodTrade (the food order the open trade is for), Mod.Strip (what stands under the trade, as plain values), Mod.ClickLeft ("Click Trade ..." once the sum is typed), drawStrip, showTradePay, lookForName, openForPay (the app
+-- Internals: tradePayWanted, Mod.Strip (what stands under the trade, as plain values), Mod.ClickLeft ("Click Trade ..." once the sum is typed), drawStrip, showTradePay, lookForName, openForPay (the app
 --   opens on the ride's pay screen), Mod.wordsOf, Mod.StripFrame
 -- Uses: UI.Kit
--- Later: UI.Rider.Booking (Evenly), Eats.Track (Eats.IsOrderMage), Eats.Order (Eats.MyOrder), Eats.Handover (Eats.ByHandText), Net.Rides (W.GlowForecastFor, W.GlowDriverRow), Net.Beacons (W.GlowOf), FX.Moments (FX.GlowSign, FX.GlowBadge,
+-- Later: UI.Rider.Booking (Evenly), Net.Rides (W.GlowForecastFor, W.GlowDriverRow), Net.Beacons (W.GlowOf), FX.Moments (FX.GlowSign, FX.GlowBadge,
 --   FX.GlowCoords) (at run time, nil-safe)
--- Events: listens On TRADE_SHOW, Listen RIDE and EATS (show the strip while a trade is open), On PLAYER_TRADE_MONEY (the red
+-- Events: listens On TRADE_SHOW, Listen RIDE (show the strip while a trade is open), On PLAYER_TRADE_MONEY (the red
 --   line follows the gold typed), On GROUP_ROSTER_UPDATE, On TRADE_CLOSED; fires (none)
 --   (UI.Moments calls UI.OpenForPay("arrived") from its RIDE toast)
 -- Standalone: no
@@ -275,15 +275,6 @@ end
 ---------------------------------------------------------------------------
 
 -- [data]
--- The order (Wuber Eats) that the partner of the open trade said yes to, else nil: that trade is for the food, so nobody is warned
--- about it, and what is said under it is what the food costs.
-function Mod.FoodTrade(partner)
-	local Eats = W.Eats
-	if partner == nil or type(Eats) ~= "table" or type(Eats.IsOrderMage) ~= "function" or call(Eats.IsOrderMage, partner) ~= true then return nil end
-	local o = call(Eats.MyOrder)
-	return type(o) == "table" and o.state == "accepted" and o or nil
-end
-
 -- The gold this player has typed into the open trade (read only), copper.
 local function typedGold()
 	if type(GetPlayerTradeMoney) ~= "function" then return 0 end
@@ -322,11 +313,6 @@ function Mod.Strip(out)
 	local okPartner, partner = UI.TradePartnerOK(rv or view)
 	local owed = warned and view and view.state == "done" and (N(view.price) or 0) > 0 and not (view.raw and view.raw.paid)
 	if okPartner == false and (rideActive(view) or owed) then
-		local food = Mod.FoodTrade(partner)
-		if food then
-			out.text = W.Lf("Wuber: %s", W.Eats.ByHandText(food))
-			return out
-		end
 		local raw = (rv or view or {}).raw or {}
 		local payTo = (S(raw.payto) and (S(raw.payee) and W.ShowName(S(raw.payee), "driver") or W.ShowName(S(raw.payto), "driver")))
 			or (S(raw.driver) and W.ShowName(raw.driver, "driver")) or W.L["your driver"]
@@ -583,11 +569,6 @@ end
 -- (AU24-08) the arrival can be noticed after the 0.15 s look above: show the strip when the ride changes with a trade open
 W.Listen("RIDE", function()
 	if tradeOpen() then W.Safe("trade pay", looked and lookAgain or showTradePay) end
-end)
--- The food order that the open trade is for was called off, or its Mage says yes only now: the strip says the same as the ride's page. The
--- toast comes when it is a new one, not at every word of Wuber Eats.
-W.Listen("EATS", function()
-	if looked and tradeOpen() then W.Safe("trade pay", lookAgain) end
 end)
 -- The group changed under an open trade: whether its partner is from outside is looked at again.
 W.On("GROUP_ROSTER_UPDATE", function()

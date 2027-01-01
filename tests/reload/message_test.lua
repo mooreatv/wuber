@@ -64,7 +64,7 @@ test("reload message: with every picture there, or a game that cannot tell, noth
 	eq(#n.W.MissingParts(), 0, "every file is there: " .. table.concat(n.W.MissingParts(), ","))
 	at, n = Ride.restartMessage({ from = "2.9.0", extra = Old.missing("2.9.0") })
 	local function said() return table.concat(n.W.MissingParts(), ",") end
-	eq(said(), "Media_eats_sign", "control: the picture is missing")
+	eq(said(), "Media_fx_gift", "control: the picture is missing")
 	local Texture = H.classes.Texture
 	local real = Texture.GetTextureFileID
 	local function answers(what, f)
@@ -79,7 +79,7 @@ test("reload message: with every picture there, or a game that cannot tell, noth
 	answers("nil for every file", function() end)
 	answers("0 for every file", function() return 0 end)
 	answers("text", function() return "x" end)
-	eq(said(), "Media_eats_sign", "control: the game answers again")
+	eq(said(), "Media_fx_gift", "control: the game answers again")
 end)
 test("reload message: control, the game of 2.9.0 has all code and lacks a picture that this tree draws", function()
 	local _, n = Ride.restartMessage({ from = "2.9.0", extra = Old.missing("2.9.0") })

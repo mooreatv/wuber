@@ -88,7 +88,7 @@ local function saved()
 	return type(c) == "table" and c.glow or nil
 end
 
--- one of the player's own characters (the saved data, the crew, the own-characters book), as Eats/Titles.lua
+-- one of the player's own characters (the saved data, the crew, the own-characters book)
 local function ownCharacter(key)
 	if key == W.myKey then return true end
 	local db = W.db

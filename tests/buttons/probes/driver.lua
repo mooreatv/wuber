@@ -91,11 +91,6 @@ return {
 		check = function(ctx)
 			return ctx.W.UI.state.tab == "Drive", "expected tab Drive, got " .. tostring(ctx.W.UI.state.tab)
 		end },
-	{ id = "Eats <Button> @Window.lua", on = "console_open", sends = 1, -- (one "any Mages?", once a minute at most)
-		does = "Switches from the Drive tab to the Eats tab (3.0.0).",
-		check = function(ctx)
-			return ctx.W.UI.state.tab == "Eats", "expected tab Eats, got " .. tostring(ctx.W.UI.state.tab)
-		end },
 	{ id = "[circle] <Button> @Minimap.lua", on = "console_open",
 		does = "Toggles the Wuber window closed from the minimap button.",
 		check = function(ctx)

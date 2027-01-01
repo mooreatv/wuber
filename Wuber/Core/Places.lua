@@ -1266,7 +1266,7 @@ end
 -- (2.7.0) Faction, flight masters and the wire
 ---------------------------------------------------------------------------
 
--- A place's faction: "H", "A", or nil (both). p: a W.PLACES entry, Stow.POOL entry, or a name.
+-- A place's faction: "H", "A", or nil (both). p: a W.PLACES entry, or a name.
 function W.PlaceSide(p)
 	if type(p) ~= "table" then p = exact(p) end
 	local s = type(p) == "table" and p.side or nil

@@ -453,7 +453,7 @@ end
 
 -- What there is to pay, and the choice of a tip. The sum is worked out once, by UI.PayTotal: the page, its big sentence and the
 -- strip under the trade window all say this one.
-local function payInto(out, rv, trade, okPartner, food)
+local function payInto(out, rv, trade, okPartner)
 	local p, raw = part(out, "pay"), rv.raw
 	local total, due, guild = PayMod.Total(rv), rv.price or 0, UI.GuildRide(rv)
 	local baller = UI.BallerOn(rv) == true
@@ -463,7 +463,7 @@ local function payInto(out, rv, trade, okPartner, food)
 	-- (the driver's row shows it, where the price stood until now)
 	local d = out.driver
 	d.service = d.crew and d.service or nil -- (the line under the title says who summoned, and the page has enough to read)
-	d.price, d.note, d.big, d.tone = total > 0 and money(total) or W.L["Nothing to pay"], total > 0 and not food and W.L["to pay now"] or nil, total > 0, total > 0 and "fare" or "good"
+	d.price, d.note, d.big, d.tone = total > 0 and money(total) or W.L["Nothing to pay"], total > 0 and W.L["to pay now"] or nil, total > 0, total > 0 and "fare" or "good"
 	local paid = N(raw.paidSoFar) or 0
 	if guild then
 		-- (with nothing to trade the words stand under "Nothing to pay": no one to pay; a tip names who takes it)
@@ -476,7 +476,7 @@ local function payInto(out, rv, trade, okPartner, food)
 	p.flight = not over and W.Advanced() and UI.FlightLine(rv, nil, nil, true) or nil -- (its sums in gold letters)
 	p.typed = trade and okPartner == true and total > 0 and total or nil -- (the game may name the partner a moment late: nothing to type until then)
 	p.open = not over and due > 0 and paid < due -- (the fare itself is not paid)
-	p.asks = not over and not trade and not food and total > 0
+	p.asks = not over and not trade and total > 0
 	if p.asks then p.way, p.who = payWay(rv) end
 	p.tips = {}
 	if not over and due > 0 then
@@ -594,10 +594,8 @@ function Mod.Data(_, out)
 	local landed = rv.state == "arrived" or rv.state == "paying"
 	local trade = landed and tradeOpen()
 	-- (HUNT-82: a free ride has no price to type, but a stranger's trade is still warned about)
-	local okPartner, partner
-	if trade then okPartner, partner = UI.TradePartnerOK(rv) end
-	local food = okPartner == false and PayMod.FoodTrade(partner) ~= nil -- (not this ride's trade: the fare is not to be typed now)
-	if food then trade = false end
+	local okPartner
+	if trade then okPartner = UI.TradePartnerOK(rv) end
 	local stranger = trade and okPartner == false
 	if opened.tips ~= rv.id or not landed then opened.tips = nil end
 	if opened.baller ~= rv.id or not landed or UI.BallerOn(rv) == true then opened.baller = nil end
@@ -620,7 +618,7 @@ function Mod.Data(_, out)
 	-- "Passphrase: Violet Otter" in the driver's group, only when the driver shows it, and under it what it is for (3.0.0: on the page itself)
 	local words = rv.rank >= RIDE_RANK.ingroup and not landed and rv.raw.showPass == true and S(call(W.Passphrase, rv.id, W.myKey)) or nil
 	out.pass = words and W.Lf("Passphrase: %s", words) .. "\n" .. W.L["Your driver sees the same words."] or nil
-	if landed then payInto(out, rv, trade, okPartner, food) else out.pay = nil end
+	if landed then payInto(out, rv, trade, okPartner) else out.pay = nil end
 	mainInto(out, rv, stranger)
 	buttonsInto(out, rv, landed)
 	-- the arrival share, once a ride, never beside a stranger's trade
@@ -1418,7 +1416,7 @@ local function buildFound(body)
 		s.endRide:Offer(d.finish, onEnd)
 		s.action:Offer(main, onMain)
 		Mod.sentence(s, main, pay and pay.typed and "fare")
-		c:Blocks("ride", UI.rideExtras or {}) -- (what other files put last in the part that scrolls: an order of Wuber Eats on its way)
+		c:Blocks("ride", UI.rideExtras or {}) -- (what other files put last in the part that scrolls)
 		s.Lay()
 	end
 

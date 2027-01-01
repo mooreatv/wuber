@@ -98,10 +98,6 @@ local function setupRoleClient(w, T, role, c)
 		safeCall(W.UI and W.UI.Toggle, true)
 	elseif role == "mage_eats" then
 		safeCall(function()
-			if W.Eats then
-				W.Eats.SignUp()
-				W.Eats.SetDelivering(true)
-			end
 		end)
 		safeCall(W.UI and W.UI.Toggle, true)
 	elseif role == "idle_city" then

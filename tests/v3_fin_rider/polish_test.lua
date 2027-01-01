@@ -4,7 +4,6 @@
 local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
 local inRealWords = dofile(T.dir .. "/v3_riderparts/realwords.lua")
-local X = dofile(T.dir .. "/v3_slots_eats/setup.lua")(T)
 local function real(name, fn) test(name, function() inRealWords(T, fn) end) end
 
 local function rect(f) local b = H.rect(f) return { l = b.l, r = b.l + b.w, b = b.b, t = b.b + b.h, h = b.h, y = b.b + b.h / 2 } end
@@ -61,38 +60,6 @@ real("v3 polish: a verdict of two lines never ends in one word alone, and takes 
 	end
 	ok(two > 0, "control: verdicts of two lines were there")
 	T.clean(w)
-end)
-
-real("v3 polish: the picture of the trade gives the goods the room their names need, and a very high fee keeps its own", function()
-	for _, fee in ipairs({ 1500, 99999999 }) do
-		local S = X.scene({ fee = fee, buyer = { class = "WARRIOR", money = 100000000 } })
-		X.accepted(S)
-		local deal = S.b.W.Mod("UI.Eats.Card").page.frame.shop.strip.deal
-		local box, price, goods = rect(deal.box), rect(deal.price), deal.goods[1].text
-		ok(price.l >= box.l and price.r <= box.r and not deal.price:IsTruncated() and deal.price:GetNumLines() == 1, "the amount on one line in its box")
-		ok(box.r < rect(deal.goods[1].pic).l, "the goods beside it")
-		if fee == 1500 then eq(goods:GetNumLines(), 1, "one line: " .. goods:GetText()) end
-		X.done(S)
-	end
-end)
-
-test("v3 polish: the main button of every page of Wuber Eats is bold, as T.MainButton is, and the one under it is not", function()
-	local S = X.scene()
-	X.sheet(S)
-	local page = S.b.W.Mod("UI.Eats.Card").page.frame
-	local order = X.button(S.b, "Order \194\183")
-	eq(order.label.wuberWeight, "bold", "Order")
-	eq(page.shop.cancel.label.wuberWeight, "medium", "Cancel")
-	X.press(S, S.b, "Order \194\183")
-	S.w:advance(1)
-	X.press(S, S.m, "Accept")
-	S.w:advance(1)
-	X.near(S)
-	eq((X.button(S.b, "I got it")).label.wuberWeight, "bold", "I got it")
-	X.press(S, S.b, "I got it")
-	S.w:advance(1)
-	eq((X.button(S.b, "Order again")).label.wuberWeight, "bold", "Order again")
-	X.done(S)
 end)
 
 real("v3 polish: the card of a ride that was not paid has as much room under its words as over them", function()

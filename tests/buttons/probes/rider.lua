@@ -119,14 +119,6 @@ return {
 		end,
 	},
 	{
-		id = "Eats <Button> @Window.lua",
-		on = "home",
-		does = "Clicking the Eats tab (3.0.0) switches to Wuber Eats.",
-		check = function(ctx)
-			eq(ctx.W.UI.state.tab, "Eats", "switched to Eats tab")
-		end,
-	},
-	{
 		id = "[circle] <Button> @Minimap.lua",
 		on = "home",
 		does = "Clicking the minimap button toggles the Wuber window closed.",
@@ -269,14 +261,6 @@ return {
 		does = "\"Where to?\" with nobody open: clicking the big button puts the alert for any driver on.",
 		check = function(ctx)
 			ok((ctx.W.db.watch or {})[ctx.W.WATCH_ANY] ~= nil, "the alert for any driver is saved")
-		end,
-	},
-	{
-		id = "STOWAWAYS <Button> @FlightMap.lua", -- (2.8.1) the Stowaways row on Home
-		on = "home",
-		does = "Clicking the Stowaways row opens the Flight map / Stowaways screen.",
-		check = function(ctx)
-			eq(ctx.W.UI.state.screen, "flightmap", "opened the flightmap screen")
 		end,
 	},
 }

@@ -138,7 +138,7 @@ local PICTURES = {}
 local AFTER_RESTART = {
 	["Theme/Pictures.lua"] = PICTURES,
 	-- (UI/Driver/Wizard.lua, offered: the quiet button under the setup's big one; the page is the same without it)
-	["UI/Driver/ICanClick.lua"] = { ["I can click <Button> @Wizard.lua"] = { welcome_notlock = true } },
+	["UI/Driver/ICanClick.lua"] = { ["I can click <Button> @Wizard.lua"] = { welcome_notlock = true, start_page = true } },
 }
 for _, look in ipairs({ "The Mix", "Phone", "Glass", "One Piece" }) do
 	PICTURES[look .. " <Button> @ThemePicker.lua"] = { living_quick_setup = true, settings_undo_card = true }

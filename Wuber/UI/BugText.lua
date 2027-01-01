@@ -5,7 +5,7 @@
 -- Internals: Mod.text, Mod.netReport, Mod.TEXT_MAX, Mod.REFUSED
 -- Uses: UI.Kit
 -- Later: Core.Log (Mod.rows, Mod.marks), Core.Words (W.NameScrubber), Net.Base (now, barred), Net.FindLog (W.db.findLog, NameLines, NameFacts), Net.Channels, Net.ChannelSlots, the drivers
---   others told of (how many), Drive.Core, Drive.Team, Drive.Service, Drive.Queue, Drive.Button (what is so now), Eats.Mage, Core.Perf, UI.Commands (W.MissingParts)
+--   others told of (how many), Drive.Core, Drive.Team, Drive.Service, Drive.Queue, Drive.Button (what is so now), Core.Perf, UI.Commands (W.MissingParts)
 -- Events: listens (none); fires (none)
 -- Standalone: yes (a part that is not there is left out)
 -- Test: tests/v3_shell/bugtext_test.lua
@@ -144,7 +144,7 @@ end
 -- whose label a row's player gets when they have none yet, by what the row is about
 local KIND = { ride = "rider", ask = "rider", invite = "rider", pay = "rider", trade = "rider", summon = "rider", blocked = "rider", whisper = "rider",
 	whisperback = "rider", raid = "rider", price = "rider", button = "rider", crew = "crew", offer = "crew", settings = "crew", drive = "crew",
-	myride = "driver", driver = "driver", msg = "driver", group = "driver", mypay = "driver", seller = "driver", eats = "buyer" }
+	myride = "driver", driver = "driver", msg = "driver", group = "driver", mypay = "driver", seller = "driver" }
 
 ---------------------------------------------------------------------------
 -- The log's rows, with those of Net.FindLog (who heard whom, the channel) between them
@@ -601,14 +601,7 @@ end
 
 local function netVerdicts(say, near)
 	local text, todo, rank = channelTrouble(near)
-	local why = type(W.Eats) == "table" and type(W.Eats.Unheard) == "function" and select(2, call(W.Eats.Unheard)) or nil
-	if why then
-		say(33, "this Mage delivers for Wuber Eats, but as far as Wuber can tell no buyer hears it on the channel: "
-			.. (text and text:gsub(NOBODY, "", 1) or "the Mage's last sign has not come back from " .. plainWord(W.CHANNEL)),
-			todo or "log out to the character screen and in again.")
-	elseif text then
-		say(rank, text .. ".", todo)
-	end
+	if text then say(rank, text .. ".", todo) end
 	untaken(say, near)
 end
 
@@ -999,8 +992,7 @@ end
 
 -- What did not go through lately (its name in plain words), and the newest row that says of anything at all that it failed
 local WRONG = { ["invite.failed"] = "invite", ["summon.failed"] = "summon", ["summon.brought-nothing"] = "summon", ["trade.failed"] = "trade", ["msg.unsent"] = "message", ["crew.unsent"] = "crew message",
-	["offer.unsent"] = "crew offer", ["raid.failed"] = "raid summon", ["whisper.failed"] = "whisper", ["group.not-accepted"] = "group invite", ["eats.order-not-sent"] = "food order", ["eats.invite-not-sent"] = "food invite",
-	["ride.not-found"] = "invite", ["ride.left-early"] = "ride", ["card.given-up"] = "card", ["eats.trade-not-proven"] = "food trade" }
+	["offer.unsent"] = "crew offer", ["raid.failed"] = "raid summon", ["whisper.failed"] = "whisper", ["group.not-accepted"] = "group invite",	["ride.not-found"] = "invite", ["ride.left-early"] = "ride", ["card.given-up"] = "card" }
 local FAILED = { "failed$", "unsent$", "refused$", "not%-sent$", "not%-taken$", "not%-accepted$", "not%-proven$", "not%-found$", "brought%-nothing$", "^msg%.dropped$" }
 local USUAL = { ["not-shown-here"] = true, ["older-than-what-i-heard-from-them"] = true } -- (nothing failed there)
 local function wrongWhy(r)
@@ -1174,11 +1166,6 @@ local function roleLine(L)
 			parts[#parts + 1] = "to " .. plainWord(W.LogPlace(dest) or "?")
 		end
 		if role == "driver" then parts[#parts + 1] = "shards " .. plainWord(dr("Shards") or "?") end
-	end
-	local Eats = type(W.Eats) == "table" and W.Eats or {}
-	if type(Eats.Delivering) == "function" and call(Eats.Delivering) == true then
-		local why = type(Eats.PauseReason) == "function" and call(Eats.PauseReason) or nil
-		parts[#parts + 1] = "delivering for Wuber Eats" .. (why and ", paused: " .. plainWord(why) or "")
 	end
 	local provider = type(W.Provider) == "function" and call(W.Provider)
 	if provider then parts[#parts + 1] = "another addon drives" end
@@ -1520,7 +1507,7 @@ end
 local function utc(at, how) return type(date) == "function" and tostring(date(how or "!%H:%M:%S", at)) or tostring(at) end
 
 -- What a message is called whose kind the log has as a letter
-local KINDS = { D = "i-am-open", X = "i-am-closed", Q = "who-drives", K = "names-of-drivers", M = "list-of-drivers", Z = "list-of-drivers", I = "list-of-drivers", E = "food", B = "booked-elsewhere",
+local KINDS = { D = "i-am-open", X = "i-am-closed", Q = "who-drives", K = "names-of-drivers", M = "list-of-drivers", Z = "list-of-drivers", I = "list-of-drivers", B = "booked-elsewhere",
 	F = "flight-prices", U = "channel-walk" }
 -- the same for the crew's own messages (Drive.Team's head)
 local CREW = { HI = "hello", CFG = "settings", PAU = "pause", SVC = "service", TPL = "texts", ASK = "rider-asks", ADD = "rider-added", DROP = "rider-off-the-list", GR = "greeting", THX = "thanks", HELP = "help",
@@ -1565,7 +1552,6 @@ end
 local function rowText(r, L, scrub)
 	local area = r.ev:match("^([^%.]+)")
 	local kind = KIND[area]
-	if area == "eats" and (r.ev:find("mage", 1, true) or r.val == "i-buy" or r.why == "by-the-mage" or r.why == "to-the-mage" or r.ev == "eats.invite-not-taken") then kind = "mage" end
 	local parts = { utc(r.at + r.span), plainWord(r.ev) }
 	local free = area == "error" or area == "call" or area == "refused" -- (the game's own words)
 	if ROW[r.ev] and r.val == "" then parts[2], parts[3] = walkWords(r)
@@ -1587,7 +1573,7 @@ end
 
 -- what the letters in the figures stand for
 local LETTERS = "letters: D driver open, X driver closed, Q who drives, K names of drivers, M Z I lists of drivers, R ride asked, A yes, N no, C cancel, S ride step, P place in line, G portal clicks,"
-	.. " Y summon taken, L landed, T rating, V no summon here, J scroll, W want to go, E O food, B booked elsewhere, F flight prices"
+	.. " Y summon taken, L landed, T rating, V no summon here, J scroll, W want to go, B booked elsewhere, F flight prices"
 
 local function build()
 	local out = {}

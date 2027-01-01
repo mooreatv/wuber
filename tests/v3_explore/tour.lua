@@ -2,9 +2,10 @@
 -- itself and says what an entry looks like. `at` is the place in the tour: a shot finds the game as the shot before left it.
 local TOUR = {}
 
-TOUR[#TOUR + 1] = { at = 820, file = "flightmap_screens.lua" }
+-- (2.6.0 taxi ideas) the Best chip and the price sheet's market line: their own file, only with WUBER_LAYOUT_TAXI260=1 (like the
+-- driver list scenes, out of the standing sweep)
+TOUR[#TOUR + 1] = { at = 550, file = "taxi260_screens.lua", only = "WUBER_LAYOUT_TAXI260" }
 
--- (2.7.0) Stowaways
-TOUR[#TOUR + 1] = { at = 860, file = "stow_screens.lua" }
+TOUR[#TOUR + 1] = { at = 820, file = "flightmap_screens.lua" }
 
 return TOUR

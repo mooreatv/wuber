@@ -53,12 +53,12 @@ Wuber = W -- the one global (also read by tests and by /dump)
 -- Internal builds say "a.b.c-dev" (PLAN-2.3.2 release rule): the update notice's strict a.b.c
 -- parse ignores it, every version gate (W.VerAtLeast) reads it as a.b.c. Only the CurseForge build
 -- says the plain number.
-W.VERSION = "5.0.0"
+W.VERSION = "5.1.0"
 -- This fork's name, for the screen only (never translated). The folder, the saved data, the channel and every message
 -- still say Wuber, so that both kinds of copies find each other.
 W.EDITION = "Reborn" -- (the splash says it under the logo, which reads Wuber Summons)
 W.FULL_NAME = "Wuber Summons " .. W.EDITION
--- the version as the screen says it after "Wuber ": "Summons Reborn 5.0.0"
+-- the version as the screen says it after "Wuber ": "Summons Reborn 5.1.0"
 function W.ShownVersion() return "Summons " .. W.EDITION .. " " .. tostring(W.VERSION or "") end
 -- A TEST install (the build the maintainer looks at in the game before it is published) is marked by one toc line,
 -- "## X-Wuber-Test-Build: 1", that tools/test-build.py writes into the installed Wuber.toc only; the published zip
@@ -801,7 +801,6 @@ W.DEFAULTS = {
 	simpleNote = nil,       -- true while a player whose saved data is older than Simple mode has not been told yet
 	showNotes = true,       -- "Show my notes on players" (Net.Notes): marks and lines from the player's own private notes; they never leave the PC
 	suggestions = true,     -- "Suggestions" (UI.Rider.Home / Cards): the ride to the next stop on Ride home
-	mageTip = true,         -- (2.7.7) "Mage tip" (UI.Bird, under Wuber Eats in Settings): the card that tells a Mage they can deliver with Wuber Eats
 	helperCardLaterAt = nil, -- "Get Wuber Helper" card (UI.Bird): time() when "Not now" was clicked (3 days)
 	helperCardOff = false,  -- "Get Wuber Helper" card (UI.Bird): true once "Don't show again" was clicked
 	onlyWhenOpened = false, -- (2.9.5) "No pop-ups": nothing but a ride, a payment or a warning comes up by itself (UI.MayOpen, UI.Toast)
@@ -1087,6 +1086,8 @@ function W.InitDB()
 	end
 	-- what 4.2.0 and older kept for marked characters and a few clients' list of drivers: nothing reads it any more
 	for _, k in ipairs({ "vig", "vigAsked", "vigProofs", "vigKept", "directory" }) do db[k] = nil end
+	-- (5.1.0) Wuber Eats and Stowaways are gone, and what they kept with them
+	for _, k in ipairs({ "eats", "eatsCard", "eatsInvite", "eatsLastStacks", "eatsMages", "eatsMark", "eatsOff", "eatsOffers", "mageTip", "stow", "stowOff", "stowEasy" }) do db[k] = nil end
 	if type(db.advertOnline) ~= "boolean" then db.advertOnline = true end
 	if not FX_LEVELS[db.fx] then db.fx = "full" end
 	if not THEME_IDS[db.theme] then db.theme = "classic" end

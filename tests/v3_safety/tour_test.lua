@@ -10,7 +10,7 @@ test("tour: every part's list loads, and every entry has a place of its own and 
 	local X = tour()
 	local list = X.entries()
 	eq(table.concat(X.errors, " | "), "", "lists that do not load")
-	ok(#list >= 90, "entries: " .. #list) -- (91 until the coupons went: 75fe709; 94 until the Clickers tab and its toast went: 3fcef7f; 98 until "more room on Ride home" went with the old Ride home: 35f90cd; 97 until the card of an update went: 21e1218; 96 until the cards that came by themselves went: 03125f8; 92 until the Drive page's Join card went: 7a3b592)
+	ok(#list >= 88, "entries: " .. #list) -- (91 until the coupons went: 75fe709; 94 until the Clickers tab and its toast went: 3fcef7f; 98 until "more room on Ride home" went with the old Ride home: 35f90cd; 97 until the card of an update went: 21e1218; 96 until the cards that came by themselves went: 03125f8; 92 until the Drive page's Join card went: 7a3b592)
 	local at = {}
 	for _, e in ipairs(list) do
 		local who = e.part .. ", at " .. tostring(e.at)
@@ -35,7 +35,7 @@ test("tour: every file of shots in tests/layout is named by one part, once", fun
 	end
 	for name in pairs(named) do bad[#bad + 1] = name .. " (there is no such file)" end
 	eq(table.concat(bad, ", "), "", "files named never or twice")
-	ok(n >= 69, "files of shots: " .. n)
+	ok(n >= 67, "files of shots: " .. n)
 end)
 
 test("tour: on a real client every entry runs, and no shot comes twice", function()
@@ -50,7 +50,7 @@ test("tour: on a real client every entry runs, and no shot comes twice", functio
 	local X, L = tour(), c.ns.WuberLab
 	local added = X.install(L, c.W)
 	eq(table.concat(X.errors, " | "), "", "entries that could not run")
-	ok(#added >= 300, "shots added: " .. #added)
+	ok(#added >= 285, "shots added: " .. #added)
 	local seen, twice = {}, {}
 	for _, id in ipairs(added) do
 		if seen[id] then twice[#twice + 1] = id end

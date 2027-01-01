@@ -4,7 +4,7 @@ A cleaned-up fork of Anita Lift's Wuber 4.2.0: no character gets special treatme
 
 **[Get Wuber Summons Reborn on CurseForge](https://www.curseforge.com/wow/addons/wuber-summons)** · [Code](https://github.com/mooreatv/wuber)
 
-**Summoning Portals, Food & Water Delivery.** Warlock summon service and summoning portals, plus Mage conjured food and water delivery, in WoW Forever: book in one click.
+**Warlock summons and summoning portals** in WoW Forever: book in one click.
 
 Wuber is a World of Warcraft addon that lets you call a summon the way you would call a ride. It shows which Warlocks are online, where they are and what they charge, and you book one with a click. Warlocks can drive too: the Drive tab runs a queue, invites riders, opens the trade for the fare and keeps a small ledger.
 

@@ -1232,27 +1232,7 @@ end
 function Mod.NeedsMageSupplies(text)
 	if type(text) ~= "string" then return false end
 	local water, food = supplyWords(text)
-	if not water and not food then return false end
-	local E = type(W.Eats) == "table" and W.Eats or nil
-	if not E then return true end
-	if E.Delivering and E.Delivering() and E.CanMake then
-		if (not water or (tonumber(E.CanMake("water")) or 0) > 0)
-			and (not food or (tonumber(E.CanMake("food")) or 0) > 0) then
-			return false
-		end
-	end
-	if E.Couriers then
-		for _, mage in ipairs(E.Couriers()) do
-			local unit = mage.key and DR.units[mage.key]
-			if unit and DR.UnitClassKey and DR.UnitClassKey(mage.key) == "MAGE"
-				and (not DR.Online or DR.Online(unit))
-				and (not water or (tonumber(mage.maxWater) or 0) > 0)
-				and (not food or (tonumber(mage.maxFood) or 0) > 0) then
-				return false
-			end
-		end
-	end
-	return true
+	return water or food
 end
 
 function DR.LastReply()

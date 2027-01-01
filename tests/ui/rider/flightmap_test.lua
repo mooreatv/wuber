@@ -74,7 +74,7 @@ end
 
 test("ui.rider.flightmap: contract (registered, deps, header, public names)", function()
 	local W, w = T.contract("UI.Rider.FlightMap", "tests/ui/rider/flightmap_test.lua", {
-		["W.UI.FlightMap"] = "table", ["W.UI.FlightMap.State"] = "function", ["W.UI.FlightMap.HomeSlot"] = "function",
+		["W.UI.FlightMap"] = "table", ["W.UI.FlightMap.State"] = "function",
 		["W.UI.FlightMap.WhereSlot"] = "function", ["W.UI.FlightMap.Build"] = "function",
 	})
 	T.clean(w)

@@ -19,12 +19,9 @@ function collectKnownLabSceneIds() {
     let m;
     const re = /\bid\s*=\s*"([A-Za-z0-9_]+)"/g;
     while ((m = re.exec(src)) !== null) ids.add(m[1]);
-    // Also handle dynamic prefixes/tables in AutoSteps.lua, Auto270.lua, and AutoLayout2.lua
+    // Also handle dynamic prefixes/tables in AutoSteps.lua and AutoLayout2.lua
     if (f === 'AutoSteps.lua') {
       for (const sec of ['riding', 'driving', 'map', 'sound', 'window']) ids.add('a_set_' + sec);
-    }
-    if (f === 'Auto270.lua') {
-      for (const v of ['lift', 'address']) ids.add('a270_stow_' + v);
     }
     if (f === 'AutoLayout2.lua') {
       let m2;

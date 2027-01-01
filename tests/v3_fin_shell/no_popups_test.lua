@@ -33,7 +33,6 @@ end
 
 local function earned(c)
 	c.W.Fire("MILESTONE", "first", { "first", "rides5" })
-	c.W.Fire("EATS", "title", 2)
 end
 local function drove(c)
 	local ch = c.W.Char()

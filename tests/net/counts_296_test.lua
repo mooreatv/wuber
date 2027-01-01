@@ -1,10 +1,9 @@
--- 2.9.6: how much of another player's summon count (D field 22) and Eats title rank (E field 8) is shown (Net/Counts.lua,
+-- 2.9.6: how much of another player's summon count (D field 22) is shown (Net/Counts.lua,
 -- W.CountBelieved): an honest driver is never held back, a count nobody can have reached is, nobody is hidden, and what goes
 -- on the wire is as in 2.9.5. The fake game's date is before the count existed: dated() moves the server's clock past it.
 -- Loaded by tests/run.lua with its helper table T; lua tests/run.lua "counts 296"
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
-local E = dofile(T.dir .. "/eats/lib.lua")(T)
 local BOB, KEY = T.BOB, "bob stone"
 local DAY = 86400
 
@@ -183,37 +182,6 @@ test("counts 296: the driver heard on the wire: every reader gets the believed n
 	r.W.db.countsHeard = nil
 	d = hear(w, r, 99999)
 	ok(d and d.rank == nil and #r.W.DriversSorted() == 1, "a first count nobody can have: listed, without a title")
-	T.clean(w)
-end)
-
-test("counts 296: a Mage's title rank: honest steps pass, a leap within minutes does not, the Mage stays listed", function()
-	local w, r, C = rider({ class = "WARRIOR" })
-	eq(C(KEY, 6, "E"), 6, "a first hearing: as heard")
-	eq(C("mage two", 0, "E"), 0)
-	eq(C("mage two", 6, "E"), 3, "20 deliveries at most in no time")
-	w:skipRealClock(3600)
-	eq(C("mage two", 6, "E"), 6, "an hour on it could be")
-	eq(C("mage three", 2, "E"), 2)
-	eq(C("mage three", 3, "E"), 3, "the next title just after the last beacon (14 to 15 deliveries)")
-	eq(C(KEY, 5), 5, "a summon count is remembered apart from a title rank")
-	eq(C("mage four", 9, "E"), 9, "a rank this version does not know: as heard")
-	T.clean(w)
-
-	w = T.newWorld()
-	dated(w)
-	local m = E.mage(w, T.ANA, { spot = "Orgrimmar" })
-	local b = T.rider(w, T.BEA, { class = "WARRIOR", spot = "Orgrimmar" })
-	T.settle(w)
-	m:setBag(5350, 40)
-	m.W.Eats.SignUp()
-	m.W.Eats.SetDelivering(true)
-	w:advance(3)
-	eq(b.W.Eats.Couriers()[1] and b.W.Eats.Couriers()[1].rank, 0, "the new Mage's rank")
-	m.W.Char().eatsTitle = { n = 500, seen = {} }
-	w:advance(70)
-	local c = b.W.Eats.Couriers()[1]
-	ok(c, "still listed")
-	eq(c and c.rank, 3, "her leap is not believed yet")
 	T.clean(w)
 end)
 

@@ -175,10 +175,10 @@ test("holds: Request goes on following its button; the others wait, and the hold
 	local a, b = X.button(S, 300, 300), X.button(S, 700, 500)
 	S.UI.Slot("request", a, S.offer)
 	S.UI.Slot("share", b, {}) -- (refused: share has its own call)
-	S.W.Eats.TargetMacro = function() return "/target Hungry" end
-	S.UI.Slot("eatsTarget", b, { key = "hungry", name = "Hungry" })
+	S.W.Driver.ScrollKickTarget = function() return nil, "Hungry" end
+	S.UI.Slot("kick", b, { key = "hungry", name = "Hungry" })
 	X.settle(S)
-	local target = S.env.WuberEatsTargetButton
+	local target = S.env.WuberScrollKickButton
 	ok(H.visible(target), "control: Target is up")
 	eq(S.UI.HoldSlots("test", 5), true, "held")
 	ok(not H.visible(target), "Target waits")
@@ -200,14 +200,14 @@ end)
 test("holds: the end of a hold gives the invisible button back by itself, also with no Request on the screen", function()
 	local S = X.scene()
 	local b = X.button(S)
-	S.W.Eats.TargetMacro = function() return "/target Hungry" end
-	S.UI.Slot("eatsTarget", b, { key = "hungry", name = "Hungry" })
+	S.W.Driver.ScrollKickTarget = function() return nil, "Hungry" end
+	S.UI.Slot("kick", b, { key = "hungry", name = "Hungry" })
 	X.settle(S)
 	S.w:advance(1)
 	S.UI.HoldSlots("test", 0.5)
-	ok(not H.visible(S.env.WuberEatsTargetButton), "control: away")
+	ok(not H.visible(S.env.WuberScrollKickButton), "control: away")
 	S.w:advance(0.6)
-	ok(H.visible(S.env.WuberEatsTargetButton), "back")
+	ok(H.visible(S.env.WuberScrollKickButton), "back")
 	T.clean(S.w)
 end)
 
@@ -236,10 +236,8 @@ local function pair(was, is)
 	S.acts = {}
 	local W = S.W
 	W.Driver.AdvertClicked = function(which) S.acts[#S.acts + 1] = which end
-	W.Eats.TargetMacro = function() return "/target Hungry" end
-	W.Eats.TargetClicked = function(done) S.acts[#S.acts + 1] = "eatsTarget " .. tostring(done) end
 	W.Driver.AdvertPlan = function() return nil end
-	local shown = { request = S.offer, cancel = {}, go = {}, advert = {}, eatsTarget = { key = "hungry", name = "Hungry" } }
+	local shown = { request = S.offer, cancel = {}, go = {}, advert = {} }
 	if was == "cancel" then
 		-- (Cancel's button is laid only while there is something to cancel)
 		local ride = W.RequestRide(S.akey)
@@ -247,8 +245,7 @@ local function pair(was, is)
 	end
 	S.UI.Slot(was, S.b, shown[was])
 	X.settle(S)
-	S.stuck = S.env[({ request = "WuberRequestButton", cancel = "WuberCancelButton", go = "WuberGoButton", advert = "WuberAdvertButton",
-		eatsTarget = "WuberEatsTargetButton" })[was]]
+	S.stuck = S.env[({ request = "WuberRequestButton", cancel = "WuberCancelButton", go = "WuberGoButton", advert = "WuberAdvertButton" })[was]]
 	ok(H.visible(S.stuck), "control: " .. was .. " is up")
 	C.fightStuck(S)
 	S.b:Hide()
@@ -261,8 +258,8 @@ local function pair(was, is)
 	return S
 end
 
-for _, was in ipairs({ "request", "cancel", "go", "advert", "eatsTarget" }) do
-	for _, is in ipairs({ "request", "cancel", "go", "advert", "eatsTarget" }) do
+for _, was in ipairs({ "request", "cancel", "go", "advert" }) do
+	for _, is in ipairs({ "request", "cancel", "go", "advert" }) do
 		if was ~= is then
 			test(("stuck: %s is stuck, %s is drawn there now: the click does what is drawn"):format(was, is), function()
 				local S = pair(was, is)
@@ -270,7 +267,7 @@ for _, was in ipairs({ "request", "cancel", "go", "advert", "eatsTarget" }) do
 				local sent = X.click(S, S.next)
 				eq(#sent.asks, is == "request" and 1 or 0, "asks")
 				eq(S.W.RideActive() == true, is == "request", "a ride (before: " .. tostring(active) .. ")")
-				eq(S.acts[1], ({ go = "go", advert = "advert", eatsTarget = "eatsTarget false" })[is], "the act of the button drawn")
+				eq(S.acts[1], ({ go = "go", advert = "advert" })[is], "the act of the button drawn")
 				eq(#S.acts, (is == "request" or is == "cancel") and 0 or 1, "and no other")
 				eq(#sent.whispers, 0, "nothing protected in a fight")
 				T.clean(S.w)
@@ -387,12 +384,12 @@ test("double: the click that follows Request at the same place posts and whisper
 	X.asked(S, (X.click(S, S.b)), 1, "the first half")
 	S.b:Hide()
 	local acts = {}
-	S.W.Eats.TargetMacro = function() return "/target Hungry" end
-	S.W.Eats.TargetClicked = function(done) acts[#acts + 1] = done end
+	S.W.Driver.ScrollKickTarget = function() return nil, "Hungry" end
+	S.W.Driver.OnScrollKicked = function() acts[#acts + 1] = true end
 	local b = X.button(S)
-	S.UI.Slot("eatsTarget", b, { key = "hungry", name = "Hungry" })
+	S.UI.Slot("kick", b, { key = "hungry", name = "Hungry" })
 	S.w:advance(0.2)
-	ok(H.visible(S.env.WuberEatsTargetButton), "control: another slot's button lies there now")
+	ok(H.visible(S.env.WuberScrollKickButton), "control: another slot's button lies there now")
 	X.click(S, b)
 	eq(#acts, 0, "the second half")
 	S.w:advance(0.7)
@@ -469,10 +466,10 @@ test("lists: a button that a list cuts off has its invisible one on the part tha
 	list:SetClipsChildren(true)
 	list:Show()
 	local b = X.button(S, 300, 300, list) -- (its lower 20 stick out)
-	S.W.Eats.TargetMacro = function() return "/target Hungry" end
-	S.UI.Slot("eatsTarget", b, { key = "hungry", name = "Hungry" })
+	S.W.Driver.ScrollKickTarget = function() return nil, "Hungry" end
+	S.UI.Slot("kick", b, { key = "hungry", name = "Hungry" })
 	X.settle(S)
-	local over = S.env.WuberEatsTargetButton
+	local over = S.env.WuberScrollKickButton
 	ok(H.visible(over), "it is up")
 	local r = H.rect(over)
 	ok(math.abs(r.b - 320) < 0.5 and math.abs(r.h - 20) < 0.5, "from the list's edge up (" .. r.b .. ", " .. r.h .. " tall)")
@@ -499,10 +496,10 @@ test("lists: from the first notch of the wheel until the list stands still its i
 		y = math.abs(to - y) < 0.5 and to or y + (to - y) * 0.3
 		b:SetPoint("BOTTOMLEFT", S.env.UIParent, "BOTTOMLEFT", 300, y)
 	end)
-	S.W.Eats.TargetMacro = function() return "/target Hungry" end
-	S.UI.Slot("eatsTarget", b, { key = "hungry", name = "Hungry" })
+	S.W.Driver.ScrollKickTarget = function() return nil, "Hungry" end
+	S.UI.Slot("kick", b, { key = "hungry", name = "Hungry" })
 	X.settle(S)
-	local over = S.env.WuberEatsTargetButton
+	local over = S.env.WuberScrollKickButton
 	ok(H.visible(over), "control: up")
 	S.r:wheelOn(list, 1)
 	ok(not H.visible(over), "away at once")

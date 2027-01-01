@@ -42,6 +42,7 @@ local LIST = {
 	{ kind = "across", key = "%(Forms%.lua%) Texture <color>$", reason = "a list fades out over its last row" },
 	{ kind = "across", key = "^Coach%.lua:", reason = "the guide's ring goes round the thing it speaks of" },
 	{ kind = "across", key = "^Booking%.lua:", where = "on the way", reason = "a page that comes in passes under the window's own buttons, a tenth of a second" },
+	{ kind = "across", key = "^Ride%.lua:", on = "Window%.lua:", where = "on the way", reason = "the same: the ride's page comes in under the tab bar, a tenth of a second" },
 	{ kind = "way", key = "^Button%.lua:%d+%(Tokens%.lua%) ", known = "the big button's words run ahead of its card when the Drive page comes back" },
 }
 local Allow = { list = LIST }

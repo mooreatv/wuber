@@ -13,7 +13,7 @@ use this key once converted); **places**: the format places to keep; **max**: th
 where known (else keep a label within about 1.3 times the English); **notes**: context, and where a game
 word comes from the client instead.
 
-4735 keys (ruRU has 77 more: the plural few forms).
+4404 keys (ruRU has 73 more: the plural few forms).
 
 | key | where | kind | places | max | notes |
 |---|---|---|---|---|---|
@@ -41,7 +41,7 @@ word comes from the client instead.
 | Language test on: Wuber shows %s (%s). /wuber language off goes back to English. | Core/Locale.lua:488 | format | s s |  |  |
 | Language test on: Wuber shows %s (%s) after a /reload. | Core/Locale.lua:490 | format | s s |  |  |
 | Wuber shows English: %s (%s) is not switched on yet. /wuber language on tries it. | Core/Locale.lua:492 | format | s s |  |  |
-| Thank you, {driver}! o/ | Core/Base.lua:1112 (+2) | label |  |  | glossary: driver |
+| Thank you, {driver}! o/ | Core/Base.lua:1113 (+2) | label |  |  | glossary: driver |
 | Reborn | Core/Base.lua:59 | pending, label |  |  |  |
 | Neutral | Core/Base.lua:450 | pending, label |  |  |  |
 | Bronze | Core/Stats.lua:261 (+1) | label |  |  |  |
@@ -150,17 +150,16 @@ word comes from the client instead.
 | Driver %d | Core/Runtime.lua:361 | format | d |  | glossary: driver |
 | Seller %d | Core/Runtime.lua:362 | format | d |  |  |
 | Clicker %d | Core/Runtime.lua:363 | format | d |  |  |
-| Mage %d | Core/Runtime.lua:364 | format | d |  | glossary: mage |
-| Rider %d | Core/Runtime.lua:365 | format | d |  | glossary: rider |
-| price: free | Core/Runtime.lua:485 (+1) | context |  |  |  |
-| just now | Core/Runtime.lua:574 (+1) | label |  |  |  |
-| %d min ago | Core/Runtime.lua:576 (+1) | format | d |  |  |
-| %d h ago | Core/Runtime.lua:577 | format | d |  |  |
-| the game blocked one of Wuber's actions. | Core/Runtime.lua:960 | sentence |  |  |  |
-| the game blocked %s. | Core/Runtime.lua:961 (+1) | format | s |  |  |
-| Master | Core/Runtime.lua:608 (+2) | pending, label |  |  |  |
-| Combat | Core/Runtime.lua:720 | pending, label |  |  |  |
-| Encounter | Core/Runtime.lua:720 | pending, label |  |  |  |
+| Rider %d | Core/Runtime.lua:364 | format | d |  | glossary: rider |
+| price: free | Core/Runtime.lua:484 (+1) | context |  |  |  |
+| just now | Core/Runtime.lua:573 (+1) | label |  |  |  |
+| %d min ago | Core/Runtime.lua:575 (+1) | format | d |  |  |
+| %d h ago | Core/Runtime.lua:576 | format | d |  |  |
+| the game blocked one of Wuber's actions. | Core/Runtime.lua:959 | sentence |  |  |  |
+| the game blocked %s. | Core/Runtime.lua:960 (+1) | format | s |  |  |
+| Master | Core/Runtime.lua:607 (+2) | pending, label |  |  |  |
+| Combat | Core/Runtime.lua:719 | pending, label |  |  |  |
+| Encounter | Core/Runtime.lua:719 | pending, label |  |  |  |
 | Sl | Core/Perf.lua:80 | pending, label |  |  |  |
 | Perf (%.1fs, %s, %d calls): | Core/Perf.lua:134 | pending, format | f s d |  |  |
 | Top total: | Core/Perf.lua:151 | pending, sentence |  |  |  |
@@ -181,8 +180,8 @@ word comes from the client instead.
 | December | Core/Wrapped.lua:40 | label |  |  |  |
 | November | Core/Wrapped.lua:40 | label |  |  |  |
 | October | Core/Wrapped.lua:40 | label |  |  |  |
-| The Wuber channel has a password; requests still work by whisper. | Net/Base.lua:1245 | sentence |  |  | glossary: whisper |
-| Couldn't join the Wuber network. You may be in 10 chat channels already. You may see fewer drivers, but requests still work by whisper. | Net/Base.lua:1674 | sentence |  |  | glossary: driver, whisper |
+| The Wuber channel has a password; requests still work by whisper. | Net/Base.lua:1247 | sentence |  |  | glossary: whisper |
+| Couldn't join the Wuber network. You may be in 10 chat channels already. You may see fewer drivers, but requests still work by whisper. | Net/Base.lua:1676 | sentence |  |  | glossary: driver, whisper |
 | Fare | Net/Channels.lua:84 | pending, label |  |  | glossary: fare |
 | Hop | Net/Channels.lua:84 | pending, label |  |  |  |
 | Lane | Net/Channels.lua:84 | pending, label |  |  |  |
@@ -231,26 +230,26 @@ word comes from the client instead.
 | Click Accept on the game's summon box. | Net/Transport.lua:1265 (+1) | sentence |  |  | glossary: summon |
 | Summon didn't go through, the driver is trying again | Net/Transport.lua:1269 (+1) | sentence |  |  | glossary: driver, summon |
 | %s rated your ride %s out of 5. | Net/Requests.lua:472 | format | s s |  | glossary: ride |
-| That message is too long (at most 255 bytes). | Net/Rides.lua:2034 | sentence |  |  |  |
-| A driver's Wuber would read this as a new request. Try other words. | Net/Rides.lua:2037 | sentence |  |  | glossary: driver |
-| Type %s in gold, %s in silver, %s in copper, then click Trade. | Net/Rides.lua:2284 | format | s s s |  |  |
-| Type %s in gold, %s in silver, then click Trade. | Net/Rides.lua:2285 | format | s s |  |  |
-| Type %s in gold, %s in copper, then click Trade. | Net/Rides.lua:2286 | format | s s |  |  |
-| Type %s in silver, %s in copper, then click Trade. | Net/Rides.lua:2287 | format | s s |  |  |
-| Type %s in gold, then click Trade. | Net/Rides.lua:2288 | format | s |  |  |
-| Type %s in silver, then click Trade. | Net/Rides.lua:2289 | format | s |  |  |
-| Type %s in copper, then click Trade. | Net/Rides.lua:2290 | format | s |  |  |
-| Nothing to pay. | Net/Rides.lua:2291 (+2) | sentence |  |  |  |
-| There's no ride to pay for. | Net/Rides.lua:2298 | sentence |  |  | glossary: ride |
-| Pay once you've arrived. | Net/Rides.lua:2299 | sentence |  |  |  |
-| Wait for your driver to open a trade. | Net/Rides.lua:2300 | sentence |  |  | glossary: driver |
-| That trade isn't with your driver. | Net/Rides.lua:2303 (+1) | sentence |  |  | glossary: driver |
-| This ride costs nothing, so there is nothing to pay. | Net/Rides.lua:2309 | sentence |  |  | glossary: ride |
-| You need %s. | Net/Rides.lua:2314 | format | s |  |  |
+| That message is too long (at most 255 bytes). | Net/Rides.lua:2027 | sentence |  |  |  |
+| A driver's Wuber would read this as a new request. Try other words. | Net/Rides.lua:2030 | sentence |  |  | glossary: driver |
+| Type %s in gold, %s in silver, %s in copper, then click Trade. | Net/Rides.lua:2277 | format | s s s |  |  |
+| Type %s in gold, %s in silver, then click Trade. | Net/Rides.lua:2278 | format | s s |  |  |
+| Type %s in gold, %s in copper, then click Trade. | Net/Rides.lua:2279 | format | s s |  |  |
+| Type %s in silver, %s in copper, then click Trade. | Net/Rides.lua:2280 | format | s s |  |  |
+| Type %s in gold, then click Trade. | Net/Rides.lua:2281 | format | s |  |  |
+| Type %s in silver, then click Trade. | Net/Rides.lua:2282 | format | s |  |  |
+| Type %s in copper, then click Trade. | Net/Rides.lua:2283 | format | s |  |  |
+| Nothing to pay. | Net/Rides.lua:2284 (+2) | sentence |  |  |  |
+| There's no ride to pay for. | Net/Rides.lua:2291 | sentence |  |  | glossary: ride |
+| Pay once you've arrived. | Net/Rides.lua:2292 | sentence |  |  |  |
+| Wait for your driver to open a trade. | Net/Rides.lua:2293 | sentence |  |  | glossary: driver |
+| That trade isn't with your driver. | Net/Rides.lua:2296 (+1) | sentence |  |  | glossary: driver |
+| This ride costs nothing, so there is nothing to pay. | Net/Rides.lua:2302 | sentence |  |  | glossary: ride |
+| You need %s. | Net/Rides.lua:2307 | format | s |  |  |
 | by boat | Net/Rides.lua:594 (+3) | pending, label |  |  | glossary: boat |
 | by zeppelin | Net/Rides.lua:594 (+3) | pending, label |  |  |  |
 | Sorry, I have to cancel - thanks anyway | Net/Rides.lua:880 (+1) | pending, sentence |  |  |  |
-| Trade complete. | Net/Rides.lua:2751 | pending, sentence |  |  |  |
+| Trade complete. | Net/Rides.lua:2744 | pending, sentence |  |  |  |
 | Wuber Helper connected: %d drivers to check on your server type and faction. | Net/Discovery.lua:435 | format | d |  | glossary: driver |
 | "Where to?" showed its places, but its view is not where the old way looks for it | Net/Discovery.lua:1353 | pending, sentence |  |  |  |
 | UI.RiderPlaces gave no answer | Net/Discovery.lua:1362 | pending, sentence |  |  |  |
@@ -266,7 +265,7 @@ word comes from the client instead.
 | Network: channel not joined, %d driver by whisper. | Net/Outreach.lua:592 | plural | d |  | glossary: driver, whisper |
 | Network: channel not joined, %d drivers by whisper. | Net/Outreach.lua:592 | plural | d |  | glossary: driver, whisper |
 | Network: not joined. Requests still work by whisper. | Net/Outreach.lua:593 (+1) | sentence |  |  | glossary: whisper |
-| This account can't send addon messages: listening only. | Net/Outreach.lua:601 (+1) | sentence |  |  |  |
+| This account can't send addon messages: listening only. | Net/Outreach.lua:601 | sentence |  |  |  |
 | realm unknown | Net/Outreach.lua:608 | label |  |  |  |
 | by whisper | Net/Outreach.lua:609 | label |  |  | glossary: whisper |
 | on the channel | Net/Outreach.lua:609 | label |  |  |  |
@@ -413,6 +412,8 @@ word comes from the client instead.
 | Panther | Net/Portal.lua:187 | pending, label |  |  |  |
 | Ram | Net/Portal.lua:187 | pending, label |  |  |  |
 | Tortoise | Net/Portal.lua:187 | pending, label |  |  |  |
+| Accept | Net/Provider.lua:62 | pending, label |  |  |  |
+| Decline | Net/Provider.lua:67 | pending, label |  |  |  |
 | Status | Net/Provider.lua:73 | pending, label |  |  |  |
 | Beacon | Net/Provider.lua:78 | pending, label |  |  |  |
 | Queue | Net/Provider.lua:97 | pending, label |  |  |  |
@@ -428,7 +429,7 @@ word comes from the client instead.
 | %d more listings mention Wuber: open the Group Finder | Net/GroupFinder.lua:54 | format | d |  | glossary: group |
 | You are offline but still listed in the Group Finder | Net/GroupFinder.lua:55 | sentence |  |  | glossary: group |
 | Open the Group Finder, go to List yourself, choose the Custom category, pick a Playstyle, click the Note box and type the note below by hand, then List me. | Net/GroupFinder.lua:56 | sentence |  |  | glossary: group |
-| Searching... | Net/GroupFinder.lua:57 (+4) | sentence |  |  |  |
+| Searching... | Net/GroupFinder.lua:57 (+3) | sentence |  |  |  |
 | No Group Finder category found | Net/GroupFinder.lua:58 | sentence |  |  | glossary: group |
 | The Group Finder is not available | Net/GroupFinder.lua:59 | sentence |  |  | glossary: group |
 | Wuber summons to %s | Net/GroupFinder.lua:46 | pending, format | s |  | glossary: summon |
@@ -442,12 +443,12 @@ word comes from the client instead.
 | register refused: unknown id | Net/Heading.lua:142 | pending, sentence |  |  |  |
 | Compat | Net/Heading.lua:511 | pending, label |  |  |  |
 | Engine | Net/Heading.lua:671 | pending, label |  |  |  |
-| rider silent | Net/ChannelSlots.lua:2601 | pending, label |  |  | glossary: rider |
-| channel walk: place=%s dead=%d strikes24=%d paused=%s sent=%d dropped=%d throttled=%d held=%d signs=%s | Net/ChannelSlots.lua:2796 | pending, format | s d d s d d d d s |  |  |
+| rider silent | Net/ChannelSlots.lua:2581 | pending, label |  |  | glossary: rider |
+| channel walk: place=%s dead=%d strikes24=%d paused=%s sent=%d dropped=%d throttled=%d held=%d signs=%s | Net/ChannelSlots.lua:2775 | pending, format | s d d s d d d d s |  |  |
 | Wuber works best with 3 free chat channel slots. You have %d free: leave a channel you don't use (type /leave and its number) for faster driver updates. | Net/Slots.lua:101 | format | d |  | glossary: driver |
-| The game won't let you into Wuber's channels. Log out to the character screen and back in. | Net/Slots.lua:162 (+2) | sentence |  |  |  |
-| Too many chat channels for Wuber. Leave one: type /leave and its number. | Net/Slots.lua:184 (+1) | sentence |  |  |  |
-| Wuber isn't on its channel. It keeps trying; whispers still work. | Net/Slots.lua:186 (+1) | sentence |  |  | glossary: whisper |
+| The game won't let you into Wuber's channels. Log out to the character screen and back in. | Net/Slots.lua:162 (+1) | sentence |  |  |  |
+| Too many chat channels for Wuber. Leave one: type /leave and its number. | Net/Slots.lua:184 | sentence |  |  |  |
+| Wuber isn't on its channel. It keeps trying; whispers still work. | Net/Slots.lua:186 | sentence |  |  | glossary: whisper |
 | ^You can only be in (%d+) channels at a time%.$ | Net/Slots.lua:30 | pending, format | d |  |  |
 | Classic | Theme/Tokens.lua:2489 | label |  |  |  |
 | Night-sky violet and gold. | Theme/Tokens.lua:2489 | sentence |  |  |  |
@@ -509,6 +510,7 @@ word comes from the client instead.
 | Remove from your favourites. | Theme/Forms.lua:3158 (+1) | sentence |  |  |  |
 | Add to your favourites: we'll tell you when they come online. | Theme/Forms.lua:3159 (+1) | sentence |  |  |  |
 | Hide | Theme/Forms.lua:815 (+3) | pending, label |  |  |  |
+| Show | Theme/Forms.lua:815 (+4) | pending, label |  |  |  |
 | an item without an id | Theme/Forms.lua:3889 | pending, label |  |  | glossary: item |
 | two items with one id | Theme/Forms.lua:3889 | pending, label |  |  | glossary: item |
 | Stands | Theme/Flow.lua:395 | pending, label |  |  |  |
@@ -526,7 +528,7 @@ word comes from the client instead.
 | Your tip keeps %s %s | FX/Moments.lua:772 (+1) | format | s s |  | glossary: tip |
 | Restart the game to finish updating Wuber. | UI/Kit.lua:171 (+1) | sentence |  |  |  |
 | under a minute | UI/Kit.lua:191 (+1) | label |  |  |  |
-| %d min | UI/Kit.lua:193 (+6) | format | d |  |  |
+| %d min | UI/Kit.lua:193 (+5) | format | d |  |  |
 | %d h | UI/Kit.lua:196 (+1) | format | d |  |  |
 | %d h %d min | UI/Kit.lua:197 (+1) | format | d d |  |  |
 | %dst | UI/Kit.lua:210 | format | d |  |  |
@@ -557,54 +559,54 @@ word comes from the client instead.
 | nobody made this block | UI/Kit.lua:736 | pending, label |  |  |  |
 | "Where to?" showed its places, but its view is not where this looks for it | UI/Kit.lua:844 | pending, sentence |  |  |  |
 | "Where to?" is up, but it never said which places it shows | UI/Kit.lua:848 | pending, sentence |  |  |  |
-| a name is needed | UI/Kit.lua:1171 | pending, label |  |  |  |
-| up must be a function that says whether it is on screen | UI/Kit.lua:1172 | pending, sentence |  |  |  |
-| skip must be a list of rules | UI/Kit.lua:1173 | pending, sentence |  |  |  |
-| it is there already, and nothing waits for it | UI/Kit.lua:1179 | pending, sentence |  |  |  |
-| it is there already: its rank and rules stay as they are | UI/Kit.lua:1181 | pending, sentence |  |  |  |
-| rank must be a number | UI/Kit.lua:1192 | pending, label |  |  |  |
-| Click to see this driver and book a ride. | UI/Toasts.lua:727 (+1) | sentence |  |  | glossary: driver, ride |
-| Click to open Wuber. | UI/Toasts.lua:728 (+2) | sentence |  |  |  |
-| Puts back what was just reset. | UI/Toasts.lua:985 | sentence |  |  |  |
-| Undo | UI/Toasts.lua:999 (+5) | label |  |  |  |
-| That driver has gone offline | UI/Secure.lua:70 (+1) | sentence |  |  | glossary: driver |
-| That's you! | UI/Secure.lua:71 | sentence |  |  |  |
-| That driver has paused for now | UI/Secure.lua:72 (+1) | sentence |  |  | glossary: driver |
-| You already have a ride under way | UI/Secure.lua:73 | sentence |  |  | glossary: ride |
-| Leave your group first | UI/Secure.lua:74 (+2) | label |  |  | glossary: group |
-| The network is unavailable | UI/Secure.lua:75 (+1) | sentence |  |  |  |
-| You're already there | UI/Secure.lua:76 | label |  |  |  |
-| Nobody summons there right now | UI/Secure.lua:77 (+2) | sentence |  |  | glossary: summon |
-| You don't have enough gold for this ride. | UI/Secure.lua:79 | sentence |  |  | glossary: ride |
-| Their price has just changed. | UI/Secure.lua:80 (+4) | sentence |  |  |  |
-| They have just moved to another place. | UI/Secure.lua:81 (+2) | sentence |  |  |  |
-| That has just changed. Look again. | UI/Secure.lua:82 (+5) | sentence |  |  |  |
-| Something lies over this button. Close it, then click again. | UI/Secure.lua:83 | sentence |  |  |  |
-| Not in combat. | UI/Secure.lua:84 (+9) | sentence |  |  |  |
-| You need %s | UI/Secure.lua:87 (+2) | format | s |  |  |
-| You pay when you land. You can ask as soon as you have enough gold. | UI/Secure.lua:88 | sentence |  |  |  |
-| Ride cancelled | UI/Secure.lua:242 (+5) | label |  |  | glossary: ride |
-| Ride cancelled. No whisper in combat. | UI/Secure.lua:244 (+1) | sentence |  |  | glossary: ride, whisper |
-| Too late to cancel now | UI/Secure.lua:250 (+1) | label |  |  |  |
-| Request sent. Click again to cancel. | UI/Secure.lua:1073 | sentence |  |  |  |
-| One moment - click again | UI/Secure.lua:1074 (+11) | label |  |  |  |
-| Can't request right now | UI/Secure.lua:1119 (+1) | label |  |  |  |
-| Couldn't send the request | UI/Secure.lua:1119 (+1) | sentence |  |  |  |
-| Request sent. No whisper in combat. | UI/Secure.lua:1147 | sentence |  |  | glossary: whisper |
-| Share after combat | UI/Secure.lua:1175 (+10) | label |  |  |  |
-| Can't request in combat | UI/Secure.lua:1278 (+1) | label |  |  |  |
-| Request button: not set up yet. | UI/Secure.lua:2029 | sentence |  |  |  |
-| Request button: not placed (%s). | UI/Secure.lua:2031 | format | s |  |  |
-| Request button: %s px off the button. | UI/Secure.lua:2033 | format | s |  |  |
-| Request button: covered by %s. | UI/Secure.lua:2035 | format | s |  |  |
-| Request button: ready. | UI/Secure.lua:2037 | sentence |  |  |  |
-| Last missed click: %s. | UI/Secure.lua:2041 | format | s |  |  |
-| shown is no table | UI/Secure.lua:598 | pending, label |  |  |  |
-| a driver without her price | UI/Secure.lua:602 | pending, sentence |  |  | glossary: driver |
-| no driver and no place | UI/Secure.lua:603 | pending, label |  |  | glossary: driver |
-| no player | UI/Secure.lua:605 | pending, label |  |  |  |
-| a slot's button never stands in a list | UI/Secure.lua:726 | pending, sentence |  |  |  |
-| needs an owner and seconds | UI/Secure.lua:1853 | pending, sentence |  |  |  |
+| a name is needed | UI/Kit.lua:1152 | pending, label |  |  |  |
+| up must be a function that says whether it is on screen | UI/Kit.lua:1153 | pending, sentence |  |  |  |
+| skip must be a list of rules | UI/Kit.lua:1154 | pending, sentence |  |  |  |
+| it is there already, and nothing waits for it | UI/Kit.lua:1160 | pending, sentence |  |  |  |
+| it is there already: its rank and rules stay as they are | UI/Kit.lua:1162 | pending, sentence |  |  |  |
+| rank must be a number | UI/Kit.lua:1173 | pending, label |  |  |  |
+| Click to see this driver and book a ride. | UI/Toasts.lua:726 (+1) | sentence |  |  | glossary: driver, ride |
+| Click to open Wuber. | UI/Toasts.lua:727 (+2) | sentence |  |  |  |
+| Puts back what was just reset. | UI/Toasts.lua:984 | sentence |  |  |  |
+| Undo | UI/Toasts.lua:998 (+5) | label |  |  |  |
+| That driver has gone offline | UI/Secure.lua:66 (+1) | sentence |  |  | glossary: driver |
+| That's you! | UI/Secure.lua:67 | sentence |  |  |  |
+| That driver has paused for now | UI/Secure.lua:68 (+1) | sentence |  |  | glossary: driver |
+| You already have a ride under way | UI/Secure.lua:69 | sentence |  |  | glossary: ride |
+| Leave your group first | UI/Secure.lua:70 (+2) | label |  |  | glossary: group |
+| The network is unavailable | UI/Secure.lua:71 (+1) | sentence |  |  |  |
+| You're already there | UI/Secure.lua:72 | label |  |  |  |
+| Nobody summons there right now | UI/Secure.lua:73 (+2) | sentence |  |  | glossary: summon |
+| You don't have enough gold for this ride. | UI/Secure.lua:75 | sentence |  |  | glossary: ride |
+| Their price has just changed. | UI/Secure.lua:76 (+3) | sentence |  |  |  |
+| They have just moved to another place. | UI/Secure.lua:77 (+2) | sentence |  |  |  |
+| That has just changed. Look again. | UI/Secure.lua:78 (+3) | sentence |  |  |  |
+| Something lies over this button. Close it, then click again. | UI/Secure.lua:79 | sentence |  |  |  |
+| Not in combat. | UI/Secure.lua:80 (+7) | sentence |  |  |  |
+| You need %s | UI/Secure.lua:83 | format | s |  |  |
+| You pay when you land. You can ask as soon as you have enough gold. | UI/Secure.lua:84 | sentence |  |  |  |
+| Ride cancelled | UI/Secure.lua:238 (+5) | label |  |  | glossary: ride |
+| Ride cancelled. No whisper in combat. | UI/Secure.lua:240 (+1) | sentence |  |  | glossary: ride, whisper |
+| Too late to cancel now | UI/Secure.lua:246 (+1) | label |  |  |  |
+| Request sent. Click again to cancel. | UI/Secure.lua:1038 | sentence |  |  |  |
+| One moment - click again | UI/Secure.lua:1039 (+9) | label |  |  |  |
+| Can't request right now | UI/Secure.lua:1084 (+1) | label |  |  |  |
+| Couldn't send the request | UI/Secure.lua:1084 (+1) | sentence |  |  |  |
+| Request sent. No whisper in combat. | UI/Secure.lua:1112 | sentence |  |  | glossary: whisper |
+| Share after combat | UI/Secure.lua:1130 (+10) | label |  |  |  |
+| Can't request in combat | UI/Secure.lua:1233 (+1) | label |  |  |  |
+| Request button: not set up yet. | UI/Secure.lua:1956 | sentence |  |  |  |
+| Request button: not placed (%s). | UI/Secure.lua:1958 | format | s |  |  |
+| Request button: %s px off the button. | UI/Secure.lua:1960 | format | s |  |  |
+| Request button: covered by %s. | UI/Secure.lua:1962 | format | s |  |  |
+| Request button: ready. | UI/Secure.lua:1964 | sentence |  |  |  |
+| Last missed click: %s. | UI/Secure.lua:1968 | format | s |  |  |
+| shown is no table | UI/Secure.lua:581 | pending, label |  |  |  |
+| a driver without her price | UI/Secure.lua:585 | pending, sentence |  |  | glossary: driver |
+| no driver and no place | UI/Secure.lua:586 | pending, label |  |  | glossary: driver |
+| no player | UI/Secure.lua:588 | pending, label |  |  |  |
+| a slot's button never stands in a list | UI/Secure.lua:709 | pending, sentence |  |  |  |
+| needs an owner and seconds | UI/Secure.lua:1780 | pending, sentence |  |  |  |
 | Window height changes after combat | UI/Window.lua:253 | sentence |  |  |  |
 | Not enough room for Tall. | UI/Window.lua:258 | sentence |  |  |  |
 | Drive | UI/Window.lua:489 (+1) | label |  |  | the driver's tab: selling summons (noun) |
@@ -613,27 +615,22 @@ word comes from the client instead.
 | Find a Warlock and book a summon. | UI/Window.lua:494 | sentence |  |  | glossary: summon, warlock |
 | Your rides, your rider level and the milestones you've earned. | UI/Window.lua:495 | sentence |  |  | glossary: level, ride, rider |
 | Sell summons: your driver console, crew, messages and earnings (Warlocks and their crews). | UI/Window.lua:496 | sentence |  |  | glossary: crew, driver, summon, warlock |
-| A Mage can bring you food and water. | UI/Window.lua:499 (+2) | sentence |  |  | glossary: mage |
-| Looking for Clickers? They're on the Drive tab now: press "%s" to click for a Warlock. Warlocks who need clickers: "%s" is under Crew. | UI/Window.lua:500 | format | s s |  | glossary: crew, warlock |
-| Find clickers | UI/Window.lua:501 (+5) | label |  |  |  |
-| I can click | UI/Window.lua:501 (+2) | label |  |  |  |
-| Open the %s tab. | UI/Window.lua:818 | format | s |  |  |
-| Back | UI/Window.lua:1315 (+26) | label |  |  |  |
-| Hide Wuber. Your ride carries on; type /wuber to open it again. | UI/Window.lua:1855 | sentence |  |  | glossary: ride |
-| Settings | UI/Window.lua:1911 (+4) | label |  |  |  |
-| Every driving option, in plain words, and the rest of Wuber's settings. | UI/Window.lua:1912 | sentence |  |  |  |
-| Sounds, effects, the map, and a check of your game. | UI/Window.lua:1913 | sentence |  |  |  |
-| Eats | UI/Window.lua:490 (+15) | pending, label |  |  |  |
-| UI.Page: the frame it was made for is in no tab | UI/Window.lua:1239 | pending, sentence |  |  |  |
-| Raise | UI/Window.lua:1683 | pending, label |  |  |  |
+| Open the %s tab. | UI/Window.lua:797 | format | s |  |  |
+| Back | UI/Window.lua:1293 (+24) | label |  |  |  |
+| Hide Wuber. Your ride carries on; type /wuber to open it again. | UI/Window.lua:1833 | sentence |  |  | glossary: ride |
+| Settings | UI/Window.lua:1889 (+4) | label |  |  |  |
+| Every driving option, in plain words, and the rest of Wuber's settings. | UI/Window.lua:1890 | sentence |  |  |  |
+| Sounds, effects, the map, and a check of your game. | UI/Window.lua:1891 | sentence |  |  |  |
+| UI.Page: the frame it was made for is in no tab | UI/Window.lua:1217 | pending, sentence |  |  |  |
+| Raise | UI/Window.lua:1661 | pending, label |  |  |  |
 | Azeroth | UI/Rider/HomeMap.lua:141 | label |  |  |  |
 | %s · to %s | UI/Rider/HomeMap.lua:157 | format | s s |  |  |
-| On the house | UI/Rider/HomeMap.lua:158 (+15) | label |  |  |  |
+| On the house | UI/Rider/HomeMap.lua:158 (+14) | label |  |  |  |
 | Click to request | UI/Rider/HomeMap.lua:159 (+1) | label |  |  |  |
 | Click to see this driver | UI/Rider/HomeMap.lua:159 | label |  |  | glossary: driver |
 | Can't send | UI/Rider/HomeMap.lua:284 (+1) | label |  |  |  |
 | To %s | UI/Rider/HomeMap.lua:313 (+4) | format | s |  |  |
-| You | UI/Rider/HomeMap.lua:379 (+5) | label |  |  |  |
+| You | UI/Rider/HomeMap.lua:379 (+4) | label |  |  |  |
 | This is where riders see you. You can't book yourself. Click to open the Drive tab. | UI/Rider/HomeMap.lua:384 | sentence |  |  | glossary: rider |
 | You, as a driver | UI/Rider/HomeMap.lua:384 (+1) | label |  |  | glossary: driver |
 | continues by boat | UI/Rider/SeaRoute.lua:87 (+1) | label |  |  | glossary: boat |
@@ -757,7 +754,7 @@ word comes from the client instead.
 | Whisper %s | UI/Rider/HeardRows.lua:154 | format | s |  | glossary: whisper |
 | Sends one whisper from you: "%s". After that it is between you and them. Wuber does not follow this ride.\nThey wrote: "%s" | UI/Rider/HeardRows.lua:157 | format | s s |  | glossary: ride, whisper |
 | Sends one whisper from you: "%s". After that it is between you and them. Wuber does not follow this ride. | UI/Rider/HeardRows.lua:159 | format | s |  | glossary: ride, whisper |
-| Waiting for %s to answer | UI/Rider/ScrollHop.lua:90 (+1) | format | s |  |  |
+| Waiting for %s to answer | UI/Rider/ScrollHop.lua:90 | format | s |  |  |
 | Declined | UI/Rider/ScrollHop.lua:93 | label |  |  |  |
 | Needs both of you resting in an inn or city. | UI/Rider/ScrollHop.lua:95 | sentence |  |  | glossary: inn |
 | Needs a Scroll of Liminal Passage off cooldown. | UI/Rider/ScrollHop.lua:97 | sentence |  |  |  |
@@ -767,144 +764,132 @@ word comes from the client instead.
 | Both resting | UI/Rider/ScrollHop.lua:105 | label |  |  |  |
 | Scroll ready | UI/Rider/ScrollHop.lua:106 | label |  |  |  |
 | Hop with Scroll (%s) | UI/Rider/ScrollHop.lua:107 (+1) | format | s |  |  |
-| All %d flight paths. Nice one! | UI/Rider/FlightMap.lua:115 (+1) | format | d |  | glossary: flight path |
-| %s: %d of %d. %s: open a flight map there to count it. | UI/Rider/FlightMap.lua:118 | format | s d d s |  |  |
-| %d of %d flight paths | UI/Rider/FlightMap.lua:120 | format | d d |  | glossary: flight path |
-| %d Stowaway out today | UI/Rider/FlightMap.lua:126 (+2) | plural | d |  |  |
-| %d Stowaways out today | UI/Rider/FlightMap.lua:126 (+2) | plural | d |  |  |
-| Flight map %d of %d | UI/Rider/FlightMap.lua:131 | format | d d |  |  |
-| Flight path and %s, %s | UI/Rider/FlightMap.lua:210 | format | s s |  | glossary: flight path |
-| %s: flight path and %s, %s | UI/Rider/FlightMap.lua:211 | format | s s s |  | glossary: flight path |
-| %s, %d yards away | UI/Rider/FlightMap.lua:226 | format | s d |  |  |
-| with %s | UI/Rider/FlightMap.lua:226 (+2) | format | s |  |  |
-| From %s, your nearest flight path: a ride of at least %d min | UI/Rider/FlightMap.lua:243 | format | s d |  | glossary: flight path, ride |
-| FLIGHT MAP | UI/Rider/FlightMap.lua:254 | label |  |  |  |
-| New | UI/Rider/FlightMap.lua:254 (+2) | label |  |  |  |
-| STOWAWAYS | UI/Rider/FlightMap.lua:254 | label |  |  |  |
-| All of today's Stowaways picked up. | UI/Rider/FlightMap.lua:277 (+1) | sentence |  |  |  |
-| Stowaways | UI/Rider/FlightMap.lua:278 (+4) | label |  |  |  |
-| Explore | UI/Rider/FlightMap.lua:286 (+2) | label |  |  |  |
-| Flight map | UI/Rider/FlightMap.lua:286 | label |  |  |  |
-| %d of %d | UI/Rider/FlightMap.lua:288 | format | d d |  |  |
-| %d to go · %d with a driver open now | UI/Rider/FlightMap.lua:302 | format | d d |  | glossary: driver |
-| %s: not counted yet | UI/Rider/FlightMap.lua:303 | format | s |  |  |
-| Open any flight map once. | UI/Rider/FlightMap.lua:305 | sentence |  |  |  |
-| Wuber then lists the flight paths this character still lacks, and who can summon you there. | UI/Rider/FlightMap.lua:306 | sentence |  |  | glossary: flight path, summon |
-| Driver open now | UI/Rider/FlightMap.lua:310 | label |  |  | glossary: driver |
-| No driver right now | UI/Rider/FlightMap.lua:310 | label |  |  | glossary: driver |
-| Wuber counts your flight paths when you open a flight map. Nothing is sent. | UI/Rider/FlightMap.lua:311 | sentence |  |  | glossary: flight path |
-| Got one of these already? Open the flight map there and it's ticked off. | UI/Rider/FlightMap.lua:312 | sentence |  |  |  |
-| row reason | UI/Rider/FlightMap.lua:97 | pending, label |  |  |  |
-| double value | UI/Rider/FlightMap.lua:162 | pending, label |  |  |  |
-| row picture | UI/Rider/FlightMap.lua:258 | pending, label |  |  |  |
-| busy | UI/Rider/Home.lua:106 | label |  |  |  |
-| paused | UI/Rider/Home.lua:107 (+1) | label |  |  |  |
-| open | UI/Rider/Home.lua:108 | label |  |  |  |
-| You're busy as a driver | UI/Rider/Home.lua:111 | label |  |  | glossary: driver |
-| You're paused as a driver | UI/Rider/Home.lua:112 | sentence |  |  | glossary: driver |
-| You're open as a driver | UI/Rider/Home.lua:113 | label |  |  | glossary: driver |
-| somewhere | UI/Rider/Home.lua:115 | label |  |  |  |
-| Riders see you like this, in their list and on the maps. You can't book yourself. Click to open the Drive tab. | UI/Rider/Home.lua:120 | sentence |  |  | glossary: rider |
-| usual hours, 24-hour clock: %d-%d | UI/Rider/Home.lua:163 | context | d d |  |  |
-| %d days ago | UI/Rider/Home.lua:182 | format | d |  |  |
-| yesterday | UI/Rider/Home.lua:182 | label |  |  |  |
-| Tell me when one to %s opens\n%s | UI/Rider/Home.lua:250 | format | s s |  |  |
-| Tell me when a driver opens | UI/Rider/Home.lua:254 (+4) | sentence |  |  | glossary: driver |
-| We'll tell you when one's online | UI/Rider/Home.lua:254 (+4) | sentence |  |  |  |
-| Drivers to %s | UI/Rider/Home.lua:264 | format | s |  | glossary: driver |
-| Matching drivers | UI/Rider/Home.lua:266 | label |  |  | glossary: driver |
-| Drivers online | UI/Rider/Home.lua:268 | label |  |  | glossary: driver |
-| %d open · %d online | UI/Rider/Home.lua:272 | format | d d |  |  |
-| %d driver open right now | UI/Rider/Home.lua:274 (+1) | plural | d |  | glossary: driver |
-| %d drivers open right now | UI/Rider/Home.lua:274 (+1) | plural | d |  | glossary: driver |
-| You're %s in line | UI/Rider/Home.lua:293 (+2) | format | s |  |  |
-| You're next | UI/Rider/Home.lua:293 (+3) | label |  |  |  |
-| Your ride · %s to %s | UI/Rider/Home.lua:295 | format | s s |  | glossary: ride |
-| Back to your ride's screen. | UI/Rider/Home.lua:298 | sentence |  |  | glossary: ride |
-| Your ride | UI/Rider/Home.lua:298 (+1) | label |  |  | glossary: ride |
-| Your raid · summons at no charge | UI/Rider/Home.lua:310 | sentence |  |  | glossary: raid, summon |
-| You're on the summon list | UI/Rider/Home.lua:313 | sentence |  |  | glossary: summon |
-| Your summon is coming | UI/Rider/Home.lua:313 | label |  |  | glossary: summon |
-| Click Accept when it opens | UI/Rider/Home.lua:314 | sentence |  |  |  |
-| Cancel request | UI/Rider/Home.lua:315 (+3) | label |  |  |  |
-| Cancel my request | UI/Rider/Home.lua:316 (+1) | label |  |  |  |
-| Takes you off your raid's summon list. | UI/Rider/Home.lua:316 (+1) | sentence |  |  | glossary: raid, summon |
-| Get summoned to %s | UI/Rider/Home.lua:318 | format | s |  |  |
-| the raid | UI/Rider/Home.lua:318 | label |  |  | glossary: raid |
-| %d Warlock | UI/Rider/Home.lua:319 | plural | d |  | glossary: warlock |
-| %d Warlocks | UI/Rider/Home.lua:319 | plural | d |  | glossary: warlock |
-| %s runs summons | UI/Rider/Home.lua:319 | format | s |  | glossary: summon |
-| Your raid leader runs summons at no charge for the raid with Wuber. Ask here instead of typing in raid chat. | UI/Rider/Home.lua:322 (+1) | sentence |  |  | glossary: raid, summon |
-| Your usual | UI/Rider/Home.lua:334 (+1) | label |  |  |  |
-| Your most frequent ride. One click takes you straight to booking it. | UI/Rider/Home.lua:338 | sentence |  |  | glossary: ride |
-| Your usual: %s - nobody's there right now | UI/Rider/Home.lua:349 | format | s |  |  |
-| Riders see you as paused. Open up on the Drive tab to take riders. | UI/Rider/Home.lua:377 | sentence |  |  | glossary: rider |
-| Riders see you in %s for %s. No other drivers are online. | UI/Rider/Home.lua:378 | format | s s |  | glossary: driver, rider |
-| Nobody goes there yet. Drivers see what you'd like to pay. | UI/Rider/Home.lua:380 | sentence |  |  | glossary: driver |
-| Wuber can't send messages right now. It keeps trying; drivers' adverts in chat still show. | UI/Rider/Home.lua:382 (+1) | sentence |  |  | glossary: driver |
-| Usually here %s | UI/Rider/Home.lua:386 (+1) | format | s |  |  |
-| Last driver seen %s. Drivers appear here as soon as they open. | UI/Rider/Home.lua:387 | format | s |  | glossary: driver |
-| Drivers show up here the moment they go online. | UI/Rider/Home.lua:389 (+1) | sentence |  |  | glossary: driver |
-| More | UI/Rider/Home.lua:397 (+2) | label |  |  |  |
-| Ask for a summon, ping drivers, or see how Wuber finds drivers. | UI/Rider/Home.lua:398 | sentence |  |  | glossary: driver, summon |
-| More options | UI/Rider/Home.lua:398 | label |  |  |  |
-| Ask for a summon | UI/Rider/Home.lua:400 (+5) | label |  |  | glossary: summon |
-| Ask for a summon: you already did. | UI/Rider/Home.lua:402 (+2) | sentence |  |  | glossary: summon |
-| Ask for a summon to %s | UI/Rider/Home.lua:403 | format | s |  | glossary: summon |
-| a place | UI/Rider/Home.lua:404 | label |  |  |  |
-| Tell drivers you want %s: pick what you'd pay, and drivers nearby see it for 30 minutes. %s | UI/Rider/Home.lua:405 | format | s s |  | glossary: driver |
-| Ping again in %d s | UI/Rider/Home.lua:409 | format | d |  |  |
-| Ping drivers | UI/Rider/Home.lua:409 (+1) | label |  |  | glossary: driver |
-| Ask every driver online to check in now, in case one was missed. | UI/Rider/Home.lua:410 | sentence |  |  | glossary: driver |
-| You can ping again in %s s | UI/Rider/Home.lua:410 (+1) | format | s |  |  |
-| Why can't I see anyone? | UI/Rider/Home.lua:412 | sentence |  |  |  |
-| How Wuber finds drivers, and what helps when the list is short. | UI/Rider/Home.lua:413 | sentence |  |  | glossary: driver |
-| Nobody summons to %s right now | UI/Rider/Home.lua:450 | format | s |  | glossary: summon |
-| No drivers to %s yet | UI/Rider/Home.lua:454 | format | s |  | glossary: driver |
-| No drivers match that | UI/Rider/Home.lua:456 | label |  |  | glossary: driver |
-| No driver is open right now. | UI/Rider/Home.lua:458 (+1) | sentence |  |  | glossary: driver |
-| No drivers online | UI/Rider/Home.lua:458 | label |  |  | glossary: driver |
-| Drivers see you want it. | UI/Rider/Home.lua:462 (+1) | sentence |  |  | glossary: driver |
-| You've mostly seen drivers around %s (local time). They appear here as soon as they open. | UI/Rider/Home.lua:464 | format | s |  | glossary: driver |
-| You're listed as a driver | UI/Rider/Home.lua:468 | sentence |  |  | glossary: driver |
-| See all drivers | UI/Rider/Home.lua:477 (+6) | label |  |  | glossary: driver |
-| Wuber is looking for drivers. Got a Warlock, or a friend with one? | UI/Rider/Home.lua:493 | sentence |  |  | glossary: driver, warlock |
-| Posts one line in guild or party chat asking if anyone knows a Warlock who wants to drive. | UI/Rider/Home.lua:494 | sentence |  |  | glossary: party, warlock |
-| Tell me when one opens | UI/Rider/Home.lua:588 | label |  |  |  |
-| You asked for %s · %s | UI/Rider/Home.lua:595 | format | s s |  |  |
-| %s min | UI/Rider/Home.lua:596 | format | s |  |  |
-| Remove | UI/Rider/Home.lua:597 (+6) | label |  |  |  |
-| Drivers stop seeing it. | UI/Rider/Home.lua:598 (+1) | sentence |  |  | glossary: driver |
-| Drivers see that you want this place. It ends when you book a ride, a driver starts serving it, you remove it, or after 30 minutes. %s | UI/Rider/Home.lua:599 | format | s |  | glossary: driver, ride |
-| Summon me | UI/Rider/Home.lua:618 (+5) | label |  |  | glossary: summon |
-| Same as typing 123 in raid chat. A Warlock summons you to the raid. It costs nothing. | UI/Rider/Home.lua:619 | sentence |  |  | glossary: raid, summon, warlock |
-| Ride again · %s · %s | UI/Rider/Home.lua:622 | format | s s |  | glossary: ride |
-| Asked every driver to check in | UI/Rider/Home.lua:709 | sentence |  |  | glossary: driver |
-| Drivers were just asked - they're answering | UI/Rider/Home.lua:709 | sentence |  |  | glossary: driver |
-| Can't send right now | UI/Rider/Home.lua:712 | label |  |  |  |
-| Can't ping right now | UI/Rider/Home.lua:717 (+1) | label |  |  |  |
-| Tell a Warlock | UI/Rider/Home.lua:1348 (+2) | label |  |  | glossary: warlock |
-| Know a Warlock? Wuber is looking for summon drivers on this realm. | UI/Rider/Home.lua:1354 | sentence |  |  | glossary: driver, summon, warlock |
-| Your usual: hidden while you search. | UI/Rider/Home.lua:1526 | sentence |  |  |  |
-| Your usual: no rides yet, so no usual place. | UI/Rider/Home.lua:1529 | sentence |  |  | glossary: ride |
-| Your usual: you are already there. | UI/Rider/Home.lua:1530 | sentence |  |  |  |
-| Your usual: %s is paused right now. | UI/Rider/Home.lua:1551 | format | s |  |  |
-| Your usual: %s is not open at %s right now. | UI/Rider/Home.lua:1552 (+1) | format | s s |  |  |
-| Your usual: nobody is open at %s. | UI/Rider/Home.lua:1563 | format | s |  |  |
-| What riders want: off in Settings. | UI/Rider/Home.lua:1566 | sentence |  |  | glossary: rider |
-| Ask for a summon: a driver already serves that place. | UI/Rider/Home.lua:1567 | sentence |  |  | glossary: driver, summon |
-| Ask for a summon: drivers are online right now. | UI/Rider/Home.lua:1568 | sentence |  |  | glossary: driver, summon |
-| Ask for a summon: not while your raid runs summons. | UI/Rider/Home.lua:1569 | sentence |  |  | glossary: raid, summon |
-| Ask for a summon: only for a town or city. | UI/Rider/Home.lua:1570 | sentence |  |  | glossary: summon |
-| Ask for a summon: you are already there. | UI/Rider/Home.lua:1571 | sentence |  |  | glossary: summon |
-| Ask for a summon: Wuber can't send messages right now. | UI/Rider/Home.lua:1572 | sentence |  |  | glossary: summon |
-| Ask for a summon: you are an open driver. | UI/Rider/Home.lua:1574 | sentence |  |  | glossary: driver, summon |
-| Orgrimmar | UI/Rider/Home.lua:203 (+1) | pending, label |  |  |  |
-| Thunder Bluff | UI/Rider/Home.lua:203 (+1) | pending, label |  |  |  |
-| Undercity | UI/Rider/Home.lua:203 (+1) | pending, label |  |  |  |
-| Darnassus | UI/Rider/Home.lua:204 (+1) | pending, label |  |  |  |
-| Ironforge | UI/Rider/Home.lua:204 (+2) | pending, label |  |  |  |
-| Stormwind | UI/Rider/Home.lua:204 (+1) | pending, label |  |  |  |
+| All %d flight paths. Nice one! | UI/Rider/FlightMap.lua:95 (+1) | format | d |  | glossary: flight path |
+| %s: %d of %d. %s: open a flight map there to count it. | UI/Rider/FlightMap.lua:98 | format | s d d s |  |  |
+| %d of %d flight paths | UI/Rider/FlightMap.lua:100 | format | d d |  | glossary: flight path |
+| %s, %d yards away | UI/Rider/FlightMap.lua:115 | format | s d |  |  |
+| with %s | UI/Rider/FlightMap.lua:115 (+2) | format | s |  |  |
+| From %s, your nearest flight path: a ride of at least %d min | UI/Rider/FlightMap.lua:127 | format | s d |  | glossary: flight path, ride |
+| FLIGHT MAP | UI/Rider/FlightMap.lua:137 | label |  |  |  |
+| New | UI/Rider/FlightMap.lua:137 (+2) | label |  |  |  |
+| Explore | UI/Rider/FlightMap.lua:144 (+2) | label |  |  |  |
+| %d of %d | UI/Rider/FlightMap.lua:146 | format | d d |  |  |
+| %d to go · %d with a driver open now | UI/Rider/FlightMap.lua:158 | format | d d |  | glossary: driver |
+| %s: not counted yet | UI/Rider/FlightMap.lua:159 | format | s |  |  |
+| Open any flight map once. | UI/Rider/FlightMap.lua:161 | sentence |  |  |  |
+| Wuber then lists the flight paths this character still lacks, and who can summon you there. | UI/Rider/FlightMap.lua:162 | sentence |  |  | glossary: flight path, summon |
+| Driver open now | UI/Rider/FlightMap.lua:166 | label |  |  | glossary: driver |
+| No driver right now | UI/Rider/FlightMap.lua:166 | label |  |  | glossary: driver |
+| Wuber counts your flight paths when you open a flight map. Nothing is sent. | UI/Rider/FlightMap.lua:167 | sentence |  |  | glossary: flight path |
+| Got one of these already? Open the flight map there and it's ticked off. | UI/Rider/FlightMap.lua:168 | sentence |  |  |  |
+| busy | UI/Rider/Home.lua:105 | label |  |  |  |
+| paused | UI/Rider/Home.lua:106 (+1) | label |  |  |  |
+| open | UI/Rider/Home.lua:107 | label |  |  |  |
+| You're busy as a driver | UI/Rider/Home.lua:110 | label |  |  | glossary: driver |
+| You're paused as a driver | UI/Rider/Home.lua:111 | sentence |  |  | glossary: driver |
+| You're open as a driver | UI/Rider/Home.lua:112 | label |  |  | glossary: driver |
+| somewhere | UI/Rider/Home.lua:114 | label |  |  |  |
+| Riders see you like this, in their list and on the maps. You can't book yourself. Click to open the Drive tab. | UI/Rider/Home.lua:119 | sentence |  |  | glossary: rider |
+| usual hours, 24-hour clock: %d-%d | UI/Rider/Home.lua:162 | context | d d |  |  |
+| %d days ago | UI/Rider/Home.lua:181 | format | d |  |  |
+| yesterday | UI/Rider/Home.lua:181 | label |  |  |  |
+| Tell me when one to %s opens\n%s | UI/Rider/Home.lua:247 | format | s s |  |  |
+| Tell me when a driver opens | UI/Rider/Home.lua:251 (+4) | sentence |  |  | glossary: driver |
+| We'll tell you when one's online | UI/Rider/Home.lua:251 (+4) | sentence |  |  |  |
+| Drivers to %s | UI/Rider/Home.lua:261 | format | s |  | glossary: driver |
+| Matching drivers | UI/Rider/Home.lua:263 | label |  |  | glossary: driver |
+| Drivers online | UI/Rider/Home.lua:265 | label |  |  | glossary: driver |
+| %d open · %d online | UI/Rider/Home.lua:269 | format | d d |  |  |
+| %d driver open right now | UI/Rider/Home.lua:271 (+1) | plural | d |  | glossary: driver |
+| %d drivers open right now | UI/Rider/Home.lua:271 (+1) | plural | d |  | glossary: driver |
+| You're %s in line | UI/Rider/Home.lua:290 (+2) | format | s |  |  |
+| You're next | UI/Rider/Home.lua:290 (+3) | label |  |  |  |
+| Your ride · %s to %s | UI/Rider/Home.lua:292 | format | s s |  | glossary: ride |
+| Back to your ride's screen. | UI/Rider/Home.lua:295 | sentence |  |  | glossary: ride |
+| Your ride | UI/Rider/Home.lua:295 (+1) | label |  |  | glossary: ride |
+| Your raid · summons at no charge | UI/Rider/Home.lua:307 | sentence |  |  | glossary: raid, summon |
+| You're on the summon list | UI/Rider/Home.lua:310 | sentence |  |  | glossary: summon |
+| Your summon is coming | UI/Rider/Home.lua:310 | label |  |  | glossary: summon |
+| Click Accept when it opens | UI/Rider/Home.lua:311 | sentence |  |  |  |
+| Cancel request | UI/Rider/Home.lua:312 (+3) | label |  |  |  |
+| Cancel my request | UI/Rider/Home.lua:313 (+1) | label |  |  |  |
+| Takes you off your raid's summon list. | UI/Rider/Home.lua:313 (+1) | sentence |  |  | glossary: raid, summon |
+| Get summoned to %s | UI/Rider/Home.lua:315 | format | s |  |  |
+| the raid | UI/Rider/Home.lua:315 | label |  |  | glossary: raid |
+| %d Warlock | UI/Rider/Home.lua:316 | plural | d |  | glossary: warlock |
+| %d Warlocks | UI/Rider/Home.lua:316 | plural | d |  | glossary: warlock |
+| %s runs summons | UI/Rider/Home.lua:316 | format | s |  | glossary: summon |
+| Your raid leader runs summons at no charge for the raid with Wuber. Ask here instead of typing in raid chat. | UI/Rider/Home.lua:319 (+1) | sentence |  |  | glossary: raid, summon |
+| Your usual | UI/Rider/Home.lua:331 (+1) | label |  |  |  |
+| Your most frequent ride. One click takes you straight to booking it. | UI/Rider/Home.lua:335 | sentence |  |  | glossary: ride |
+| Your usual: %s - nobody's there right now | UI/Rider/Home.lua:346 | format | s |  |  |
+| Riders see you as paused. Open up on the Drive tab to take riders. | UI/Rider/Home.lua:374 | sentence |  |  | glossary: rider |
+| Riders see you in %s for %s. No other drivers are online. | UI/Rider/Home.lua:375 | format | s s |  | glossary: driver, rider |
+| Nobody goes there yet. Drivers see what you'd like to pay. | UI/Rider/Home.lua:377 | sentence |  |  | glossary: driver |
+| Wuber can't send messages right now. It keeps trying; drivers' adverts in chat still show. | UI/Rider/Home.lua:379 (+1) | sentence |  |  | glossary: driver |
+| Usually here %s | UI/Rider/Home.lua:383 (+1) | format | s |  |  |
+| Last driver seen %s. Drivers appear here as soon as they open. | UI/Rider/Home.lua:384 | format | s |  | glossary: driver |
+| Drivers show up here the moment they go online. | UI/Rider/Home.lua:386 (+1) | sentence |  |  | glossary: driver |
+| More | UI/Rider/Home.lua:394 | label |  |  |  |
+| Ask for a summon, ping drivers, or see how Wuber finds drivers. | UI/Rider/Home.lua:395 | sentence |  |  | glossary: driver, summon |
+| More options | UI/Rider/Home.lua:395 | label |  |  |  |
+| Ask for a summon | UI/Rider/Home.lua:397 (+5) | label |  |  | glossary: summon |
+| Ask for a summon: you already did. | UI/Rider/Home.lua:399 (+2) | sentence |  |  | glossary: summon |
+| Ask for a summon to %s | UI/Rider/Home.lua:400 | format | s |  | glossary: summon |
+| a place | UI/Rider/Home.lua:401 | label |  |  |  |
+| Tell drivers you want %s: pick what you'd pay, and drivers nearby see it for 30 minutes. %s | UI/Rider/Home.lua:402 | format | s s |  | glossary: driver |
+| Ping again in %d s | UI/Rider/Home.lua:406 | format | d |  |  |
+| Ping drivers | UI/Rider/Home.lua:406 (+1) | label |  |  | glossary: driver |
+| Ask every driver online to check in now, in case one was missed. | UI/Rider/Home.lua:407 | sentence |  |  | glossary: driver |
+| You can ping again in %s s | UI/Rider/Home.lua:407 (+1) | format | s |  |  |
+| Why can't I see anyone? | UI/Rider/Home.lua:409 | sentence |  |  |  |
+| How Wuber finds drivers, and what helps when the list is short. | UI/Rider/Home.lua:410 | sentence |  |  | glossary: driver |
+| Nobody summons to %s right now | UI/Rider/Home.lua:447 | format | s |  | glossary: summon |
+| No drivers to %s yet | UI/Rider/Home.lua:451 | format | s |  | glossary: driver |
+| No drivers match that | UI/Rider/Home.lua:453 | label |  |  | glossary: driver |
+| No driver is open right now. | UI/Rider/Home.lua:455 (+1) | sentence |  |  | glossary: driver |
+| No drivers online | UI/Rider/Home.lua:455 | label |  |  | glossary: driver |
+| Drivers see you want it. | UI/Rider/Home.lua:459 (+1) | sentence |  |  | glossary: driver |
+| You've mostly seen drivers around %s (local time). They appear here as soon as they open. | UI/Rider/Home.lua:461 | format | s |  | glossary: driver |
+| You're listed as a driver | UI/Rider/Home.lua:465 | sentence |  |  | glossary: driver |
+| See all drivers | UI/Rider/Home.lua:474 (+6) | label |  |  | glossary: driver |
+| Wuber is looking for drivers. Got a Warlock, or a friend with one? | UI/Rider/Home.lua:490 | sentence |  |  | glossary: driver, warlock |
+| Posts one line in guild or party chat asking if anyone knows a Warlock who wants to drive. | UI/Rider/Home.lua:491 | sentence |  |  | glossary: party, warlock |
+| Tell me when one opens | UI/Rider/Home.lua:565 | label |  |  |  |
+| You asked for %s · %s | UI/Rider/Home.lua:572 | format | s s |  |  |
+| %s min | UI/Rider/Home.lua:573 | format | s |  |  |
+| Remove | UI/Rider/Home.lua:574 (+6) | label |  |  |  |
+| Drivers stop seeing it. | UI/Rider/Home.lua:575 (+1) | sentence |  |  | glossary: driver |
+| Drivers see that you want this place. It ends when you book a ride, a driver starts serving it, you remove it, or after 30 minutes. %s | UI/Rider/Home.lua:576 | format | s |  | glossary: driver, ride |
+| Summon me | UI/Rider/Home.lua:595 (+5) | label |  |  | glossary: summon |
+| Same as typing 123 in raid chat. A Warlock summons you to the raid. It costs nothing. | UI/Rider/Home.lua:596 | sentence |  |  | glossary: raid, summon, warlock |
+| Ride again · %s · %s | UI/Rider/Home.lua:599 | format | s s |  | glossary: ride |
+| Asked every driver to check in | UI/Rider/Home.lua:686 | sentence |  |  | glossary: driver |
+| Drivers were just asked - they're answering | UI/Rider/Home.lua:686 | sentence |  |  | glossary: driver |
+| Can't send right now | UI/Rider/Home.lua:689 | label |  |  |  |
+| Can't ping right now | UI/Rider/Home.lua:694 (+1) | label |  |  |  |
+| Tell a Warlock | UI/Rider/Home.lua:1303 (+2) | label |  |  | glossary: warlock |
+| Know a Warlock? Wuber is looking for summon drivers on this realm. | UI/Rider/Home.lua:1309 | sentence |  |  | glossary: driver, summon, warlock |
+| Your usual: hidden while you search. | UI/Rider/Home.lua:1481 | sentence |  |  |  |
+| Your usual: no rides yet, so no usual place. | UI/Rider/Home.lua:1484 | sentence |  |  | glossary: ride |
+| Your usual: you are already there. | UI/Rider/Home.lua:1485 | sentence |  |  |  |
+| Your usual: %s is paused right now. | UI/Rider/Home.lua:1506 | format | s |  |  |
+| Your usual: %s is not open at %s right now. | UI/Rider/Home.lua:1507 (+1) | format | s s |  |  |
+| Your usual: nobody is open at %s. | UI/Rider/Home.lua:1518 | format | s |  |  |
+| What riders want: off in Settings. | UI/Rider/Home.lua:1521 | sentence |  |  | glossary: rider |
+| Ask for a summon: a driver already serves that place. | UI/Rider/Home.lua:1522 | sentence |  |  | glossary: driver, summon |
+| Ask for a summon: drivers are online right now. | UI/Rider/Home.lua:1523 | sentence |  |  | glossary: driver, summon |
+| Ask for a summon: not while your raid runs summons. | UI/Rider/Home.lua:1524 | sentence |  |  | glossary: raid, summon |
+| Ask for a summon: only for a town or city. | UI/Rider/Home.lua:1525 | sentence |  |  | glossary: summon |
+| Ask for a summon: you are already there. | UI/Rider/Home.lua:1526 | sentence |  |  | glossary: summon |
+| Ask for a summon: Wuber can't send messages right now. | UI/Rider/Home.lua:1527 | sentence |  |  | glossary: summon |
+| Ask for a summon: you are an open driver. | UI/Rider/Home.lua:1529 | sentence |  |  | glossary: driver, summon |
+| Orgrimmar | UI/Rider/Home.lua:202 | pending, label |  |  |  |
+| Thunder Bluff | UI/Rider/Home.lua:202 | pending, label |  |  |  |
+| Undercity | UI/Rider/Home.lua:202 | pending, label |  |  |  |
+| Darnassus | UI/Rider/Home.lua:203 | pending, label |  |  |  |
+| Ironforge | UI/Rider/Home.lua:203 (+1) | pending, label |  |  |  |
+| Stormwind | UI/Rider/Home.lua:203 | pending, label |  |  |  |
 | zeppelin | UI/Rider/Booking.lua:50 | label |  |  |  |
 | boat | UI/Rider/Booking.lua:51 | label |  |  | glossary: boat |
 | Saves at least %s | UI/Rider/Booking.lua:82 (+1) | format | s |  |  |
@@ -930,7 +915,7 @@ word comes from the client instead.
 | The boat wins | UI/Rider/Booking.lua:120 | label |  |  | glossary: boat |
 | The zeppelin wins | UI/Rider/Booking.lua:120 | label |  |  |  |
 | Flying wins | UI/Rider/Booking.lua:121 | label |  |  |  |
-| %d sec | UI/Rider/Booking.lua:195 (+4) | format | d |  |  |
+| %d sec | UI/Rider/Booking.lua:195 (+3) | format | d |  |  |
 | On your own: fly to %s, about %s, then ride at least %s. | UI/Rider/Booking.lua:207 | format | s s s |  | glossary: ride |
 | On your own: fly to %s, %s, then ride at least %s. | UI/Rider/Booking.lua:208 | format | s s s |  | glossary: ride |
 | By summon: %s, usually about %s. | UI/Rider/Booking.lua:209 | format | s s |  | glossary: summon |
@@ -1035,7 +1020,7 @@ word comes from the client instead.
 | Drivers nearby see that you want %s for about %s for 30 minutes. %s | UI/Rider/Confirm.lua:781 | format | s s s |  | glossary: driver |
 | %s goes there now. | UI/Rider/Confirm.lua:794 | format | s |  |  |
 | Drivers see you want %s | UI/Rider/Confirm.lua:834 | format | s |  | glossary: driver |
-| Not during a ride | UI/Rider/Confirm.lua:836 (+1) | label |  |  | glossary: ride |
+| Not during a ride | UI/Rider/Confirm.lua:836 | label |  |  | glossary: ride |
 | Pick a town or city | UI/Rider/Confirm.lua:836 | label |  |  |  |
 | Someone summons there now: book them | UI/Rider/Confirm.lua:836 | sentence |  |  | glossary: summon |
 | Couldn't ask right now | UI/Rider/Confirm.lua:837 (+1) | label |  |  |  |
@@ -1049,10 +1034,10 @@ word comes from the client instead.
 | GLOW UP: %s. Riders have been tipping this driver. | UI/Rider/Pay.lua:160 | format | s |  | glossary: driver, rider |
 | A tip of %d%% or more adds to your driver's GLOW UP. | UI/Rider/Pay.lua:211 | format | d |  | glossary: driver, tip |
 | Check the gold: you typed %s, but %s is due. | UI/Rider/Pay.lua:254 | format | s s |  |  |
-| click Trade in the trade window | UI/Rider/Pay.lua:297 (+1) | sentence |  |  |  |
-| Wuber: %s | UI/Rider/Pay.lua:327 (+1) | format | s |  |  |
-| %s isn't your driver or crew. Don't pay this trade: pay %s. | UI/Rider/Pay.lua:333 | format | s s |  | glossary: crew, driver |
-| Pay %s | UI/Rider/Pay.lua:339 (+1) | format | s |  |  |
+| click Trade in the trade window | UI/Rider/Pay.lua:288 (+1) | sentence |  |  |  |
+| %s isn't your driver or crew. Don't pay this trade: pay %s. | UI/Rider/Pay.lua:319 | format | s s |  | glossary: crew, driver |
+| Pay %s | UI/Rider/Pay.lua:325 (+1) | format | s |  |  |
+| Wuber: %s | UI/Rider/Pay.lua:325 | format | s |  |  |
 | In the queue | UI/Rider/Ride.lua:158 (+1) | label |  |  |  |
 | %s is getting ready | UI/Rider/Ride.lua:160 | format | s |  |  |
 | Opening rift... | UI/Rider/Ride.lua:162 | sentence |  |  |  |
@@ -1107,7 +1092,7 @@ word comes from the client instead.
 | %s isn't your driver | UI/Rider/Ride.lua:362 (+1) | format | s |  | glossary: driver |
 | Answer the open group invite first. Then %s can invite you. | UI/Rider/Ride.lua:362 | format | s |  | glossary: group |
 | You're in a group. Leave it so %s can invite you. | UI/Rider/Ride.lua:368 (+2) | format | s |  | glossary: group |
-| Don't pay this trade: pay %s. | UI/Rider/Ride.lua:379 (+1) | format | s |  |  |
+| Don't pay this trade: pay %s. | UI/Rider/Ride.lua:379 | format | s |  |  |
 | %s isn't your driver or their crew. Cancel this trade and wait for %s. | UI/Rider/Ride.lua:380 | format | s s |  | glossary: crew, driver |
 | Not your driver | UI/Rider/Ride.lua:380 (+1) | label |  |  | glossary: driver |
 | Check before accepting | UI/Rider/Ride.lua:387 | label |  |  |  |
@@ -1159,23 +1144,23 @@ word comes from the client instead.
 | %s has not had the fare. Click again only if you paid another way or the driver waived it. | UI/Rider/Ride.lua:579 | format | s |  | glossary: driver, fare |
 | End ride | UI/Rider/Ride.lua:582 (+1) | label |  |  | glossary: ride |
 | Finish this ride without paying through Wuber, e.g. if you already paid or the driver waived it. | UI/Rider/Ride.lua:583 | sentence |  |  | glossary: driver, ride |
-| Passphrase: %s | UI/Rider/Ride.lua:622 | format | s |  |  |
-| Your driver sees the same words. | UI/Rider/Ride.lua:622 | sentence |  |  | glossary: driver |
-| Click Accept on the summon window | UI/Rider/Ride.lua:692 (+1) | sentence |  |  | glossary: summon |
-| Click Accept on the invite window | UI/Rider/Ride.lua:713 (+1) | sentence |  |  |  |
-| Put the fare in the trade window and click Trade | UI/Rider/Ride.lua:800 | sentence |  |  | glossary: fare |
-| %s of %s | UI/Rider/Ride.lua:1037 (+4) | format | s s |  |  |
-| How the summon is going: first the Warlock, then each clicker's click. | UI/Rider/Ride.lua:1067 | sentence |  |  | glossary: summon, warlock |
-| The summon, live | UI/Rider/Ride.lua:1067 | label |  |  | glossary: summon |
-| Riders ahead of you are summoned first. The time counts down as the driver works through the line. | UI/Rider/Ride.lua:1243 | sentence |  |  | glossary: driver, rider |
-| Your place in line | UI/Rider/Ride.lua:1243 | label |  |  |  |
-| What to type | UI/Rider/Ride.lua:1249 | label |  |  |  |
-| Share | UI/Rider/Ride.lua:1271 (+12) | label |  |  |  |
-| Join a group to share | UI/Rider/Ride.lua:1278 (+2) | label |  |  | glossary: group |
-| Posts one line to your party. | UI/Rider/Ride.lua:1280 (+2) | sentence |  |  | glossary: party |
-| Posts to your group: "%s" | UI/Rider/Ride.lua:1280 (+2) | format | s |  | glossary: group |
-| Play | UI/Rider/Ride.lua:1203 (+3) | pending, label |  |  |  |
-|  all tips | UI/Rider/Ride.lua:1374 | pending, label |  |  | glossary: tip |
+| Passphrase: %s | UI/Rider/Ride.lua:620 | format | s |  |  |
+| Your driver sees the same words. | UI/Rider/Ride.lua:620 | sentence |  |  | glossary: driver |
+| Click Accept on the summon window | UI/Rider/Ride.lua:690 (+1) | sentence |  |  | glossary: summon |
+| Click Accept on the invite window | UI/Rider/Ride.lua:711 (+1) | sentence |  |  |  |
+| Put the fare in the trade window and click Trade | UI/Rider/Ride.lua:798 | sentence |  |  | glossary: fare |
+| %s of %s | UI/Rider/Ride.lua:1035 (+4) | format | s s |  |  |
+| How the summon is going: first the Warlock, then each clicker's click. | UI/Rider/Ride.lua:1065 | sentence |  |  | glossary: summon, warlock |
+| The summon, live | UI/Rider/Ride.lua:1065 | label |  |  | glossary: summon |
+| Riders ahead of you are summoned first. The time counts down as the driver works through the line. | UI/Rider/Ride.lua:1241 | sentence |  |  | glossary: driver, rider |
+| Your place in line | UI/Rider/Ride.lua:1241 | label |  |  |  |
+| What to type | UI/Rider/Ride.lua:1247 | label |  |  |  |
+| Share | UI/Rider/Ride.lua:1269 (+12) | label |  |  |  |
+| Join a group to share | UI/Rider/Ride.lua:1276 (+2) | label |  |  | glossary: group |
+| Posts one line to your party. | UI/Rider/Ride.lua:1278 (+2) | sentence |  |  | glossary: party |
+| Posts to your group: "%s" | UI/Rider/Ride.lua:1278 (+2) | format | s |  | glossary: group |
+| Play | UI/Rider/Ride.lua:1201 (+3) | pending, label |  |  |  |
+|  all tips | UI/Rider/Ride.lua:1372 | pending, label |  |  | glossary: tip |
 | They're busy with another ride. | UI/Rider/Done.lua:45 | sentence |  |  | glossary: ride |
 | Their group is full right now. | UI/Rider/Done.lua:46 | sentence |  |  | glossary: group |
 | They've just closed for now. | UI/Rider/Done.lua:47 | sentence |  |  |  |
@@ -1255,18 +1240,18 @@ word comes from the client instead.
 | First fare! | UI/Moments.lua:235 | sentence |  |  | glossary: fare |
 | %s · %s of %s to %s | UI/Moments.lua:237 | format | s s s s |  |  |
 | Posts one line in guild chat, on this click: your first Wuber fare. Party or raid chat when you have no guild. Once per character. | UI/Moments.lua:240 | sentence |  |  | glossary: fare, party, raid |
-| You can claim a Pioneer Driver place. | UI/Moments.lua:252 (+2) | sentence |  |  | glossary: driver |
-| Click to see more. | UI/Moments.lua:499 | sentence |  |  |  |
-| Tell the guild | UI/Moments.lua:547 (+2) | label |  |  |  |
-| %s's guild ride: on the house | UI/Moments.lua:590 | format | s |  | glossary: ride |
-| %s gifted you this ride! | UI/Moments.lua:591 (+3) | format | s |  | glossary: ride |
-| No need to pay: %s gifted this ride | UI/Moments.lua:595 | format | s |  | glossary: ride |
-| %s accepts summons for you. To check the fare first, switch that off: %s | UI/Moments.lua:733 | format | s s |  | glossary: fare, summon |
-| %s now summons to %s. | UI/Moments.lua:956 | format | s s |  | glossary: summon |
-| A driver | UI/Moments.lua:956 | label |  |  | glossary: driver |
-| Naowh Forever | UI/Moments.lua:685 | pending, label |  |  |  |
-| Leatrix Plus | UI/Moments.lua:696 | pending, label |  |  |  |
-| On | UI/Moments.lua:700 | pending, label |  |  |  |
+| You can claim a Pioneer Driver place. | UI/Moments.lua:245 (+2) | sentence |  |  | glossary: driver |
+| Click to see more. | UI/Moments.lua:485 | sentence |  |  |  |
+| Tell the guild | UI/Moments.lua:533 (+2) | label |  |  |  |
+| %s's guild ride: on the house | UI/Moments.lua:576 | format | s |  | glossary: ride |
+| %s gifted you this ride! | UI/Moments.lua:577 (+3) | format | s |  | glossary: ride |
+| No need to pay: %s gifted this ride | UI/Moments.lua:581 | format | s |  | glossary: ride |
+| %s accepts summons for you. To check the fare first, switch that off: %s | UI/Moments.lua:719 | format | s s |  | glossary: fare, summon |
+| %s now summons to %s. | UI/Moments.lua:933 | format | s s |  | glossary: summon |
+| A driver | UI/Moments.lua:933 | label |  |  | glossary: driver |
+| Naowh Forever | UI/Moments.lua:671 | pending, label |  |  |  |
+| Leatrix Plus | UI/Moments.lua:682 | pending, label |  |  |  |
+| On | UI/Moments.lua:686 | pending, label |  |  |  |
 | FREE | UI/Gift.lua:98 | label |  |  |  |
 | Type where you want to go. | UI/Coach.lua:34 | sentence |  |  |  |
 | Click a driver to see the price. | UI/Coach.lua:36 | sentence |  |  | glossary: driver |
@@ -1332,7 +1317,7 @@ word comes from the client instead.
 | Few drivers? Click to see how Wuber finds them | UI/Phone.lua:285 (+1) | sentence |  |  | glossary: driver |
 | Drag here to move the app. | UI/Phone.lua:302 | sentence |  |  |  |
 | Not enough room to unfold. Make the game window wider or Wuber smaller (Settings > Look and size). | UI/Phone.lua:329 | sentence |  |  |  |
-| After combat | UI/Phone.lua:330 (+4) | label |  |  |  |
+| After combat | UI/Phone.lua:330 | label |  |  |  |
 | Kept narrow so it doesn't cover your chat box. | UI/Phone.lua:332 | sentence |  |  |  |
 | Fold | UI/Phone.lua:382 | label |  |  |  |
 | Unfold | UI/Phone.lua:382 | label |  |  |  |
@@ -1623,135 +1608,125 @@ word comes from the client instead.
 | While you are open with "Guild rides on the house" on, every Wuber user on your realm and faction can also see that guildies who book you with Wuber ride free. | UI/Settings/Rows.lua:206 | sentence |  |  | glossary: ride |
 | The short line a driver adds under their place. | UI/Settings/Rows.lua:208 | sentence |  |  | glossary: driver |
 | On: a driver's note shows on their row, in its tooltip and on the Confirm card. Off: no notes are shown. Hiding a driver hides their note too. Drivers set their own notes. | UI/Settings/Rows.lua:209 | sentence |  |  | glossary: driver |
-| Only your rides, payments, invites, watched places and warnings still come up. | UI/Settings/Rows.lua:351 | sentence |  |  | glossary: ride |
-| On: no card beside the flight map, and no note when a favourite comes online or a group needs a clicker. What still shows: your rides and paying, a crew invite, places you asked to be told about, your open driver shift and warnings. | UI/Settings/Rows.lua:352 | sentence |  |  | glossary: crew, driver, group, ride |
-| heading: Suggestions | UI/Settings/Rows.lua:354 | context |  |  |  |
-| A summon that beats flying: beside the flight map and on it. | UI/Settings/Rows.lua:355 | sentence |  |  | glossary: summon |
-| Shows a faster summon at a flight master's map. Never in combat or during a ride. Off: none. | UI/Settings/Rows.lua:356 | sentence |  |  | glossary: flight master, ride, summon |
-| A note with a Ride button when a favourite starts driving. | UI/Settings/Rows.lua:357 | sentence |  |  | glossary: ride |
-| Shows a small note with a Ride button when a driver you gave a heart starts driving. At most once per driver every 2 hours, never in combat or in an instance. Off: no note. | UI/Settings/Rows.lua:358 | sentence |  |  | glossary: driver, ride |
-| Stowaways, and flight paths you still need. | UI/Settings/Rows.lua:359 | sentence |  |  | glossary: flight path |
-| Offer a ride when your next quest step is near an open driver. | UI/Settings/Rows.lua:361 | sentence |  |  | glossary: driver, ride |
-| Follows your quest arrow (Polestar, Shortest Path Forever, RestedXP, TomTom). It only shows when a summon saves you travel time. | UI/Settings/Rows.lua:362 | sentence |  |  | glossary: summon |
-| Drivers | UI/Settings/Rows.lua:364 | label |  |  | glossary: driver |
-| Show them above the drivers on Ride home. | UI/Settings/Rows.lua:367 | sentence |  |  | glossary: driver, ride |
-| Sort and Open now buttons | UI/Settings/Rows.lua:367 | sentence |  |  |  |
-| On: Sort and Open now show above the drivers on Ride home. Off: the list keeps its usual order and shows every driver. | UI/Settings/Rows.lua:368 | sentence |  |  | glossary: driver, ride |
-| A warning when enemy players were seen near the summon spot. | UI/Settings/Rows.lua:369 | sentence |  |  | glossary: summon |
-| Off: no danger mark on drivers and none on your own Drive page. Wuber never stops a booking for it. | UI/Settings/Rows.lua:370 | sentence |  |  | glossary: driver |
-| Unblock all | UI/Settings/Rows.lua:371 | label |  |  |  |
-| %d driver is blocked. | UI/Settings/Rows.lua:372 | plural | d |  | glossary: driver |
-| %d drivers are blocked. | UI/Settings/Rows.lua:372 | plural | d |  | glossary: driver |
-| Right-click a driver in the list to block them. | UI/Settings/Rows.lua:372 | sentence |  |  | glossary: driver |
-| "Block driver" is on a driver's page and on the page after a ride, or right-click a driver in the list. This shows every blocked driver again. | UI/Settings/Rows.lua:373 | sentence |  |  | glossary: driver, ride |
-| List players who offer a summon in public chat. They are not Wuber drivers. | UI/Settings/Rows.lua:378 | sentence |  |  | glossary: driver, summon |
-| Lists players who offer a summon in public chat you can already see, even if they don't use Wuber. They are not Wuber drivers and Wuber can't check them. Nothing about them is sent. On this PC Wuber only remembers who you already thanked. A row lasts 5 minutes. Off: nothing is listed. | UI/Settings/Rows.lua:379 | sentence |  |  | glossary: driver, summon |
-| A card after a summon from a seller you found in "Heard in chat". | UI/Settings/Rows.lua:380 | sentence |  |  | glossary: summon |
-| Say thanks to drivers without Wuber | UI/Settings/Rows.lua:380 | sentence |  |  | glossary: driver |
-| After the summon the Ride tab offers to put a thank you in your chat box. You press Enter; Wuber never sends it. Wuber remembers on this PC who you thanked or pressed Done on, so it asks once per player. Off: no card. | UI/Settings/Rows.lua:381 | sentence |  |  | glossary: ride, summon |
-| Accept the invite of a seller I whispered | UI/Settings/Rows.lua:382 | sentence |  |  |  |
-| Only the player you just whispered from "Heard in chat", once, for 5 minutes. | UI/Settings/Rows.lua:382 | sentence |  |  |  |
-| After you whisper a seller from "Heard in chat", Wuber accepts the group invite if it comes from that player. Wuber can't check sellers: they are not Wuber drivers. Off: you answer the invite yourself. | UI/Settings/Rows.lua:383 | sentence |  |  | glossary: driver, group, whisper |
-| Mages deliver conjured water and food to you. | UI/Settings/Rows.lua:388 | sentence |  |  | glossary: mage |
-| Wuber Eats: on/off | UI/Settings/Rows.lua:388 | label |  |  |  |
-| Deliver as a Mage | UI/Settings/Rows.lua:390 (+2) | label |  |  | glossary: mage |
-| Show | UI/Settings/Rows.lua:390 (+2) | label |  |  |  |
-| Show when Mages are delivering | UI/Settings/Rows.lua:392 | sentence |  |  | glossary: mage |
-| Daily creatures to pick up at places around the world. Nothing is sent to anyone. | UI/Settings/Rows.lua:400 | sentence |  |  |  |
-| Easy pickups | UI/Settings/Rows.lua:402 | label |  |  |  |
-| Easier games, always. You can still earn every creature. | UI/Settings/Rows.lua:403 | sentence |  |  |  |
-| Over your head, for you and others. | UI/Settings/Rows.lua:406 (+1) | sentence |  |  |  |
-| On: Gold Aviator Shades over your head for 3 days after a paid BALLER MODE ride. Off: no shades over your head, and nothing is sent about them. | UI/Settings/Rows.lua:407 | sentence |  |  | glossary: ride |
-| Gold Aviator Shades over other players' heads. | UI/Settings/Rows.lua:408 | sentence |  |  |  |
-| Shows the Gold Aviator Shades over other players who went BALLER MODE. Needs friendly nameplates on. Hidden in combat and inside instances. | UI/Settings/Rows.lua:409 | sentence |  |  |  |
-| Over your head and on your row, while open as a driver. | UI/Settings/Rows.lua:412 | sentence |  |  | glossary: driver |
-| On: while you're open as a driver, riders' tips light a GLOW UP over your head and a small badge on your row. Off: no glow on you, for anyone. | UI/Settings/Rows.lua:413 | sentence |  |  | glossary: driver, rider, tip |
-| The lights over other drivers' heads. | UI/Settings/Rows.lua:414 | sentence |  |  | glossary: driver |
-| Shows other drivers' GLOW UP over their heads while they're open as drivers. Needs friendly nameplates on. Hidden in combat and inside instances. | UI/Settings/Rows.lua:415 | sentence |  |  | glossary: driver |
-| Hidden messages ask your guild and group which Wuber drivers they know. Nothing shows in chat. | UI/Settings/Rows.lua:425 | sentence |  |  | glossary: driver, group |
-| Wuber sends your guild, and your group when strangers are in it, one small hidden message about every 10 minutes: a question about which Wuber drivers they know, or the names of drivers you heard yourself. Drivers who hear the question answer you by whisper. Names you hear this way show only once each driver answers. Nothing shows in chat, and nothing is sent in combat or in an instance. Off: nothing is sent or answered this way. | UI/Settings/Rows.lua:426 | sentence |  |  | glossary: driver, group, whisper |
-| Your driver | UI/Settings/Rows.lua:429 (+1) | label |  |  | glossary: driver |
-| Only the driver you booked, or the Mage bringing your Wuber Eats order; nobody else. | UI/Settings/Rows.lua:430 | sentence |  |  | glossary: driver, mage |
-| When the driver you booked, or the Mage bringing your Wuber Eats order, invites you, Wuber joins their group for you. Invites from anyone else are left alone. | UI/Settings/Rows.lua:431 | sentence |  |  | glossary: driver, group, mage |
-| A few seconds after your payment has gone through. | UI/Settings/Rows.lua:432 | sentence |  |  |  |
-| Leaves the driver's group by itself a few seconds after you've paid (never in combat). | UI/Settings/Rows.lua:433 | sentence |  |  | glossary: driver, group |
-| In your own words (empty: sends nothing). | UI/Settings/Rows.lua:434 | sentence |  |  |  |
-| Sent once by whisper after a paid or free ride. {driver} becomes your driver's name. Leave empty to send nothing. | UI/Settings/Rows.lua:435 | sentence |  |  | glossary: driver, ride, whisper |
-| Off | UI/Settings/Rows.lua:436 (+5) | label |  |  |  |
-| Reset | UI/Settings/Rows.lua:437 (+8) | label |  |  |  |
-| Puts the default thank-you message back. | UI/Settings/Rows.lua:438 | sentence |  |  |  |
-| Pins show drivers, prices and your route on the world map; click one to book. Best with OpenMap; works without it. | UI/Settings/Rows.lua:447 | sentence |  |  | glossary: driver, world map |
-| Best with OpenMap: installed | UI/Settings/Rows.lua:448 | sentence |  |  |  |
-| Best with OpenMap: not installed | UI/Settings/Rows.lua:448 | sentence |  |  |  |
-| The Wuber button by the minimap. | UI/Settings/Rows.lua:449 | sentence |  |  | glossary: minimap |
-| Shows the Wuber button by the minimap. /wuber always opens the window too. | UI/Settings/Rows.lua:450 | sentence |  |  | glossary: minimap |
-| Show my Pioneer emblem | UI/Settings/Rows.lua:460 | label |  |  |  |
-| You are one of Wuber's Pioneers, so others with Wuber see a spinning emblem over your head. Turn this off to hide it, for you and for them. | UI/Settings/Rows.lua:461 | sentence |  |  |  |
-| Portals, sparkles and celebrations. | UI/Settings/Rows.lua:471 | sentence |  |  | glossary: portal |
-| Full: every effect. Calm: no full-screen effects, still badges. Off: no effects at all. Only the minimap button still pulses, while your summon is up or the big button has a click for you. | UI/Settings/Rows.lua:472 | sentence |  |  | glossary: minimap, summon |
-| Full | UI/Settings/Rows.lua:474 | label |  |  |  |
-| Every effect, full screen portals included. | UI/Settings/Rows.lua:475 | sentence |  |  | glossary: portal |
-| Calm | UI/Settings/Rows.lua:476 | label |  |  |  |
-| Effects in the window only, still badges. | UI/Settings/Rows.lua:477 | sentence |  |  |  |
-| No effects. Calm and quick. | UI/Settings/Rows.lua:479 | sentence |  |  |  |
-| Nothing slides, grows, pulses or turns. Pages and sheets fade in place instead. | UI/Settings/Rows.lua:482 | sentence |  |  |  |
-| Crowns and badges over nameplates. | UI/Settings/Rows.lua:484 | sentence |  |  |  |
-| Crowns, badges and Pioneer emblems over nameplates. | UI/Settings/Rows.lua:484 | sentence |  |  |  |
-| Shows badges, crowns and Pioneer emblems (violet riders, teal drivers) over heads. Needs friendly nameplates on. Not in dungeons or raids. | UI/Settings/Rows.lua:485 | sentence |  |  | glossary: driver, dungeon, raid, rider |
-| Shows driver badges above players' heads. Needs friendly nameplates on. | UI/Settings/Rows.lua:486 | sentence |  |  | glossary: driver |
-| Turns on the game's nameplates for friendly players, so badges and crowns can show over their heads. Out of combat only. | UI/Settings/Rows.lua:488 | sentence |  |  |  |
-| On 24 and 25 Dec. | UI/Settings/Rows.lua:489 | sentence |  |  |  |
-| On: a Santa hat appears over every Wuber player's head on Christmas Eve and Christmas Day. Off: your usual badges and emblems show instead. | UI/Settings/Rows.lua:490 | sentence |  |  |  |
-| Pings, chimes and the summon alert. | UI/Settings/Rows.lua:496 | sentence |  |  | glossary: summon |
-| Plays a sound when a driver accepts, when the summon is up, and on milestones. | UI/Settings/Rows.lua:497 | sentence |  |  | glossary: driver, summon |
-| Off: buttons are silent. Every other sound still plays. | UI/Settings/Rows.lua:498 | sentence |  |  |  |
-| The pop when you click something in Wuber. | UI/Settings/Rows.lua:498 | sentence |  |  |  |
-| Heard with the game's Sound Effects off. | UI/Settings/Rows.lua:499 | sentence |  |  |  |
-| Play Wuber sounds on the Master channel | UI/Settings/Rows.lua:499 | sentence |  |  |  |
-| Wuber's sounds then follow the game's Master volume. | UI/Settings/Rows.lua:499 | sentence |  |  |  |
-| Coin chime and rising notes on every fare. | UI/Settings/Rows.lua:500 | sentence |  |  | glossary: fare |
-| Driver sounds | UI/Settings/Rows.lua:500 | label |  |  | glossary: driver |
-| All: fare chimes, rising run notes and request alerts. Fares only: coin chime and rising notes on fares. Off: silent. | UI/Settings/Rows.lua:501 | sentence |  |  | glossary: fare |
-| Fare chimes, rising notes and request alerts. | UI/Settings/Rows.lua:504 | sentence |  |  | glossary: fare |
-| Fares only | UI/Settings/Rows.lua:505 | label |  |  | glossary: fare |
-| Coin chime and rising notes on fares only. | UI/Settings/Rows.lua:506 | sentence |  |  | glossary: fare |
-| No driver sounds or flashes. Toasts still show. | UI/Settings/Rows.lua:507 | sentence |  |  | glossary: driver |
-| A sound for each new chat request. | UI/Settings/Rows.lua:509 | sentence |  |  |  |
-| Plays again when that player asks again. Needs Driver sounds on All. | UI/Settings/Rows.lua:509 | sentence |  |  | glossary: driver |
-| Zensunim ping | UI/Settings/Rows.lua:509 | label |  |  |  |
-| Check | UI/Settings/Rows.lua:516 | label |  |  |  |
-| See what your game supports. | UI/Settings/Rows.lua:516 | sentence |  |  |  |
-| Tests the game features Wuber uses (drawing, the map, the network, summons) and lists the results. | UI/Settings/Rows.lua:517 | sentence |  |  | glossary: summon |
-| The check isn't available in this version | UI/Settings/Rows.lua:526 | sentence |  |  |  |
-| Crew messages: %d sent, %d refused, %d heard | UI/Settings/Rows.lua:549 | format | d d d |  | glossary: crew |
-| %d passed, %d not working (Wuber works around them) | UI/Settings/Rows.lua:554 | format | d d |  |  |
-| All %d checks passed. Your game runs Wuber fully. | UI/Settings/Rows.lua:556 | format | d |  |  |
-| All %2$d game checks passed. %1$d driver line needs a look: see your Drive tab. | UI/Settings/Rows.lua:558 | plural | 2$d 1$d |  | glossary: driver |
-| All %2$d game checks passed. %1$d driver lines need a look: see your Drive tab. | UI/Settings/Rows.lua:558 | plural | 2$d 1$d |  | glossary: driver |
-| All %2$d game checks passed. %1$d line below needs a look. | UI/Settings/Rows.lua:560 | plural | 2$d 1$d |  |  |
-| All %2$d game checks passed. %1$d lines below need a look. | UI/Settings/Rows.lua:560 | plural | 2$d 1$d |  |  |
-| Wuber %s · Wuber %s is out. Get it on CurseForge.\n/wuber opens this app. | UI/Settings/Rows.lua:568 | format | s s |  |  |
-| Wuber %s · summons on demand · wuber.io\n/wuber opens this app. | UI/Settings/Rows.lua:569 | format | s |  | glossary: summon |
-| A cleaned-up fork of Anita Lift's Wuber: no character gets special treatment. | UI/Settings/Rows.lua:570 | sentence |  |  |  |
-| Friendly nameplates are on | UI/Settings/Rows.lua:585 | sentence |  |  |  |
-| Couldn't turn them on. Try the game's Interface options. | UI/Settings/Rows.lua:587 | sentence |  |  |  |
-| Turn on friendly nameplates in the game's Interface options | UI/Settings/Rows.lua:591 | sentence |  |  |  |
-| %d driver is back | UI/Settings/Rows.lua:647 | plural | d |  | glossary: driver |
-| %d drivers are back | UI/Settings/Rows.lua:647 | plural | d |  | glossary: driver |
-| No blocked drivers | UI/Settings/Rows.lua:654 | label |  |  | glossary: driver |
-| Wuber Eats is off (Settings) | UI/Settings/Rows.lua:660 (+2) | sentence |  |  |  |
-| %d setting reset. | UI/Settings/Rows.lua:954 | plural | d |  |  |
-| %d settings reset. | UI/Settings/Rows.lua:954 | plural | d |  |  |
-| Tell me when riders are waiting | UI/Settings/Rows.lua:988 (+1) | sentence |  |  | glossary: rider |
-| When you are not driving and two or more riders are waiting where no driver is open, shows a gold dot on the minimap button and the Drive tab, never in combat or in an instance. Off: no dot. | UI/Settings/Rows.lua:989 (+1) | sentence |  |  | glossary: driver, minimap, rider |
-| Off: Wuber keeps its news quiet inside every dungeon, raid, battleground and arena. On: inside a battleground only, news that still reaches you there rings and shows as in the open world, such as a favourite driver coming online. Trade chat isn't there, and while a match runs the game keeps most chat from addons, so possible buyers and riders' requests usually reach you only after you leave. Pop-ups wait until your fight ends. Arenas, dungeons and raids stay quiet, and Wuber never invites or whispers anyone for you in a battleground. | UI/Settings/Rows.lua:997 (+1) | sentence |  |  | glossary: driver, dungeon, raid, rider, whisper |
-| Fine. | UI/Settings/Rows.lua:1528 | sentence |  |  |  |
-| Needs a look: see your Drive tab. | UI/Settings/Rows.lua:1528 | sentence |  |  |  |
-| Works in your game. | UI/Settings/Rows.lua:1529 | sentence |  |  |  |
-| Not working: %s. Wuber carries on without it. | UI/Settings/Rows.lua:1530 | format | s |  |  |
-| favOnline flightMapCard suggestions showDriverNotes thankSellers eatsMark ballerShades  | UI/Settings/Rows.lua:262 | pending, sentence |  |  |  |
-| flightMapCard suggestions showDriverNotes listButtons heardSellers thankSellers acceptSeller stowEasy ballerShades ballerOthers  | UI/Settings/Rows.lua:328 | pending, sentence |  |  |  |
-| Wuber Eats | UI/Settings/Rows.lua:394 (+4) | pending, label |  |  |  |
+| Only your rides, payments, invites, watched places and warnings still come up. | UI/Settings/Rows.lua:349 | sentence |  |  | glossary: ride |
+| On: no card beside the flight map, and no note when a favourite comes online or a group needs a clicker. What still shows: your rides and paying, a crew invite, places you asked to be told about, your open driver shift and warnings. | UI/Settings/Rows.lua:350 | sentence |  |  | glossary: crew, driver, group, ride |
+| heading: Suggestions | UI/Settings/Rows.lua:352 | context |  |  |  |
+| A summon that beats flying: beside the flight map and on it. | UI/Settings/Rows.lua:353 | sentence |  |  | glossary: summon |
+| Shows a faster summon at a flight master's map. Never in combat or during a ride. Off: none. | UI/Settings/Rows.lua:354 | sentence |  |  | glossary: flight master, ride, summon |
+| A note with a Ride button when a favourite starts driving. | UI/Settings/Rows.lua:355 | sentence |  |  | glossary: ride |
+| Shows a small note with a Ride button when a driver you gave a heart starts driving. At most once per driver every 2 hours, never in combat or in an instance. Off: no note. | UI/Settings/Rows.lua:356 | sentence |  |  | glossary: driver, ride |
+| Flight paths you still need. | UI/Settings/Rows.lua:357 | sentence |  |  | glossary: flight path |
+| Offer a ride when your next quest step is near an open driver. | UI/Settings/Rows.lua:359 | sentence |  |  | glossary: driver, ride |
+| Follows your quest arrow (Polestar, Shortest Path Forever, RestedXP, TomTom). It only shows when a summon saves you travel time. | UI/Settings/Rows.lua:360 | sentence |  |  | glossary: summon |
+| Drivers | UI/Settings/Rows.lua:362 | label |  |  | glossary: driver |
+| Show them above the drivers on Ride home. | UI/Settings/Rows.lua:365 | sentence |  |  | glossary: driver, ride |
+| Sort and Open now buttons | UI/Settings/Rows.lua:365 | sentence |  |  |  |
+| On: Sort and Open now show above the drivers on Ride home. Off: the list keeps its usual order and shows every driver. | UI/Settings/Rows.lua:366 | sentence |  |  | glossary: driver, ride |
+| A warning when enemy players were seen near the summon spot. | UI/Settings/Rows.lua:367 | sentence |  |  | glossary: summon |
+| Off: no danger mark on drivers and none on your own Drive page. Wuber never stops a booking for it. | UI/Settings/Rows.lua:368 | sentence |  |  | glossary: driver |
+| Unblock all | UI/Settings/Rows.lua:369 | label |  |  |  |
+| %d driver is blocked. | UI/Settings/Rows.lua:370 | plural | d |  | glossary: driver |
+| %d drivers are blocked. | UI/Settings/Rows.lua:370 | plural | d |  | glossary: driver |
+| Right-click a driver in the list to block them. | UI/Settings/Rows.lua:370 | sentence |  |  | glossary: driver |
+| "Block driver" is on a driver's page and on the page after a ride, or right-click a driver in the list. This shows every blocked driver again. | UI/Settings/Rows.lua:371 | sentence |  |  | glossary: driver, ride |
+| List players who offer a summon in public chat. They are not Wuber drivers. | UI/Settings/Rows.lua:376 | sentence |  |  | glossary: driver, summon |
+| Lists players who offer a summon in public chat you can already see, even if they don't use Wuber. They are not Wuber drivers and Wuber can't check them. Nothing about them is sent. On this PC Wuber only remembers who you already thanked. A row lasts 5 minutes. Off: nothing is listed. | UI/Settings/Rows.lua:377 | sentence |  |  | glossary: driver, summon |
+| A card after a summon from a seller you found in "Heard in chat". | UI/Settings/Rows.lua:378 | sentence |  |  | glossary: summon |
+| Say thanks to drivers without Wuber | UI/Settings/Rows.lua:378 | sentence |  |  | glossary: driver |
+| After the summon the Ride tab offers to put a thank you in your chat box. You press Enter; Wuber never sends it. Wuber remembers on this PC who you thanked or pressed Done on, so it asks once per player. Off: no card. | UI/Settings/Rows.lua:379 | sentence |  |  | glossary: ride, summon |
+| Accept the invite of a seller I whispered | UI/Settings/Rows.lua:380 | sentence |  |  |  |
+| Only the player you just whispered from "Heard in chat", once, for 5 minutes. | UI/Settings/Rows.lua:380 | sentence |  |  |  |
+| After you whisper a seller from "Heard in chat", Wuber accepts the group invite if it comes from that player. Wuber can't check sellers: they are not Wuber drivers. Off: you answer the invite yourself. | UI/Settings/Rows.lua:381 | sentence |  |  | glossary: driver, group, whisper |
+| Over your head, for you and others. | UI/Settings/Rows.lua:386 (+1) | sentence |  |  |  |
+| On: Gold Aviator Shades over your head for 3 days after a paid BALLER MODE ride. Off: no shades over your head, and nothing is sent about them. | UI/Settings/Rows.lua:387 | sentence |  |  | glossary: ride |
+| Gold Aviator Shades over other players' heads. | UI/Settings/Rows.lua:388 | sentence |  |  |  |
+| Shows the Gold Aviator Shades over other players who went BALLER MODE. Needs friendly nameplates on. Hidden in combat and inside instances. | UI/Settings/Rows.lua:389 | sentence |  |  |  |
+| Over your head and on your row, while open as a driver. | UI/Settings/Rows.lua:392 | sentence |  |  | glossary: driver |
+| On: while you're open as a driver, riders' tips light a GLOW UP over your head and a small badge on your row. Off: no glow on you, for anyone. | UI/Settings/Rows.lua:393 | sentence |  |  | glossary: driver, rider, tip |
+| The lights over other drivers' heads. | UI/Settings/Rows.lua:394 | sentence |  |  | glossary: driver |
+| Shows other drivers' GLOW UP over their heads while they're open as drivers. Needs friendly nameplates on. Hidden in combat and inside instances. | UI/Settings/Rows.lua:395 | sentence |  |  | glossary: driver |
+| Hidden messages ask your guild and group which Wuber drivers they know. Nothing shows in chat. | UI/Settings/Rows.lua:405 | sentence |  |  | glossary: driver, group |
+| Wuber sends your guild, and your group when strangers are in it, one small hidden message about every 10 minutes: a question about which Wuber drivers they know, or the names of drivers you heard yourself. Drivers who hear the question answer you by whisper. Names you hear this way show only once each driver answers. Nothing shows in chat, and nothing is sent in combat or in an instance. Off: nothing is sent or answered this way. | UI/Settings/Rows.lua:406 | sentence |  |  | glossary: driver, group, whisper |
+| Your driver | UI/Settings/Rows.lua:409 (+1) | label |  |  | glossary: driver |
+| Only the driver you booked; nobody else. | UI/Settings/Rows.lua:410 | sentence |  |  | glossary: driver |
+| When the driver you booked invites you, Wuber joins their group for you. Invites from anyone else are left alone. | UI/Settings/Rows.lua:411 | sentence |  |  | glossary: driver, group |
+| A few seconds after your payment has gone through. | UI/Settings/Rows.lua:412 | sentence |  |  |  |
+| Leaves the driver's group by itself a few seconds after you've paid (never in combat). | UI/Settings/Rows.lua:413 | sentence |  |  | glossary: driver, group |
+| In your own words (empty: sends nothing). | UI/Settings/Rows.lua:414 | sentence |  |  |  |
+| Sent once by whisper after a paid or free ride. {driver} becomes your driver's name. Leave empty to send nothing. | UI/Settings/Rows.lua:415 | sentence |  |  | glossary: driver, ride, whisper |
+| Off | UI/Settings/Rows.lua:416 (+5) | label |  |  |  |
+| Reset | UI/Settings/Rows.lua:417 (+8) | label |  |  |  |
+| Puts the default thank-you message back. | UI/Settings/Rows.lua:418 | sentence |  |  |  |
+| Pins show drivers, prices and your route on the world map; click one to book. Best with OpenMap; works without it. | UI/Settings/Rows.lua:427 | sentence |  |  | glossary: driver, world map |
+| Best with OpenMap: installed | UI/Settings/Rows.lua:428 | sentence |  |  |  |
+| Best with OpenMap: not installed | UI/Settings/Rows.lua:428 | sentence |  |  |  |
+| The Wuber button by the minimap. | UI/Settings/Rows.lua:429 | sentence |  |  | glossary: minimap |
+| Shows the Wuber button by the minimap. /wuber always opens the window too. | UI/Settings/Rows.lua:430 | sentence |  |  | glossary: minimap |
+| Show my Pioneer emblem | UI/Settings/Rows.lua:440 | label |  |  |  |
+| You are one of Wuber's Pioneers, so others with Wuber see a spinning emblem over your head. Turn this off to hide it, for you and for them. | UI/Settings/Rows.lua:441 | sentence |  |  |  |
+| Portals, sparkles and celebrations. | UI/Settings/Rows.lua:451 | sentence |  |  | glossary: portal |
+| Full: every effect. Calm: no full-screen effects, still badges. Off: no effects at all. Only the minimap button still pulses, while your summon is up or the big button has a click for you. | UI/Settings/Rows.lua:452 | sentence |  |  | glossary: minimap, summon |
+| Full | UI/Settings/Rows.lua:454 | label |  |  |  |
+| Every effect, full screen portals included. | UI/Settings/Rows.lua:455 | sentence |  |  | glossary: portal |
+| Calm | UI/Settings/Rows.lua:456 | label |  |  |  |
+| Effects in the window only, still badges. | UI/Settings/Rows.lua:457 | sentence |  |  |  |
+| No effects. Calm and quick. | UI/Settings/Rows.lua:459 | sentence |  |  |  |
+| Nothing slides, grows, pulses or turns. Pages and sheets fade in place instead. | UI/Settings/Rows.lua:462 | sentence |  |  |  |
+| Crowns and badges over nameplates. | UI/Settings/Rows.lua:464 | sentence |  |  |  |
+| Crowns, badges and Pioneer emblems over nameplates. | UI/Settings/Rows.lua:464 | sentence |  |  |  |
+| Shows badges, crowns and Pioneer emblems (violet riders, teal drivers) over heads. Needs friendly nameplates on. Not in dungeons or raids. | UI/Settings/Rows.lua:465 | sentence |  |  | glossary: driver, dungeon, raid, rider |
+| Shows driver badges above players' heads. Needs friendly nameplates on. | UI/Settings/Rows.lua:466 | sentence |  |  | glossary: driver |
+| Turns on the game's nameplates for friendly players, so badges and crowns can show over their heads. Out of combat only. | UI/Settings/Rows.lua:468 | sentence |  |  |  |
+| On 24 and 25 Dec. | UI/Settings/Rows.lua:469 | sentence |  |  |  |
+| On: a Santa hat appears over every Wuber player's head on Christmas Eve and Christmas Day. Off: your usual badges and emblems show instead. | UI/Settings/Rows.lua:470 | sentence |  |  |  |
+| Pings, chimes and the summon alert. | UI/Settings/Rows.lua:476 | sentence |  |  | glossary: summon |
+| Plays a sound when a driver accepts, when the summon is up, and on milestones. | UI/Settings/Rows.lua:477 | sentence |  |  | glossary: driver, summon |
+| Off: buttons are silent. Every other sound still plays. | UI/Settings/Rows.lua:478 | sentence |  |  |  |
+| The pop when you click something in Wuber. | UI/Settings/Rows.lua:478 | sentence |  |  |  |
+| Heard with the game's Sound Effects off. | UI/Settings/Rows.lua:479 | sentence |  |  |  |
+| Play Wuber sounds on the Master channel | UI/Settings/Rows.lua:479 | sentence |  |  |  |
+| Wuber's sounds then follow the game's Master volume. | UI/Settings/Rows.lua:479 | sentence |  |  |  |
+| Coin chime and rising notes on every fare. | UI/Settings/Rows.lua:480 | sentence |  |  | glossary: fare |
+| Driver sounds | UI/Settings/Rows.lua:480 | label |  |  | glossary: driver |
+| All: fare chimes, rising run notes and request alerts. Fares only: coin chime and rising notes on fares. Off: silent. | UI/Settings/Rows.lua:481 | sentence |  |  | glossary: fare |
+| Fare chimes, rising notes and request alerts. | UI/Settings/Rows.lua:484 | sentence |  |  | glossary: fare |
+| Fares only | UI/Settings/Rows.lua:485 | label |  |  | glossary: fare |
+| Coin chime and rising notes on fares only. | UI/Settings/Rows.lua:486 | sentence |  |  | glossary: fare |
+| No driver sounds or flashes. Toasts still show. | UI/Settings/Rows.lua:487 | sentence |  |  | glossary: driver |
+| A sound for each new chat request. | UI/Settings/Rows.lua:489 | sentence |  |  |  |
+| Plays again when that player asks again. Needs Driver sounds on All. | UI/Settings/Rows.lua:489 | sentence |  |  | glossary: driver |
+| Zensunim ping | UI/Settings/Rows.lua:489 | label |  |  |  |
+| Check | UI/Settings/Rows.lua:496 | label |  |  |  |
+| See what your game supports. | UI/Settings/Rows.lua:496 | sentence |  |  |  |
+| Tests the game features Wuber uses (drawing, the map, the network, summons) and lists the results. | UI/Settings/Rows.lua:497 | sentence |  |  | glossary: summon |
+| The check isn't available in this version | UI/Settings/Rows.lua:506 | sentence |  |  |  |
+| Crew messages: %d sent, %d refused, %d heard | UI/Settings/Rows.lua:529 | format | d d d |  | glossary: crew |
+| %d passed, %d not working (Wuber works around them) | UI/Settings/Rows.lua:534 | format | d d |  |  |
+| All %d checks passed. Your game runs Wuber fully. | UI/Settings/Rows.lua:536 | format | d |  |  |
+| All %2$d game checks passed. %1$d driver line needs a look: see your Drive tab. | UI/Settings/Rows.lua:538 | plural | 2$d 1$d |  | glossary: driver |
+| All %2$d game checks passed. %1$d driver lines need a look: see your Drive tab. | UI/Settings/Rows.lua:538 | plural | 2$d 1$d |  | glossary: driver |
+| All %2$d game checks passed. %1$d line below needs a look. | UI/Settings/Rows.lua:540 | plural | 2$d 1$d |  |  |
+| All %2$d game checks passed. %1$d lines below need a look. | UI/Settings/Rows.lua:540 | plural | 2$d 1$d |  |  |
+| Wuber %s · Wuber %s is out. Get it on CurseForge.\n/wuber opens this app. | UI/Settings/Rows.lua:548 | format | s s |  |  |
+| Wuber %s · summons on demand · wuber.io\n/wuber opens this app. | UI/Settings/Rows.lua:549 | format | s |  | glossary: summon |
+| A cleaned-up fork of Anita Lift's Wuber: no character gets special treatment. | UI/Settings/Rows.lua:550 | sentence |  |  |  |
+| Friendly nameplates are on | UI/Settings/Rows.lua:565 | sentence |  |  |  |
+| Couldn't turn them on. Try the game's Interface options. | UI/Settings/Rows.lua:567 | sentence |  |  |  |
+| Turn on friendly nameplates in the game's Interface options | UI/Settings/Rows.lua:571 | sentence |  |  |  |
+| %d driver is back | UI/Settings/Rows.lua:624 | plural | d |  | glossary: driver |
+| %d drivers are back | UI/Settings/Rows.lua:624 | plural | d |  | glossary: driver |
+| No blocked drivers | UI/Settings/Rows.lua:631 | label |  |  | glossary: driver |
+| %d setting reset. | UI/Settings/Rows.lua:925 | plural | d |  |  |
+| %d settings reset. | UI/Settings/Rows.lua:925 | plural | d |  |  |
+| Tell me when riders are waiting | UI/Settings/Rows.lua:959 (+1) | sentence |  |  | glossary: rider |
+| When you are not driving and two or more riders are waiting where no driver is open, shows a gold dot on the minimap button and the Drive tab, never in combat or in an instance. Off: no dot. | UI/Settings/Rows.lua:960 (+1) | sentence |  |  | glossary: driver, minimap, rider |
+| Off: Wuber keeps its news quiet inside every dungeon, raid, battleground and arena. On: inside a battleground only, news that still reaches you there rings and shows as in the open world, such as a favourite driver coming online. Trade chat isn't there, and while a match runs the game keeps most chat from addons, so possible buyers and riders' requests usually reach you only after you leave. Pop-ups wait until your fight ends. Arenas, dungeons and raids stay quiet, and Wuber never invites or whispers anyone for you in a battleground. | UI/Settings/Rows.lua:968 (+1) | sentence |  |  | glossary: driver, dungeon, raid, rider, whisper |
+| Fine. | UI/Settings/Rows.lua:1498 | sentence |  |  |  |
+| Needs a look: see your Drive tab. | UI/Settings/Rows.lua:1498 | sentence |  |  |  |
+| Works in your game. | UI/Settings/Rows.lua:1499 | sentence |  |  |  |
+| Not working: %s. Wuber carries on without it. | UI/Settings/Rows.lua:1500 | format | s |  |  |
+| favOnline flightMapCard suggestions showDriverNotes thankSellers ballerShades  | UI/Settings/Rows.lua:262 | pending, sentence |  |  |  |
+| flightMapCard suggestions showDriverNotes listButtons heardSellers thankSellers acceptSeller ballerShades ballerOthers  | UI/Settings/Rows.lua:326 | pending, sentence |  |  |  |
 | Reduce Motion is on: static preview. | UI/Settings/ThemePicker.lua:779 | sentence |  |  |  |
 | Theme effects showcase | UI/Settings/ThemePicker.lua:967 (+1) | label |  |  |  |
 | Stop | UI/Settings/ThemePicker.lua:981 (+7) | label |  |  |  |
@@ -2090,7 +2065,7 @@ word comes from the client instead.
 | Click, then press the key you want (Shift, Ctrl or Alt with it is fine). Esc cancels. | UI/Settings/Pages.lua:1005 | sentence |  |  |  |
 | Set a key | UI/Settings/Pages.lua:1005 | label |  |  |  |
 | No key for the big button. | UI/Settings/Pages.lua:1017 | sentence |  |  |  |
-| Cancel | UI/Settings/Pages.lua:1056 (+6) | label |  |  |  |
+| Cancel | UI/Settings/Pages.lua:1056 (+4) | label |  |  |  |
 | Closes without changing anything. | UI/Settings/Pages.lua:1058 | sentence |  |  |  |
 | autoInvite guildHouse autoPublic autoReply writeEnglish takeTurns chooseCaster awayGuard clickersOffline crewOnCall autoAccept shareNotes  | UI/Settings/Pages.lua:110 | pending, sentence |  |  |  |
 | the pages' frame, not a list | UI/Settings/Panel.lua:134 | sentence |  |  |  |
@@ -2133,7 +2108,7 @@ word comes from the client instead.
 | Back to Settings: every section and the search. | UI/Settings/Panel.lua:678 | sentence |  |  |  |
 | Close Settings. Changes are saved as you make them. | UI/Settings/Panel.lua:679 | sentence |  |  |  |
 | Hover over anything for help | UI/Settings/Panel.lua:691 | sentence |  |  |  |
-| Back to where you were. | UI/Settings/Panel.lua:1072 | sentence |  |  |  |
+| Back to where you were. | UI/Settings/Panel.lua:1071 | sentence |  |  |  |
 | Skip the bird: %s summons to %s for %s. Flying is %s and %s.  | UI/Bird.lua:74 | format | s s s s s |  | glossary: summon |
 | %s - %s = really %s, and %s back. | UI/Bird.lua:78 | format | s s s s |  |  |
 | The summon costs the same as flying, and %s back. | UI/Bird.lua:80 | format | s |  | glossary: summon |
@@ -2447,13 +2422,13 @@ word comes from the client instead.
 | l'un de nous | Drive/Chat.lua:388 | pending, label |  |  |  |
 | qualquer um de nós | Drive/Chat.lua:391 | pending, label |  |  |  |
 | Dan Rider | Drive/Chat.lua:648 (+1) | pending, label |  |  | glossary: rider |
-| %s paid you instead of %s: it counts. | Drive/Trade.lua:324 | format | s s |  |  |
-| %s paid %s: %s still due. | Drive/Trade.lua:329 | format | s s s |  |  |
-| %s paid %s. | Drive/Trade.lua:331 (+1) | format | s s |  |  |
-| %s gave you %s. | Drive/Trade.lua:335 | format | s s |  |  |
-| Somebody | Drive/Trade.lua:335 | label |  |  |  |
+| %s paid you instead of %s: it counts. | Drive/Trade.lua:321 | format | s s |  |  |
+| %s paid %s: %s still due. | Drive/Trade.lua:326 | format | s s s |  |  |
+| %s paid %s. | Drive/Trade.lua:328 (+1) | format | s s |  |  |
+| %s gave you %s. | Drive/Trade.lua:332 | format | s s |  |  |
+| Somebody | Drive/Trade.lua:332 | label |  |  |  |
 | Paused: away | Drive/Service.lua:117 | label |  |  |  |
-| Paused: in an instance | Drive/Service.lua:117 (+2) | label |  |  |  |
+| Paused: in an instance | Drive/Service.lua:117 | label |  |  |  |
 | Paused: on a flight | Drive/Service.lua:117 | label |  |  |  |
 | Paused: crew not complete | Drive/Service.lua:118 | sentence |  |  | glossary: crew |
 | Paused: not enough Soul Shards | Drive/Service.lua:118 (+1) | sentence |  |  | glossary: soul shard |
@@ -2858,20 +2833,20 @@ word comes from the client instead.
 | abused Scroll of Liminal Passage | Drive/ScrollHop.lua:116 | format |  |  |  |
 | no item api | Drive/ScrollHop.lua:161 | pending, label |  |  | glossary: item |
 | no scroll | Drive/ScrollHop.lua:164 | pending, label |  |  |  |
-| casting scroll | Drive/ScrollHop.lua:233 (+1) | pending, label |  |  |  |
-| hopped with a scroll | Drive/ScrollHop.lua:275 (+1) | pending, label |  |  |  |
-| this Mage arrived without a summon | Drive/ScrollHop.lua:305 | pending, sentence |  |  | glossary: mage, summon |
-| driver not resting | Drive/ScrollHop.lua:352 | pending, label |  |  | glossary: driver |
-| not mage | Drive/ScrollHop.lua:355 (+1) | pending, label |  |  | glossary: mage |
-| mage not resting | Drive/ScrollHop.lua:356 | pending, label |  |  | glossary: mage |
-| bad name | Drive/ScrollHop.lua:369 | pending, label |  |  |  |
-| no customer | Drive/ScrollHop.lua:393 | pending, label |  |  |  |
-| not resting | Drive/ScrollHop.lua:414 | pending, label |  |  |  |
-| no net | Drive/ScrollHop.lua:417 | pending, label |  |  |  |
-| bad driver | Drive/ScrollHop.lua:419 | pending, label |  |  | glossary: driver |
-| rate limit | Drive/ScrollHop.lua:422 | pending, label |  |  |  |
-| bad fee | Drive/ScrollHop.lua:428 | pending, label |  |  |  |
-| send failed | Drive/ScrollHop.lua:432 | pending, label |  |  |  |
+| casting scroll | Drive/ScrollHop.lua:224 (+1) | pending, label |  |  |  |
+| hopped with a scroll | Drive/ScrollHop.lua:266 (+1) | pending, label |  |  |  |
+| this Mage arrived without a summon | Drive/ScrollHop.lua:294 | pending, sentence |  |  | glossary: mage, summon |
+| driver not resting | Drive/ScrollHop.lua:341 | pending, label |  |  | glossary: driver |
+| not mage | Drive/ScrollHop.lua:344 (+1) | pending, label |  |  | glossary: mage |
+| mage not resting | Drive/ScrollHop.lua:345 | pending, label |  |  | glossary: mage |
+| bad name | Drive/ScrollHop.lua:358 | pending, label |  |  |  |
+| no customer | Drive/ScrollHop.lua:382 | pending, label |  |  |  |
+| not resting | Drive/ScrollHop.lua:403 | pending, label |  |  |  |
+| no net | Drive/ScrollHop.lua:406 | pending, label |  |  |  |
+| bad driver | Drive/ScrollHop.lua:408 | pending, label |  |  | glossary: driver |
+| rate limit | Drive/ScrollHop.lua:411 | pending, label |  |  |  |
+| bad fee | Drive/ScrollHop.lua:417 | pending, label |  |  |  |
+| send failed | Drive/ScrollHop.lua:421 | pending, label |  |  |  |
 | Removing riders after their ride | Drive/Commands.lua:87 | sentence |  |  | glossary: ride, rider |
 | Inviting riders in the public chat channels you read who name your place | Drive/Commands.lua:90 | sentence |  |  | glossary: rider |
 | Blocking riders who leave without paying | Drive/Commands.lua:91 | sentence |  |  | glossary: rider |
@@ -3045,7 +3020,7 @@ word comes from the client instead.
 | Your advert line was refused by the spam check. Change it in Messages. | UI/Driver/State.lua:724 | sentence |  |  |  |
 | Couldn't post the advert | UI/Driver/State.lua:726 | label |  |  |  |
 | You're open · advert posted in %s | UI/Driver/State.lua:782 | format | s |  |  |
-| Advert posted in %s | UI/Driver/State.lua:786 (+1) | format | s |  |  |
+| Advert posted in %s | UI/Driver/State.lua:786 | format | s |  |  |
 | Don't leave now: it usually gets busy in %d minute. | UI/Driver/State.lua:867 (+1) | plural | d |  |  |
 | Don't leave now: it usually gets busy in %d minutes. | UI/Driver/State.lua:867 (+1) | plural | d |  |  |
 | It can take a while. That is normal. | UI/Driver/State.lua:868 (+1) | sentence |  |  |  |
@@ -3072,9 +3047,9 @@ word comes from the client instead.
 | Posts one line in public chat, always starting [Wuber], so riders find you and get the addon. | UI/Driver/State.lua:1197 | sentence |  |  | glossary: rider |
 | Typing your own adverts in Trade? Put Wuber in them: other Wuber players' addons hear it and add you. | UI/Driver/State.lua:1199 | sentence |  |  |  |
 | At most once every 15 minutes, never in combat, only when you click. Change the line in Messages. | UI/Driver/State.lua:1200 | sentence |  |  |  |
-| Advert %dm | UI/Driver/State.lua:1207 (+2) | format | d |  |  |
-| In combat | UI/Driver/State.lua:1208 (+3) | label |  |  |  |
-| No channel | UI/Driver/State.lua:1209 (+2) | label |  |  |  |
+| Advert %dm | UI/Driver/State.lua:1207 (+1) | format | d |  |  |
+| In combat | UI/Driver/State.lua:1208 (+2) | label |  |  |  |
+| No channel | UI/Driver/State.lua:1209 (+1) | label |  |  |  |
 | Advertise | UI/Driver/State.lua:1210 (+6) | label |  |  |  |
 | Skip works again when this ride is done. | UI/Driver/State.lua:1216 (+1) | sentence |  |  | glossary: ride |
 | has the summon window | UI/Driver/State.lua:1217 (+5) | label |  |  | glossary: summon |
@@ -3372,7 +3347,7 @@ word comes from the client instead.
 | Wuber joins %s when this fight ends. | UI/Driver/Reach.lua:162 | format | s |  |  |
 | You're not on the riders' channel yet | UI/Driver/Reach.lua:162 (+1) | sentence |  |  | glossary: rider |
 | Wuber is rejoining %s: wait 30 s. | UI/Driver/Reach.lua:164 | format | s |  |  |
-| Type %s | UI/Driver/Reach.lua:166 (+1) | format | s |  |  |
+| Type %s | UI/Driver/Reach.lua:166 | format | s |  |  |
 | Wuber is trying the next channel name: wait about 1 min. | UI/Driver/Reach.lua:170 | sentence |  |  |  |
 | Your messages aren't getting through | UI/Driver/Reach.lua:170 | sentence |  |  |  |
 | Other players here say %s. If that's right, change Server type in Settings. | UI/Driver/Reach.lua:176 | format | s |  |  |
@@ -3555,11 +3530,13 @@ word comes from the client instead.
 | You left the crew | UI/Driver/Crew.lua:292 (+1) | label |  |  | glossary: crew |
 | Asking for %d clicker | UI/Driver/FindClickers.lua:27 | plural | d |  |  |
 | Asking for %d clickers | UI/Driver/FindClickers.lua:27 | plural | d |  |  |
+| Find clickers | UI/Driver/FindClickers.lua:36 (+4) | label |  |  |  |
 | Asks players with Wuber who can click your portal. Nobody is invited until you click Invite. | UI/Driver/FindClickers.lua:37 | sentence |  |  | glossary: portal |
 | Invite | UI/Driver/FindClickers.lua:57 (+1) | label |  |  |  |
 | Ends by itself in %d min | UI/Driver/FindClickers.lua:79 (+1) | format | d |  |  |
 | Can click for you | UI/Driver/FindClickers.lua:92 | label |  |  |  |
 | Nobody yet. Wuber keeps asking. | UI/Driver/FindClickers.lua:93 | sentence |  |  |  |
+| I can click | UI/Driver/ICanClick.lua:49 (+1) | label |  |  |  |
 | Tells Warlocks with Wuber that you can click. You join nobody until you accept an invite. | UI/Driver/ICanClick.lua:50 | sentence |  |  | glossary: warlock |
 | You're on the list. Warlocks nearby can invite you. | UI/Driver/ICanClick.lua:51 | sentence |  |  | glossary: warlock |
 | Looking for clickers | UI/Driver/ICanClick.lua:53 | label |  |  |  |
@@ -3747,53 +3724,53 @@ word comes from the client instead.
 | for the Earnings chart | UI/Driver/Earnings.lua:544 | label |  |  |  |
 | %dg / hour | UI/Driver/Earnings.lua:551 | format | d |  |  |
 | Counts reset | UI/Driver/Earnings.lua:616 | label |  |  |  |
-| newest %s | UI/Driver/Demand.lua:152 (+3) | format | s |  |  |
-| No driver | UI/Driver/Demand.lua:158 | label |  |  | glossary: driver |
-| Crowded | UI/Driver/Demand.lua:160 | label |  |  |  |
-| offered %s | UI/Driver/Demand.lua:176 | format | s |  |  |
-| %d asked this hour | UI/Driver/Demand.lua:194 (+2) | format | d |  |  |
-| 0 waiting | UI/Driver/Demand.lua:196 (+1) | label |  |  |  |
-| 0 drivers | UI/Driver/Demand.lua:200 (+1) | label |  |  | glossary: driver |
-| %d rider wants it | UI/Driver/Demand.lua:201 (+1) | plural | d |  | glossary: rider |
-| %d riders want it | UI/Driver/Demand.lua:201 (+1) | plural | d |  | glossary: rider |
-| %d busy | UI/Driver/Demand.lua:250 | format | d |  |  |
-| %d wanted | UI/Driver/Demand.lua:251 | format | d |  |  |
-| and %d more | UI/Driver/Demand.lua:481 | format | d |  |  |
-| Drivers wanted: %s. Nobody is open there. | UI/Driver/Demand.lua:482 | format | s |  | glossary: driver |
-| Drivers wanted: %d riders asked, nobody is open. | UI/Driver/Demand.lua:489 (+1) | plural | d |  | glossary: driver, rider |
-| Opens your price and place with %s chosen. Riders who wanted it hear you serve it. | UI/Driver/Demand.lua:518 | format | s |  | glossary: rider |
-| Travel to %s first. Wuber summons riders to where you stand. | UI/Driver/Demand.lua:521 | format | s |  | glossary: rider, summon |
-| Open and busy summon drivers Wuber hears right now, plus riders waiting in their lines and asks heard in the last hour. Prices are what other open drivers list — your price is always yours. | UI/Driver/Demand.lua:524 | sentence |  |  | glossary: driver, rider, summon |
-| Places right now | UI/Driver/Demand.lua:549 (+3) | label |  |  |  |
-| Where riders are waiting or asking | UI/Driver/Demand.lua:550 (+1) | sentence |  |  | glossary: rider |
-| Shows places your Wuber heard right now and in the last hour. Prices are what other open drivers list — your price is always yours. | UI/Driver/Demand.lua:551 | sentence |  |  | glossary: driver |
-| Busy & few drivers | UI/Driver/Demand.lua:559 | label |  |  | glossary: driver |
-| Most waiting | UI/Driver/Demand.lua:559 | label |  |  |  |
-| No driver yet | UI/Driver/Demand.lua:559 | label |  |  | glossary: driver |
-| Sort places by this view. | UI/Driver/Demand.lua:560 | sentence |  |  |  |
-| (you are here) | UI/Driver/Demand.lua:571 | label |  |  |  |
-| Opens your price and place with %s chosen. Your price stays yours. | UI/Driver/Demand.lua:575 | format | s |  |  |
-| Serve it | UI/Driver/Demand.lua:575 (+2) | label |  |  |  |
-| Go there | UI/Driver/Demand.lua:577 (+1) | label |  |  |  |
-| Every active place has a driver right now. | UI/Driver/Demand.lua:585 | sentence |  |  | glossary: driver |
-| No busy places heard in the last hour. Leave Wuber open while you play and active spots will show here. | UI/Driver/Demand.lua:587 | sentence |  |  |  |
-| What riders want | UI/Driver/Demand.lua:594 (+2) | label |  |  | glossary: rider |
-| Places nobody summons to right now | UI/Driver/Demand.lua:595 | sentence |  |  | glossary: summon |
-| Riders still pay your price. Wuber never moves gold. | UI/Driver/Demand.lua:596 | sentence |  |  | glossary: rider |
-| %d rider | UI/Driver/Demand.lua:604 (+2) | plural | d |  | glossary: rider |
-| %d riders | UI/Driver/Demand.lua:604 (+2) | plural | d |  | glossary: rider |
-| Riders want to go here and nobody summons there. They pay your price. | UI/Driver/Demand.lua:606 | sentence |  |  | glossary: rider, summon |
-| Go there to serve them. Wuber summons riders to where you stand. | UI/Driver/Demand.lua:609 | sentence |  |  | glossary: rider, summon |
-| Nobody is asking for a place right now. | UI/Driver/Demand.lua:613 | sentence |  |  |  |
-| %d rider wants %s | UI/Driver/Demand.lua:650 (+1) | plural | d s |  | glossary: rider |
-| %d riders want %s | UI/Driver/Demand.lua:650 (+1) | plural | d s |  | glossary: rider |
-| Places riders want and nobody summons to. Click to see them all. | UI/Driver/Demand.lua:651 | sentence |  |  | glossary: rider, summon |
-| No driver heard there right now | UI/Driver/Demand.lua:653 (+1) | sentence |  |  | glossary: driver |
-| Where to drive now | UI/Driver/Demand.lua:670 | label |  |  |  |
-| Two or more riders asked for this place, and your Wuber hears no driver there. It only knows what it heard in the last 30 minutes: riders may have left since. | UI/Driver/Demand.lua:671 | sentence |  |  | glossary: driver, rider |
-| See all places Wuber hears right now and in the last hour. | UI/Driver/Demand.lua:707 | sentence |  |  |  |
-| See all | UI/Driver/Demand.lua:708 (+1) | label |  |  |  |
-| Go to %s to serve them: Wuber summons riders to where you stand | UI/Driver/Demand.lua:754 | format | s |  | glossary: rider, summon |
+| newest %s | UI/Driver/Demand.lua:150 (+3) | format | s |  |  |
+| No driver | UI/Driver/Demand.lua:156 | label |  |  | glossary: driver |
+| Crowded | UI/Driver/Demand.lua:158 | label |  |  |  |
+| offered %s | UI/Driver/Demand.lua:174 | format | s |  |  |
+| %d asked this hour | UI/Driver/Demand.lua:192 (+2) | format | d |  |  |
+| 0 waiting | UI/Driver/Demand.lua:194 (+1) | label |  |  |  |
+| 0 drivers | UI/Driver/Demand.lua:198 (+1) | label |  |  | glossary: driver |
+| %d rider wants it | UI/Driver/Demand.lua:199 (+1) | plural | d |  | glossary: rider |
+| %d riders want it | UI/Driver/Demand.lua:199 (+1) | plural | d |  | glossary: rider |
+| %d busy | UI/Driver/Demand.lua:248 | format | d |  |  |
+| %d wanted | UI/Driver/Demand.lua:249 | format | d |  |  |
+| and %d more | UI/Driver/Demand.lua:479 | format | d |  |  |
+| Drivers wanted: %s. Nobody is open there. | UI/Driver/Demand.lua:480 | format | s |  | glossary: driver |
+| Drivers wanted: %d riders asked, nobody is open. | UI/Driver/Demand.lua:487 (+1) | plural | d |  | glossary: driver, rider |
+| Opens your price and place with %s chosen. Riders who wanted it hear you serve it. | UI/Driver/Demand.lua:516 | format | s |  | glossary: rider |
+| Travel to %s first. Wuber summons riders to where you stand. | UI/Driver/Demand.lua:519 | format | s |  | glossary: rider, summon |
+| Open and busy summon drivers Wuber hears right now, plus riders waiting in their lines and asks heard in the last hour. Prices are what other open drivers list — your price is always yours. | UI/Driver/Demand.lua:522 | sentence |  |  | glossary: driver, rider, summon |
+| Places right now | UI/Driver/Demand.lua:547 (+3) | label |  |  |  |
+| Where riders are waiting or asking | UI/Driver/Demand.lua:548 (+1) | sentence |  |  | glossary: rider |
+| Shows places your Wuber heard right now and in the last hour. Prices are what other open drivers list — your price is always yours. | UI/Driver/Demand.lua:549 | sentence |  |  | glossary: driver |
+| Busy & few drivers | UI/Driver/Demand.lua:557 | label |  |  | glossary: driver |
+| Most waiting | UI/Driver/Demand.lua:557 | label |  |  |  |
+| No driver yet | UI/Driver/Demand.lua:557 | label |  |  | glossary: driver |
+| Sort places by this view. | UI/Driver/Demand.lua:558 | sentence |  |  |  |
+| (you are here) | UI/Driver/Demand.lua:569 | label |  |  |  |
+| Opens your price and place with %s chosen. Your price stays yours. | UI/Driver/Demand.lua:573 | format | s |  |  |
+| Serve it | UI/Driver/Demand.lua:573 (+2) | label |  |  |  |
+| Go there | UI/Driver/Demand.lua:575 (+1) | label |  |  |  |
+| Every active place has a driver right now. | UI/Driver/Demand.lua:583 | sentence |  |  | glossary: driver |
+| No busy places heard in the last hour. Leave Wuber open while you play and active spots will show here. | UI/Driver/Demand.lua:585 | sentence |  |  |  |
+| What riders want | UI/Driver/Demand.lua:592 (+2) | label |  |  | glossary: rider |
+| Places nobody summons to right now | UI/Driver/Demand.lua:593 | sentence |  |  | glossary: summon |
+| Riders still pay your price. Wuber never moves gold. | UI/Driver/Demand.lua:594 | sentence |  |  | glossary: rider |
+| %d rider | UI/Driver/Demand.lua:602 (+2) | plural | d |  | glossary: rider |
+| %d riders | UI/Driver/Demand.lua:602 (+2) | plural | d |  | glossary: rider |
+| Riders want to go here and nobody summons there. They pay your price. | UI/Driver/Demand.lua:604 | sentence |  |  | glossary: rider, summon |
+| Go there to serve them. Wuber summons riders to where you stand. | UI/Driver/Demand.lua:607 | sentence |  |  | glossary: rider, summon |
+| Nobody is asking for a place right now. | UI/Driver/Demand.lua:611 | sentence |  |  |  |
+| %d rider wants %s | UI/Driver/Demand.lua:648 (+1) | plural | d s |  | glossary: rider |
+| %d riders want %s | UI/Driver/Demand.lua:648 (+1) | plural | d s |  | glossary: rider |
+| Places riders want and nobody summons to. Click to see them all. | UI/Driver/Demand.lua:649 | sentence |  |  | glossary: rider, summon |
+| No driver heard there right now | UI/Driver/Demand.lua:651 (+1) | sentence |  |  | glossary: driver |
+| Where to drive now | UI/Driver/Demand.lua:668 | label |  |  |  |
+| Two or more riders asked for this place, and your Wuber hears no driver there. It only knows what it heard in the last 30 minutes: riders may have left since. | UI/Driver/Demand.lua:669 | sentence |  |  | glossary: driver, rider |
+| See all places Wuber hears right now and in the last hour. | UI/Driver/Demand.lua:705 | sentence |  |  |  |
+| See all | UI/Driver/Demand.lua:706 | label |  |  |  |
+| Go to %s to serve them: Wuber summons riders to where you stand | UI/Driver/Demand.lua:752 | format | s |  | glossary: rider, summon |
 | One open driver in %s asks %s now | UI/Driver/Sheets.lua:73 (+1) | format | s s |  | glossary: driver |
 | Open drivers in %s now (%d): lowest %s, middle %s, highest %s | UI/Driver/Sheets.lua:74 | format | s d s s s |  | glossary: driver |
 | No other open drivers in %s. Across all places: one asks %s | UI/Driver/Sheets.lua:78 | format | s s |  | glossary: driver |
@@ -4123,7 +4100,7 @@ word comes from the client instead.
 | the game %s Wuber's channel %s (%s%s) | UI/BugText.lua:547 | pending, format | s s s s |  |  |
 | asked this player for a password to | UI/BugText.lua:548 | pending, sentence |  |  |  |
 | said this player was kicked from | UI/BugText.lua:548 | pending, sentence |  |  |  |
-| log out to the character screen and in again. | UI/BugText.lua:554 (+2) | pending, sentence |  |  |  |
+| log out to the character screen and in again. | UI/BugText.lua:554 (+1) | pending, sentence |  |  |  |
 | Wuber is not in its chat channel now | UI/BugText.lua:557 | pending, sentence |  |  |  |
 | Wuber is not in its chat channel: the player's chat channels are all taken | UI/BugText.lua:557 | pending, sentence |  |  |  |
 | wait a minute; if it stays like this, log out to the character screen and in again. | UI/BugText.lua:558 | pending, sentence |  |  |  |
@@ -4135,232 +4112,228 @@ word comes from the client instead.
 | own messages to %s don't come back (0 of %d since Wuber joined it %s)%s | UI/BugText.lua:583 | pending, format | s d s s |  |  |
 | nothing for now. Wuber went on to another channel by itself. If no driver shows within two minutes, log out to the character screen and in again. | UI/BugText.lua:587 | pending, sentence |  |  | glossary: driver |
 | the game did not take %s to the channel %s, last %s (%s) | UI/BugText.lua:598 | pending, format | s s s s |  |  |
-| this Mage delivers for Wuber Eats, but as far as Wuber can tell no buyer hears it on the channel:  | UI/BugText.lua:606 | pending, sentence |  |  | glossary: mage |
-| an NPC's window is open | UI/BugText.lua:620 | pending, label |  |  |  |
-| close the NPC's window; the card then shows by itself. | UI/BugText.lua:620 | pending, sentence |  |  |  |
-| finish the fight; the card then shows by itself. | UI/BugText.lua:620 | pending, sentence |  |  |  |
-| this window is in a fight | UI/BugText.lua:620 | pending, sentence |  |  |  |
-| a film is on | UI/BugText.lua:621 | pending, label |  |  |  |
-| a trade is open | UI/BugText.lua:621 | pending, label |  |  |  |
-| finish the trade; the card then shows by itself. | UI/BugText.lua:621 | pending, sentence |  |  |  |
-| wait for the end of the film; the card then shows by itself. | UI/BugText.lua:621 | pending, sentence |  |  |  |
-| , and riders see this window as paused | UI/BugText.lua:624 | pending, sentence |  |  | glossary: rider |
-| %s leads the group and is closed: nobody is invited%s | UI/BugText.lua:640 | pending, format | s s |  | glossary: group |
-| ask %s to open, or to make you the group's leader. | UI/BugText.lua:640 | pending, format | s |  | glossary: group |
-| %s is the captain and is closed, so this window is closed too%s | UI/BugText.lua:649 | pending, format | s s |  |  |
-| : the click on Open %s was undone %s by %s | UI/BugText.lua:649 | pending, format | s s s |  |  |
-| at once | UI/BugText.lua:649 | pending, label |  |  |  |
-| the captain's settings | UI/BugText.lua:650 | pending, label |  |  |  |
-| the captain's window | UI/BugText.lua:650 | pending, label |  |  |  |
-| ask %s to open and to set the price, or leave the crew to drive for yourself. | UI/BugText.lua:651 | pending, format | s |  | glossary: crew |
-| press Open again. | UI/BugText.lua:655 (+1) | pending, sentence |  |  |  |
-| this window was closed %s, not by a click here: %s%s | UI/BugText.lua:655 | pending, format | s s s |  |  |
-| %s's crew offer was thrown away %s: %s is on this window's own %s list%s | UI/BugText.lua:668 | pending, format | s s s s s |  | glossary: crew |
-| take %s off the %s list, then ask them to send the offer again. | UI/BugText.lua:669 | pending, format | s s |  |  |
-| %s of the crew is on this window's own blocked list%s: every crew offer of theirs is thrown away | UI/BugText.lua:676 | pending, format | s s |  | glossary: crew |
-| take %s off the blocked list. | UI/BugText.lua:676 (+1) | pending, format | s |  |  |
-| take %s off the hidden list. | UI/BugText.lua:679 | pending, format | s |  |  |
-| %s is on this window's crew list, but their own window says it is in %s: it takes no turn and no setting from here | UI/BugText.lua:687 | pending, format | s s |  | glossary: crew |
-| ask %s to join this crew again. | UI/BugText.lua:688 | pending, format | s |  | glossary: crew |
-| no crew | UI/BugText.lua:688 | pending, label |  |  | glossary: crew |
-| %s of the crew has not been heard for %s | UI/BugText.lua:692 | pending, format | s s |  | glossary: crew |
-| %s runs Wuber %s, this window %s | UI/BugText.lua:695 | pending, format | s s s |  |  |
-| update Wuber in every window of the crew. | UI/BugText.lua:695 | pending, sentence |  |  | glossary: crew |
-| the %s card waits, for %s now: %s | UI/BugText.lua:705 | pending, format | s s s |  |  |
-| the last crew offer to %s came to nothing %s: %s | UI/BugText.lua:711 | pending, format | s s s |  | glossary: crew |
-| ask %s for a bug report of their own window: it says what became of the offer. | UI/BugText.lua:712 | pending, format | s |  |  |
-| leave the instance; Wuber goes on by itself. | UI/BugText.lua:721 | pending, sentence |  |  |  |
-| the driver is in an instance (a dungeon, raid or battleground) | UI/BugText.lua:721 | pending, sentence |  |  | glossary: driver, dungeon, raid |
-| get back to life; Wuber goes on by itself. | UI/BugText.lua:722 | pending, sentence |  |  |  |
-| the driver is dead | UI/BugText.lua:722 | pending, label |  |  | glossary: driver |
-| fill up on Soul Shards; Wuber goes on by itself. | UI/BugText.lua:723 | pending, sentence |  |  | glossary: soul shard |
-| the Soul Shards are nearly used up | UI/BugText.lua:723 | pending, sentence |  |  | glossary: soul shard |
-| the driver is on a flight | UI/BugText.lua:724 | pending, sentence |  |  | glossary: driver |
-| wait for the landing; Wuber goes on by itself. | UI/BugText.lua:724 | pending, sentence |  |  |  |
-| the game says the driver is away | UI/BugText.lua:725 | pending, sentence |  |  | glossary: driver |
-| get the crew into the group (a portal needs three). | UI/BugText.lua:726 | pending, sentence |  |  | glossary: crew, group, portal |
-| not enough of the crew is in the group | UI/BugText.lua:726 | pending, sentence |  |  | glossary: crew, group |
-| click the rider's name in the list to invite them. | UI/BugText.lua:730 | pending, sentence |  |  | glossary: rider |
-| inviting by itself is switched off in the settings | UI/BugText.lua:730 | pending, sentence |  |  |  |
-| ask the group's leader to make you the leader. | UI/BugText.lua:731 | pending, sentence |  |  | glossary: group |
-| this window does not lead the group, and only its leader can invite | UI/BugText.lua:731 | pending, sentence |  |  | glossary: group |
-| Wuber's invites for this minute are used up | UI/BugText.lua:732 | pending, sentence |  |  |  |
-| wait a minute. | UI/BugText.lua:732 | pending, sentence |  |  |  |
-| make the largest group bigger in the settings, or take a rider out. | UI/BugText.lua:733 | pending, sentence |  |  | glossary: group, rider |
-| the group is at the largest size set for it | UI/BugText.lua:733 | pending, sentence |  |  | glossary: group |
-| the party is full while an invite is still open | UI/BugText.lua:734 | pending, sentence |  |  | glossary: party |
-| wait for the answer, or turn the group into a raid. | UI/BugText.lua:734 | pending, sentence |  |  | glossary: group, raid |
-| take somebody out of the group, or turn it into a raid. | UI/BugText.lua:735 | pending, sentence |  |  | glossary: group, raid |
-| the game said that the group is full | UI/BugText.lua:735 | pending, sentence |  |  | glossary: group |
-| the driver is casting a way out of here | UI/BugText.lua:736 | pending, sentence |  |  | glossary: driver |
-| wait until you are there. | UI/BugText.lua:736 | pending, sentence |  |  |  |
-| this window is paused (the log does not say by whom) | UI/BugText.lua:742 | pending, sentence |  |  |  |
-| get lead or assist, then press the big button. | UI/BugText.lua:745 | pending, sentence |  |  |  |
-| press the big button to go on. | UI/BugText.lua:745 | pending, sentence |  |  |  |
-| finish the setup, or close it. | UI/BugText.lua:746 | pending, sentence |  |  |  |
-| by hand  | UI/BugText.lua:747 | pending, label |  |  |  |
-| another window | UI/BugText.lua:761 | pending, label |  |  |  |
-| the %s typed here %s does not count: %s is the captain and sets the price%s | UI/BugText.lua:761 | pending, format | s s s s |  |  |
-| ask the captain to set the price. | UI/BugText.lua:762 | pending, sentence |  |  |  |
-| Open was refused %s: %s | UI/BugText.lua:768 | pending, format | s s |  |  |
-| : %s %s and %s no invite | UI/BugText.lua:771 | pending, format | s s s |  |  |
-| : nobody new is invited | UI/BugText.lua:771 | pending, label |  |  |  |
-| press the big button to take riders again. | UI/BugText.lua:776 | pending, sentence |  |  | glossary: rider |
-| this window is paused by itself, because %s%s | UI/BugText.lua:780 | pending, format | s s |  |  |
-| this window is open, but riders see %s: %s | UI/BugText.lua:784 | pending, format | s s |  | glossary: rider |
-| click %s in the list to invite them all the same. | UI/BugText.lua:793 | pending, format | s |  |  |
-| click %s in the list to see which place. | UI/BugText.lua:794 | pending, format | s |  |  |
-| click %s in the list to invite them. | UI/BugText.lua:795 | pending, format | s |  |  |
-| %s %s for an invite since %s: %s | UI/BugText.lua:798 | pending, format | s s s s |  |  |
-| , and %s %s none either | UI/BugText.lua:809 | pending, format | s s |  |  |
-| ; %s %s some | UI/BugText.lua:810 | pending, format | s s |  |  |
-| %s %s in the group and can't be summoned by this Warlock:  | UI/BugText.lua:811 | pending, format | s s |  | glossary: group, warlock |
-| get Soul Shards (Drain Soul on a mob as it dies), or bring a Warlock who has some. | UI/BugText.lua:812 | pending, sentence |  |  | glossary: soul shard, warlock |
-| let %s summon, or get Soul Shards. | UI/BugText.lua:812 | pending, format | s |  | glossary: soul shard, summon |
-| %s is in the group and not summoned: %s | UI/BugText.lua:832 | pending, format | s s |  | glossary: group |
-| the game says that a summon already waits for them | UI/BugText.lua:832 | pending, sentence |  |  | glossary: summon |
-| the summon of %s failed %s, last %s: %s | UI/BugText.lua:834 | pending, format | s s s s |  | glossary: summon |
-| %s has been in the group for %s and is not summoned; the big button says "%s"%s | UI/BugText.lua:836 | pending, format | s s s s |  | glossary: group |
-| %s asked for a ride at 0g and gets no answer: the game has not given Wuber the guild list yet | UI/BugText.lua:842 | pending, format | s |  | glossary: ride |
-| open the guild window once. | UI/BugText.lua:842 | pending, sentence |  |  |  |
-| %s is asked for %s, but paid %s before they left (%s) and came back: that gold is not counted on this ride | UI/BugText.lua:855 | pending, format | s s s s |  | glossary: ride |
-| take no second payment, and mark %s as paid. If they paid twice, give the second one back. | UI/BugText.lua:856 | pending, format | s |  |  |
-| take only the %s that is missing. | UI/BugText.lua:856 | pending, format | s |  |  |
-| %s paid %s of the %s fare and still owes %s | UI/BugText.lua:859 | pending, format | s s s s |  | glossary: fare |
-| take the missing %s, or mark %s as paid to let it go. | UI/BugText.lua:859 | pending, format | s s |  |  |
-| %s wants %s, this window drives to %s: listed, not invited | UI/BugText.lua:870 | pending, format | s s s |  |  |
-| ask %s whether %s will do, then click their name in the list to invite them. | UI/BugText.lua:871 | pending, format | s s |  |  |
-| %s refused in the last 2 hours: %s | UI/BugText.lua:875 | pending, format | s s |  |  |
-|  and take %s off the blocked list | UI/BugText.lua:898 | pending, format | s |  |  |
-| guild rides are on the house here and %s %s in this driver's guild, but the ride still costs %s (%s) | UI/BugText.lua:901 | pending, format | s s s s |  | glossary: driver, ride |
-| take no gold from %s%s. | UI/BugText.lua:902 | pending, format | s s |  |  |
-| the game has not given Wuber its guild list yet | UI/BugText.lua:902 | pending, sentence |  |  |  |
-| the game's guild list is loaded | UI/BugText.lua:902 | pending, sentence |  |  |  |
-| %s, %s of this driver's guild, %s on the blocked list, though guild rides are on the house here | UI/BugText.lua:905 | pending, format | s s s |  | glossary: driver, ride |
-| a member | UI/BugText.lua:905 | pending, label |  |  |  |
-| the only town with an open driver | UI/BugText.lua:914 | pending, sentence |  |  | glossary: driver |
-| the player's usual town | UI/BugText.lua:914 | pending, label |  |  |  |
-| it stood there before | UI/BugText.lua:915 | pending, label |  |  |  |
-| left over from the page before, nobody tapped it | UI/BugText.lua:915 | pending, sentence |  |  |  |
-| leave the group you are in, then ask again. | UI/BugText.lua:917 | pending, sentence |  |  | glossary: group |
-| the player was in another group | UI/BugText.lua:917 | pending, sentence |  |  | glossary: group |
-| the player was in that place already | UI/BugText.lua:918 | pending, sentence |  |  |  |
-| ask another driver, or wait. | UI/BugText.lua:919 | pending, sentence |  |  | glossary: driver |
-| the driver was paused | UI/BugText.lua:919 | pending, label |  |  | glossary: driver |
-| bring the fare, or ask a cheaper driver. | UI/BugText.lua:920 | pending, sentence |  |  | glossary: driver, fare |
-| the player had less gold than the fare | UI/BugText.lua:920 | pending, sentence |  |  | glossary: fare |
-| another ride of the player was under way then | UI/BugText.lua:921 | pending, sentence |  |  | glossary: ride |
-| cancel the ride you have, then ask again. | UI/BugText.lua:921 | pending, sentence |  |  | glossary: ride |
-| ask another driver. | UI/BugText.lua:922 | pending, sentence |  |  | glossary: driver |
-| the driver had left the list a moment before | UI/BugText.lua:922 | pending, sentence |  |  | glossary: driver |
-|  and were not heard since | UI/BugText.lua:955 | pending, sentence |  |  |  |
-| %d of %d players whispered in the last 2 hours got nothing%s, the last %s: the game said "No player named", so they were offline then, or are on another server%s | UI/BugText.lua:955 | pending, format | d d s s s |  |  |
-| ; %d of them say themselves that they are on another type of server | UI/BugText.lua:956 | pending, format | d |  |  |
-| . Wuber does not know this server's type, so it can't leave out drivers who play on another type of server | UI/BugText.lua:957 | pending, sentence |  |  | glossary: driver |
-| ask another driver. If it happens again and again, pick your server type in Settings, Server type. | UI/BugText.lua:958 | pending, sentence |  |  | glossary: driver |
-| ask another driver. Wuber leaves them out for a while. | UI/BugText.lua:958 | pending, sentence |  |  | glossary: driver |
-| %s did not get the ride request %s: they were offline then, and have been heard since | UI/BugText.lua:964 | pending, format | s s |  | glossary: ride |
-| ask again. | UI/BugText.lua:964 (+1) | pending, sentence |  |  |  |
-| you cancelled the ride with %s %s | UI/BugText.lua:967 | pending, format | s s |  | glossary: ride |
-| ask again, or ask another driver. | UI/BugText.lua:968 | pending, sentence |  |  | glossary: driver |
-| my last ride with %s ended %s as %s: %s | UI/BugText.lua:968 | pending, format | s s s s |  | glossary: ride |
-| %s closed %s, while this player's ride with them is under way | UI/BugText.lua:976 | pending, format | s s |  | glossary: ride |
-| ask %s whether they still drive; if not, %s and ask another driver. | UI/BugText.lua:977 | pending, format | s s |  | glossary: driver |
-| cancel the ride | UI/BugText.lua:977 | pending, label |  |  | glossary: ride |
-| leave the group | UI/BugText.lua:977 | pending, label |  |  | glossary: group |
-| %s was tapped, but %s later Wuber itself put %s on the button (%s), and the ride was asked for %s %s | UI/BugText.lua:986 | pending, format | s s s s s s |  | glossary: ride |
-| tell the driver now that you want %s, or cancel and ask again;  | UI/BugText.lua:988 | pending, format | s |  | glossary: driver |
-| %s was not asked for a ride %s: %s | UI/BugText.lua:996 | pending, format | s s s |  | glossary: ride |
-| crew message | UI/BugText.lua:1001 | pending, label |  |  | glossary: crew |
-| crew offer | UI/BugText.lua:1002 | pending, label |  |  | glossary: crew |
-| food invite | UI/BugText.lua:1002 | pending, label |  |  |  |
-| food order | UI/BugText.lua:1002 | pending, label |  |  |  |
-| group invite | UI/BugText.lua:1002 | pending, label |  |  | glossary: group |
-| raid summon | UI/BugText.lua:1002 | pending, label |  |  | glossary: raid, summon |
-| food trade | UI/BugText.lua:1003 | pending, label |  |  |  |
-| an update is only half there (%s missing: %s) | UI/BugText.lua:1028 | pending, format | s s |  |  |
-| the saved data in %s can't be read%s | UI/BugText.lua:1045 | pending, format | s s |  |  |
-| . Newest of what failed: %s, %s: %s | UI/BugText.lua:1052 | pending, format | s s s |  |  |
-| Also: | UI/BugText.lua:1057 | pending, sentence |  |  |  |
-| %1 <words> | UI/BugText.lua:1100 | pending, label |  |  |  |
-| UI scale %s, Wuber window %s, screen %s, Wuber %s and %s, look %s | UI/BugText.lua:1137 | pending, format | s s s s s s |  |  |
-| known for this server | UI/BugText.lua:1154 | pending, label |  |  |  |
-| known from an earlier login | UI/BugText.lua:1154 | pending, sentence |  |  |  |
-| picked in Settings | UI/BugText.lua:1154 | pending, label |  |  |  |
-| the game names it | UI/BugText.lua:1154 | pending, label |  |  |  |
-| a guess, from what other players' Wuber say | UI/BugText.lua:1155 | pending, sentence |  |  |  |
-| the game does not name it, and nobody picked it in Settings, Server type | UI/BugText.lua:1155 | pending, sentence |  |  |  |
-| %s level %s, server %s, server type %s (%s%s), %s | UI/BugText.lua:1156 | pending, format | s s s s s s s |  | glossary: level |
-| no side known | UI/BugText.lua:1158 | pending, label |  |  |  |
-| alert character | UI/BugText.lua:1161 | pending, label |  |  |  |
-| open but paused | UI/BugText.lua:1170 | pending, label |  |  |  |
-| open but paused by itself | UI/BugText.lua:1170 | pending, sentence |  |  |  |
-| another addon drives | UI/BugText.lua:1184 | pending, label |  |  |  |
-| in no group | UI/BugText.lua:1185 | pending, label |  |  | glossary: group |
-| in a fight | UI/BugText.lua:1186 | pending, label |  |  |  |
-| added without Wuber | UI/BugText.lua:1196 | pending, label |  |  |  |
-| NOT linked (their window says so) | UI/BugText.lua:1198 | pending, sentence |  |  |  |
-| heard here, but this window's crew messages are off | UI/BugText.lua:1198 | pending, sentence |  |  | glossary: crew |
-| NOT linked | UI/BugText.lua:1205 | pending, label |  |  |  |
-| in my group | UI/BugText.lua:1208 | pending, label |  |  | glossary: group |
-| not in my group | UI/BugText.lua:1208 | pending, label |  |  | glossary: group |
-| asked for, no answer yet from | UI/BugText.lua:1212 | pending, sentence |  |  |  |
-| being summoned by | UI/BugText.lua:1212 | pending, label |  |  |  |
-| cancelled, with | UI/BugText.lua:1212 | pending, label |  |  |  |
-| done with | UI/BugText.lua:1212 | pending, label |  |  |  |
-| in the group of | UI/BugText.lua:1212 | pending, label |  |  | glossary: group |
-| invited by | UI/BugText.lua:1212 | pending, label |  |  |  |
-| not taken by | UI/BugText.lua:1212 | pending, label |  |  |  |
-| has the summon | UI/BugText.lua:1213 | pending, label |  |  | glossary: summon |
-| in the group | UI/BugText.lua:1213 | pending, label |  |  | glossary: group |
-| is being summoned | UI/BugText.lua:1213 | pending, label |  |  |  |
-| waits for an invite | UI/BugText.lua:1213 | pending, label |  |  |  |
-| , paid %s before they left (%s) | UI/BugText.lua:1217 | pending, format | s s |  |  |
-| My ride: %s %s, %s, changed %s%s | UI/BugText.lua:1224 | pending, format | s s s s s |  | glossary: ride |
-| cancelled by you, with | UI/BugText.lua:1224 | pending, label |  |  |  |
-| did not reach | UI/BugText.lua:1224 | pending, label |  |  |  |
-|  (nobody of that name was online here then) | UI/BugText.lua:1225 | pending, sentence |  |  |  |
-| , free | UI/BugText.lua:1234 | pending, label |  |  |  |
-| and others | UI/BugText.lua:1252 (+1) | pending, label |  |  |  |
-| Drivers on my list: %d (open %d, busy %d, paused %d; told of by others %d)%s%s%s | UI/BugText.lua:1271 | pending, format | d d d d d s s s |  | glossary: driver |
-| On my blocked list: %s%s; on my hidden list: %s%s | UI/BugText.lua:1289 | pending, format | s s s s |  |  |
-| the game has not given it yet | UI/BugText.lua:1296 | pending, sentence |  |  |  |
-| this character is in no guild | UI/BugText.lua:1296 | pending, sentence |  |  |  |
-| Messages since login: %d sent, %d the game did not take, %d to players who were offline or on another server, %d given up unsent; to the crew: %s sent, %s not sent | UI/BugText.lua:1311 | pending, format | d d d d s s |  | glossary: crew |
-|  let in | UI/BugText.lua:1346 | pending, label |  |  |  |
-| window open | UI/BugText.lua:1347 | pending, label |  |  |  |
-|  (%dx in %s) | UI/BugText.lua:1348 | pending, format | d s |  |  |
-| Channel since login: the log does not reach back that far | UI/BugText.lua:1351 | pending, sentence |  |  |  |
-| first driver | UI/BugText.lua:1353 | pending, label |  |  | glossary: driver |
-| remembered: %s refused%s | UI/BugText.lua:1366 | pending, format | s s |  |  |
-| nothing asked for | UI/BugText.lua:1368 | pending, label |  |  |  |
-| asked for a password | UI/BugText.lua:1379 | pending, label |  |  |  |
-| banned somebody | UI/BugText.lua:1379 | pending, label |  |  |  |
-| kicked somebody | UI/BugText.lua:1379 | pending, label |  |  |  |
-| refused it | UI/BugText.lua:1379 | pending, label |  |  |  |
-| %d of %d own messages came back | UI/BugText.lua:1381 | pending, format | d d |  |  |
-| nothing sent there | UI/BugText.lua:1381 | pending, label |  |  |  |
-| nobody else heard | UI/BugText.lua:1382 | pending, label |  |  |  |
-| others heard %s (%s) | UI/BugText.lua:1382 | pending, format | s s |  |  |
-| NOT in it | UI/BugText.lua:1385 | pending, label |  |  |  |
-| in none, it needs none while Wuber is not in use | UI/BugText.lua:1385 | pending, sentence |  |  |  |
-| Error %s%s: %s: %s | UI/BugText.lua:1469 | pending, format | s s s s |  |  |
-|  (a guess: the last Wuber call before it) | UI/BugText.lua:1479 | pending, sentence |  |  |  |
-| none recorded | UI/BugText.lua:1487 | pending, label |  |  |  |
-| false leads | UI/BugText.lua:1493 | pending, label |  |  |  |
-| unsure requests | UI/BugText.lua:1493 | pending, label |  |  |  |
-| wrong invites | UI/BugText.lua:1493 | pending, label |  |  |  |
-| SUMMON PORTAL | UI/BugText.lua:1503 | pending, label |  |  | glossary: portal, summon |
-| letters: D driver open, X driver closed, Q who drives, K names of drivers, M Z I lists of drivers, R ride asked, A yes, N no, C cancel, S ride step, P place in line, G portal clicks, | UI/BugText.lua:1589 | pending, sentence |  |  | glossary: driver, portal, ride |
-| Wuber bug report | UI/BugText.lua:1631 | pending, label |  |  |  |
-| Verdict: | UI/BugText.lua:1633 | pending, sentence |  |  |  |
-| Game: %s, %s; made %s UTC | UI/BugText.lua:1656 | pending, format | s s s |  |  |
-| Other addons: unknown | UI/BugText.lua:1665 | pending, label |  |  |  |
-| Other addons: %d loaded (names at the end); may get in the way: %s | UI/BugText.lua:1668 | pending, format | d s |  |  |
-| none yet | UI/BugText.lua:1678 | pending, label |  |  |  |
-| Log (UTC, newest first: what, why, who, value, xTimes): | UI/BugText.lua:1687 | pending, sentence |  |  |  |
-| this character | UI/BugText.lua:1697 | pending, label |  |  |  |
-| nor can the reason be shown | UI/BugText.lua:1715 | pending, sentence |  |  |  |
+| an NPC's window is open | UI/BugText.lua:613 | pending, label |  |  |  |
+| close the NPC's window; the card then shows by itself. | UI/BugText.lua:613 | pending, sentence |  |  |  |
+| finish the fight; the card then shows by itself. | UI/BugText.lua:613 | pending, sentence |  |  |  |
+| this window is in a fight | UI/BugText.lua:613 | pending, sentence |  |  |  |
+| a film is on | UI/BugText.lua:614 | pending, label |  |  |  |
+| a trade is open | UI/BugText.lua:614 | pending, label |  |  |  |
+| finish the trade; the card then shows by itself. | UI/BugText.lua:614 | pending, sentence |  |  |  |
+| wait for the end of the film; the card then shows by itself. | UI/BugText.lua:614 | pending, sentence |  |  |  |
+| , and riders see this window as paused | UI/BugText.lua:617 | pending, sentence |  |  | glossary: rider |
+| %s leads the group and is closed: nobody is invited%s | UI/BugText.lua:633 | pending, format | s s |  | glossary: group |
+| ask %s to open, or to make you the group's leader. | UI/BugText.lua:633 | pending, format | s |  | glossary: group |
+| %s is the captain and is closed, so this window is closed too%s | UI/BugText.lua:642 | pending, format | s s |  |  |
+| : the click on Open %s was undone %s by %s | UI/BugText.lua:642 | pending, format | s s s |  |  |
+| at once | UI/BugText.lua:642 | pending, label |  |  |  |
+| the captain's settings | UI/BugText.lua:643 | pending, label |  |  |  |
+| the captain's window | UI/BugText.lua:643 | pending, label |  |  |  |
+| ask %s to open and to set the price, or leave the crew to drive for yourself. | UI/BugText.lua:644 | pending, format | s |  | glossary: crew |
+| press Open again. | UI/BugText.lua:648 (+1) | pending, sentence |  |  |  |
+| this window was closed %s, not by a click here: %s%s | UI/BugText.lua:648 | pending, format | s s s |  |  |
+| %s's crew offer was thrown away %s: %s is on this window's own %s list%s | UI/BugText.lua:661 | pending, format | s s s s s |  | glossary: crew |
+| take %s off the %s list, then ask them to send the offer again. | UI/BugText.lua:662 | pending, format | s s |  |  |
+| %s of the crew is on this window's own blocked list%s: every crew offer of theirs is thrown away | UI/BugText.lua:669 | pending, format | s s |  | glossary: crew |
+| take %s off the blocked list. | UI/BugText.lua:669 (+1) | pending, format | s |  |  |
+| take %s off the hidden list. | UI/BugText.lua:672 | pending, format | s |  |  |
+| %s is on this window's crew list, but their own window says it is in %s: it takes no turn and no setting from here | UI/BugText.lua:680 | pending, format | s s |  | glossary: crew |
+| ask %s to join this crew again. | UI/BugText.lua:681 | pending, format | s |  | glossary: crew |
+| no crew | UI/BugText.lua:681 | pending, label |  |  | glossary: crew |
+| %s of the crew has not been heard for %s | UI/BugText.lua:685 | pending, format | s s |  | glossary: crew |
+| %s runs Wuber %s, this window %s | UI/BugText.lua:688 | pending, format | s s s |  |  |
+| update Wuber in every window of the crew. | UI/BugText.lua:688 | pending, sentence |  |  | glossary: crew |
+| the %s card waits, for %s now: %s | UI/BugText.lua:698 | pending, format | s s s |  |  |
+| the last crew offer to %s came to nothing %s: %s | UI/BugText.lua:704 | pending, format | s s s |  | glossary: crew |
+| ask %s for a bug report of their own window: it says what became of the offer. | UI/BugText.lua:705 | pending, format | s |  |  |
+| leave the instance; Wuber goes on by itself. | UI/BugText.lua:714 | pending, sentence |  |  |  |
+| the driver is in an instance (a dungeon, raid or battleground) | UI/BugText.lua:714 | pending, sentence |  |  | glossary: driver, dungeon, raid |
+| get back to life; Wuber goes on by itself. | UI/BugText.lua:715 | pending, sentence |  |  |  |
+| the driver is dead | UI/BugText.lua:715 | pending, label |  |  | glossary: driver |
+| fill up on Soul Shards; Wuber goes on by itself. | UI/BugText.lua:716 | pending, sentence |  |  | glossary: soul shard |
+| the Soul Shards are nearly used up | UI/BugText.lua:716 | pending, sentence |  |  | glossary: soul shard |
+| the driver is on a flight | UI/BugText.lua:717 | pending, sentence |  |  | glossary: driver |
+| wait for the landing; Wuber goes on by itself. | UI/BugText.lua:717 | pending, sentence |  |  |  |
+| the game says the driver is away | UI/BugText.lua:718 | pending, sentence |  |  | glossary: driver |
+| get the crew into the group (a portal needs three). | UI/BugText.lua:719 | pending, sentence |  |  | glossary: crew, group, portal |
+| not enough of the crew is in the group | UI/BugText.lua:719 | pending, sentence |  |  | glossary: crew, group |
+| click the rider's name in the list to invite them. | UI/BugText.lua:723 | pending, sentence |  |  | glossary: rider |
+| inviting by itself is switched off in the settings | UI/BugText.lua:723 | pending, sentence |  |  |  |
+| ask the group's leader to make you the leader. | UI/BugText.lua:724 | pending, sentence |  |  | glossary: group |
+| this window does not lead the group, and only its leader can invite | UI/BugText.lua:724 | pending, sentence |  |  | glossary: group |
+| Wuber's invites for this minute are used up | UI/BugText.lua:725 | pending, sentence |  |  |  |
+| wait a minute. | UI/BugText.lua:725 | pending, sentence |  |  |  |
+| make the largest group bigger in the settings, or take a rider out. | UI/BugText.lua:726 | pending, sentence |  |  | glossary: group, rider |
+| the group is at the largest size set for it | UI/BugText.lua:726 | pending, sentence |  |  | glossary: group |
+| the party is full while an invite is still open | UI/BugText.lua:727 | pending, sentence |  |  | glossary: party |
+| wait for the answer, or turn the group into a raid. | UI/BugText.lua:727 | pending, sentence |  |  | glossary: group, raid |
+| take somebody out of the group, or turn it into a raid. | UI/BugText.lua:728 | pending, sentence |  |  | glossary: group, raid |
+| the game said that the group is full | UI/BugText.lua:728 | pending, sentence |  |  | glossary: group |
+| the driver is casting a way out of here | UI/BugText.lua:729 | pending, sentence |  |  | glossary: driver |
+| wait until you are there. | UI/BugText.lua:729 | pending, sentence |  |  |  |
+| this window is paused (the log does not say by whom) | UI/BugText.lua:735 | pending, sentence |  |  |  |
+| get lead or assist, then press the big button. | UI/BugText.lua:738 | pending, sentence |  |  |  |
+| press the big button to go on. | UI/BugText.lua:738 | pending, sentence |  |  |  |
+| finish the setup, or close it. | UI/BugText.lua:739 | pending, sentence |  |  |  |
+| by hand  | UI/BugText.lua:740 | pending, label |  |  |  |
+| another window | UI/BugText.lua:754 | pending, label |  |  |  |
+| the %s typed here %s does not count: %s is the captain and sets the price%s | UI/BugText.lua:754 | pending, format | s s s s |  |  |
+| ask the captain to set the price. | UI/BugText.lua:755 | pending, sentence |  |  |  |
+| Open was refused %s: %s | UI/BugText.lua:761 | pending, format | s s |  |  |
+| : %s %s and %s no invite | UI/BugText.lua:764 | pending, format | s s s |  |  |
+| : nobody new is invited | UI/BugText.lua:764 | pending, label |  |  |  |
+| press the big button to take riders again. | UI/BugText.lua:769 | pending, sentence |  |  | glossary: rider |
+| this window is paused by itself, because %s%s | UI/BugText.lua:773 | pending, format | s s |  |  |
+| this window is open, but riders see %s: %s | UI/BugText.lua:777 | pending, format | s s |  | glossary: rider |
+| click %s in the list to invite them all the same. | UI/BugText.lua:786 | pending, format | s |  |  |
+| click %s in the list to see which place. | UI/BugText.lua:787 | pending, format | s |  |  |
+| click %s in the list to invite them. | UI/BugText.lua:788 | pending, format | s |  |  |
+| %s %s for an invite since %s: %s | UI/BugText.lua:791 | pending, format | s s s s |  |  |
+| , and %s %s none either | UI/BugText.lua:802 | pending, format | s s |  |  |
+| ; %s %s some | UI/BugText.lua:803 | pending, format | s s |  |  |
+| %s %s in the group and can't be summoned by this Warlock:  | UI/BugText.lua:804 | pending, format | s s |  | glossary: group, warlock |
+| get Soul Shards (Drain Soul on a mob as it dies), or bring a Warlock who has some. | UI/BugText.lua:805 | pending, sentence |  |  | glossary: soul shard, warlock |
+| let %s summon, or get Soul Shards. | UI/BugText.lua:805 | pending, format | s |  | glossary: soul shard, summon |
+| %s is in the group and not summoned: %s | UI/BugText.lua:825 | pending, format | s s |  | glossary: group |
+| the game says that a summon already waits for them | UI/BugText.lua:825 | pending, sentence |  |  | glossary: summon |
+| the summon of %s failed %s, last %s: %s | UI/BugText.lua:827 | pending, format | s s s s |  | glossary: summon |
+| %s has been in the group for %s and is not summoned; the big button says "%s"%s | UI/BugText.lua:829 | pending, format | s s s s |  | glossary: group |
+| %s asked for a ride at 0g and gets no answer: the game has not given Wuber the guild list yet | UI/BugText.lua:835 | pending, format | s |  | glossary: ride |
+| open the guild window once. | UI/BugText.lua:835 | pending, sentence |  |  |  |
+| %s is asked for %s, but paid %s before they left (%s) and came back: that gold is not counted on this ride | UI/BugText.lua:848 | pending, format | s s s s |  | glossary: ride |
+| take no second payment, and mark %s as paid. If they paid twice, give the second one back. | UI/BugText.lua:849 | pending, format | s |  |  |
+| take only the %s that is missing. | UI/BugText.lua:849 | pending, format | s |  |  |
+| %s paid %s of the %s fare and still owes %s | UI/BugText.lua:852 | pending, format | s s s s |  | glossary: fare |
+| take the missing %s, or mark %s as paid to let it go. | UI/BugText.lua:852 | pending, format | s s |  |  |
+| %s wants %s, this window drives to %s: listed, not invited | UI/BugText.lua:863 | pending, format | s s s |  |  |
+| ask %s whether %s will do, then click their name in the list to invite them. | UI/BugText.lua:864 | pending, format | s s |  |  |
+| %s refused in the last 2 hours: %s | UI/BugText.lua:868 | pending, format | s s |  |  |
+|  and take %s off the blocked list | UI/BugText.lua:891 | pending, format | s |  |  |
+| guild rides are on the house here and %s %s in this driver's guild, but the ride still costs %s (%s) | UI/BugText.lua:894 | pending, format | s s s s |  | glossary: driver, ride |
+| take no gold from %s%s. | UI/BugText.lua:895 | pending, format | s s |  |  |
+| the game has not given Wuber its guild list yet | UI/BugText.lua:895 | pending, sentence |  |  |  |
+| the game's guild list is loaded | UI/BugText.lua:895 | pending, sentence |  |  |  |
+| %s, %s of this driver's guild, %s on the blocked list, though guild rides are on the house here | UI/BugText.lua:898 | pending, format | s s s |  | glossary: driver, ride |
+| a member | UI/BugText.lua:898 | pending, label |  |  |  |
+| the only town with an open driver | UI/BugText.lua:907 | pending, sentence |  |  | glossary: driver |
+| the player's usual town | UI/BugText.lua:907 | pending, label |  |  |  |
+| it stood there before | UI/BugText.lua:908 | pending, label |  |  |  |
+| left over from the page before, nobody tapped it | UI/BugText.lua:908 | pending, sentence |  |  |  |
+| leave the group you are in, then ask again. | UI/BugText.lua:910 | pending, sentence |  |  | glossary: group |
+| the player was in another group | UI/BugText.lua:910 | pending, sentence |  |  | glossary: group |
+| the player was in that place already | UI/BugText.lua:911 | pending, sentence |  |  |  |
+| ask another driver, or wait. | UI/BugText.lua:912 | pending, sentence |  |  | glossary: driver |
+| the driver was paused | UI/BugText.lua:912 | pending, label |  |  | glossary: driver |
+| bring the fare, or ask a cheaper driver. | UI/BugText.lua:913 | pending, sentence |  |  | glossary: driver, fare |
+| the player had less gold than the fare | UI/BugText.lua:913 | pending, sentence |  |  | glossary: fare |
+| another ride of the player was under way then | UI/BugText.lua:914 | pending, sentence |  |  | glossary: ride |
+| cancel the ride you have, then ask again. | UI/BugText.lua:914 | pending, sentence |  |  | glossary: ride |
+| ask another driver. | UI/BugText.lua:915 | pending, sentence |  |  | glossary: driver |
+| the driver had left the list a moment before | UI/BugText.lua:915 | pending, sentence |  |  | glossary: driver |
+|  and were not heard since | UI/BugText.lua:948 | pending, sentence |  |  |  |
+| %d of %d players whispered in the last 2 hours got nothing%s, the last %s: the game said "No player named", so they were offline then, or are on another server%s | UI/BugText.lua:948 | pending, format | d d s s s |  |  |
+| ; %d of them say themselves that they are on another type of server | UI/BugText.lua:949 | pending, format | d |  |  |
+| . Wuber does not know this server's type, so it can't leave out drivers who play on another type of server | UI/BugText.lua:950 | pending, sentence |  |  | glossary: driver |
+| ask another driver. If it happens again and again, pick your server type in Settings, Server type. | UI/BugText.lua:951 | pending, sentence |  |  | glossary: driver |
+| ask another driver. Wuber leaves them out for a while. | UI/BugText.lua:951 | pending, sentence |  |  | glossary: driver |
+| %s did not get the ride request %s: they were offline then, and have been heard since | UI/BugText.lua:957 | pending, format | s s |  | glossary: ride |
+| ask again. | UI/BugText.lua:957 (+1) | pending, sentence |  |  |  |
+| you cancelled the ride with %s %s | UI/BugText.lua:960 | pending, format | s s |  | glossary: ride |
+| ask again, or ask another driver. | UI/BugText.lua:961 | pending, sentence |  |  | glossary: driver |
+| my last ride with %s ended %s as %s: %s | UI/BugText.lua:961 | pending, format | s s s s |  | glossary: ride |
+| %s closed %s, while this player's ride with them is under way | UI/BugText.lua:969 | pending, format | s s |  | glossary: ride |
+| ask %s whether they still drive; if not, %s and ask another driver. | UI/BugText.lua:970 | pending, format | s s |  | glossary: driver |
+| cancel the ride | UI/BugText.lua:970 | pending, label |  |  | glossary: ride |
+| leave the group | UI/BugText.lua:970 | pending, label |  |  | glossary: group |
+| %s was tapped, but %s later Wuber itself put %s on the button (%s), and the ride was asked for %s %s | UI/BugText.lua:979 | pending, format | s s s s s s |  | glossary: ride |
+| tell the driver now that you want %s, or cancel and ask again;  | UI/BugText.lua:981 | pending, format | s |  | glossary: driver |
+| %s was not asked for a ride %s: %s | UI/BugText.lua:989 | pending, format | s s s |  | glossary: ride |
+| crew message | UI/BugText.lua:994 | pending, label |  |  | glossary: crew |
+| crew offer | UI/BugText.lua:995 | pending, label |  |  | glossary: crew |
+| group invite | UI/BugText.lua:995 | pending, label |  |  | glossary: group |
+| raid summon | UI/BugText.lua:995 | pending, label |  |  | glossary: raid, summon |
+| an update is only half there (%s missing: %s) | UI/BugText.lua:1020 | pending, format | s s |  |  |
+| the saved data in %s can't be read%s | UI/BugText.lua:1037 | pending, format | s s |  |  |
+| . Newest of what failed: %s, %s: %s | UI/BugText.lua:1044 | pending, format | s s s |  |  |
+| Also: | UI/BugText.lua:1049 | pending, sentence |  |  |  |
+| %1 <words> | UI/BugText.lua:1092 | pending, label |  |  |  |
+| UI scale %s, Wuber window %s, screen %s, Wuber %s and %s, look %s | UI/BugText.lua:1129 | pending, format | s s s s s s |  |  |
+| known for this server | UI/BugText.lua:1146 | pending, label |  |  |  |
+| known from an earlier login | UI/BugText.lua:1146 | pending, sentence |  |  |  |
+| picked in Settings | UI/BugText.lua:1146 | pending, label |  |  |  |
+| the game names it | UI/BugText.lua:1146 | pending, label |  |  |  |
+| a guess, from what other players' Wuber say | UI/BugText.lua:1147 | pending, sentence |  |  |  |
+| the game does not name it, and nobody picked it in Settings, Server type | UI/BugText.lua:1147 | pending, sentence |  |  |  |
+| %s level %s, server %s, server type %s (%s%s), %s | UI/BugText.lua:1148 | pending, format | s s s s s s s |  | glossary: level |
+| no side known | UI/BugText.lua:1150 | pending, label |  |  |  |
+| alert character | UI/BugText.lua:1153 | pending, label |  |  |  |
+| open but paused | UI/BugText.lua:1162 | pending, label |  |  |  |
+| open but paused by itself | UI/BugText.lua:1162 | pending, sentence |  |  |  |
+| another addon drives | UI/BugText.lua:1171 | pending, label |  |  |  |
+| in no group | UI/BugText.lua:1172 | pending, label |  |  | glossary: group |
+| in a fight | UI/BugText.lua:1173 | pending, label |  |  |  |
+| added without Wuber | UI/BugText.lua:1183 | pending, label |  |  |  |
+| NOT linked (their window says so) | UI/BugText.lua:1185 | pending, sentence |  |  |  |
+| heard here, but this window's crew messages are off | UI/BugText.lua:1185 | pending, sentence |  |  | glossary: crew |
+| NOT linked | UI/BugText.lua:1192 | pending, label |  |  |  |
+| in my group | UI/BugText.lua:1195 | pending, label |  |  | glossary: group |
+| not in my group | UI/BugText.lua:1195 | pending, label |  |  | glossary: group |
+| asked for, no answer yet from | UI/BugText.lua:1199 | pending, sentence |  |  |  |
+| being summoned by | UI/BugText.lua:1199 | pending, label |  |  |  |
+| cancelled, with | UI/BugText.lua:1199 | pending, label |  |  |  |
+| done with | UI/BugText.lua:1199 | pending, label |  |  |  |
+| in the group of | UI/BugText.lua:1199 | pending, label |  |  | glossary: group |
+| invited by | UI/BugText.lua:1199 | pending, label |  |  |  |
+| not taken by | UI/BugText.lua:1199 | pending, label |  |  |  |
+| has the summon | UI/BugText.lua:1200 | pending, label |  |  | glossary: summon |
+| in the group | UI/BugText.lua:1200 | pending, label |  |  | glossary: group |
+| is being summoned | UI/BugText.lua:1200 | pending, label |  |  |  |
+| waits for an invite | UI/BugText.lua:1200 | pending, label |  |  |  |
+| , paid %s before they left (%s) | UI/BugText.lua:1204 | pending, format | s s |  |  |
+| My ride: %s %s, %s, changed %s%s | UI/BugText.lua:1211 | pending, format | s s s s s |  | glossary: ride |
+| cancelled by you, with | UI/BugText.lua:1211 | pending, label |  |  |  |
+| did not reach | UI/BugText.lua:1211 | pending, label |  |  |  |
+|  (nobody of that name was online here then) | UI/BugText.lua:1212 | pending, sentence |  |  |  |
+| , free | UI/BugText.lua:1221 | pending, label |  |  |  |
+| and others | UI/BugText.lua:1239 (+1) | pending, label |  |  |  |
+| Drivers on my list: %d (open %d, busy %d, paused %d; told of by others %d)%s%s%s | UI/BugText.lua:1258 | pending, format | d d d d d s s s |  | glossary: driver |
+| On my blocked list: %s%s; on my hidden list: %s%s | UI/BugText.lua:1276 | pending, format | s s s s |  |  |
+| the game has not given it yet | UI/BugText.lua:1283 | pending, sentence |  |  |  |
+| this character is in no guild | UI/BugText.lua:1283 | pending, sentence |  |  |  |
+| Messages since login: %d sent, %d the game did not take, %d to players who were offline or on another server, %d given up unsent; to the crew: %s sent, %s not sent | UI/BugText.lua:1298 | pending, format | d d d d s s |  | glossary: crew |
+|  let in | UI/BugText.lua:1333 | pending, label |  |  |  |
+| window open | UI/BugText.lua:1334 | pending, label |  |  |  |
+|  (%dx in %s) | UI/BugText.lua:1335 | pending, format | d s |  |  |
+| Channel since login: the log does not reach back that far | UI/BugText.lua:1338 | pending, sentence |  |  |  |
+| first driver | UI/BugText.lua:1340 | pending, label |  |  | glossary: driver |
+| remembered: %s refused%s | UI/BugText.lua:1353 | pending, format | s s |  |  |
+| nothing asked for | UI/BugText.lua:1355 | pending, label |  |  |  |
+| asked for a password | UI/BugText.lua:1366 | pending, label |  |  |  |
+| banned somebody | UI/BugText.lua:1366 | pending, label |  |  |  |
+| kicked somebody | UI/BugText.lua:1366 | pending, label |  |  |  |
+| refused it | UI/BugText.lua:1366 | pending, label |  |  |  |
+| %d of %d own messages came back | UI/BugText.lua:1368 | pending, format | d d |  |  |
+| nothing sent there | UI/BugText.lua:1368 | pending, label |  |  |  |
+| nobody else heard | UI/BugText.lua:1369 | pending, label |  |  |  |
+| others heard %s (%s) | UI/BugText.lua:1369 | pending, format | s s |  |  |
+| NOT in it | UI/BugText.lua:1372 | pending, label |  |  |  |
+| in none, it needs none while Wuber is not in use | UI/BugText.lua:1372 | pending, sentence |  |  |  |
+| Error %s%s: %s: %s | UI/BugText.lua:1456 | pending, format | s s s s |  |  |
+|  (a guess: the last Wuber call before it) | UI/BugText.lua:1466 | pending, sentence |  |  |  |
+| none recorded | UI/BugText.lua:1474 | pending, label |  |  |  |
+| false leads | UI/BugText.lua:1480 | pending, label |  |  |  |
+| unsure requests | UI/BugText.lua:1480 | pending, label |  |  |  |
+| wrong invites | UI/BugText.lua:1480 | pending, label |  |  |  |
+| SUMMON PORTAL | UI/BugText.lua:1490 | pending, label |  |  | glossary: portal, summon |
+| letters: D driver open, X driver closed, Q who drives, K names of drivers, M Z I lists of drivers, R ride asked, A yes, N no, C cancel, S ride step, P place in line, G portal clicks, | UI/BugText.lua:1575 | pending, sentence |  |  | glossary: driver, portal, ride |
+| Wuber bug report | UI/BugText.lua:1617 | pending, label |  |  |  |
+| Verdict: | UI/BugText.lua:1619 | pending, sentence |  |  |  |
+| Game: %s, %s; made %s UTC | UI/BugText.lua:1642 | pending, format | s s s |  |  |
+| Other addons: unknown | UI/BugText.lua:1651 | pending, label |  |  |  |
+| Other addons: %d loaded (names at the end); may get in the way: %s | UI/BugText.lua:1654 | pending, format | d s |  |  |
+| none yet | UI/BugText.lua:1664 | pending, label |  |  |  |
+| Log (UTC, newest first: what, why, who, value, xTimes): | UI/BugText.lua:1673 | pending, sentence |  |  |  |
+| this character | UI/BugText.lua:1683 | pending, label |  |  |  |
+| nor can the reason be shown | UI/BugText.lua:1701 | pending, sentence |  |  |  |
 | 1. Press Cmd+C | UI/Bug.lua:144 (+1) | label |  |  |  |
 | 1. Press Ctrl+C | UI/Bug.lua:144 (+1) | label |  |  |  |
 | 2. Paste it at %s | UI/Bug.lua:145 (+1) | format | s |  |  |
@@ -4369,386 +4342,82 @@ word comes from the client instead.
 | The Wuber Helper sends it after you log out or /reload. Only your words and your Wuber version are sent. | UI/Bug.lua:163 | sentence |  |  |  |
 | Sent next time the Wuber Helper runs. | UI/Bug.lua:164 | sentence |  |  |  |
 | Send | UI/Bug.lua:166 (+1) | label |  |  |  |
-| The Wuber window isn't loaded. | UI/Commands.lua:64 | sentence |  |  |  |
-| The bug report isn't loaded. Restart the game to finish updating Wuber. | UI/Commands.lua:86 | sentence |  |  |  |
-| Cleared the unsure-requests list. | UI/Commands.lua:98 | sentence |  |  |  |
-| You drive with %s. Use its own window. | UI/Commands.lua:104 | format | s |  |  |
-| Set up driving in the Drive tab first (%s): pick the Warlock who summons for you. | UI/Commands.lua:114 | format | s |  | glossary: summon, warlock |
-| You can't drive right now. | UI/Commands.lua:116 | sentence |  |  |  |
-| Driver mode isn't loaded, so riders can't see you yet. | UI/Commands.lua:121 | sentence |  |  | glossary: driver, rider |
-| You're online as a driver at %s. | UI/Commands.lua:123 | format | s |  | glossary: driver |
-| Wuber can't send messages right now, so riders may not see you. Your adverts in chat still work. | UI/Commands.lua:124 | sentence |  |  | glossary: rider |
-| You're offline. | UI/Commands.lua:126 | sentence |  |  |  |
-| %s sets your price. | UI/Commands.lua:170 | format | s |  |  |
-| Your price is %s. Change it with %s. | UI/Commands.lua:175 | format | s s |  |  |
-| The highest fare on Wuber is %s. | UI/Commands.lua:188 | format | s |  | glossary: fare |
-| Your price is now %s. | UI/Commands.lua:199 | format | s |  |  |
-| Drivers have been asked to check in. | UI/Commands.lua:205 | sentence |  |  | glossary: driver |
-| Wuber can't send messages right now. | UI/Commands.lua:208 | sentence |  |  |  |
-| Wait %s s before asking again. | UI/Commands.lua:210 | format | s |  |  |
-| Update notes: off. | UI/Commands.lua:230 | sentence |  |  |  |
-| Update notes: on. | UI/Commands.lua:230 | sentence |  |  |  |
-| Use /wuber fx off, light or on. | UI/Commands.lua:242 | sentence |  |  |  |
-| Effects: off. | UI/Commands.lua:247 | sentence |  |  |  |
-| Effects: light. | UI/Commands.lua:249 | sentence |  |  |  |
-| Effects: full. | UI/Commands.lua:251 | sentence |  |  |  |
-| Theme: %s &#124; Skins: %s | UI/Commands.lua:276 | format | s s |  |  |
-| Theme: %s | UI/Commands.lua:278 | format | s |  |  |
-| Theme preview isn't loaded. Restart the game to finish updating Wuber. | UI/Commands.lua:286 | sentence |  |  |  |
-| Quick setup isn't loaded. Restart the game to finish updating Wuber. | UI/Commands.lua:294 | sentence |  |  |  |
-| Colourblind colours: off. | UI/Commands.lua:311 | sentence |  |  |  |
-| Colourblind colours: on. | UI/Commands.lua:311 | sentence |  |  |  |
-| Particles: %s. | UI/Commands.lua:322 | format | s |  |  |
-| Particles: %s (use off, low, medium, or high). | UI/Commands.lua:325 | format | s |  |  |
-| Theme: %s. | UI/Commands.lua:337 | format | s |  |  |
-| Use /wuber theme <id&#124;list&#124;test&#124;setup&#124;cb on&#124;off&#124;particles off&#124;low&#124;medium&#124;high>. | UI/Commands.lua:341 | sentence |  |  |  |
-| Nothing is hidden right now. | UI/Commands.lua:364 | sentence |  |  |  |
-| Hidden right now, and why: | UI/Commands.lua:367 | sentence |  |  |  |
-| version %s. | UI/Commands.lua:384 | format | s |  |  |
-| Driving: with %s. | UI/Commands.lua:397 | format | s |  |  |
-| Driving: online at %s. Requests waiting: %s. | UI/Commands.lua:399 | format | s s |  |  |
-| Driving: offline. | UI/Commands.lua:401 | sentence |  |  |  |
-| Your ride: %s, %s with %s. | UI/Commands.lua:405 | format | s s s |  | glossary: ride |
-| Messages: %s sent, %s heard, %s failed, %s waiting. | UI/Commands.lua:408 | format | s s s s |  |  |
-| Memory usage isn't available right now. | UI/Commands.lua:424 (+1) | sentence |  |  |  |
-| Wuber memory: %.2f MB (%d KB). | UI/Commands.lua:435 | format | f d |  |  |
-| Wuber memory: %.0f KB. | UI/Commands.lua:437 | format | f |  |  |
-| Drawing windows | UI/Commands.lua:562 (+1) | label |  |  |  |
-| Pictures | UI/Commands.lua:589 | label |  |  |  |
-| Fonts | UI/Commands.lua:610 | label |  |  |  |
-| Animations | UI/Commands.lua:645 | label |  |  |  |
-| Your position on the map | UI/Commands.lua:671 | label |  |  |  |
-| Distances (time saved, map pins) | UI/Commands.lua:672 | sentence |  |  |  |
-| Wuber network | UI/Commands.lua:677 | label |  |  |  |
-| Wuber channel (optional) | UI/Commands.lua:689 | label |  |  |  |
-| not joined: %s | UI/Commands.lua:689 | format | s |  |  |
-| Chat channel slots free: %d of 3 wanted | UI/Commands.lua:692 | format | d |  |  |
-| Invites and groups | UI/Commands.lua:693 | label |  |  | glossary: group |
-| test heading: Summons | UI/Commands.lua:698 | context |  |  | glossary: summon |
-| Money and where you are | UI/Commands.lua:701 | label |  |  |  |
-| Request buttons | UI/Commands.lua:709 | label |  |  |  |
-| Accept the driver's invite for you | UI/Commands.lua:711 | sentence |  |  | glossary: driver |
-| the game refused it on this version (you click Accept invite instead) | UI/Commands.lua:712 | sentence |  |  |  |
-| the game refused it on this version | UI/Commands.lua:716 | sentence |  |  |  |
-| Crowns over heads (nameplates) | UI/Commands.lua:717 | sentence |  |  |  |
-| All %s checks passed. | UI/Commands.lua:730 | format | s |  |  |
-| %s of %s checks failed: %s | UI/Commands.lua:732 | format | s s s |  |  |
-| Advanced mode: off. | UI/Commands.lua:801 | sentence |  |  |  |
-| Advanced mode: on. | UI/Commands.lua:801 | sentence |  |  |  |
-| Open or close Wuber | UI/Commands.lua:1007 | label |  |  |  |
-| Why | UI/Commands.lua:348 (+2) | pending, label |  |  |  |
-| Wuber summons Ratchet 50s | UI/Commands.lua:595 | pending, sentence |  |  | glossary: summon |
-| C_Map world positions | UI/Commands.lua:672 | pending, label |  |  |  |
-| Christmas hat preview: off. | UI/Commands.lua:769 | pending, sentence |  |  |  |
-| Christmas hat preview: on. | UI/Commands.lua:769 | pending, sentence |  |  |  |
-| Request | UI/Commands.lua:846 | pending, label |  |  |  |
-| Text | UI/Commands.lua:847 | pending, label |  |  |  |
-| Command | UI/Commands.lua:848 | pending, label |  |  |  |
-| Readiness | UI/Commands.lua:849 | pending, label |  |  |  |
-| Bug | UI/Commands.lua:854 | pending, label |  |  |  |
-| Rings | UI/Commands.lua:936 | pending, label |  |  |  |
-| BINDING_NAME_CLICK WuberDriveButton:LeftButton | UI/Commands.lua:1009 | pending, sentence |  |  |  |
-| Wuber Eats is unavailable on this client | Eats/Switch.lua:45 (+1) | sentence |  |  |  |
-| Wuber Eats is unavailable on this client (it hit an error) | Eats/Switch.lua:45 (+1) | sentence |  |  |  |
-| Wuber Eats is on. | Eats/Switch.lua:47 | sentence |  |  |  |
-| Conjured food | Eats/Items.lua:121 (+3) | label |  |  |  |
-| Conjured water | Eats/Items.lua:121 (+3) | label |  |  |  |
-| Ready now | Eats/Items.lua:159 (+1) | label |  |  |  |
-| Delivering: off | Eats/Mage.lua:1008 (+1) | label |  |  |  |
-| Drink | Eats/Mage.lua:851 | pending, label |  |  |  |
-| direct ask | Eats/Mage.lua:1024 | pending, label |  |  |  |
-| No answer from this Mage | Eats/Order.lua:72 | label |  |  | glossary: mage |
-| Orders aren't getting through on this client | Eats/Order.lua:73 | sentence |  |  |  |
-| Your Mage switched Eats off | Eats/Order.lua:74 | sentence |  |  | glossary: mage |
-| Order cancelled | Eats/Order.lua:75 | label |  |  |  |
-| Your Mage cancelled the order | Eats/Order.lua:76 | sentence |  |  | glossary: mage |
-| Your Mage couldn't reach you. The order ended. | Eats/Order.lua:77 | sentence |  |  | glossary: mage |
-| Your Mage handed the order back. Choose another Mage. | Eats/Order.lua:78 | sentence |  |  | glossary: mage |
-| The order ran out of time | Eats/Order.lua:79 | sentence |  |  |  |
-| Delivered | Eats/Order.lua:80 | label |  |  |  |
-| Your Mage went offline. The order ended. | Eats/Order.lua:81 | sentence |  |  | glossary: mage |
-| The buyer cancelled the order | Eats/Order.lua:82 (+1) | sentence |  |  |  |
-| Accepted. The buyer is waiting for you. | Eats/Order.lua:83 | sentence |  |  |  |
-| Try again | Eats/Order.lua:84 | label |  |  |  |
-| Hand over to another Mage | Eats/Order.lua:85 | sentence |  |  | glossary: mage |
-| You missed %d orders in a row, so Delivering is off. Turn it on again when you're back. | Eats/Order.lua:483 | format | d |  |  |
-| %s ordered food or water. Open Wuber to answer. | Eats/Order.lua:723 | format | s |  |  |
-| %s ordered. Open Wuber to answer. | Eats/Order.lua:724 | format | s |  |  |
-| %s accepted. Your Mage is on the way. | Eats/Order.lua:916 | format | s |  | glossary: mage |
-| %s declined the order | Eats/Order.lua:917 | format | s |  |  |
-| %s is busy right now | Eats/Order.lua:918 | format | s |  |  |
-| %s is out of stock | Eats/Order.lua:919 (+1) | format | s |  |  |
-| %d stack ready, conjure %d more | Eats/Order.lua:944 | plural | d d |  |  |
-| %d stacks ready, conjure %d more | Eats/Order.lua:944 | plural | d d |  |  |
-| conjure %d | Eats/Order.lua:946 | format | d |  |  |
-| %s in %s · level %d | Eats/Order.lua:965 | format | s s d |  | glossary: level |
-| %s in %s | Eats/Order.lua:967 | format | s s |  |  |
-| Fee: %s | Eats/Order.lua:969 | format | s |  |  |
-| Thirsty? A Mage can bring it. | Eats/Order.lua:95 | pending, sentence |  |  | glossary: mage |
-| Details | Eats/Order.lua:100 | pending, label |  |  |  |
-| Right-click %s's portrait, then Trade. | Eats/Handover.lua:115 | format | s |  |  |
-| Check the trade: %s needs level %d. | Eats/Handover.lua:731 | format | s d |  | glossary: level |
-| You ordered %s. | Eats/Handover.lua:736 | format | s |  |  |
-| Position not shared by the game here | Eats/Track.lua:50 (+1) | sentence |  |  |  |
-| Your Mage's position stopped arriving. | Eats/Track.lua:51 | sentence |  |  | glossary: mage |
-| Your Mage is somewhere without a map. Probably a boat. | Eats/Track.lua:52 | sentence |  |  | glossary: boat, mage |
-| This is really where your Mage is. We checked. | Eats/Track.lua:53 | sentence |  |  | glossary: mage |
-| Your Mage has stopped. Probably drinking their own stock. | Eats/Track.lua:54 | sentence |  |  | glossary: mage |
-| Your courier is exploring new business opportunities. | Eats/Track.lua:55 | sentence |  |  |  |
-| Your Mage is nearby. Try to look like the one who ordered water. | Eats/Track.lua:56 | sentence |  |  | glossary: mage |
-| About %d yards. About %d min (a guess). | Eats/Track.lua:343 | format | d d |  |  |
-| Your Mage is in %s | Eats/Track.lua:378 | format | s |  | glossary: mage |
-| Last seen %s ago | Eats/Track.lua:386 | format | s |  |  |
-| Your Mage: %s | Eats/Track.lua:395 | format | s |  | glossary: mage |
-| Your Mage took a shortcut through %s. | Eats/Track.lua:412 | format | s |  | glossary: mage |
-| About %d yards east. About %d min (a guess). | Eats/Track.lua:552 | format | d d |  |  |
-| About %d yards northeast. About %d min (a guess). | Eats/Track.lua:553 | format | d d |  |  |
-| About %d yards north. About %d min (a guess). | Eats/Track.lua:554 | format | d d |  |  |
-| About %d yards northwest. About %d min (a guess). | Eats/Track.lua:555 | format | d d |  |  |
-| About %d yards west. About %d min (a guess). | Eats/Track.lua:556 | format | d d |  |  |
-| About %d yards southwest. About %d min (a guess). | Eats/Track.lua:557 | format | d d |  |  |
-| About %d yards south. About %d min (a guess). | Eats/Track.lua:558 | format | d d |  |  |
-| About %d yards southeast. About %d min (a guess). | Eats/Track.lua:559 | format | d d |  |  |
-| %s is near %s in %s | Eats/Track.lua:758 | format | s s s |  |  |
-| %s is in %s | Eats/Track.lua:760 | format | s s |  |  |
-| Unpaid Intern | Eats/Titles.lua:32 | label |  |  |  |
-| Water Boy | Eats/Titles.lua:33 | label |  |  |  |
-| Crumb Courier | Eats/Titles.lua:34 | label |  |  |  |
-| Muffin Mule | Eats/Titles.lua:35 | label |  |  |  |
-| Senior Water Boy | Eats/Titles.lua:36 | label |  |  |  |
-| Assistant to the Regional Baker | Eats/Titles.lua:37 | sentence |  |  |  |
-| Employee of the Month (Unpaid) | Eats/Titles.lua:38 | sentence |  |  |  |
-| Promoted to Water Boy. No raise. | Eats/Titles.lua:41 | sentence |  |  |  |
-| Crumb Courier. Your bag smells of bread now. | Eats/Titles.lua:42 | sentence |  |  |  |
-| Muffin Mule. Carry on. | Eats/Titles.lua:43 | sentence |  |  |  |
-| Senior Water Boy. Same job, longer name. | Eats/Titles.lua:44 | sentence |  |  |  |
-| Assistant to the Regional Baker. Not 'Assistant Regional Baker'. | Eats/Titles.lua:45 | sentence |  |  |  |
-| Employee of the Month. The plaque is conjured; it vanishes in 15 minutes. | Eats/Titles.lua:46 | sentence |  |  |  |
-| Counted by the Mage's own Wuber. | Eats/Titles.lua:47 | sentence |  |  | glossary: mage |
-| Deliver it with Wuber Eats: riders order from you, and you set your own fee. | UI/Eats/Card.lua:33 | sentence |  |  | glossary: rider |
-| Riders order from you, and you set your own fee. | UI/Eats/Card.lua:34 | sentence |  |  | glossary: rider |
-| Start delivering | UI/Eats/Card.lua:36 (+1) | label |  |  |  |
-| Order water | UI/Eats/Card.lua:37 | label |  |  |  |
-| Order food | UI/Eats/Card.lua:38 | label |  |  |  |
-| Your orders aren't getting through. Try again soon. | UI/Eats/Card.lua:42 (+1) | sentence |  |  |  |
-| Learn Conjure Water or Conjure Food to deliver. | UI/Eats/Card.lua:43 (+1) | sentence |  |  |  |
-| %d Mage delivering | UI/Eats/Card.lua:173 (+1) | plural | d |  | glossary: mage |
-| %d Mages delivering | UI/Eats/Card.lua:173 (+1) | plural | d |  | glossary: mage |
-| Shown | UI/Eats/Card.lua:708 | pending, label |  |  |  |
-| Delivering: on | UI/Eats/Console.lua:28 | label |  |  |  |
-| Water ready | UI/Eats/Console.lua:30 | label |  |  |  |
-| Food ready | UI/Eats/Console.lua:31 | label |  |  |  |
-| Fee per order | UI/Eats/Console.lua:32 | label |  |  |  |
-| Up to 6 stacks (one trade) | UI/Eats/Console.lua:33 (+1) | sentence |  |  |  |
-| Advertise deliveries | UI/Eats/Console.lua:38 | label |  |  |  |
-| You can make | UI/Eats/Console.lua:41 | label |  |  |  |
-| In your bags | UI/Eats/Console.lua:42 | label |  |  |  |
-| Delivering is paused while you are Away. | UI/Eats/Console.lua:44 | sentence |  |  |  |
-| Invite my buyers so we can find each other | UI/Eats/Console.lua:47 | sentence |  |  |  |
-| Accept | UI/Eats/Console.lua:49 | label |  |  |  |
-| Decline | UI/Eats/Console.lua:50 | label |  |  |  |
-| Can't reach them | UI/Eats/Console.lua:51 | label |  |  |  |
-| Buyer is at an Inn. | UI/Eats/Console.lua:52 | sentence |  |  | glossary: inn |
-| Buyer is not at an Inn. | UI/Eats/Console.lua:53 | sentence |  |  | glossary: inn |
-| Your buyer is at an Inn: Scroll of Liminal Passage gets you there fast. | UI/Eats/Console.lua:54 | sentence |  |  | glossary: inn |
-| Ask to meet at an Inn | UI/Eats/Console.lua:55 | label |  |  | glossary: inn |
-| To get your order faster, wait at an Inn or in a city and I'll come to you. | UI/Eats/Console.lua:56 | sentence |  |  | glossary: inn |
-| Water: up to %s | UI/Eats/Console.lua:188 | format | s |  |  |
-| Food: up to %s | UI/Eats/Console.lua:189 | format | s |  |  |
-| console signup | UI/Eats/Console.lua:302 | pending, label |  |  |  |
-| console deliver | UI/Eats/Console.lua:307 | pending, label |  |  |  |
-| console ready | UI/Eats/Console.lua:311 | pending, label |  |  |  |
-| console invite | UI/Eats/Console.lua:312 | pending, label |  |  |  |
-| console more | UI/Eats/Console.lua:313 | pending, label |  |  |  |
-| No Mages are delivering right now | UI/Eats/Shop.lua:38 | sentence |  |  | glossary: mage |
-| In your zone | UI/Eats/Shop.lua:39 | label |  |  | glossary: zone |
-| Your Mage comes to you. Your spot is shared with them until the order ends. | UI/Eats/Shop.lua:40 | sentence |  |  | glossary: mage |
-| Add a stack | UI/Eats/Shop.lua:42 | label |  |  |  |
-| Take a stack off | UI/Eats/Shop.lua:43 | label |  |  |  |
-| Order | UI/Eats/Shop.lua:44 | label |  |  |  |
-| Water | UI/Eats/Shop.lua:47 | label |  |  |  |
-| Food | UI/Eats/Shop.lua:48 | label |  |  |  |
-| Best for your level | UI/Eats/Shop.lua:51 | label |  |  | glossary: level |
-| This Mage's best | UI/Eats/Shop.lua:52 | label |  |  | glossary: mage |
-| Made to order | UI/Eats/Shop.lua:54 | label |  |  |  |
-| This Mage hasn't said what they can make. | UI/Eats/Shop.lua:55 | sentence |  |  | glossary: mage |
-| Stronger | UI/Eats/Shop.lua:56 | label |  |  |  |
-| Weaker | UI/Eats/Shop.lua:57 | label |  |  |  |
-| Change Mage | UI/Eats/Shop.lua:59 | label |  |  | glossary: mage |
-| Try the next Mage | UI/Eats/Shop.lua:60 | label |  |  | glossary: mage |
-| Faster delivery: wait at an Inn or in a city. | UI/Eats/Shop.lua:61 | sentence |  |  | glossary: inn |
-| You're at an Inn: your Mage can reach you fast. | UI/Eats/Shop.lua:62 | sentence |  |  | glossary: inn, mage |
-| Your Mage is on a flight and can come to you by scroll when they land. Wait at an Inn to be ready. | UI/Eats/Shop.lua:63 | sentence |  |  | glossary: inn, mage |
-| That Mage isn't delivering any more | UI/Eats/Shop.lua:65 (+1) | sentence |  |  | glossary: mage |
-| You already have an order | UI/Eats/Shop.lua:66 | sentence |  |  |  |
-| Too many orders. Try again in a few minutes. | UI/Eats/Shop.lua:67 | sentence |  |  |  |
-| The game didn't say which zone you're in | UI/Eats/Shop.lua:68 | sentence |  |  | glossary: zone |
-| Wait %d s before ordering again | UI/Eats/Shop.lua:84 | format | d |  |  |
-| Rank %d | UI/Eats/Shop.lua:150 | format | d |  |  |
-| %s · level %d+ | UI/Eats/Shop.lua:246 | format | s d |  | glossary: level |
-| Open trade | UI/Eats/Handover.lua:27 | label |  |  |  |
-| Fill the trade | UI/Eats/Handover.lua:28 | label |  |  |  |
-| Get close first | UI/Eats/Handover.lua:29 | label |  |  |  |
-| The game refused the trade | UI/Eats/Handover.lua:30 | sentence |  |  |  |
-| I got it | UI/Eats/Handover.lua:31 | label |  |  |  |
-| Order again | UI/Eats/Handover.lua:32 | label |  |  |  |
-| Invite %s | UI/Eats/Handover.lua:110 | format | s |  |  |
-| Target %s | UI/Eats/Handover.lua:111 | format | s |  |  |
-| %s wants food or water | UI/Eats/Handover.lua:202 | format | s |  |  |
-| Wuber Eats: %d Mage delivering. Click to order. | UI/Eats/Offer.lua:42 | plural | d |  | glossary: mage |
-| Wuber Eats: %d Mages delivering. Click to order. | UI/Eats/Offer.lua:42 | plural | d |  | glossary: mage |
-| Fizzle | Stow/Data.lua:29 | pending, label |  |  |  |
-| Hitch | Stow/Data.lua:30 | pending, label |  |  |  |
-| Shortcut | Stow/Data.lua:31 | pending, label |  |  |  |
-| Backseat | Stow/Data.lua:32 | pending, label |  |  |  |
-| Roundabout | Stow/Data.lua:33 | pending, label |  |  |  |
-| Detour | Stow/Data.lua:34 | pending, label |  |  |  |
-| Layover | Stow/Data.lua:35 | pending, label |  |  |  |
-| Jetlag | Stow/Data.lua:36 | pending, label |  |  |  |
-| Feralas | Stow/Data.lua:45 | pending, label |  |  |  |
-| Silithus | Stow/Data.lua:45 (+1) | pending, label |  |  |  |
-| Tanaris | Stow/Data.lua:45 (+1) | pending, label |  |  |  |
-| The Barrens | Stow/Data.lua:45 | pending, label |  |  |  |
-| Winterspring | Stow/Data.lua:45 (+1) | pending, label |  |  |  |
-| Desolace | Stow/Data.lua:46 (+1) | pending, label |  |  |  |
-| Dustwallow Marsh | Stow/Data.lua:46 | pending, label |  |  |  |
-| Stonetalon Mountains | Stow/Data.lua:46 | pending, label |  |  |  |
-| Thousand Needles | Stow/Data.lua:46 | pending, label |  |  |  |
-| Ashenvale | Stow/Data.lua:47 | pending, label |  |  |  |
-| Azshara | Stow/Data.lua:47 | pending, label |  |  |  |
-| Felwood | Stow/Data.lua:47 (+1) | pending, label |  |  |  |
-| Un'Goro Crater | Stow/Data.lua:47 | pending, label |  |  |  |
-| Eastern Plaguelands | Stow/Data.lua:48 (+1) | pending, label |  |  |  |
-| Hillsbrad Foothills | Stow/Data.lua:48 | pending, label |  |  |  |
-| Stranglethorn Vale | Stow/Data.lua:48 (+1) | pending, label |  |  |  |
-| Badlands | Stow/Data.lua:49 (+1) | pending, label |  |  |  |
-| Burning Steppes | Stow/Data.lua:49 | pending, label |  |  |  |
-| Searing Gorge | Stow/Data.lua:49 (+1) | pending, label |  |  |  |
-| Western Plaguelands | Stow/Data.lua:49 | pending, label |  |  |  |
-| Arathi Highlands | Stow/Data.lua:50 | pending, label |  |  |  |
-| Blasted Lands | Stow/Data.lua:50 | pending, label |  |  |  |
-| Swamp of Sorrows | Stow/Data.lua:50 (+1) | pending, label |  |  |  |
-| The Hinterlands | Stow/Data.lua:50 | pending, label |  |  |  |
-| Mount Hyjal | Stow/Data.lua:51 | pending, label |  |  | glossary: mount |
-| Silverpine Forest | Stow/Data.lua:51 | pending, label |  |  |  |
-| Tirisfal Glades | Stow/Data.lua:51 | pending, label |  |  |  |
-| Dun Morogh | Stow/Data.lua:53 | pending, label |  |  |  |
-| Durotar | Stow/Data.lua:53 | pending, label |  |  |  |
-| Elwynn Forest | Stow/Data.lua:53 | pending, label |  |  |  |
-| Mulgore | Stow/Data.lua:53 | pending, label |  |  |  |
-| Teldrassil | Stow/Data.lua:53 | pending, label |  |  |  |
-| Booty Bay | Stow/Data.lua:96 | pending, label |  |  |  |
-| Gadgetzan | Stow/Data.lua:96 | pending, label |  |  |  |
-| Ratchet | Stow/Data.lua:96 (+1) | pending, label |  |  |  |
-| Cenarion Hold | Stow/Data.lua:97 | pending, label |  |  |  |
-| Everlook | Stow/Data.lua:97 | pending, label |  |  |  |
-| Light's Hope Chapel | Stow/Data.lua:98 (+2) | pending, label |  |  |  |
-| Nighthaven | Stow/Data.lua:98 (+2) | pending, label |  |  |  |
-| Uldaman | Stow/Data.lua:100 | pending, label |  |  |  |
-| Dire Maul | Stow/Data.lua:101 | pending, label |  |  |  |
-| Maraudon | Stow/Data.lua:101 | pending, label |  |  |  |
-| Onyxia's Lair | Stow/Data.lua:101 | pending, label |  |  |  |
-| Blackrock Mountain | Stow/Data.lua:102 | pending, label |  |  |  |
-| Stratholme | Stow/Data.lua:102 | pending, label |  |  |  |
-| A Stowaway is here! | UI/Stow/Card.lua:39 | sentence |  |  |  |
-| Already picked up here today | UI/Stow/Card.lua:40 | sentence |  |  |  |
-| Wait. There is another one. | UI/Stow/Card.lua:41 (+1) | sentence |  |  |  |
-| Pick it up | UI/Stow/Card.lua:42 (+1) | label |  |  |  |
-| Find a summon | UI/Stow/Card.lua:43 | label |  |  | glossary: summon |
-| Passenger list | UI/Stow/Card.lua:44 (+2) | label |  |  |  |
-| Step outside to look | UI/Stow/Card.lua:48 | label |  |  |  |
-| Land first | UI/Stow/Card.lua:49 | label |  |  |  |
-| Not in a fight | UI/Stow/Card.lua:50 | label |  |  |  |
-| Other continent | UI/Stow/Card.lua:51 | label |  |  |  |
-| Finding you... | UI/Stow/Card.lua:52 | sentence |  |  |  |
-| Common | UI/Stow/Card.lua:55 | label |  |  |  |
-| Uncommon | UI/Stow/Card.lua:56 | label |  |  |  |
-| Rare | UI/Stow/Card.lua:57 | label |  |  |  |
-| Likes thunderstorms. Out all day. | UI/Stow/Card.lua:62 | sentence |  |  |  |
-| Waits where the roads meet. | UI/Stow/Card.lua:63 | sentence |  |  |  |
-| Knows a quicker way. Always. | UI/Stow/Card.lua:64 | sentence |  |  |  |
-| Has a map. Has opinions. | UI/Stow/Card.lua:65 | sentence |  |  |  |
-| Goes round and round the hills. | UI/Stow/Card.lua:66 | sentence |  |  |  |
-| Never takes the straight road. | UI/Stow/Card.lua:67 | sentence |  |  |  |
-| Naps wherever it lands. | UI/Stow/Card.lua:68 | sentence |  |  |  |
-| Only out when it should be asleep. | UI/Stow/Card.lua:69 | sentence |  |  |  |
-| "Did someone order a spark?" | UI/Stow/Card.lua:72 | sentence |  |  |  |
-| "Going my way?" | UI/Stow/Card.lua:73 | label |  |  |  |
-| "Trust me, it's faster." | UI/Stow/Card.lua:74 | label |  |  |  |
-| "You missed the turn." | UI/Stow/Card.lua:75 | label |  |  |  |
-| "Wheee. Again!" | UI/Stow/Card.lua:76 | label |  |  |  |
-| "Scenic route it is." | UI/Stow/Card.lua:77 | label |  |  |  |
-| "Five more minutes." | UI/Stow/Card.lua:78 | label |  |  |  |
-| "What day is it?" | UI/Stow/Card.lua:79 | label |  |  |  |
-| Fell out of a summon in a thunderstorm and kept the spark. | UI/Stow/Card.lua:84 | sentence |  |  | glossary: summon |
-| Has had its thumb out since the very first summon. Not fussy where to. | UI/Stow/Card.lua:85 | sentence |  |  | glossary: summon |
-| Knows a quicker way to everywhere. Has never once timed it. | UI/Stow/Card.lua:86 | sentence |  |  |  |
-| Holds the map upside down and still tells you where to turn. | UI/Stow/Card.lua:87 | sentence |  |  |  |
-| Took a roundabout once and never looked for the way off. | UI/Stow/Card.lua:88 | sentence |  |  |  |
-| Wears a cone so it can close any road it likes. Usually the short one. | UI/Stow/Card.lua:89 | sentence |  |  |  |
-| Missed its connection long ago and got comfy instead. | UI/Stow/Card.lua:90 | sentence |  |  |  |
-| Came from somewhere it was already tomorrow. Hasn't slept since. | UI/Stow/Card.lua:91 | sentence |  |  |  |
-| "Ooh, do that again!" | UI/Stow/Card.lua:94 | label |  |  |  |
-| "Zap! Going up!" | UI/Stow/Card.lua:94 | label |  |  |  |
-| "A lift! Knew you'd stop." | UI/Stow/Card.lua:95 | sentence |  |  |  |
-| "Thumbs up! Let's go." | UI/Stow/Card.lua:95 | label |  |  |  |
-| "Correct. I'm impressed." | UI/Stow/Card.lua:96 | sentence |  |  |  |
-| "See? Quicker than walking." | UI/Stow/Card.lua:96 | sentence |  |  |  |
-| "Finally, someone who listens!" | UI/Stow/Card.lua:97 | sentence |  |  |  |
-| "Left, left, right. Perfect." | UI/Stow/Card.lua:97 | sentence |  |  |  |
-| "Round and up! Again?" | UI/Stow/Card.lua:98 | label |  |  |  |
-| "Wheee! Up we go!" | UI/Stow/Card.lua:98 | label |  |  |  |
-| "Lovely route. Shall we?" | UI/Stow/Card.lua:99 | sentence |  |  |  |
-| "Oh! The long way worked." | UI/Stow/Card.lua:99 | sentence |  |  |  |
-| "Mmm. Carry me." | UI/Stow/Card.lua:100 | label |  |  |  |
-| "Wake me when we land." | UI/Stow/Card.lua:100 | label |  |  |  |
-| "At last. I was wide awake." | UI/Stow/Card.lua:101 | sentence |  |  |  |
-| "Is it morning? Let's go!" | UI/Stow/Card.lua:101 | sentence |  |  |  |
-| "Too quick for you!" | UI/Stow/Card.lua:104 | label |  |  |  |
-| "Whoops. Static." | UI/Stow/Card.lua:104 | label |  |  |  |
-| "Next one, maybe." | UI/Stow/Card.lua:105 | label |  |  |  |
-| "No rush. I can wait." | UI/Stow/Card.lua:105 | label |  |  |  |
-| "Not that one. Think." | UI/Stow/Card.lua:106 | label |  |  |  |
-| "Wrong turn. I'd know." | UI/Stow/Card.lua:106 | label |  |  |  |
-| "I did say second rune." | UI/Stow/Card.lua:107 | label |  |  |  |
-| "No, no. The OTHER one." | UI/Stow/Card.lua:107 | label |  |  |  |
-| "Dizzy? Me too!" | UI/Stow/Card.lua:108 | label |  |  |  |
-| "Whoops! Round again!" | UI/Stow/Card.lua:108 | label |  |  |  |
-| "Hmm. Road closed. Again?" | UI/Stow/Card.lua:109 | sentence |  |  |  |
-| "Wrong turning. Nice view, though." | UI/Stow/Card.lua:109 | sentence |  |  |  |
-| "Too bumpy. Gently..." | UI/Stow/Card.lua:110 | label |  |  |  |
-| "Zzz... huh? Again?" | UI/Stow/Card.lua:110 | label |  |  |  |
-| "No... or was that yesterday?" | UI/Stow/Card.lua:111 | sentence |  |  |  |
-| "Too early. Or too late." | UI/Stow/Card.lua:111 | sentence |  |  |  |
-| Rare Stowaway: %s, %s to %s | UI/Stow/Card.lua:202 | format | s s s |  |  |
-| Go to %s | UI/Stow/Card.lua:216 | format | s |  |  |
-| Signal: %d of 5 | UI/Stow/Card.lua:217 | format | d |  |  |
-| Next spot at %s. | UI/Stow/Card.lua:245 | format | s |  |  |
-| Anywhere in %s | UI/Stow/Card.lua:249 (+1) | format | s |  |  |
-| Rare: %s, %s to %s | UI/Stow/Card.lua:257 | format | s s s |  |  |
-| %d of %d picked up | UI/Stow/Card.lua:290 (+2) | format | d d |  |  |
-| shelf size | UI/Stow/Card.lua:758 | pending, label |  |  |  |
-| explore shelf | UI/Stow/Card.lua:792 | pending, label |  |  |  |
-| Hit! | UI/Stow/Stage.lua:25 | sentence |  |  |  |
-| Perfect! | UI/Stow/Stage.lua:26 | sentence |  |  |  |
-| Missed | UI/Stow/Stage.lua:27 | label |  |  |  |
-| It giggles. Let's make it easier. | UI/Stow/Stage.lua:28 | sentence |  |  |  |
-| Paused: you are in a fight | UI/Stow/Stage.lua:29 | sentence |  |  |  |
-| Click to carry on | UI/Stow/Stage.lua:30 | label |  |  |  |
-| Picked up! | UI/Stow/Stage.lua:31 | sentence |  |  |  |
-| Clean pickup | UI/Stow/Stage.lua:32 (+1) | label |  |  |  |
-| Give it a lift | UI/Stow/Stage.lua:37 | label |  |  |  |
-| Repeat the address | UI/Stow/Stage.lua:37 | label |  |  |  |
-| %s joined your Passenger list | UI/Stow/Stage.lua:75 | format | s |  |  |
-| Best time: %s | UI/Stow/Stage.lua:76 (+1) | format | s |  |  |
-| Hold the mouse button to raise the pad. Keep it under %s. | UI/Stow/Stage.lua:602 | format | s |  |  |
-| Watch the runes, then click them in the same order. | UI/Stow/Stage.lua:603 | sentence |  |  |  |
-| leave area | UI/Stow/Stage.lua:582 | pending, label |  |  |  |
-| stage hidden | UI/Stow/Stage.lua:583 | pending, label |  |  |  |
-| stage left | UI/Stow/Stage.lua:584 | pending, label |  |  |  |
-| fight over | UI/Stow/Stage.lua:682 | pending, label |  |  |  |
-| Not picked up yet | UI/Stow/List.lua:25 | label |  |  |  |
-| Nobody on board yet. | UI/Stow/List.lua:27 | sentence |  |  |  |
-| %d are out today. | UI/Stow/List.lua:56 | format | d |  |  |
-| x%d | UI/Stow/List.lua:79 | format | d |  |  |
-| First picked up: %s, %s | UI/Stow/List.lua:80 | format | s s |  |  |
+| The Wuber window isn't loaded. | UI/Commands.lua:63 | sentence |  |  |  |
+| The bug report isn't loaded. Restart the game to finish updating Wuber. | UI/Commands.lua:85 | sentence |  |  |  |
+| Cleared the unsure-requests list. | UI/Commands.lua:97 | sentence |  |  |  |
+| You drive with %s. Use its own window. | UI/Commands.lua:103 | format | s |  |  |
+| Set up driving in the Drive tab first (%s): pick the Warlock who summons for you. | UI/Commands.lua:113 | format | s |  | glossary: summon, warlock |
+| You can't drive right now. | UI/Commands.lua:115 | sentence |  |  |  |
+| Driver mode isn't loaded, so riders can't see you yet. | UI/Commands.lua:120 | sentence |  |  | glossary: driver, rider |
+| You're online as a driver at %s. | UI/Commands.lua:122 | format | s |  | glossary: driver |
+| Wuber can't send messages right now, so riders may not see you. Your adverts in chat still work. | UI/Commands.lua:123 | sentence |  |  | glossary: rider |
+| You're offline. | UI/Commands.lua:125 | sentence |  |  |  |
+| %s sets your price. | UI/Commands.lua:169 | format | s |  |  |
+| Your price is %s. Change it with %s. | UI/Commands.lua:174 | format | s s |  |  |
+| The highest fare on Wuber is %s. | UI/Commands.lua:187 | format | s |  | glossary: fare |
+| Your price is now %s. | UI/Commands.lua:198 | format | s |  |  |
+| Drivers have been asked to check in. | UI/Commands.lua:204 | sentence |  |  | glossary: driver |
+| Wuber can't send messages right now. | UI/Commands.lua:207 | sentence |  |  |  |
+| Wait %s s before asking again. | UI/Commands.lua:209 | format | s |  |  |
+| Update notes: off. | UI/Commands.lua:229 | sentence |  |  |  |
+| Update notes: on. | UI/Commands.lua:229 | sentence |  |  |  |
+| Use /wuber fx off, light or on. | UI/Commands.lua:241 | sentence |  |  |  |
+| Effects: off. | UI/Commands.lua:246 | sentence |  |  |  |
+| Effects: light. | UI/Commands.lua:248 | sentence |  |  |  |
+| Effects: full. | UI/Commands.lua:250 | sentence |  |  |  |
+| Theme: %s &#124; Skins: %s | UI/Commands.lua:275 | format | s s |  |  |
+| Theme: %s | UI/Commands.lua:277 | format | s |  |  |
+| Theme preview isn't loaded. Restart the game to finish updating Wuber. | UI/Commands.lua:285 | sentence |  |  |  |
+| Quick setup isn't loaded. Restart the game to finish updating Wuber. | UI/Commands.lua:293 | sentence |  |  |  |
+| Colourblind colours: off. | UI/Commands.lua:310 | sentence |  |  |  |
+| Colourblind colours: on. | UI/Commands.lua:310 | sentence |  |  |  |
+| Particles: %s. | UI/Commands.lua:321 | format | s |  |  |
+| Particles: %s (use off, low, medium, or high). | UI/Commands.lua:324 | format | s |  |  |
+| Theme: %s. | UI/Commands.lua:336 | format | s |  |  |
+| Use /wuber theme <id&#124;list&#124;test&#124;setup&#124;cb on&#124;off&#124;particles off&#124;low&#124;medium&#124;high>. | UI/Commands.lua:340 | sentence |  |  |  |
+| Nothing is hidden right now. | UI/Commands.lua:363 | sentence |  |  |  |
+| Hidden right now, and why: | UI/Commands.lua:366 | sentence |  |  |  |
+| version %s. | UI/Commands.lua:383 | format | s |  |  |
+| Driving: with %s. | UI/Commands.lua:396 | format | s |  |  |
+| Driving: online at %s. Requests waiting: %s. | UI/Commands.lua:398 | format | s s |  |  |
+| Driving: offline. | UI/Commands.lua:400 | sentence |  |  |  |
+| Your ride: %s, %s with %s. | UI/Commands.lua:404 | format | s s s |  | glossary: ride |
+| Messages: %s sent, %s heard, %s failed, %s waiting. | UI/Commands.lua:407 | format | s s s s |  |  |
+| Memory usage isn't available right now. | UI/Commands.lua:423 (+1) | sentence |  |  |  |
+| Wuber memory: %.2f MB (%d KB). | UI/Commands.lua:434 | format | f d |  |  |
+| Wuber memory: %.0f KB. | UI/Commands.lua:436 | format | f |  |  |
+| Drawing windows | UI/Commands.lua:561 (+1) | label |  |  |  |
+| Pictures | UI/Commands.lua:588 | label |  |  |  |
+| Fonts | UI/Commands.lua:609 | label |  |  |  |
+| Animations | UI/Commands.lua:644 | label |  |  |  |
+| Your position on the map | UI/Commands.lua:670 | label |  |  |  |
+| Distances (time saved, map pins) | UI/Commands.lua:671 | sentence |  |  |  |
+| Wuber network | UI/Commands.lua:676 | label |  |  |  |
+| Wuber channel (optional) | UI/Commands.lua:688 | label |  |  |  |
+| not joined: %s | UI/Commands.lua:688 | format | s |  |  |
+| Chat channel slots free: %d of 3 wanted | UI/Commands.lua:691 | format | d |  |  |
+| Invites and groups | UI/Commands.lua:692 | label |  |  | glossary: group |
+| test heading: Summons | UI/Commands.lua:697 | context |  |  | glossary: summon |
+| Money and where you are | UI/Commands.lua:700 | label |  |  |  |
+| Request buttons | UI/Commands.lua:708 | label |  |  |  |
+| Accept the driver's invite for you | UI/Commands.lua:710 | sentence |  |  | glossary: driver |
+| the game refused it on this version (you click Accept invite instead) | UI/Commands.lua:711 | sentence |  |  |  |
+| the game refused it on this version | UI/Commands.lua:715 | sentence |  |  |  |
+| Crowns over heads (nameplates) | UI/Commands.lua:716 | sentence |  |  |  |
+| All %s checks passed. | UI/Commands.lua:729 | format | s |  |  |
+| %s of %s checks failed: %s | UI/Commands.lua:731 | format | s s s |  |  |
+| Advanced mode: off. | UI/Commands.lua:800 | sentence |  |  |  |
+| Advanced mode: on. | UI/Commands.lua:800 | sentence |  |  |  |
+| Open or close Wuber | UI/Commands.lua:998 | label |  |  |  |
+| Why | UI/Commands.lua:347 (+2) | pending, label |  |  |  |
+| Wuber summons Ratchet 50s | UI/Commands.lua:594 | pending, sentence |  |  | glossary: summon |
+| C_Map world positions | UI/Commands.lua:671 | pending, label |  |  |  |
+| Christmas hat preview: off. | UI/Commands.lua:768 | pending, sentence |  |  |  |
+| Christmas hat preview: on. | UI/Commands.lua:768 | pending, sentence |  |  |  |
+| Request | UI/Commands.lua:843 | pending, label |  |  |  |
+| Text | UI/Commands.lua:844 | pending, label |  |  |  |
+| Command | UI/Commands.lua:845 | pending, label |  |  |  |
+| Readiness | UI/Commands.lua:846 | pending, label |  |  |  |
+| Bug | UI/Commands.lua:851 | pending, label |  |  |  |
+| Rings | UI/Commands.lua:927 | pending, label |  |  |  |
+| BINDING_NAME_CLICK WuberDriveButton:LeftButton | UI/Commands.lua:1000 | pending, sentence |  |  |  |

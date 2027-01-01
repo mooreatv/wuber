@@ -361,10 +361,10 @@ test("bug text: one way in: the first row of Settings, in sight without a scroll
 			w:advance(2)
 			ok(UI.Bug.Shown(), what .. ": a click where it stands opens the sheet")
 			UI.Bug.Close(true)
-			-- the other pages: Help, every page of Settings, Drive, Trips, Eats, Ride
+			-- the other pages: Help, every page of Settings, Drive, Trips, Ride
 			local pages = { function() UI.OpenHelp("settings") end }
 			for _, s in ipairs({ "window", "riding", "driving", "crew", "messages", "clicks" }) do pages[#pages + 1] = function() pcall(UI.OpenSettings, s) end end
-			for _, t in ipairs({ "Ride", "Trips", "Drive", "Eats" }) do pages[#pages + 1] = function() UI.CloseSettings() UI.SelectTab(t) end end
+			for _, t in ipairs({ "Ride", "Trips", "Drive" }) do pages[#pages + 1] = function() UI.CloseSettings() UI.SelectTab(t) end end
 			for i, open in ipairs(pages) do
 				open()
 				w:advance(1)

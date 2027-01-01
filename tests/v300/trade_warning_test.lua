@@ -210,24 +210,6 @@ for _, c in ipairs({
 	end)
 end
 
-test("v300 trade warning: the Mage of the rider's own accepted order is no stranger", function()
-	local w, r = setup()
-	local state = "accepted"
-	r.W.Eats.IsOrderMage = function(k) return k == "sly fox" end
-	r.W.Eats.ByHandText = function() return "Type 50s" end
-	r.W.Eats.MyOrder = function() return { id = "o1", role = "buyer", state = state, mage = "sly fox", mageName = SLY, at = 1 } end
-	open(w, r, SLY)
-	w:advance(1)
-	eq(strips(r), "gold", "what the food costs")
-	close(w, r)
-	state = "done"
-	open(w, r, SLY)
-	w:advance(1)
-	eq(strips(r), "red", "no order open with them")
-	close(w, r)
-	T.clean(w)
-end)
-
 test("v300 trade warning: the words fit in every language, with long names, and the card is as high as they need", function()
 	H.textMetrics = dofile(H.root .. "/tools/preview/textlayout.lua")
 	local LATIN = { "Maximilianus", "Wolfgangster" }

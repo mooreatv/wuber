@@ -566,7 +566,7 @@ test("ui.window: login keeps secure frames and minimap active while deferring wi
 	local W = r.W
 	local UI, ui = W.UI, W.UI.state
 	-- 1. Secure frames and minimap exist at login; window interior is deferred
-	for _, name in ipairs({ "WuberRequestButton", "WuberCancelButton", "WuberGoButton", "WuberAdvertButton", "WuberEatsAdvertButton", "WuberShareButton", "WuberHeardButton" }) do
+	for _, name in ipairs({ "WuberRequestButton", "WuberCancelButton", "WuberGoButton", "WuberAdvertButton", "WuberShareButton", "WuberHeardButton" }) do
 		ok(type(r.env[name]) == "table", "secure frame built at PLAYER_LOGIN: " .. name)
 	end
 	ok(ui.minimap ~= nil, "minimap icon built at PLAYER_LOGIN")
@@ -604,8 +604,6 @@ test("ui.window: login keeps secure frames and minimap active while deferring wi
 	ok(type(r.env.WuberAPI.IsOnNetwork()) == "boolean", "WuberAPI.IsOnNetwork works before open")
 	eq(r.env.WuberAPI.Driving(), nil, "WuberAPI.Driving works before open")
 	W.db.advanced = false
-	W.Eats.SetOn(false) -- (3.0.0: Eats switched off is the only tab that can be missing)
-	eq(UI.Show("eats"), false, "Show() of a tab that is not there returns false without building interior")
 	ok(not ui.winBuilt, "nil-safe calls before first open did not build window interior")
 	-- 4. First UI.Toggle(true) builds the window cleanly and opens on Home
 	UI.Toggle(true)

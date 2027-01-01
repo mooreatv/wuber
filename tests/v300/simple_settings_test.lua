@@ -3,7 +3,7 @@
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 
-local RIDING = { "flightMapCard", "suggestions", "showDriverNotes", "listButtons", "heardSellers", "thankSellers", "acceptSeller", "stowEasy",
+local RIDING = { "flightMapCard", "suggestions", "showDriverNotes", "listButtons", "heardSellers", "thankSellers", "acceptSeller",
 	"ballerShades", "ballerOthers", "glowMine", "glowOthers" }
 local DRIVING = { "drive.guildHouse", "bgAlerts", "badge" }
 
@@ -56,7 +56,7 @@ test("v300 settings: what was chosen in Advanced goes on in Simple", function()
 	T.clean(w)
 end)
 
-test("v300 settings: the search in Simple finds each of the fifteen and says that they are in Advanced", function()
+test("v300 settings: the search in Simple finds each of them and says that they are in Advanced", function()
 	local w, c, st = open(true)
 	local Find = c.W.Mod("UI.Settings.Find")
 	for page, ids in pairs({ riding = RIDING, driving = DRIVING }) do
@@ -69,12 +69,12 @@ test("v300 settings: the search in Simple finds each of the fifteen and says tha
 		end
 	end
 	-- a match of these leads to the switch, at the end of the first page
-	c.W.Mod("UI.Settings.Panel").openResult(Find.Data({ find = "Easy pickups" }).rows[1].m)
+	c.W.Mod("UI.Settings.Panel").openResult(Find.Data({ find = "Sort and Open now buttons" }).rows[1].m)
 	w:advance(1)
 	ok(c:onScreen(st.find.advQuick), "the Advanced mode switch is in view")
 	c.W.SetAdvanced(true)
 	w:advance(1)
-	for _, m in ipairs(Find.Data({ find = "Easy pickups" }).rows) do ok(not m.m.adv, "in Advanced it is an ordinary match") end
+	for _, m in ipairs(Find.Data({ find = "Sort and Open now buttons" }).rows) do ok(not m.m.adv, "in Advanced it is an ordinary match") end
 	T.clean(w)
 end)
 

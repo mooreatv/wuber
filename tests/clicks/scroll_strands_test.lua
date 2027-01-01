@@ -108,23 +108,6 @@ test("clicks scroll: " .. lang[1] .. ": every notch of the sellers' list, once i
 	T.clean(w)
 end)
 
-test("clicks scroll: " .. lang[1] .. ": the Mage's advert pill wholly in the list: the invisible button lies on it at every notch", function()
-	local w, m, pill, clip = mage(opts())
-	local b = m.env.WuberEatsAdvertButton
-	local whole = 0
-	for _ = 1, 10 do
-		w:advance(1.5)
-		local all, got = O.reach(m, pill, b)
-		if all == O.ALL then
-			whole = whole + 1
-			eq(got, O.ALL, "every point of the pill at " .. m.W.UI.state.scroll)
-			clean(m, "scrolled to " .. m.W.UI.state.scroll)
-		end
-		m:wheelOn(clip, -1)
-	end
-	ok(whole >= 3, "the pill was wholly in view a few times (" .. whole .. ")")
-	T.clean(w)
-end)
 end
 
 -- How soon every button is right again after a notch, whichever way the list goes.
@@ -203,38 +186,5 @@ test("clicks scroll: while the sellers' list moves no click is taken by an invis
 		end
 		w:advance(1.5)
 	end
-	T.clean(w)
-end)
-
--- (3.0.0) The advert is pinned at the foot of the page of Wuber Eats. Until then it stood in Ride home's list, whose edge could cut it in half.
-test("clicks scroll: the Mage's advert pill never moves with the page that scrolls, and a click beside it posts no advert", function()
-	local w, m, pill, page = mage({})
-	-- an order to answer, and More open: more than the page can show at once
-	local b = T.rider(w, T.BEA, { class = "WARRIOR", spot = "Orgrimmar" })
-	w:advance(10)
-	b.W.UI.Show("home")
-	for _ = 1, 90 do
-		if #b.W.Eats.Couriers() > 0 then break end
-		w:advance(1)
-	end
-	ok(b.W.Eats.PlaceOrder(b.W.Key(T.ANA), { { item = "w", stacks = 1 } }), "control: an order")
-	w:advance(2)
-	m:clickOn(page.conHolder.wuberEatsConsole.more)
-	w:advance(1)
-	local at, before, moved = H.rect(pill), posts(w), false
-	for _, way in ipairs({ -1, -1, -1, 1, 1 }) do
-		local was = page.column.scroll.offset
-		m:wheelOn(page.column.scroll, way)
-		w:advance(1.5)
-		moved = moved or page.column.scroll.offset ~= was
-		local r = H.rect(pill)
-		ok(r.l == at.l and r.b == at.b and r.w == at.w and r.h == at.h, "the pill stands where it stood")
-		clean(m, "a notch of the page")
-		m:clickAt(r.l + r.w / 2, r.b + r.h + 2)
-		m:clickAt(r.l + r.w / 2, r.b - 2)
-		w:advance(1)
-	end
-	ok(moved, "control: the page did scroll")
-	eq(posts(w) == before, true, "a click beside the button posted an advert in a public channel; no post")
 	T.clean(w)
 end)

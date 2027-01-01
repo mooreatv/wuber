@@ -65,21 +65,3 @@ test("secret texts: the game's line \"removed from the group\", kept secret as i
 	eq(r.W.ride.removed, true, "said openly: removed")
 	eq(#w.errors, 0, "no error: " .. errors(w))
 end)
-
-test("secret texts: whose buffs changed, kept secret as in a fight, is not taken for me", function()
-	local w = T.newWorld()
-	local r = T.rider(w, T.BOB, { spot = "Orgrimmar" })
-	T.settle(w)
-	local Mage, looked = r.W.Mod("Eats.Mage"), 0
-	local real = Mage.eatingNow
-	Mage.eatingNow = function(...) looked = looked + 1 return real(...) end
-	local back = hidden(r, "player")
-	r:fire("UNIT_AURA", "player")
-	eq(looked, 0, "secret: not read")
-	back()
-	looked = 0
-	r:fire("UNIT_AURA", "player")
-	ok(looked > 0, "control: said openly it is me")
-	eq(#w.errors, 0, "no error: " .. errors(w))
-	T.clean(w)
-end)

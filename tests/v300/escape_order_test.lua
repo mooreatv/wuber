@@ -2,7 +2,6 @@
 -- food for a guild member is known as that also right after a login, before the game has its guild list.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
-local E = dofile(T.dir .. "/eats/lib.lua")(T)
 
 local function window()
 	local w = T.newWorld()
@@ -43,30 +42,5 @@ test("v300 escape order: a card inside a card: the window has Escape again when 
 	one:Close(true) w:advance(0.5)
 	two:Close(true) w:advance(0.5)
 	eq(now(), "WuberFrame")
-	T.clean(w)
-end)
-
-test("v300 escape order: food for a guild member is known as that before the game has its guild list", function()
-	local w = T.newWorld()
-	local asked = 0
-	local m = E.mage(w, T.ANA, { spot = { mapID = 1454, x = 0.2, y = 0.8, zone = "Orgrimmar", sub = "" }, prepare = function(env)
-		env.IsInGuild = function() return true end
-		env.GetNumGuildMembers = function() return 0, 0 end
-		env.GetGuildInfo = function() return "Our Guild", "Member", 3, nil end
-		env.C_GuildInfo = env.C_GuildInfo or {}
-		env.C_GuildInfo.GuildRoster = function() asked = asked + 1 end
-	end })
-	local b = T.rider(w, T.BEA, { class = "WARRIOR", spot = "Orgrimmar" })
-	T.settle(w)
-	m:setBag(5350, 40)
-	m.W.Eats.SignUp() m.W.Eats.SetDelivering(true) w:advance(20)
-	asked = 0
-	local id = b.W.Eats.PlaceOrder(b.W.Key(T.ANA), { { item = "w", stacks = 1 } })
-	w:advance(1)
-	ok(id and m.W.Eats.AcceptOrder(id), "control: accepted") w:advance(2)
-	ok(w:player(T.BEA).group, "control: in the Mage's group for it")
-	ok(asked > 0, "the game is asked for the list")
-	m.W.Eats.MarkDelivered(id, "trade") w:advance(1)
-	eq(m.W.Eats.TitleCount(), 0)
 	T.clean(w)
 end)

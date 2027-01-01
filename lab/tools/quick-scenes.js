@@ -33,7 +33,7 @@ const RULES = [
   { match: /^Wuber\/UI\/Rider\/Wrapped/, scenes: ['wrapped'] },
   { match: /^Wuber\/UI\/Rider\/WorldMap/, scenes: ['worldmap'] },
   { match: /^Wuber\/UI\/Rider\/FlightMap/, scenes: ['a270_flightmap'] },
-  { match: /^Wuber\/UI\/Rider\/Shelf/, scenes: ['a270_stow_shelf'] },
+  { match: /^Wuber\/UI\/Rider\/Shelf/, scenes: ['trips'] },
   { match: /^Wuber\/UI\/Rider\//, scenes: ['home'] },
 
   { match: /^Wuber\/UI\/Driver\/Console/, scenes: ['console_open', 'console_closed'] },
@@ -55,11 +55,8 @@ const RULES = [
   { match: /^Wuber\/UI\/Bug/, scenes: ['bug_window'] },
   { match: /^Wuber\/UI\/Coach/, scenes: ['a_coach_2'] },
   { match: /^Wuber\/UI\/Map\//, scenes: ['worldmap'] },
-  { match: /^Wuber\/UI\/Eats\//, scenes: ['home_eats_order'] },
   { match: /^Wuber\/UI\//, scenes: ['home'] },
 
-  { match: /^Wuber\/Eats\//, scenes: ['home_eats_order'] },
-  { match: /^Wuber\/Stow\//, scenes: ['a270_stow_factions', 'a270_stow_shelf'] },
   { match: /^Wuber\/Drive\/Button/, scenes: ['button_waiting', 'console_open'] },
   { match: /^Wuber\/Drive\/Raid/, scenes: ['raid', 'console_open'] },
   { match: /^Wuber\/Drive\/Plan/, scenes: ['console_open'] },

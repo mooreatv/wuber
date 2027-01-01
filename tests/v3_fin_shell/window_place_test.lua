@@ -92,18 +92,3 @@ test("shut while it is being dragged: it opens again where it was let go", funct
 	local x1, y1 = corner(r)
 	near(x1, y1, x - 150, y - 30, "opened again")
 end)
-
-test("no Wide button on a page that has no wide side, also when the first look at it cut the opening short", function()
-	local w = T.newWorld()
-	local r = T.rider(w)
-	T.settle(w)
-	r.W.db.coach = true
-	local UI, ui = r.W.UI, kit(r)
-	UI.Toggle(true)
-	UI.SelectTab("Eats")
-	w:advance(3)
-	eq(UI.Fold.Page(), nil)
-	local b = ui.phone.fold
-	ok(b, "the button is there to be asked")
-	ok(not b:IsVisible(), "Eats has no wide side")
-end)

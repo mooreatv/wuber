@@ -45,13 +45,11 @@ local MAX_PLACES = 5
 local SIDE_MAX_PLACES = 2 -- on the card of the side pane; "See all" opens the page
 local P = { MAX_SCREEN_ROWS = 12 } -- the helpers of this file in one table (keeps chunk locals low)
 
--- Warlock summon drivers only: never Mages / Wuber Eats, never helpers, never raid mode.
+-- Warlock summon drivers only: never Mages, never helpers, never raid mode.
 function P.isEligible()
 	local K = D.kit or {}
 	if (K.RaidMode and K.RaidMode()) or dr("Mode") == "raid" then return false end
 	if D.Role and D.Role() ~= "driver" then return false end
-	local Eats = W.Eats
-	if type(Eats) == "table" and type(Eats.IsMage) == "function" and Eats.IsMage() == true then return false end
 	if type(W.IsWarlock) == "function" and W.IsWarlock() ~= true then return false end
 	local cls = S(dr("Class"))
 	if cls and cls:upper() == "MAGE" then return false end

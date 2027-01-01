@@ -407,15 +407,8 @@ test("ui.driver.demand 2.9.2: Mages, helpers, and raid mode never see Places pil
 	ok(not v.placesPill:IsShown(), "raid mode: no pill")
 	ok(not v.links.places:IsShown(), "raid mode: no Places row")
 
-	-- Mage (via DR.Class / DR.IsWarlock, W.Eats.IsMage, and W.IsWarlock)
+	-- Mage (via DR.Class / DR.IsWarlock and W.IsWarlock)
 	DR.Mode = function() return "sell" end
-	local origEatsMage = W.Eats and W.Eats.IsMage
-	W.Eats = W.Eats or {}
-	W.Eats.IsMage = function() return true end
-	D.RefreshNow()
-	ok(not v.placesPill:IsShown(), "W.Eats.IsMage: no pill")
-	ok(not v.links.places:IsShown(), "W.Eats.IsMage: no Places row")
-	W.Eats.IsMage = origEatsMage
 	local origLock = W.IsWarlock
 	W.IsWarlock = function() return false end
 	D.RefreshNow()

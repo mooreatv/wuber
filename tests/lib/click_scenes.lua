@@ -12,7 +12,6 @@
 local T = ...
 local H, ok = T.H, T.ok
 local O = dofile(T.dir .. "/lib/overlays.lua")
-local E = dofile(T.dir .. "/eats/lib.lua")(T)
 local A = dofile(T.dir .. "/lib/attacks.lua")(T)
 local RIDE = dofile(T.dir .. "/attacks/contracts.lua")(T, A)
 local PAGES = dofile(T.dir .. "/attacks/screens.lua")(T)
@@ -186,25 +185,6 @@ function C.heard(opts)
 	return w, c, s
 end
 
--- a Mage who delivers, on the page of Wuber Eats ("Advertise deliveries" is pinned at its foot)
-function C.mage(opts)
-	local w = T.newWorld()
-	local m = E.mage(w, T.ANA, { locale = opts.locale, languageOn = opts.languageOn })
-	T.settle(w)
-	calm(m)
-	if opts.frontDoor then m.W.Char().frontDoor = nil end
-	m:setBag(5350, 40)
-	m:setBag(5349, 20)
-	m.W.Eats.SignUp()
-	m.W.Eats.SetDelivering(true)
-	w:advance(3)
-	m.W.Eats.OpenMage()
-	w:advance(4)
-	local pill = m.W.Eats.AdvertTarget()
-	ok(pill and H.visible(pill), "the Advertise deliveries pill is drawn")
-	return w, m, pill, m.W.Mod("UI.Eats.Card").page.frame
-end
-
 C.BUTTONS = {
 	WuberRequestButton = { { "Request on a driver's card", function(opts)
 		local w, c = card(opts)
@@ -260,7 +240,7 @@ C.BUTTONS = {
 	WuberScrollHopButton = { { "Hop with Scroll on Home", function(opts)
 		local w = T.newWorld()
 		local on = { name = "the scroll hop's switch, off in the addon", edits = { { file = "Core/Base.lua", find = "W.SCROLL_HOP_ON = false", put = "W.SCROLL_HOP_ON = true" } } }
-		local c = A.with(on, function() return E.mage(w, T.ALICE, { locale = opts.locale, languageOn = opts.languageOn }) end)
+		local c = A.with(on, function() return w:addClient(T.TESTCHAR, { spot = "Orgrimmar", class = "MAGE", money = 100000, locale = opts.locale, languageOn = opts.languageOn }) end)
 		T.settle(w)
 		calm(c)
 		c.env.IsResting = function() return true end
@@ -277,21 +257,6 @@ C.BUTTONS = {
 		end
 		w:advance(1)
 		return ready(w, c, "WuberScrollHopButton", pill)
-	end } },
-	WuberEatsAdvertButton = { { "Advertise deliveries on a Mage's page", function(opts)
-		local w, m, pill, clip = C.mage(opts)
-		local r, k = H.rect(pill), H.rect(clip)
-		ok(r.b >= k.b and r.b + r.h <= k.b + k.h, "the pill is wholly on the page")
-		return ready(w, m, "WuberEatsAdvertButton", pill)
-	end } },
-	WuberEatsTargetButton = { { "Target <buyer> on a Mage's page", function(opts)
-		local w, m = E.accepted({ mageOpts = opts })
-		calm(m)
-		m.W.Eats.OpenMage()
-		w:advance(4)
-		local pill = m.W.Eats.TargetPill()
-		ok(pill, "Target <buyer> is drawn")
-		return ready(w, m, "WuberEatsTargetButton", pill)
 	end } },
 }
 

@@ -4,7 +4,6 @@
 -- (WUBER_LOG_SAMPLES=<folder>: each text is written there, <number>.txt)
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
-local E = dofile(T.dir .. "/eats/lib.lua")(T)
 
 local ANA, BEA, DEE, DAN, EVE = "Ana Smith", "Bea Jones", "Dee Ward", "Dan Miller", "Eve Moss"
 local HOME, FAR = "Undercity", "Orgrimmar"
@@ -204,30 +203,6 @@ test("log fault 5: nobody hears this driver: her own messages stopped coming bac
 	local all, back = 0, 0
 	for _, f in ipairs(W.FindLog.NameFacts()) do all, back = all + f.allSent, back + f.allBack end
 	ok(back > 0 and all > back, ("control: %d of %d came back"):format(back, all))
-end)
-
-test("log fault 6: a Mage who delivers is in nobody's list: nobody hears her on the channel", function()
-	local w = T.newWorld({ seed = 2 })
-	w.channelCycle, w.channelSlots, w.channelLimit = true, true, 20
-	local m = E.mage(w, ANA, { level = 60 })
-	T.rider(w, BEA, { class = "WARRIOR" })
-	T.settle(w, 30)
-	m:setBag(5350, 40)
-	m:setBag(5349, 20)
-	for i = 1, 4 do w:muteChannel(m.W.Mod("Net.Channels").Name(i), m) end
-	m.W.UI.Show("home")
-	w:advance(3)
-	m.W.Eats.SignUp()
-	eq(m.W.Eats.SetDelivering(true), true, "Delivering: on")
-	w:advance(600)
-	local text, verdict, main = report(m, 6)
-	says(main, "this Mage delivers for Wuber Eats, but as far as Wuber can tell no buyer hears it")
-	says(main, "0 of ", "and what that rests on")
-	says(main:lower(), "own messages")
-	saysNot(verdict, " or ", "one cause, not two to choose from:")
-	saysNot(text, "in=no")
-	says(text, "eats.delivering on")
-	says(text, "eats.riders-hear-me no-nothing-comes-back-from-the-channel")
 end)
 
 local function row(s, name) return s.D[ANA].customers[key(name)] end

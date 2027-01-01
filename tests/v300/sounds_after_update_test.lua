@@ -20,6 +20,6 @@ test("v300 sounds after an update: every own sound has one of the game's while t
 			eq(type(c.sounds[n + 1]), "number", name .. ": of the game's")
 		end
 	end
-	ok(tried >= 14, "control: " .. tried .. " sounds are files")
+	ok(tried >= 12, "control: " .. tried .. " sounds are files")
 	T.clean(w)
 end)

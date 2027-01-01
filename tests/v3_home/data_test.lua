@@ -214,20 +214,15 @@ test("v3 home data: what is true now stands over the drivers, the rest under the
 	local o = d.order
 	ok(has(o, "note") < has(o, "rows") and has(o, "raid") < has(o, "rows"), "news first")
 	ok(has(o, "rows") < has(o, "foryou") and has(o, "rows") < has(o, "heard"), "extras last")
-	-- (24 Dec: summons first throughout; until then Eats stood over the rows on a quiet page, and Explore while it had news)
-	eq(has(o, "eats"), #o - 1, "Eats after everything about a summon")
-	eq(has(o, "explore"), #o, "and Explore")
+	eq(has(o, "explore"), #o, "Explore after everything about a summon")
 	search(W, "Undercity")
 	d = Mod.Data({}, d)
-	eq(has(d.order, "eats"), #d.order - 1, "during a search too")
-	local n = 0
-	for _, id in ipairs(d.order) do if id == "eats" then n = n + 1 end end
-	eq(n, 1, "once")
+	eq(has(d.order, "explore"), #d.order, "during a search too")
 	search(W, "Ratchet")
 	d = Mod.Data({}, d)
 	ok(has(d.order, "empty") < has(d.order, "ask") and has(d.order, "ask") < has(d.order, "heard"), "nobody there: what can still get a ride")
 	eq(has(d.order, "rows"), nil, "no list without drivers")
-	eq(has(d.order, "eats"), #d.order - 1, "and Eats last")
+	eq(has(d.order, "explore"), #d.order, "and Explore last")
 	eq(#w.errors, 0)
 	T.clean(w)
 end)
@@ -263,7 +258,6 @@ test("v3 home data: the raid's, the note's and the bounty's words, and nothing l
 	local d = Mod.Data()
 	eq(d.note, "Another addon uses the channel.")
 	eq(d.bounty.title, "You asked for Undercity · 2g")
-	ok(has(d.order, "eats") > has(d.order, "rows"), "with a bounty up Eats waits under the rows")
 	W.ChannelNote, W.UI.BountyMine = function() return nil end, function() return nil end
 	d = Mod.Data({}, d)
 	eq(d.note, nil)

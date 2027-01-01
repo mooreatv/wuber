@@ -17,7 +17,7 @@
 --   WIN_W, call, cancellable, clamp, driverView, duration, inCombat, inGroup, inGroupWith, macroSafe,
 --   money, myKey, now, onNetwork, ordinal, prominence, rideActive, rideView, safeScript, setShown, ui,
 --   WIDE_W, inRaid, threeSlice (the Fold's 3-slice backgrounds: UI.Phone, UI.Settings.Panel), WinH, BodyH, PhoneH, SetWinH;
---   ReadPrice (the price a button may ask for: UI.Secure, UI.Eats.Shop);
+--   ReadPrice (the price a button may ask for: UI.Secure);
 --   the self-appearing cards: DOCK_TOP_Y, CARD_SHIFT, aboveStrata, strataRank, lowerStrata, rectOf, hits, bigPieces, coveredByBig,
 --   liftOverToasts, placeTop, inRaidOrInstance, summonWaiting, raidSummonActive, drivingNow
 -- Uses: (none: Core via W)
@@ -665,10 +665,10 @@ end
 ---------------------------------------------------------------------------
 -- UI.Block: one file puts a block on another file's page without touching it
 ---------------------------------------------------------------------------
--- The file that draws it:   UI.Block("home", "eats", { Data = fn(arg, out) -> out or nil, Build = fn(parent) -> part,
+-- The file that draws it:   UI.Block("home", "explore", { Data = fn(arg, out) -> out or nil, Build = fn(parent) -> part,
 --                               Paint = fn(part, data, foot), Foot = fn(parent) -> part })
 -- The page, at each redraw: UI.BlockArg("home", { place =, text = })   what the page shows now, handed to every Data
---                           column:Blocks("home", { "search", "eats", ... })   (T.Column asks UI.BlockParts), or
+--                           column:Blocks("home", { "search", "explore", ... })   (T.Column asks UI.BlockParts), or
 --                           UI.BlockPart("home", "chip", parent)   for a block that stands beside something.
 -- Data gives nil: the block is hidden and takes no room. Foot (optional) is a part for the page's own pinned foot; only the
 -- first block in the page's order that shows and has one gets it, and only then does Paint get it as foot.
@@ -1115,9 +1115,6 @@ function UI.MayOpen(what)
 	if not whole and what ~= "toast" and what ~= "toastnow" and what ~= "mini" then return false, "restart" end -- (mini: a click, and UI.Show answers it)
 	local skip = GATE.skip[what] or {}
 	if GATE.offers[what] and UI.OnlyWhenOpened() then return false, "quiet" end
-	-- (2.8.2) the guide lies over the window's lower half: it waits while a Wuber Eats offer or order is live (its Order, Accept and
-	-- status are there; 45 s to answer)
-	if what == "coach" and UI.EatsLive() then return false, "other", "eats" end
 	if not skip.combat and inCombat() then return false, "combat" end
 	if inCinematic() then return false, "cinematic" end
 	if not skip.npc and UI.NpcWindowUp() then return false, "other", "npc" end
@@ -1137,22 +1134,6 @@ function UI.MayOpen(what)
 	return true
 end
 W.OnLogin(function() GATE.loginAt = now() end)
-
--- (2.8.2) UI.EatsLive() -> true while this client has a Wuber Eats order waiting or accepted: the Mage's offers
--- (Eats.Offers lists only live ones) or the buyer's own order. Read only; false when Eats is not built.
-function UI.EatsLive()
-	local E = W.Eats
-	if type(E) ~= "table" then return false end
-	if type(E.Offers) == "function" then
-		local okO, list = pcall(E.Offers)
-		if okO and type(list) == "table" and #list > 0 then return true end
-	end
-	if type(E.MyOrder) == "function" then
-		local okM, o = pcall(E.MyOrder)
-		if okM and type(o) == "table" and (o.state == "waiting" or o.state == "accepted") then return true end
-	end
-	return false
-end
 
 -- UI.Gate(what, { rank =, up = fn, skip =, calm =, offer = }) -> true | false: a new name for UI.MayOpen, told by the file that
 -- draws the thing. rank: it waits for every name of its own or a smaller rank that is up (none given: last in line). up() -> is
@@ -1525,8 +1506,8 @@ do
 	-- goes away. UI.SlotButtons() (UI.Secure) names them all, in a fight too. Until it is there: .pill of the invisible buttons,
 	-- the drawn one each was last laid over, and by name the Request and Cancel buttons of the pages, because in a fight nothing
 	-- is laid over anything, and those two work in a fight.
-	local SLOTS = { "WuberRequestButton", "WuberCancelButton", "WuberGoButton", "WuberAdvertButton", "WuberEatsAdvertButton",
-		"WuberEatsTargetButton", "WuberHeardButton", "WuberScrollHopButton", "WuberScrollKickButton", "WuberShareButton" }
+	local SLOTS = { "WuberRequestButton", "WuberCancelButton", "WuberGoButton", "WuberAdvertButton",
+		"WuberHeardButton", "WuberScrollHopButton", "WuberScrollKickButton", "WuberShareButton" }
 	local DRAWN = { { "confirm", "request" }, { "finding", "cancel" }, { "found", "cancel" } }
 	-- how hard it tries to stand clear of a thing: a smaller number is given up later
 	local TIER = { slot = 1, big = 1, console = 2, window = 3, other = 4, bars = 5 }
