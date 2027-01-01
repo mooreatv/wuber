@@ -9,9 +9,10 @@ local function data(g)
 		W.db.birdTip, W.db.flightOffers = false, false
 	end
 end
-local function to(id) -- the row at the top of the view
+local function to(id) -- the row at the top of the view; none: the end of the page
 	return function(g)
 		local st = g.UI.settings
+		if not id then st.scrollTarget = st.scrollMax or 0 g.wait(2) return end
 		local r = g.W.Mod("UI.Settings.Rows").Shown("riding").rows[id]
 		if r == r.group.rows[1] and r.group.head then r = r.group.head end -- (with its heading)
 		st.scrollTarget = math.max(st.scrollMin or 0, math.min(st.scrollMax or 0, st.scroll + st.clip:GetTop() - r:GetTop() - 8))
@@ -20,7 +21,7 @@ local function to(id) -- the row at the top of the view
 end
 return {
 	id = "setrows_riding", title = "Settings: Riding", side = "settings",
-	words = { folded = 110, unfolded = 130 }, -- (a page of settings says what each of them does)
+	words = { folded = 114, unfolded = 130 }, -- (a page of settings says what each of them does)
 	views = { "folded" }, -- (wide shows more than the simple list: setrows_riding_advanced)
 	files = { "UI/Settings/Rows.lua" },
 	class = "WARRIOR",
@@ -34,14 +35,14 @@ return {
 		{ id = "drivers", title = "Advanced: drivers, two of them hidden", data = { adv = true, hidden = { "Bob", "Ann" } }, after = to("showDriverNotes"),
 			shows = { "Drivers", "Blocked drivers", "Unblock all" } },
 		{ id = "heard", title = "Advanced: sellers in chat", data = { adv = true }, after = to("heardSellers"), shows = { "Heard in chat", "Show sellers heard in chat" } },
-		{ id = "simple_end", title = "the rest of the page, a driver hidden", data = { hidden = { "Bob", "Ann" } }, after = to("ballerShades"), shows = { "Blocked drivers", "Extras" } },
-		{ id = "extras", title = "Advanced: the rest", data = { adv = true }, after = to("glowMine"), shows = { "Extras", "Show my GLOW UP" } },
+		{ id = "simple_end", title = "the rest of the page, a driver hidden", data = { hidden = { "Bob", "Ann" } }, after = to(), shows = { "Blocked drivers" } },
+		{ id = "extras", title = "Advanced: the rest", data = { adv = true }, after = to("ballerShades"), shows = { "Extras", "Show my GLOW UP" } },
 	},
 	allow = {
 		{ kind = "clipped", state = "extras", words = { "Auto-accept my driver's invite", "Only the driver you booked; nobody else." }, reason = "it crosses an edge of the page, which scrolls" },
 		{ kind = "clipped", state = "changed,first", words = { "Show" }, reason = "it crosses an edge of the page, which scrolls" },
 		-- (one long page that scrolls: what stands at an edge of the view is cut there, in one language or another)
-		{ kind = "clipped", state = "drivers", words = { "Only the player you just whispered from \"Heard in chat\", once, for 5 minutes.", "A card after a summon from a seller you found in \"Heard in chat\".", "Accept the invite of a seller I whispered", "Wuber Eats", "You found %s in \"Heard in chat\"" }, reason = "it crosses an edge of the page, which scrolls" },
+		{ kind = "clipped", state = "drivers", words = { "Only the player you just whispered from \"Heard in chat\", once, for 5 minutes.", "A card after a summon from a seller you found in \"Heard in chat\".", "Accept the invite of a seller I whispered", "You found %s in \"Heard in chat\"" }, reason = "it crosses an edge of the page, which scrolls" },
 		{ kind = "clipped", state = "extras", words = { "Share drivers with my guild and group", "Hidden messages ask your guild and group which Wuber drivers they know. Nothing shows in chat." }, reason = "it crosses an edge of the page, which scrolls" },
 		{ kind = "clipped", state = "simple_end", words = { "Suggestions", "heading: Suggestions", "Flight offers", "A summon that beats flying: beside the flight map and on it.", "Favourite drivers online", "A note with a Ride button when a favourite starts driving." }, reason = "it crosses an edge of the page, which scrolls" },
 		{ kind = "clipped", state = "suggestions", words = { "Drivers", "Heard in chat", "Show drivers' notes", "Suggestions", "Offer a ride when your next quest step is near an open driver.",

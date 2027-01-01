@@ -15,7 +15,7 @@ end
 return {
 	id = "setrows_check", title = "Settings: Check my game", side = "settings",
 	views = { "folded" },
-	words = { folded = 90, unfolded = 120 }, -- (what failed is said in full)
+	words = { folded = 96, unfolded = 120 }, -- (what failed is said in full)
 	files = { "UI/Settings/Rows.lua" },
 	open = function(g) g.UI.OpenSettings("window") end,
 	frame = function(g) return g.UI.settings.winChk end,
