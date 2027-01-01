@@ -1,4 +1,4 @@
-# The full checks: suite x18, layout x4, layout-extra, layout-languages x4 (27 jobs). Only ci.yml calls this, for a run by hand.
+# The full checks: suite x18, layout x5, layout-extra, layout-languages x5 (29 jobs). Only ci.yml calls this, for a run by hand.
 # (The inputs event, base_ref, head_ref, pr_head and part are from the original's setup, where pull requests ran this too.)
 name: checks-heavy
 on:
@@ -92,7 +92,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include: ${{ fromJSON(inputs.part == 'home' && '[{"window":"2662x2089","size":"1.5","sweep":"0.75"},{"window":"1920x1080","size":"1","sweep":"drive"},{"window":"1920x1080","size":"2.2","sweep":"1"},{"window":"3840x2160","size":"1.5","sweep":"1.3"}]' || inputs.part == 'overflow' && '[{"window":"2662x2089","size":"1","sweep":"0.6"},{"window":"2662x2089","size":"2.2","sweep":"named"},{"window":"1920x1080","size":"1.5","sweep":"0.85"},{"window":"3840x2160","size":"1","sweep":"1.15"},{"window":"3840x2160","size":"2.2","sweep":"1.6"}]' || '[{"window":"2662x2089","size":"1","sweep":"0.6"},{"window":"1920x1080","size":"1","sweep":"drive"},{"window":"1920x1080","size":"2.2","sweep":"1.6"},{"window":"3840x2160","size":"1.5","sweep":"named"}]') }}
+        include: ${{ fromJSON(inputs.part == 'home' && '[{"window":"2662x2089","size":"1.5","sweep":"0.75"},{"window":"1920x1080","size":"1","sweep":"drive"},{"window":"1920x1080","size":"2.2","sweep":"1"},{"window":"3840x2160","size":"1.5","sweep":"1.3"}]' || inputs.part == 'overflow' && '[{"window":"2662x2089","size":"1","sweep":"0.6"},{"window":"2662x2089","size":"2.2","sweep":"named"},{"window":"1920x1080","size":"1.5","sweep":"0.85"},{"window":"3840x2160","size":"1","sweep":"1.15"},{"window":"3840x2160","size":"2.2","sweep":"1.6"}]' || '[{"window":"2662x2089","size":"1","sweep":"0.6"},{"window":"1920x1080","size":"1","sweep":"drive"},{"window":"1920x1080","size":"2.2","sweep":"1.6"},{"window":"3840x2160","size":"1.5","sweep":"0.85"},{"window":"none","size":"1","sweep":"named"}]') }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -114,7 +114,7 @@ jobs:
       - name: Install Lua 5.1
         if: steps.scope.outputs.layout == 'yes'
         run: sudo apt-get install -y --no-install-recommends lua5.1 || { sudo apt-get update && sudo apt-get install -y --no-install-recommends lua5.1; }
-      # The size sweep (every size a player can pick: tools/layout-check.lua --sizes) is dealt over these four jobs, one part
+      # The size sweep (every size a player can pick: tools/layout-check.lua --sizes) is dealt over these five jobs, one part
       # each (matrix.sweep: a window size, "named" or "drive"); it runs beside the job's own window, at the same time.
       - name: Layout check, window ${{ matrix.window }} at size ${{ matrix.size }}, and the size sweep's part ${{ matrix.sweep }}
         if: steps.scope.outputs.layout == 'yes'
@@ -127,6 +127,7 @@ jobs:
         run: |
           set -o pipefail
           own=(--config "${WINDOW}@${SIZE}")
+          [ "$WINDOW" = none ] && own=() # (the named sizes are two windows by themselves)
           if [ "$EVENT" = "pull_request" ] && [[ "$BRANCH_HEAD" != release/* ]]; then
             if [ "${WINDOW}@${SIZE}" != "1920x1080@1" ] && [ "${WINDOW}@${SIZE}" != "2662x2089@1.5" ]; then
               echo "PR layout diet: skipping ${WINDOW}@${SIZE} (only 1920x1080@1 and 2662x2089@1.5 run on non-release PRs); the size sweep's part ${SWEEP} still runs"
@@ -185,8 +186,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # zhCN walks every screen (a runner of its own); the others walk the usual screens (two or three a runner)
-        batch: ${{ fromJSON(inputs.part == 'home' && '[{"name":"a","locales":"deDE"},{"name":"d","locales":"frFR,esES,esMX"}]' || inputs.part == 'overflow' && '[{"name":"b","locales":"ruRU"},{"name":"c","locales":"zhCN"},{"name":"e","locales":"ptBR,koKR,zhTW"}]' || '[{"name":"a","locales":"deDE,ruRU"},{"name":"c","locales":"zhCN"},{"name":"d","locales":"frFR,esES,esMX"},{"name":"e","locales":"ptBR,koKR,zhTW"}]') }}
+        # zhCN walks every screen (two runners: the normal window; with ends, the slider's two ends); the others walk the usual screens (two or three a runner)
+        batch: ${{ fromJSON(inputs.part == 'home' && '[{"name":"a","locales":"deDE"},{"name":"d","locales":"frFR,esES,esMX"}]' || inputs.part == 'overflow' && '[{"name":"b","locales":"ruRU"},{"name":"c","locales":"zhCN"},{"name":"e","locales":"ptBR,koKR,zhTW"}]' || '[{"name":"a","locales":"deDE,ruRU"},{"name":"c","locales":"zhCN"},{"name":"f","locales":"zhCN","ends":"yes"},{"name":"d","locales":"frFR,esES,esMX"},{"name":"e","locales":"ptBR,koKR,zhTW"}]') }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -221,7 +222,7 @@ jobs:
         if: steps.scope.outputs.run == 'yes'
         run: sudo apt-get install -y --no-install-recommends lua5.1 || { sudo apt-get update && sudo apt-get install -y --no-install-recommends lua5.1; }
       - name: Layout check, languages batch ${{ matrix.batch.name }} (${{ matrix.batch.locales }})
-        if: steps.scope.outputs.run == 'yes'
+        if: steps.scope.outputs.run == 'yes' && !matrix.batch.ends
         env:
           WUBER_NOW_FITS_WARN: ${{ (inputs.event == 'pull_request' && !startsWith(inputs.head_ref, 'release/')) && '1' || '' }}
         run: |
@@ -237,16 +238,18 @@ jobs:
           EVENT: ${{ inputs.event }}
           BRANCH_HEAD: ${{ inputs.head_ref }}
           LOCALES: ${{ matrix.batch.locales }}
+          ENDS: ${{ matrix.batch.ends }}
         run: |
           set -o pipefail
           log="tests/out/layout-languages-${{ matrix.batch.name }}.log"
-          lua5.1 tools/layout-check.lua --sizes 0.6,0.75,0.85,1,1.15,1.3,1.6 --languages-only --locales "$LOCALES" --few-screens --jobs 4 2>&1 | tee -a "$log"
-          case "$LOCALES" in
-            zhCN)
-              if [ "$EVENT" != "pull_request" ] || [[ "$BRANCH_HEAD" == release/* ]]; then
-                lua5.1 tools/layout-check.lua --sizes 0.6,1.6 --languages-only --locales "$LOCALES" --jobs 2 2>&1 | tee -a "$log"
-              fi ;;
-          esac
+          if [ "$ENDS" = yes ]; then
+            if [ "$EVENT" != "pull_request" ] || [[ "$BRANCH_HEAD" == release/* ]]; then
+              mkdir -p tests/out
+              lua5.1 tools/layout-check.lua --sizes 0.6,1.6 --languages-only --locales "$LOCALES" --jobs 2 2>&1 | tee -a "$log"
+            fi
+          else
+            lua5.1 tools/layout-check.lua --sizes 0.6,0.75,0.85,1,1.15,1.3,1.6 --languages-only --locales "$LOCALES" --few-screens --jobs 4 2>&1 | tee -a "$log"
+          fi
       - name: Failing language lines
         if: always() && steps.scope.outputs.run == 'yes'
         run: |
