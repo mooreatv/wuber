@@ -53,7 +53,7 @@ Wuber = W -- the one global (also read by tests and by /dump)
 -- Internal builds say "a.b.c-dev" (PLAN-2.3.2 release rule): the update notice's strict a.b.c
 -- parse ignores it, every version gate (W.VerAtLeast) reads it as a.b.c. Only the CurseForge build
 -- says the plain number.
-W.VERSION = "5.1.1"
+W.VERSION = "5.1.2"
 -- This fork's name, for the screen only (never translated). The folder, the saved data, the channel and every message
 -- still say Wuber, so that both kinds of copies find each other.
 W.EDITION = "Reborn" -- (the splash says it under the logo, which reads Wuber Summons)

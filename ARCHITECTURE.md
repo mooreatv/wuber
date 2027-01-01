@@ -80,10 +80,10 @@ not the folder.
 | `Wuber/UI/Rider/` | 17 | 15584 |
 | `Wuber/UI/Settings/` | 5 | 6861 |
 | `Wuber/UI/Map/` | 4 | 2979 |
-| `Wuber/Drive/` | 30 | 33127 |
+| `Wuber/Drive/` | 30 | 33137 |
 | `Wuber/UI/Driver/` | 19 | 21989 |
 | `Wuber/Features/BagMarks/` | 2 | 74 |
-| total | 191 | 217300 |
+| total | 191 | 217310 |
 
 ### Features
 
@@ -1160,11 +1160,11 @@ event, `login` = `W.OnLogin`, `fires X` = `W.Fire`, `sets A.b` = fills a hook sl
 - Test: `tests/ui/map/map_test.lua` (not written yet); standalone: no
 
 #### 134. Drive.Core
-`Wuber/Drive/Core.lua`, 1714 lines. Driver engine core (was Drive_Core.lua).
+`Wuber/Drive/Core.lua`, 1724 lines. Driver engine core (was Drive_Core.lua).
 
 - API: W.Drive, DR.SHARD_ITEM, DR.RITUAL_ID, DR.RITUAL_NAME, DR.MACRO_MAX, DR.TEXT_MAX, DR.customers, DR.units, DR.peers, DR.apps, DR.session, DR.ignored, DR.helpers, DR.comm, DR.KEYWORDS, DR.OPT_DEFAULTS, DR.OPT_LATE, DR.Opt, DR.CHAR_KEYS, DR.CleanOpt, DR.InitDB, DR.opts, DR.char, DR.CharOnce, DR.Changed, DR.Alert, DR.PUBLIC_POPUP, DR.PUBLIC_WARNING, DR.SetAutoPublic, DR.PlacePublicWarning, DR.RestorePublicWarning, DR.QuestionFront, DR.QuestionBack (a question in the game's pop-up, in front of Wuber's window), DR.Lock, DR.Class, DR.IsWarlock, DR.InCrew, DR.Role, DR.Active, DR.SetRunner, DR.IsRunner, DR.CaptainKey, DR.Captain, DR.IsCaptain, DR.CrewEntry, DR.IsCrewKey, DR.IsCrew, DR.TrustKey, DR.SteerKey (whose word changes settings and the block list: my own windows and my captain), DR.SteerRefused, DR.GoldKey (whose word counts about what a ride costs), DR.NoWarlock (the game shows another class), DR.IsBellKey, DR.Crew, DR.SetCrewMember, DR.DropCrewMember, DR.AddPlainHelper, DR.AddPlainSummoner, DR.CREW_MAX, DR.SummonerHasApp, DR.InRaid, DR.InGroup, DR.GroupSize, DR.IsLeader, DR.IsLeaderKey, DR.Roster, DR.Visible, DR.SameMap, DR.Here, DR.Online, DR.Dead, DR.UnitClassKey, DR.Shards, DR.Ritual, DR.CantSummon, DR.RITUAL_LEVEL, DR.RitualCooldown, DR.Dest, DR.MaxGroup, DR.FinishedInGroup, DR.FreeSeats, DR.MergeRetired, DR.ImportRR, DR.Snapshot, DR.stayUntil, DR.IsStaying, DR.ClearStay, DR.ExpiredStayCrew, DR.ApplyStay, DR.RestoreQueue, DR.on
 - Uses: (none); Later: UI.Kit (StrataRank), Drive.Service (DR.SetOpt, DR.WhoShown, DR.RecentPaidSave/Load with the queue snapshot), Drive.Book (DR.BookOwn)
-- Events: listens On PLAYER_LOGOUT, SPELLS_CHANGED, login; fires DRIVE, DRIVE_ALERT, DRIVE_CREW, DRIVE_REMOVED
+- Events: listens On PLAYER_LOGOUT, PLAYER_LEAVING_WORLD, PLAYER_ENTERING_WORLD, SPELLS_CHANGED, login; fires DRIVE, DRIVE_ALERT, DRIVE_CREW, DRIVE_REMOVED
 - Test: `tests/drive/core_test.lua` (not written yet); standalone: no
 
 #### 135. Drive.Places
