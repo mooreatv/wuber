@@ -63,17 +63,11 @@ Use Lua 5.1, not LuaJIT (it changes table order and random numbers, so tests dif
 - **Shell rule:** never write long nested-quote PowerShell inside a bash command. Put it in a `.ps1` or `.py` file and run that.
 
 ## Testing gate
-The heavy work runs on GitHub, not on your PC. This holds for every contributor and tool.
-- **Before a pull request** run `bash tools/pr-checks.sh .` in your worktree (`--private <patterns file>` adds the private scrub list). It picks the gate itself and says which on its first line. Never pass `--mode`.
-- **LIGHT gate**, for every ordinary pull request, a change under `Wuber/` too: check.lua, only the tests the changed files reach, and the scrub check with both lists. It must PASS. Aim: under 2 minutes.
-- **SMALL change** (docs, release text, `lab/`, a new test file in an existing `tests/` folder, tools that are not gate or CI machinery; `tools/pr-scope.lua` decides): the scrub check only, plus the click ratchet when it adds a test. This file, `CLAUDE.md`, `GEMINI.md` and `CONTRIBUTING.md` are not small.
-- **One local gate at a time** on one PC.
-- **Never run the full suite (`--suite`, `--wide`, `tools/suite-par.sh`), the whole layout check or the languages pass locally unless the maintainer asks.**
-- **The hosted checks are the proof** and are required to merge (`all-checks`): the full suite, the layout check at three screen sizes and the nine languages, as far as the change needs them. When one fails, fix it and run only the failing test or screen locally. A red main is fixed first, before anything else is merged.
-- **A long branch** collects pull requests before main (`tools/long-branches.txt`, now `claude/300-base`). A branch made from it is compared with it and its pull request goes into it; the tools find that out themselves. The hosted checks then run the test files the change can touch and always the safety tests (`tools/affected/README.md`).
-- **Never take a line out of `tests/safety-tests.txt`** or lower its number to make a check pass: `tools/safety-list-check.py` fails for it, here and hosted, unless the maintainer put the label `fewer-safety-tests` on the pull request.
-- **Paste the summary line** into the pull request description, as a line of its own: `pr-checks: mode=light ... => PASS ...` or `pr-checks: PASS (small change: scrub only)`. Never open a pull request with a `FAIL` line or blame `main` in it: fix it or wait.
-- `tools/pr-gate-check.py` (hosted) reads that line and recomputes the scope; a false `small change` claim fails. A pull request of docs or release text only can carry the label `no-gate`; Dependabot is skipped.
+- **Before a pull request** run `bash tools/pr-checks.sh .` in your worktree (`--private <patterns file>` adds the private scrub list). It picks the gate itself: check.lua, only the tests the changed files reach, and the scrub check. It must PASS.
+- **The hosted checks on a pull request are light too** (`.github/workflows/ci.yml`, a few minutes): the scrub check, check.lua, the screen files' marks and the tests of the changed files. When one fails, fix it before merging.
+- **The full suite, the layout check and the languages run only by hand**: before a release, or after a change that reaches far (the wire format, saved data, secure buttons). `gh workflow run ci.yml --repo mooreatv/wuber --ref <branch>`, or the button in Actions.
+- **Never run the full suite or the whole layout check locally unless the maintainer asks.** One local gate at a time on one PC.
+- **Do not take a line out of `tests/safety-tests.txt`** or lower its number without the maintainer's yes.
 
 ## Releases
 - Changes reach main through normal pull requests. There is no release branch.

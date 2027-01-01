@@ -3,7 +3,7 @@
 A release is a version tag. Push one only after the maintainer's yes.
 
 1. In a pull request, set the version in `Wuber/Wuber.toc` (`## Version`) and `Wuber/Core/Base.lua` (`W.VERSION`): the same plain number, without a `v`. Players' copies compare it, so it is written in the files and not filled in by the packager. Regenerate `ARCHITECTURE.md` (`lua5.1 tools/map.lua --write`) and `docs/localisation/KEYS.md` (`lua5.1 tools/i18n/i18n.lua keysmd`) if the code changed.
-2. Check: `lua5.1 tools/check.lua`, the suite (`WUBER_LUA=lua5.1 bash tools/suite-par.sh .`), `lua5.1 tools/layout-check.lua`, and `python scrub-check.py . --patterns scrub-patterns.public.txt` with 0 hits. Try the build in the game.
+2. Run the full checks on that branch: `gh workflow run ci.yml --repo mooreatv/wuber --ref <branch>` (or the button in Actions). Try the build in the game.
 3. Merge, then tag main with an annotated tag and push it:
 
        git tag -a v<x.y.z> -m "v<x.y.z>" origin/main
@@ -29,4 +29,4 @@ The zip holds the folder `Wuber/` only. These stay in the repository and never g
 A new file or folder at the top of the repository goes in the `ignore` list of `pkgmeta.yaml`.
 
 ## The original author's way
-Not used here: `tools/release.sh`, `tools/release.ps1`, `tools/release-warm.py`, `tools/release-body.py`, `release/CHANGELOG-*.md`, `docs/release-notes-*.md` and the workflow `addon-hosts` (by hand only now, so that nothing is uploaded twice).
+Not used here: `tools/release.sh`, `tools/release.ps1`, `tools/release-warm.py`, `tools/release-body.py`, `release/CHANGELOG-*.md` and `docs/release-notes-*.md`. The original's workflows for Discord, the website, the nightly run and the uploads are gone.

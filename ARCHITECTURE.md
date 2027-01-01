@@ -76,7 +76,7 @@ not the folder.
 | `Wuber/Theme/Skins/` | 10 | 1145 |
 | `Wuber/FX/` | 4 | 7025 |
 | `Wuber/FX/Living/` | 2 | 5600 |
-| `Wuber/UI/` | 25 | 20421 |
+| `Wuber/UI/` | 25 | 20422 |
 | `Wuber/UI/Rider/` | 17 | 16076 |
 | `Wuber/UI/Settings/` | 5 | 6891 |
 | `Wuber/UI/Map/` | 4 | 2979 |
@@ -87,7 +87,7 @@ not the folder.
 | `Wuber/Stow/` | 6 | 1005 |
 | `Wuber/UI/Stow/` | 3 | 1827 |
 | `Wuber/Features/BagMarks/` | 2 | 78 |
-| total | 217 | 231871 |
+| total | 217 | 231872 |
 
 ### Features
 
@@ -1004,7 +1004,7 @@ event, `login` = `W.OnLogin`, `fires X` = `W.Fire`, `sets A.b` = fills a hook sl
 - Test: `tests/ui/share_test.lua`; standalone: no
 
 #### 114. UI.Minimap
-`Wuber/UI/Minimap.lua`, 610 lines. The minimap button (UI.FlashMinimap, UI.RefreshMinimap, UI.MayPause).
+`Wuber/UI/Minimap.lua`, 611 lines. The minimap button (UI.FlashMinimap, UI.RefreshMinimap, UI.MayPause).
 
 - API: UI.MayPause, UI.FlashMinimap, UI.RefreshMinimap, UI.PlaceMinimap
 - Uses: UI.Kit; Later: UI.Driver.Demand (ridersLooking, ridersLookingTipLine, run time), UI.Window (syncDriveTabMark, run time)

@@ -18,7 +18,7 @@ You need Lua 5.1 (not LuaJIT), Python 3, and Git Bash on Windows. Run from the r
 
 On Windows, see "Set up on Windows" in `AGENTS.md` (Lua 5.1 binaries, `WUBER_LUA`, and running `tools/suite-par.sh` in Git Bash, not WSL's bash).
 
-Run `tools/check.lua` after every change and a filtered `tests/run.lua` while you work. Before you open a pull request, `bash tools/pr-checks.sh .` runs the light local gate (check.lua, the tests of the files you changed, the scrub check; a small change runs the scrub check only; see `AGENTS.md`, "Testing gate"). The hosted checks run the full suite, the layout check and the languages on every pull request, and if main goes red, fixing it comes before anything else is merged.
+Run `tools/check.lua` after every change and a filtered `tests/run.lua` while you work. Before you open a pull request, `bash tools/pr-checks.sh .` runs the light local gate (check.lua, the tests of the files you changed, the scrub check; a small change runs the scrub check only; see `AGENTS.md`, "Testing gate"). The hosted checks do the same on every pull request; the full suite, the layout check and the languages run by hand before a release.
 
 ## How to work
 - Issues are the work list. One issue per pull request.

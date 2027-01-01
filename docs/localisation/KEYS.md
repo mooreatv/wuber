@@ -1352,23 +1352,23 @@ word comes from the client instead.
 | Shared with your guild | UI/Share.lua:201 | label |  |  |  |
 | Shared with your party | UI/Share.lua:201 | label |  |  | glossary: party |
 | Shared with your raid | UI/Share.lua:201 | label |  |  | glossary: raid |
-| %d+ riders asked for a summon in the last 10 minutes | UI/Minimap.lua:101 (+3) | plural | d |  | glossary: rider, summon |
-| %d rider asked for a summon in the last 10 minutes | UI/Minimap.lua:102 (+1) | plural | d |  | glossary: rider, summon |
-| %d riders asked for a summon in the last 10 minutes | UI/Minimap.lua:102 (+1) | plural | d |  | glossary: rider, summon |
-| %d+ Wuber players checked for drivers | UI/Minimap.lua:105 (+5) | plural | d |  | glossary: driver |
-| %d Wuber player checked for drivers | UI/Minimap.lua:106 (+2) | plural | d |  | glossary: driver |
-| %d Wuber players checked for drivers | UI/Minimap.lua:106 (+2) | plural | d |  | glossary: driver |
-| No driver open. Seen earlier: %s. | UI/Minimap.lua:160 | format | s |  | glossary: driver |
-| %d driver open now | UI/Minimap.lua:166 | plural | d |  | glossary: driver |
-| %d drivers open now | UI/Minimap.lua:166 | plural | d |  | glossary: driver |
-| Your ride: %s to %s | UI/Minimap.lua:171 | format | s s |  | glossary: ride |
-| Left-click: open or close. Drag: move. | UI/Minimap.lua:179 | sentence |  |  |  |
-| Right-click: sell summons with Wuber | UI/Minimap.lua:181 | sentence |  |  | glossary: summon |
-| Left-click: open or close. Right-click: your driver console. Shift-right-click: pause or resume driving. Drag: move. | UI/Minimap.lua:186 | sentence |  |  | glossary: driver |
-| Left-click: open or close. Right-click: your driver console. Drag: move. | UI/Minimap.lua:188 | sentence |  |  | glossary: driver |
-| Paused: no new invites | UI/Minimap.lua:206 | label |  |  |  |
-| Resumed: inviting riders again | UI/Minimap.lua:206 | sentence |  |  | glossary: rider |
-| Driving isn't available here | UI/Minimap.lua:207 (+1) | sentence |  |  |  |
+| %d+ riders asked for a summon in the last 10 minutes | UI/Minimap.lua:102 (+3) | plural | d |  | glossary: rider, summon |
+| %d rider asked for a summon in the last 10 minutes | UI/Minimap.lua:103 (+1) | plural | d |  | glossary: rider, summon |
+| %d riders asked for a summon in the last 10 minutes | UI/Minimap.lua:103 (+1) | plural | d |  | glossary: rider, summon |
+| %d+ Wuber players checked for drivers | UI/Minimap.lua:106 (+5) | plural | d |  | glossary: driver |
+| %d Wuber player checked for drivers | UI/Minimap.lua:107 (+2) | plural | d |  | glossary: driver |
+| %d Wuber players checked for drivers | UI/Minimap.lua:107 (+2) | plural | d |  | glossary: driver |
+| No driver open. Seen earlier: %s. | UI/Minimap.lua:161 | format | s |  | glossary: driver |
+| %d driver open now | UI/Minimap.lua:167 | plural | d |  | glossary: driver |
+| %d drivers open now | UI/Minimap.lua:167 | plural | d |  | glossary: driver |
+| Your ride: %s to %s | UI/Minimap.lua:172 | format | s s |  | glossary: ride |
+| Left-click: open or close. Drag: move. | UI/Minimap.lua:180 | sentence |  |  |  |
+| Right-click: sell summons with Wuber | UI/Minimap.lua:182 | sentence |  |  | glossary: summon |
+| Left-click: open or close. Right-click: your driver console. Shift-right-click: pause or resume driving. Drag: move. | UI/Minimap.lua:187 | sentence |  |  | glossary: driver |
+| Left-click: open or close. Right-click: your driver console. Drag: move. | UI/Minimap.lua:189 | sentence |  |  | glossary: driver |
+| Paused: no new invites | UI/Minimap.lua:207 | label |  |  |  |
+| Resumed: inviting riders again | UI/Minimap.lua:207 | sentence |  |  | glossary: rider |
+| Driving isn't available here | UI/Minimap.lua:208 (+1) | sentence |  |  |  |
 | Time saved | UI/Rider/Trips.lua:106 (+4) | label |  |  |  |
 | %s across %s | UI/Rider/Trips.lua:107 | format | s s |  |  |
 | %s place | UI/Rider/Trips.lua:107 (+1) | plural | s |  |  |
