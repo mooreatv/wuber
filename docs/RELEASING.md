@@ -1,4 +1,4 @@
-# Releasing Wuber Reborn
+# Releasing Wuber Summons Reborn
 
 A release is a version tag. Push one only after the maintainer's yes.
 

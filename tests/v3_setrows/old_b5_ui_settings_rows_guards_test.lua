@@ -67,7 +67,7 @@ test("mutation b5 settings rows: about footer updates when NEWER_VERSION fires",
 	d.W.NewerVersion = function() return "9.9.9" end
 	d.W.Fire("NEWER_VERSION")
 	local txt = d.W.UI.settings.about and d.W.UI.settings.about:GetText() or ""
-	ok(txt:find("Wuber Reborn " .. tostring(d.W.VERSION), 1, true) ~= nil, "about footer shows current version")
+	ok(txt:find("Wuber Summons Reborn " .. tostring(d.W.VERSION), 1, true) ~= nil, "about footer shows current version")
 	ok(txt:find("Wuber 9.9.9 is out", 1, true) ~= nil, "about footer shows newer version")
 	d.W.NewerVersion = origNewer
 	T.clean(w)

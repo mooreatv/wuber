@@ -56,10 +56,10 @@ Wuber = W -- the one global (also read by tests and by /dump)
 W.VERSION = "5.0.0"
 -- This fork's name, for the screen only (never translated). The folder, the saved data, the channel and every message
 -- still say Wuber, so that both kinds of copies find each other.
-W.EDITION = "Reborn"
-W.FULL_NAME = "Wuber " .. W.EDITION
--- the version as the screen says it after "Wuber ": "Reborn 5.0.0"
-function W.ShownVersion() return W.EDITION .. " " .. tostring(W.VERSION or "") end
+W.EDITION = "Reborn" -- (the splash says it under the logo, which reads Wuber Summons)
+W.FULL_NAME = "Wuber Summons " .. W.EDITION
+-- the version as the screen says it after "Wuber ": "Summons Reborn 5.0.0"
+function W.ShownVersion() return "Summons " .. W.EDITION .. " " .. tostring(W.VERSION or "") end
 -- A TEST install (the build the maintainer looks at in the game before it is published) is marked by one toc line,
 -- "## X-Wuber-Test-Build: 1", that tools/test-build.py writes into the installed Wuber.toc only; the published zip
 -- never has it (tools/make_release_zip.py refuses one that does). W.VERSION stays the plain number, because Leylines

@@ -1,5 +1,5 @@
 ## Interface: 16001
-## Title: Wuber Reborn
+## Title: Wuber Summons Reborn
 ## Notes: A cleaned-up fork of Anita Lift's Wuber: no character gets special treatment. Call a summon like a ride: see which Warlocks are online, where they are and their price, and request one with a click. Warlocks can drive too.
 ## Author: Anita Lift
 ## X-License: GPL-3.0-only

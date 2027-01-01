@@ -1,8 +1,8 @@
-# Wuber Reborn
+# Wuber Summons Reborn
 
 A cleaned-up fork of Anita Lift's Wuber 4.2.0: no character gets special treatment. It works with the original: same folder, settings and channel.
 
-**[Get Wuber Reborn on CurseForge](https://www.curseforge.com/wow/addons/wuber-summons)** · [Code](https://github.com/mooreatv/wuber)
+**[Get Wuber Summons Reborn on CurseForge](https://www.curseforge.com/wow/addons/wuber-summons)** · [Code](https://github.com/mooreatv/wuber)
 
 **Summoning Portals, Food & Water Delivery.** Warlock summon service and summoning portals, plus Mage conjured food and water delivery, in WoW Forever: book in one click.
 

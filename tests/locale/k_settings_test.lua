@@ -71,7 +71,7 @@ test("locale k settings: the home's lines and the footer read the client's langu
 	eq(Find.summary("map"), "[de] Map pins [de] on · minimap [de] on", "Map pins and minimap, with the on/off words")
 	local pct = Find.summary("window"):match("^%[de%] Size (%d+)%%")
 	ok(pct ~= nil, "the window line reads [de] Size N% (" .. Find.summary("window") .. ")")
-	eq(Rows.aboutText(), "[de] Wuber Reborn " .. tostring(r.W.VERSION or "") .. " · summons on demand · wuber.io\n/wuber opens this app."
+	eq(Rows.aboutText(), "[de] Wuber Summons Reborn " .. tostring(r.W.VERSION or "") .. " · summons on demand · wuber.io\n/wuber opens this app."
 		.. "\n[de] A cleaned-up fork of Anita Lift's Wuber: no character gets special treatment.",
 		"the footer has the version filled in and says whose fork this is")
 	T.clean(w)
@@ -127,7 +127,7 @@ test("locale k settings: an English client reads the same English words on the s
 	ok(shows(r, "Settings") and shows(r, "Riding"), "title and section")
 	eq(Find.summary("map"), "Map pins on · minimap on", "Map pins and minimap")
 	ok(Find.summary("window"):find("^Size %d+%%$") or Find.summary("window"):find("^Size %d+%% · wide pages "), "the window line")
-	eq(Rows.aboutText(), "Wuber Reborn " .. tostring(r.W.VERSION or "") .. " · summons on demand · wuber.io\n/wuber opens this app."
+	eq(Rows.aboutText(), "Wuber Summons Reborn " .. tostring(r.W.VERSION or "") .. " · summons on demand · wuber.io\n/wuber opens this app."
 		.. "\nA cleaned-up fork of Anita Lift's Wuber: no character gets special treatment.", "the footer")
 	Rows.resetDone(2, function() end, "same")
 	Rows.resetDone(1, function() end, "same")

@@ -368,7 +368,7 @@ test("d4 d: the tips built by hand (minimap button, big button) are the same car
 	S[mini].scripts.OnEnter(mini)
 	local card = env.WuberTip
 	ok(card and H.visible(card), "the minimap button's tip is the card")
-	eq(card.title:GetText(), "Wuber Reborn", "its title")
+	eq(card.title:GetText(), "Wuber Summons Reborn", "its title")
 	ok(tostring(card.lines[1]:GetText()):find("open now", 1, true), "its first line: drivers open now")
 	local last
 	for _, fs in ipairs(card.lines) do if fs:IsShown() then last = fs:GetText() end end
