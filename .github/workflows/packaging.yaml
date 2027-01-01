@@ -1,0 +1,32 @@
+# Builds the zip and releases it on GitHub and CurseForge when a version tag is pushed.
+name: Package and release
+
+on:
+  push:
+    tags:
+      - 'v[0-9]*'
+
+permissions:
+  contents: write # creates the GitHub release
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      CF_API_KEY: ${{ secrets.CF_API_KEY }}
+      GITHUB_OAUTH: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - name: Clone project
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the whole history, for the automatic changelog
+
+      # the version is written in two files (players' copies compare it): the tag must say the same
+      - name: Check the version
+        run: |
+          v="${GITHUB_REF_NAME#v}"
+          grep -qxF "## Version: $v" <(tr -d '\r' < Wuber/Wuber.toc) || { echo "::error::Wuber/Wuber.toc does not say $v"; exit 1; }
+          grep -qxF "W.VERSION = \"$v\"" <(tr -d '\r' < Wuber/Core/Base.lua) || { echo "::error::Wuber/Core/Base.lua does not say $v"; exit 1; }
+
+      - name: Package and release
+        uses: BigWigsMods/packager@v2

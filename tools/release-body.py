@@ -15,7 +15,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RULE = re.compile(r"^\s{0,3}---+\s*$")
-DOWNLOAD_URL = "https://www.curseforge.com/wow/addons/wuber"
+DOWNLOAD_URL = "https://www.curseforge.com/projects/1925819"
 DOWNLOAD_LINE = "[Get Wuber on CurseForge](%s)" % DOWNLOAD_URL
 
 

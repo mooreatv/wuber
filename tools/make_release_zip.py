@@ -330,7 +330,7 @@ def main():
         if "Wuber/Core/Base.lua" in names else None
     if base != ver:
         fail("Wuber/Core/Base.lua says W.VERSION %s, the TOC %s" % (base, ver))
-    if not re.search(r"^## X-Curse-Project-ID: *1813140\s*$", toc, re.M):
+    if not re.search(r"^## X-Curse-Project-ID: *1925819\s*$", toc, re.M):
         fail("X-Curse-Project-ID missing")
     # the one-line marker of a test install (tools/test-build.py) must never be published
     if re.search(r"^## *X-Wuber-Test-Build:", toc, re.M):

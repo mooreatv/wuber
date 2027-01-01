@@ -2,9 +2,9 @@
 
 A cleaned-up fork of Anita Lift's Wuber 4.2.0: no character gets special treatment. It works with the original: same folder, settings and channel.
 
-Code: <https://github.com/mooreatv/wuber>. The links below are the original's.
+**[Get Wuber Reborn on CurseForge](https://www.curseforge.com/projects/1925819)** · [Code](https://github.com/mooreatv/wuber)
 
-**[Get Wuber on CurseForge](https://www.curseforge.com/wow/addons/wuber)** · [Website](https://wuber.io/) · [Watch live](https://www.youtube.com/@WuberAddon/live) · [Support on Ko-fi](https://ko-fi.com/wuber)
+The original: [Website](https://wuber.io/) · [Watch live](https://www.youtube.com/@WuberAddon/live) · [Support on Ko-fi](https://ko-fi.com/wuber)
 
 **Wuber - Summoning Portals, Food & Water Delivery.** Warlock summon service and summoning portals, plus Mage conjured food and water delivery, in WoW Forever: book in one click.
 
@@ -20,7 +20,7 @@ In game, type `/wuber` (or `/ride`) to open Wuber. Useful subcommands: `/wuber a
 In Settings under Window, the `Theme` control switches the Wuber window live without `/reload` (`Classic`, `Daylight`, `Night`, `Fel`).
 
 ## Install
-1. Get the latest version from [Wuber on CurseForge](https://www.curseforge.com/wow/addons/wuber) (or download the release zip from this repository's Releases when it has one).
+1. Get the latest version from [Wuber on CurseForge](https://www.curseforge.com/projects/1925819) (or download the release zip from this repository's Releases when it has one).
 2. Unzip so that the folder `Wuber` sits inside your game's `Interface\AddOns` folder.
 3. Start the game, tick Wuber on the AddOns list and type `/wuber`.
 

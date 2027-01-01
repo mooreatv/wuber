@@ -1,3 +1,4 @@
+# BY HAND ONLY: .github/workflows/packaging.yaml releases every pushed version tag; this one is for sending an older release again.
 # Uploads each published GitHub release's own zip to the addon sites: CurseForge, Wago Addons and WoWInterface (tools/upload-hosts.py).
 # SWITCHED OFF until the maintainer sets a site up: a site whose token secret (or project id) is missing is skipped with one line, so
 # with no secrets this workflow uploads nothing and still passes. Turning a site on = adding its secret; turning it off = deleting it.
@@ -8,12 +9,10 @@
 # What is sent: the release asset Wuber-<x.y.z>.zip byte for byte (built by tools/release.sh from the tag; never rebuilt here), and as
 # changelog docs/release-notes-<x.y.z>.md from the tag (below its "---" line: the CurseForge changelog text), else the release's own text.
 # A pre-release goes to CurseForge and Wago as beta and is not sent to WoWInterface (no beta channel there).
-# Runs on: a release being published (only the maintainer publishes), and by hand (Actions > addon-hosts > Run workflow) for one tag,
+# Runs by hand only (Actions > addon-hosts > Run workflow) for one tag,
 # a DRY RUN by default (every check and version look-up, nothing sent). It never runs on a pull request, so no fork reaches the tokens.
 name: addon-hosts
 on:
-  release:
-    types: [published]
   workflow_dispatch:
     inputs:
       tag:

@@ -11,7 +11,7 @@
 | [PLAYER-GUIDE.md](PLAYER-GUIDE.md) | The player guide for Wuber 2.4.3: install, riding, driving, settings, commands, troubleshooting |
 | [RUNNING-TESTS.md](RUNNING-TESTS.md) | How to run the checks |
 | [RELOAD-PROOF.md](RELOAD-PROOF.md) | What happens to a ride when a player updates and types `/reload`: what is proven, and what only the real game can show |
-| [RELEASING.md](RELEASING.md) | The release checklist: tag, zip, changelog, what is not shipped |
+| [RELEASING.md](RELEASING.md) | How a release is made: a version tag, and what is not shipped |
 | [curseforge-page.md](curseforge-page.md) | The CurseForge page text |
 | [KNOWN-BUGS.md](KNOWN-BUGS.md) | Known bugs and where they are pinned by tests |
 | [POLITE-SENDING.md](POLITE-SENDING.md) | How Wuber paces what it sends |

@@ -73,14 +73,15 @@ The heavy work runs on GitHub, not on your PC. This holds for every contributor 
 - **A long branch** collects pull requests before main (`tools/long-branches.txt`, now `claude/300-base`). A branch made from it is compared with it and its pull request goes into it; the tools find that out themselves. The hosted checks then run the test files the change can touch and always the safety tests (`tools/affected/README.md`).
 - **Never take a line out of `tests/safety-tests.txt`** or lower its number to make a check pass: `tools/safety-list-check.py` fails for it, here and hosted, unless the maintainer put the label `fewer-safety-tests` on the pull request.
 - **Paste the summary line** into the pull request description, as a line of its own: `pr-checks: mode=light ... => PASS ...` or `pr-checks: PASS (small change: scrub only)`. Never open a pull request with a `FAIL` line or blame `main` in it: fix it or wait.
-- `tools/pr-gate-check.py` (hosted) reads that line and recomputes the scope; a false `small change` claim fails. A release pull request carries the `release-gate:` line that `tools/release.sh` writes. A pull request of docs or release text only can carry the label `no-gate`; Dependabot is skipped.
+- `tools/pr-gate-check.py` (hosted) reads that line and recomputes the scope; a false `small change` claim fails. A pull request of docs or release text only can carry the label `no-gate`; Dependabot is skipped.
 
 ## Releases
-- One branch per release, `release/<x.y.z>`, made from main. Every fix for it is its own commit there (no pull request per fix), checked with the light gate only.
-- When the branch is done: `bash tools/release.sh <x.y.z>` (PowerShell: `tools/release.ps1`). It commits the version first, pushes once, opens the release pull request, waits for the hosted checks on that commit (the proof), and only then builds the zip and texts from it. It stops on any failure, a review that says `Verdict: hold`, or an open pull request into the branch. `--local-wide` only when the maintainer asks or GitHub is down. It never merges, tags or releases.
-- **Preview yes first.** A release plan lists every change to looks or words and the steps that wait on it. Ask for the maintainer's yes before the first of those steps is built; until then build only what does not need it. Ask for the next release's preview while this one is in its release test.
-- Only after the maintainer's yes: `bash tools/release.sh <x.y.z> --ship` merges with a merge commit (never a bypass), checks that main has exactly the tested tree, tags it and builds the zip from it. Players never get a zip built from a commit that is not on main.
-- The other steps: `docs/RELEASING.md` and the workflow skill, section 6.
+- Changes reach main through normal pull requests. There is no release branch.
+- A release is a version tag: set the version in `Wuber/Wuber.toc` and `Wuber/Core/Base.lua` in a pull request, merge it, then push an annotated tag `v<x.y.z>` on main. `.github/workflows/packaging.yaml` (BigWigsMods/packager, `pkgmeta.yaml`) builds the zip, makes the GitHub release and uploads it to CurseForge. Never build or upload a zip by hand.
+- Merge and tag only after the maintainer's yes.
+- The changelog is the list of commits since the last tag, so write commit subjects that a player can read.
+- A new file or folder at the top of the repository goes in the `ignore` list of `pkgmeta.yaml`, unless it must ship.
+- The steps: `docs/RELEASING.md`. `tools/release.sh` and the tools it calls are the original author's way and are not used here.
 
 ## Everything public is for players only
 Players read every Discord post or edit (bot, webhook, release feed, pinned and welcome posts), the GitHub release notes, the website and the store page.

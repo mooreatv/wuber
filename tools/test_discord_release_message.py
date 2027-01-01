@@ -40,7 +40,7 @@ class Post(unittest.TestCase):
     def check_post(self, text, ver):
         self.assertNotIn("Paste", text)
         body, _, last = text.rpartition("\n\n")
-        self.assertEqual(last, "Get Wuber on CurseForge: <https://www.curseforge.com/wow/addons/wuber>")
+        self.assertEqual(last, "Get Wuber on CurseForge: <https://www.curseforge.com/projects/1925819>")
         self.assertNotIn("CurseForge", body, "the CurseForge words are only in the last line")
         text = body
         self.assertIsNone(HEADING_THEN_CUT.search(text), "a heading followed by a cut mark")
@@ -82,7 +82,7 @@ class Post(unittest.TestCase):
             long_ += "### Section %d\n\n" % s + "".join("* **Point %d of section %d with a long lead-in to fill the post up:** text.\n" % (b, s) for b in range(6)) + "\n"
         text = D.build("Wuber 9.9.9", url("9.9.9"), long_)
         self.assertLessEqual(len(text), D.LIMIT)
-        self.assertTrue(text.endswith("Get Wuber on CurseForge: <https://www.curseforge.com/wow/addons/wuber>"))
+        self.assertTrue(text.endswith("Get Wuber on CurseForge: <https://www.curseforge.com/projects/1925819>"))
         self.assertIn("Download and full notes: <%s>" % url("9.9.9"), text)
         self.assertIsNone(HEADING_THEN_CUT.search(text))
         blocks = text.split("\n\n")
@@ -182,7 +182,7 @@ class Body(unittest.TestCase):
 
     def test_download_link_is_last_and_never_doubled(self):
         once = B.with_download_link("Notes.\n")
-        self.assertEqual(once, "Notes.\n\n[Get Wuber on CurseForge](https://www.curseforge.com/wow/addons/wuber)\n")
+        self.assertEqual(once, "Notes.\n\n[Get Wuber on CurseForge](https://www.curseforge.com/projects/1925819)\n")
         self.assertEqual(B.with_download_link(once), once)
 
     def test_no_rule_line_keeps_everything(self):
@@ -193,7 +193,7 @@ class Body(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stderr)
         out = r.stdout.decode("utf-8").replace("\r\n", "\n")
         self.assertEqual(out, B.with_download_link(B.player_part(notes("2.5.3"))))
-        self.assertTrue(out.rstrip().endswith("(https://www.curseforge.com/wow/addons/wuber)"))
+        self.assertTrue(out.rstrip().endswith("(https://www.curseforge.com/projects/1925819)"))
         f = os.path.join(tempfile.mkdtemp(), "body.md")
         r = subprocess.run([sys.executable, os.path.join(HERE, "release-body.py"), "--file",
                             os.path.join(ROOT, "docs", "release-notes-2.5.2.md"), "--out", f], capture_output=True, text=True)

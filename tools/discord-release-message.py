@@ -20,7 +20,7 @@ import json
 import re
 import sys
 
-CURSEFORGE = "https://www.curseforge.com/wow/addons/wuber"   # every post ends with this link
+CURSEFORGE = "https://www.curseforge.com/projects/1925819"   # every post ends with this link
 LIMIT = 1900          # Discord allows 2000 characters; keep a margin
 OWN_LIMIT = 1990      # a post written by hand is never cut, so it needs less margin
 OWN_POST = re.compile(r"<!--[ \t]*discord-post[ \t]*\n(.*?)\n[ \t]*-->", re.S)

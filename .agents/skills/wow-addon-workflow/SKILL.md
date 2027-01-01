@@ -57,8 +57,8 @@ Keep the whole round short: about 20 to 45 minutes, not hours.
 - Internal builds use a "-dev" version when the addon announces versions to others; the real number is set only in the build that goes to players. Never reuse a released number.
 - A release needs: the whole suite green (the hosted checks), check.lua with 0 failures, the map regenerated, a changelog that covers everything since the last version players got, a security read of the diff, and a test of that exact build in game.
 - On every release, check every page of `site/` so its screenshots use the most recent in-game test screenshots for that release, styled to match the current site phone style (`site/README.md`, transparent rounded outline, `tools/site-images.py --check`, zero personal names).
-- The branch, `tools/release.sh` and `--ship`: AGENTS.md, "Releases". Each step in detail: `docs/RELEASING.md`.
-- The maintainer makes the GitHub release, and publishing it triggers `addon-hosts` to upload the zip to CurseForge automatically (never hand-upload a duplicate). Contributors and tools never publish, upload or push to main.
+- How: the version in a pull request, then an annotated tag `v<x.y.z>` on main (AGENTS.md, "Releases"; `docs/RELEASING.md`).
+- The tag starts `.github/workflows/packaging.yaml`, which makes the GitHub release and uploads to CurseForge. Nobody uploads a zip by hand. Only the maintainer says when to tag.
 - CurseForge page HTML is a whitelist (div/section/img/iframe, limited inline styles); images go in the project's Media tab.
 - Any text players will read, Discord and the website included: AGENTS.md, "Everything public is for players only".
 

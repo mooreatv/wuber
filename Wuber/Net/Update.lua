@@ -46,7 +46,7 @@ local U = {
 	DAY = 86400,   -- the line comes at most once in this long, on all of the account's characters
 	RETRY = 15,    -- while in combat, on a ride or summoning: look again this often
 	AHEAD = 1,     -- a version is believed up to this many above ours in its first number
-	URL = "curseforge.com/wow/addons/wuber",
+	URL = "curseforge.com/projects/1925819",
 }
 Mod.U = U
 W.UPDATE_URL = U.URL
