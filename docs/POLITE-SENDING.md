@@ -141,6 +141,9 @@ These limits live in the constants tables of the two ring files (their `K`), so 
 |---|---|---|---|
 | Crew offers that may go out at once. | `OFFERS.BURST` | 4 | `Wuber/Drive/Team.lua` |
 | After that, one crew offer goes each this many seconds. | `OFFERS.EVERY` | 1 | `Wuber/Drive/Team.lua` |
+| Names of the crew list in one message, beside the captain's; and the crew members out of the group who are whispered the list when somebody joins the crew, at most. | `OFFERS.LIST` | 8 | `Wuber/Drive/Team.lua` |
+
+A crew list with more names than that goes to the group as one message (CRW) and one more for each further 8 names (CRX): four messages at most for a crew of 24.
 
 A crew window whose button says that another Warlock of the crew summons a rider asks that Warlock's window, when no cast comes, whether it has the rider on its list (TURN): one group message 10 s after the line appeared (`DR.TURN_ASK` in Wuber/Drive/Queue.lua), the next after 20 s more, then 40 s, each time twice as long. The asked window answers only when it knows more, with one message (2.9.13).
 

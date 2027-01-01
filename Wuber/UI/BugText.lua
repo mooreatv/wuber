@@ -1512,7 +1512,7 @@ local KINDS = { D = "i-am-open", X = "i-am-closed", Q = "who-drives", K = "names
 -- the same for the crew's own messages (Drive.Team's head)
 local CREW = { HI = "hello", CFG = "settings", PAU = "pause", SVC = "service", TPL = "texts", ASK = "rider-asks", ADD = "rider-added", DROP = "rider-off-the-list", GR = "greeting", THX = "thanks", HELP = "help",
 	CAST = "summon-began", END = "summon-over", PAID = "rider-paid", BACK = "gold-back", ST = "ride-state", TURN = "whose-turn", BLK = "blocked", UBL = "unblocked", HRD = "heard-in-chat", CU = "portal-is-up", STAY = "stays",
-	CRW = "crew-list", TO = "crew-offer", TY = "crew-yes", TN = "crew-no", TL = "crew-left" }
+	CRW = "crew-list", CRX = "crew-list-more", TO = "crew-offer", TY = "crew-yes", TN = "crew-no", TL = "crew-left" }
 -- Net.Channels' own words for a name that did not work
 local WALK = { noecho = "my-message-did-not-come-back", silent = "my-messages-do-not-come-back", refused = "the-game-refuses-me-there", nojoin = "the-game-does-not-let-me-in", lost = "the-game-took-no-message-there",
 	lock = "somebody-locked-it", locked = "somebody-locked-it", closed = "wuber-closed" }

@@ -263,7 +263,7 @@ test("v3 crew rejoin: a yes to a full crew: the captain reads it, the clicker is
 	w:advance(4)
 	both(a, b, false, "full")
 	eq(#said, 1, "said once")
-	eq(said[1][1], "Crew is full (8 players)") eq(said[1][2], "warn")
+	eq(said[1][1], "Crew is full (24 players)") eq(said[1][2], "warn")
 	eq(team(w, "TL", ANA, BEA), 1)
 	T.clean(w)
 end)

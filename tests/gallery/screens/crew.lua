@@ -11,6 +11,9 @@ local HEAD = "Your crew"
 -- (the count of "2 clickers to go" is a plural, another word in Russian: crew_data_test asks for it)
 local function captain(...) return { HEAD, "In your crew", ... } end
 
+local MANY = { BEA, CAL, HAL }
+for i = 4, 24 do MANY[i] = { "Clicker " .. string.char(61 + i) .. "ington", "helper", { app = i % 2 == 0 } } end
+
 return {
 	id = "crew",
 	title = "Your crew",
@@ -49,6 +52,7 @@ return {
 		{ id = "short", title = "one of two there", data = { crew = { BEA }, here = 2 }, after = part("members"), shows = { HEAD, "Bea Jones", "Remove" } },
 		{ id = "ready", title = "the crew is complete, notes are shared", data = { crew = { BEA, CAL, HAL }, share = true, own = "Bea Jones" },
 			after = part(), shows = captain("Crew ready", "Bea Jones", "Cal Brown", "Remove", "This is my own character") },
+		{ id = "many", title = "a full crew: clickers for several places", data = { crew = MANY, here = 2 }, after = part("members"), shows = { HEAD, "Bea Jones", "Remove" } },
 		{ id = "news", title = "every kind of news about a member", data = { here = 1, share = true, crew = {
 			{ "Bea Jones", "lock", { silent = true, shards = 0 } }, { "Cal Brown", "helper", { here = false } }, { "Hal Birch", "helper", { offline = true } },
 			{ "Wolfgangbert", "helper", { app = false } }, { "Ida Reed", "helper", { silent = true, here = false } } } }, after = part("members"),

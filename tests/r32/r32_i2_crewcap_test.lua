@@ -64,6 +64,7 @@ test("r32 i2: a 9th player who says Yes to a full crew is not left thinking she 
 	for i = 1, 8 do list[#list + 1] = { name = "Helper" .. string.char(64 + i) .. " Brown", role = "helper", app = false } end
 	local ana = w:addClient(ANA, { spot = "Orgrimmar", class = "WARLOCK", saved = { Wuber = crewSaved(ANA, list) } })
 	local bea = w:addClient(BEA, { spot = "Undercity", class = "WARLOCK" })
+	ana.W.Drive.CREW_MAX = 8 -- (a small crew is full sooner: the rule is the same)
 	w:advance(5)
 	ana.W.Drive.OfferCrew(BEA)
 	w:advance(2)

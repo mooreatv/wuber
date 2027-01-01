@@ -2,7 +2,7 @@
 -- Pins:
 --   the crew offer (TO / TY / TN whispers on WUBERT): one card per captain a minute, a blocked captain shows none,
 --   a Yes after 5 minutes or from someone never asked is not believed, a "No player named" answer drops a waiting offer;
---   CRW and TL count only from my own captain; CRW keeps 8 at most, never me, never a name twice, never a bad role;
+--   CRW and TL count only from my own captain; CRW keeps DR.CREW_MAX at most, never me, never a name twice, never a bad role;
 --   group facts count only from my group, protocol 1, 255 bytes, PARTY/RAID; CFG from the captain is believed;
 --   the outbox: a newer CFG replaces the queued one, one ST per rider, whispers never merge; bulk dedups, holds 50;
 --   pack: empty trailing fields dropped, a ~ in a field never splits it, a long fact is cut on a letter boundary;
@@ -233,7 +233,7 @@ test("drive.team: the game saying nobody of that name plays drops a waiting offe
 end)
 
 -- guard: coverage, fable-2411 draft adopted in r52
-test("drive.team: CRW counts only from my captain: never me, never a name twice, never a bad role, 8 at most", function()
+test("drive.team: CRW counts only from my captain: never me, never a name twice, never a bad role, DR.CREW_MAX at most", function()
 	local w, ana, bea = crew()
 	local B = bea.W.Drive
 	B.OnTeamAddon("WUBERT", "CRW~1~Ana Smith:L,Mal Ory:H", "WHISPER", T.CAL)
@@ -246,6 +246,7 @@ test("drive.team: CRW counts only from my captain: never me, never a name twice,
 	ok(wick, "S is a summoner without Wuber")
 	eq(wick.role, "lock") eq(wick.app, false)
 	local names = { "Ana Smith:L" }
+	B.CREW_MAX = 8 -- (a number whose list one message holds)
 	for i = 1, 11 do names[#names + 1] = "Helper H" .. string.char(96 + i) .. ":H" end
 	B.OnTeamAddon("WUBERT", "CRW~1~" .. table.concat(names, ","), "WHISPER", T.ANA)
 	eq(#B.char().crew, 8, "8 at most")

@@ -416,6 +416,7 @@ test("mutation b4 team: TY whisper when crew is full marks the offer no and whis
 	T.settle(w)
 	local DR = d.W.Drive
 	DR.char().captain = ""
+	DR.CREW_MAX = 8 -- (a small crew is full sooner: the rule is the same)
 	DR.char().crew = {}
 	for i = 1, 8 do
 		DR.char().crew[i] = { name = "Member " .. i, role = "helper" }
