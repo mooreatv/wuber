@@ -40,6 +40,8 @@
 # The "surface" group (tests/surface-guard.lua): the tests selected in 2 and 3 run a second time with WUBER_SURFACE=1, so the fake game
 #   refuses what the real client refuses (undocumented or protected calls, secret values). Hits show as "surface: <test>" failures; the
 #   hardware-click rule stays off (WUBER_SURFACE_HW=on tries it). Allowed names, with a reason each: tests/surface/allow.lua.
+# QC_SHARD=<k>/<n> (the hosted pull request check, one job a share): runs every n-th test command from the k-th on; the checks that are
+#   no test run (check.lua, arch-guard, unwrap-check, ratchet) go with share 1. Every share plans the same list, so together they run it all.
 # Prints ONE last line: "quick-check: PASS (<n> tests, <f> changed files, <s> s)" or "quick-check: FAIL: <what failed>"; exit 0 / 1.
 #   A test run killed by its time limit prints "chunk <name> TIMED OUT after <s> s (no failing test); it was running: <test>"; when
 #   nothing else failed the last line is "quick-check: TIMEOUT: ..." and the exit code is 3.
@@ -326,6 +328,22 @@ fi
 # the click-path ratchet (Fable item 5): a test that clicks by calling OnClick skips the hit test; its count may only fall
 if [ "$ratchet" = 1 ] && [ -f tools/click-ratchet.lua ]; then cmds+=("\"$LUA\" tools/click-ratchet.lua > $tmp/ratchet.out 2>&1"); labels+=("tools/click-ratchet.lua"); fi
 
+# one share of the test runs (QC_SHARD=k/n)
+if [ -n "${QC_SHARD:-}" ]; then
+  [[ "$QC_SHARD" =~ ^([1-9][0-9]*)/([1-9][0-9]*)$ ]] && [ "${BASH_REMATCH[1]}" -le "${BASH_REMATCH[2]}" ] || { echo "quick-check: FAIL: QC_SHARD is k/n, not $QC_SHARD"; exit 1; }
+  sk="${BASH_REMATCH[1]}"; sn="${BASH_REMATCH[2]}"; _c=(); _l=(); i=0
+  for k in "${!cmds[@]}"; do
+    case "${cmds[$k]}" in
+      *"tests/run.lua "*) i=$((i + 1)); [ $(((i - 1) % sn + 1)) -eq "$sk" ] || continue ;;
+      *) [ "$sk" = 1 ] || continue ;;
+    esac
+    _c+=("${cmds[$k]}"); _l+=("${labels[$k]}")
+  done
+  notes+=("share $QC_SHARD: ${#_c[@]} of ${#cmds[@]} commands")
+  cmds=("${_c[@]}"); labels=("${_l[@]}")
+  [ "$list" = 1 ] && { printf 'run: %s\n' "${cmds[@]}"; exit 0; }
+fi
+
 if [ "$list" = 1 ]; then
   echo "changed since $since: $nchanged files; map: ${MAP:-none}"; echo "$selnote"; for n in "${notes[@]}"; do echo "note: $n"; done
   echo "parts: ${parts:-none}"; for c in "${chunklist[@]}"; do echo "$c"; done; cat "$tmp"/names-*.txt 2>/dev/null; exit 0
@@ -336,7 +354,10 @@ pids=(); running=0
 for k in "${!cmds[@]}"; do
   [ "$running" -ge "$JOBS" ] && { wait -n; running=$((running - 1)); }
   of="${cmds[$k]##*> }"; of="${of%% *}"
-  ( case "$of" in *.out) export WUBER_TEST_MARK="${of%.out}.now" ;; esac; eval "${cmds[$k]}" ) & pids[$k]=$!
+  ( case "$of" in *.out) export WUBER_TEST_MARK="${of%.out}.now" ;; esac; s0=$SECONDS; eval "${cmds[$k]}"; rc=$?
+    # (said at once: a run that is cut off still shows what had failed)
+    if [ -n "${QC_SHARD:-}" ]; then echo "done ($rc, $((SECONDS - s0)) s): ${labels[$k]:0:160}"; [ "$rc" = 0 ] || grep -A2 '^FAIL ' "$of" 2>/dev/null | head -12; fi
+    exit "$rc" ) & pids[$k]=$!
   running=$((running + 1))
 done
 bad=(); slow=(); declare -A timedout=(); ntests=0

@@ -64,7 +64,7 @@ Use Lua 5.1, not LuaJIT (it changes table order and random numbers, so tests dif
 
 ## Testing gate
 - **Before a pull request** run `bash tools/pr-checks.sh .` in your worktree (`--private <patterns file>` adds the private scrub list). It picks the gate itself: check.lua, only the tests the changed files reach, and the scrub check. It must PASS.
-- **The hosted checks on a pull request are light too** (`.github/workflows/ci.yml`, a few minutes): the scrub check, check.lua, the screen files' marks and the tests of the changed files. When one fails, fix it before merging.
+- **The hosted checks on a pull request are light too** (`.github/workflows/ci.yml`, a few minutes): the scrub check, check.lua, the screen files' marks and the tests of the changed files, dealt over six jobs (`QC_SHARD` of `tools/quick-check.sh`). When one fails, fix it before merging.
 - **The full suite, the layout check and the languages run only by hand**: before a release, or after a change that reaches far (the wire format, saved data, secure buttons). `gh workflow run ci.yml --repo mooreatv/wuber --ref <branch>`, or the button in Actions.
 - **Never run the full suite or the whole layout check locally unless the maintainer asks.** One local gate at a time on one PC.
 - **Do not take a line out of `tests/safety-tests.txt`** or lower its number without the maintainer's yes.
