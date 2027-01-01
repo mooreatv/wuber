@@ -10,7 +10,6 @@ end
 local function data(g)
 	local W, d = g.W, g.data
 	if d.ids then W.db.milestoneNews = { { id = d.ids[1], ids = d.ids } } end
-	if d.mage then W.db.milestoneNews = { { mage = d.mage } } end
 	if d.title then driver(g, d.title) W.Char().rank.cardRung = 2 end
 	if d.fare then driver(g, 1, { firstFare = { copper = 5000, who = "Dan Miller" } }) W.Char().firstFareSeen = nil end
 	if d.claim then
@@ -43,7 +42,7 @@ return {
 		return g.UI.state.pop
 	end,
 	allow = {
-		{ kind = "outside", state = "milestone,several,level,title,fare,claim,mage", key = "outside WuberFrame$", reason = "the line stands over the phone's status line, which is on the phone's body round the window (Phone.lua's own is allowed too)" },
+		{ kind = "outside", state = "milestone,several,level,title,fare,claim", key = "outside WuberFrame$", reason = "the line stands over the phone's status line, which is on the phone's body round the window (Phone.lua's own is allowed too)" },
 	},
 	words = { folded = 85, unfolded = 110 }, -- (Ride home under it)
 	states = {
@@ -53,6 +52,5 @@ return {
 		{ id = "title", title = "a driver's new title", data = { title = 10 }, shows = { { "New title", part = true } } },
 		{ id = "fare", title = "the first fare", data = { fare = true }, shows = { { "First fare!", part = true } } },
 		{ id = "claim", title = "a Pioneer Driver place", data = { claim = true }, shows = { "You can claim a Pioneer Driver place." } },
-		{ id = "mage", title = "a Mage's new title, two lines", data = { mage = 6 }, shows = { "Employee of the Month. The plaque is conjured; it vanishes in 15 minutes." } },
 	},
 }

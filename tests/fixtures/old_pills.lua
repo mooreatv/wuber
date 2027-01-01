@@ -29,11 +29,7 @@ local function paintTab(b)
 		end
 		c = (active or c == "white") and "white" or "quiet"
 	end
-	if b.picture then
-		b.glyph:SetAlpha(b.wuberPressed and 0.75 or 1)
-		return
-	end
-	if b.tabName ~= "Eats" then b.glyph:SetVertexColor(T.RGB(c)) end -- (the courier's head has colours of its own)
+	b.glyph:SetVertexColor(T.RGB(c))
 	b.label:SetTextColor(T.RGB(c))
 	local weight = active and "bold" or "medium"
 	if b.wuberTabWeight ~= weight and type(T.SetFont) == "function" then
@@ -59,19 +55,10 @@ local function tabButton(name)
 	if ui.phone and ui.phone.glass then
 		b.pick = T.NineSlice(b, "rounded", 14, 0.25, "BACKGROUND", 0, -5, nil, true) -- (its corner: paintTab)
 	end
-	local picture = T.HasArt() and TAB_PICTURE[name] or nil -- (until the restart after the update the sign is not there: the head and the word)
-	b.picture = picture ~= nil
-	b.glyph = T.Icon(b, name == "Eats" and not picture and "eats_head_flat" or TAB_GLYPH[name] or "circle", HEAD.glyph, "offText", "ARTWORK")
-	if name == "Eats" then b.glyph:SetVertexColor(1, 1, 1) end
-	if picture then
-		b.glyph:SetSize(picture[1], picture[2])
-		b.glyph:SetPoint("CENTER", b, "CENTER")
-	else
-		b.glyph:SetPoint("TOP", b, "TOP", 0, -8)
-	end
+	b.glyph = T.Icon(b, TAB_GLYPH[name] or "circle", HEAD.glyph, "offText", "ARTWORK")
+	b.glyph:SetPoint("TOP", b, "TOP", 0, -8)
 	b.label = T.Text(b, "caption", "offText", "CENTER", "medium")
 	b.label:SetPoint("BOTTOM", b, "BOTTOM", 0, 8)
-	setShown(b.label, not picture)
 	b.label:SetText(tabWord(name)) -- (the name stays the tab's English id; only the drawn label is in the client's language)
 	safeScript(b, "OnEnter", function(self) self.hover = true end)
 	safeScript(b, "OnLeave", function(self) self.hover = nil end)
@@ -98,7 +85,6 @@ local function layoutTabs()
 		setShown(tab.button, show)
 		if show then shown[#shown + 1] = tab end
 	end
-	ui.eatsTab = tabShown("Eats")
 	local w = WIN_W / math.max(1, #shown)
 	for i, tab in ipairs(shown) do
 		tab.button:ClearAllPoints()

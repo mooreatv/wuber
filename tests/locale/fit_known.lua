@@ -27,7 +27,6 @@ return {
 		},
 		ruRU = {
 			["login_drive/folded | State.lua:1854(Tokens.lua) label | cut"] = "cut: cut short ('...') ('Продавать приз�~')",
-			["login_drive/folded | Window.lua:764(Tokens.lua) label | pill"] = "pill: runs out of its own button Window.lua:753 Button (left by 3) ('Вождение')",
 		},
 		koKR = {
 		},

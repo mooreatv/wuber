@@ -854,7 +854,7 @@ local MOD_PARTS = { { "UI.Bird", "Show" }, { "UI.Tips", "ShowNow" }, { "UI.Rider
 -- such a file has no file number, one with a file the game knows has (seen in game 27 Dec 2026, docs/RELOAD-PROOF.md; SetTexture answers
 -- true for both). NEWEST_PICTURE: the picture that came last, one name is enough. A release with a new picture names it here. Only a clear
 -- nil counts, and only from a game that has a number for a picture every Wuber brings: a player with all files is never asked to restart.
-local NEWEST_PICTURE, OLD_PICTURE = "fx\\gift", "icon"
+local NEWEST_PICTURE, OLD_PICTURE = "v3\\corner", "icon" -- (never one of fx\: an effect's sheet is loaded with its first play)
 local function fileNumber(name)
 	testTexture:SetTexture("Interface\\AddOns\\Wuber\\Media\\" .. name)
 	local id = testTexture:GetTextureFileID()
