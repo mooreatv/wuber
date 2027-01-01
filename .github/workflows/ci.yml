@@ -1,5 +1,5 @@
 # A pull request gets the light checks (a few minutes): private text, check.lua and the tests its changed files reach.
-# The full suite, the layout check and the languages (checks-heavy.yml, 33 jobs) run only by hand, before a release:
+# The full suite, the layout check and the languages (checks-heavy.yml, 27 jobs) run only by hand, before a release:
 #   Actions > checks > Run workflow, or: gh workflow run ci.yml --repo mooreatv/wuber --ref <branch>
 name: checks
 on:
